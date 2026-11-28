@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       grupos:
-        description: 'Grupos a calcular, separados por vírgula (iberia,franca,...,leste-grecia,ilhas-atlanticas,africa-norte,africa-oeste,africa-centro-leste,africa-sul,asia-medio-oriente-a,asia-medio-oriente-b,asia-central,asia-sul-a,asia-india,asia-sudeste-a,asia-sudeste-b,asia-coreias-taiwan,asia-japao,asia-china,asia-indonesia,oceania-a,oceania-b,russia-oeste,russia-leste) ou "todos"'
+        description: 'Grupos a calcular, separados por vírgula (iberia,franca,...,leste-grecia,ilhas-atlanticas,africa-norte,africa-oeste,africa-centro-leste,africa-sul,asia-medio-oriente-a,asia-medio-oriente-b,asia-central,asia-sul-a,asia-india,asia-sudeste-a,asia-sudeste-b,asia-coreias-taiwan,asia-japao,asia-china,asia-indonesia,oceania-a,oceania-b,russia-oeste,russia-leste,extra-norte,us-nordeste-centro,us-sul,us-oeste,canada,mexico-caraibas,brasil,america-sul) ou "todos"'
         default: 'todos'
       max_km:
         description: 'Distância máxima de cada etapa em km (150 por omissão; 300 para zonas esparsas como o Norte)'
@@ -16,7 +16,7 @@ permissions:
   contents: write
 concurrency: etapas
 env:
-  TODOS: "MA DZ TN LY EG MR SN GM GW GN SL LR CI GH TG BJ NG BF ML NE CV CM TD CF GA GQ CG CD AO SD SS ET ER DJ SO KE UG RW BI TZ ZM MW MZ ZW BW NA ZA LS SZ MG MU KM SC PT ES AD FR MC BE NL LU CH LI AT DE IT SI HR BA RS ME AL MK XK MT GB IE PL CZ SK HU RO BG DK SE NO FI EE LV LT UA BY MD GR CY TR GE AM AZ IL PS LB SY JO IQ IR SA AE QA BH KW OM YE KZ UZ TM KG TJ AF MN PK BD NP LK BT MV IN TH VN KH LA MM MY SG BN PH TL KR KP TW JP CN HK MO ID AU NZ PG FJ SB VU NC PF WS TO RU"
+  TODOS: "MA DZ TN LY EG MR SN GM GW GN SL LR CI GH TG BJ NG BF ML NE CV CM TD CF GA GQ CG CD AO SD SS ET ER DJ SO KE UG RW BI TZ ZM MW MZ ZW BW NA ZA LS SZ MG MU KM SC PT ES AD FR MC BE NL LU CH LI AT DE IT SI HR BA RS ME AL MK XK MT GB IE PL CZ SK HU RO BG DK SE NO FI EE LV LT UA BY MD GR CY TR GE AM AZ IL PS LB SY JO IQ IR SA AE QA BH KW OM YE KZ UZ TM KG TJ AF MN PK BD NP LK BT MV IN TH VN KH LA MM MY SG BN PH TL KR KP TW JP CN HK MO ID AU NZ PG FJ SB VU NC PF WS TO RU IS FO GL US CA MX GT BZ SV HN NI CR PA CU HT DO JM BS BR AR CL UY PY BO PE EC CO VE GY SR"
 jobs:
   grupo:
     runs-on: ubuntu-latest
@@ -55,6 +55,14 @@ jobs:
           - { nome: oceania-b, paises: "PG FJ SB VU NC PF WS TO", regioes: "australia-oceania/papua-new-guinea australia-oceania/fiji australia-oceania/solomon-islands australia-oceania/vanuatu australia-oceania/new-caledonia australia-oceania/polynesie-francaise australia-oceania/samoa australia-oceania/tonga" }
           - { nome: russia-oeste, paises: "RU", regioes: "russia/northwestern-fed-district russia/central-fed-district russia/volga-fed-district russia/south-fed-district russia/north-caucasus-fed-district russia/crimean-fed-district" }
           - { nome: russia-leste, paises: "RU", regioes: "russia/ural-fed-district russia/siberian-fed-district russia/far-eastern-fed-district" }
+          - { nome: extra-norte, paises: "IS FO GL", regioes: "europe/iceland europe/faroe-islands north-america/greenland" }
+          - { nome: us-nordeste-centro, paises: "US", regioes: "north-america/us-northeast north-america/us-midwest" }
+          - { nome: us-sul, paises: "US", regioes: "north-america/us-south" }
+          - { nome: us-oeste, paises: "US", regioes: "north-america/us-west north-america/us-pacific" }
+          - { nome: canada, paises: "CA", regioes: "north-america/canada/alberta north-america/canada/british-columbia north-america/canada/manitoba north-america/canada/new-brunswick north-america/canada/newfoundland-and-labrador north-america/canada/northwest-territories north-america/canada/nova-scotia north-america/canada/nunavut north-america/canada/ontario north-america/canada/prince-edward-island north-america/canada/quebec north-america/canada/saskatchewan north-america/canada/yukon" }
+          - { nome: mexico-caraibas, paises: "MX GT BZ SV HN NI CR PA CU HT DO JM BS", regioes: "north-america/mexico central-america/belize central-america/guatemala central-america/el-salvador central-america/honduras central-america/nicaragua central-america/costa-rica central-america/panama central-america/cuba central-america/haiti-and-domrep central-america/jamaica central-america/bahamas" }
+          - { nome: brasil, paises: "BR", regioes: "south-america/brazil" }
+          - { nome: america-sul, paises: "AR CL UY PY BO PE EC CO VE GY SR", regioes: "south-america/argentina south-america/chile south-america/uruguay south-america/paraguay south-america/bolivia south-america/peru south-america/ecuador south-america/colombia south-america/venezuela south-america/guyana south-america/suriname" }
     steps:
       - name: Decidir se este grupo corre
         id: dec
