@@ -25,7 +25,11 @@ GAP = [('Cairo','EG','Wadi Halfa','SD'), ('Wadi Halfa','SD','Khartoum','SD'), ('
  ('Tamanghasset','DZ','Agadez','NE'), ('Dakhla','MA','Nouadhibou','MR'), ('Nouadhibou','MR','Nouakchott','MR'),
  ('Alexandria','EG','Tobruk','LY'), ('Benghazi','LY','Sirte','LY'), ('Al Jawf','LY','Benghazi','LY'),
  ('Brazzaville','CG','Mindouli','CG'), ('Kinshasa','CD','Mbandaka','CD'), ('Mbandaka','CD','Lisala','CD'), ('Lisala','CD','Kisangani','CD'),
- ('Kinshasa','CD','Nioki','CD'), ('Lubumbashi','CD','Manono','CD')]
+ ('Kinshasa','CD','Nioki','CD'), ('Lubumbashi','CD','Manono','CD'),
+ # Médio Oriente
+ ('Riyadh','SA','Abu Dhabi','AE'), ('Riyadh','SA','Doha','QA'), ('Abu Dhabi','AE','Muscat','OM'), ('Riyadh','SA','Kuwait City','KW'), ('Sana','YE','Jizan','SA')]
+# pontes e túneis que o Valhalla a pé não usa: reta a pé
+WALK = [('Eminönü','TR','Üsküdar','TR')]
 ing = {n[0] for n in nodes}
 def find(name, cc):
     n = name.lower(); best = None
@@ -66,7 +70,7 @@ def add(A, B, kind):
     link = [A[2], [A[4], A[5]], B[2], [B[4], B[5]]]
     if kind: link.append(kind)
     cur['links'].append(link); un(idx[A[0]], idx[B[0]]); added[kind or 'mar'] += 1
-for lst, kind in ((SEA, None), (GAP, 'g')):
+for lst, kind in ((SEA, None), (WALK, 'r'), (GAP, 'g')):
     for a, ca, b, cb in lst:
         A, B = find(a, ca), find(b, cb)
         if not A or not B: miss.append((a, ca, b, cb, bool(A), bool(B))); continue
