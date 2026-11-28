@@ -1,9 +1,7 @@
 {
- "gerado": "2026-11-28 17:48 UTC",
- "ultimo_grupo": [
-  "JP"
- ],
- "modo": "local",
+ "gerado": "2026-11-28 18:00 UTC",
+ "ultimo_grupo": [],
+ "modo": "demo",
  "paises_no_grafo": [
   "MA",
   "DZ",
@@ -152,12 +150,10 @@
  "km_total": 2914339,
  "bytes_desenho": 36525581,
  "esta_corrida": {
-  "ok": 3641,
-  "barco": 159,
-  "erro": 15,
-  "desvio": 4
+  "erro": 682,
+  "barco": 10
  },
- "falhadas_total": 3025,
+ "falhadas_total": 3030,
  "componentes": [
   8233,
   5731,
@@ -351,5 +347,5 @@
    "Palo"
   ]
  ],
- "segundos": 109
+ "segundos": 699
 }
