@@ -1,7 +1,7 @@
 {
- "gerado": "2026-11-28 23:10 UTC",
+ "gerado": "2026-11-28 23:30 UTC",
  "ultimo_grupo": [
-  "US"
+  "CA"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -193,16 +193,15 @@
   "SR"
  ],
  "nos": 34100,
- "etapas": 86360,
- "km_total": 4607047,
- "bytes_desenho": 55050695,
+ "etapas": 87663,
+ "km_total": 4656818,
+ "bytes_desenho": 55521159,
  "esta_corrida": {
-  "erro": 43,
-  "ok": 2353,
-  "barco": 17,
-  "desvio": 7
+  "ok": 1303,
+  "desvio": 21,
+  "barco": 42
  },
- "falhadas_total": 4742,
+ "falhadas_total": 4805,
  "componentes": [
   15026,
   3356,
@@ -212,13 +211,13 @@
   1048,
   945,
   843,
+  339,
   310,
   266,
   247,
   236,
   164,
-  139,
-  139
+  142
  ],
  "grupos_isolados": [
   [
@@ -264,6 +263,12 @@
    "Yate"
   ],
   [
+   "Agincourt North",
+   "Ahuntsic-Cartierville",
+   "Ajax",
+   "Alliston"
+  ],
+  [
    "Zaragoza",
    "Vinzons",
    "Villasis",
@@ -292,6 +297,12 @@
    "Yokkaichi",
    "Honmachi",
    "Yanagawa"
+  ],
+  [
+   "Abbotsford",
+   "Airdrie",
+   "Arbutus Ridge",
+   "Brandon"
   ],
   [
    "Heunghae",
@@ -382,19 +393,7 @@
    "Yakumo",
    "Wakkanai",
    "Tomakomai"
-  ],
-  [
-   "Wellington",
-   "Whanganui",
-   "Wainuiomata",
-   "Taupo"
-  ],
-  [
-   "Kailua",
-   "Kaimukī",
-   "Kalihi-Palama",
-   "Kaneohe"
   ]
  ],
- "segundos": 77
+ "segundos": 34
 }
