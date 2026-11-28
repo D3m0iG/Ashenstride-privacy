@@ -1,7 +1,15 @@
 {
- "gerado": "2026-11-28 12:24 UTC",
- "ultimo_grupo": [],
- "modo": "demo",
+ "gerado": "2026-11-28 13:56 UTC",
+ "ultimo_grupo": [
+  "KZ",
+  "UZ",
+  "TM",
+  "KG",
+  "TJ",
+  "AF",
+  "MN"
+ ],
+ "modo": "local",
  "paises_no_grafo": [
   "MA",
   "DZ",
@@ -115,24 +123,32 @@
   "BH",
   "KW",
   "OM",
-  "YE"
+  "YE",
+  "KZ",
+  "UZ",
+  "TM",
+  "KG",
+  "TJ",
+  "AF",
+  "MN"
  ],
- "nos": 12754,
- "etapas": 35515,
- "km_total": 1846497,
- "bytes_desenho": 22064032,
+ "nos": 13131,
+ "etapas": 36403,
+ "km_total": 1945621,
+ "bytes_desenho": 23019003,
  "esta_corrida": {
-  "erro": 547,
-  "ok": 57,
-  "barco": 17,
-  "desvio": 11
+  "ok": 888,
+  "erro": 10,
+  "desvio": 5,
+  "barco": 4
  },
- "falhadas_total": 1972,
+ "falhadas_total": 1991,
  "componentes": [
   5731,
   2933,
   2379,
   843,
+  330,
   247,
   97,
   85,
@@ -140,10 +156,9 @@
   61,
   41,
   26,
+  17,
   16,
-  15,
-  14,
-  11
+  15
  ],
  "grupos_isolados": [
   [
@@ -163,6 +178,12 @@
    "Yeovil",
    "Yeadon",
    "Yate"
+  ],
+  [
+   "Kaka",
+   "Nukus",
+   "Qŭnghirot",
+   "Xo‘jayli Shahri"
   ],
   [
    "Umeå",
@@ -207,6 +228,12 @@
    "Nu‘ayjah"
   ],
   [
+   "Ulã Bator",
+   "Tsetserleg",
+   "Sükhbaatar",
+   "Undurkhaan"
+  ],
+  [
    "Sinnai",
    "Sestu",
    "Selargius",
@@ -217,6 +244,12 @@
    "Germasógeia",
    "Stróvolos",
    "Pafos"
+  ],
+  [
+   "Balkanabat",
+   "Gyzylarbat",
+   "Gämi",
+   "Gumdag"
   ],
   [
    "Vacoas",
@@ -273,6 +306,12 @@
    "Az-Zuhūr"
   ],
   [
+   "Shalkar",
+   "Qulsary",
+   "Balykshi",
+   "Atyrau"
+  ],
+  [
    "Sandown",
    "Ryde",
    "Newport",
@@ -293,27 +332,7 @@
    "Wete",
    "Mkoani",
    "Chake Chake"
-  ],
-  [
-   "Rethymno",
-   "Chania",
-   "Iráclio"
-  ],
-  [
-   "Nioki",
-   "Mushie",
-   "Bolobo"
-  ],
-  [
-   "Santa Eulalia del Río",
-   "San Antonio",
-   "Ibiza"
-  ],
-  [
-   "Puerto del Rosario",
-   "Pájara",
-   "La Oliva"
   ]
  ],
- "segundos": 628
+ "segundos": 101
 }
