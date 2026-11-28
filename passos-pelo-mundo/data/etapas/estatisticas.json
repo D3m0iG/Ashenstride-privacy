@@ -1,19 +1,7 @@
 {
- "gerado": "2026-11-28 21:03 UTC",
+ "gerado": "2026-11-28 21:24 UTC",
  "ultimo_grupo": [
-  "MX",
-  "GT",
-  "BZ",
-  "SV",
-  "HN",
-  "NI",
-  "CR",
-  "PA",
-  "CU",
-  "HT",
-  "DO",
-  "JM",
-  "BS"
+  "BR"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -205,19 +193,20 @@
   "SR"
  ],
  "nos": 34100,
- "etapas": 70196,
- "km_total": 3656559,
- "bytes_desenho": 44485460,
+ "etapas": 76682,
+ "km_total": 4055913,
+ "bytes_desenho": 48804007,
  "esta_corrida": {
-  "ok": 3320,
-  "erro": 22,
-  "desvio": 13,
-  "barco": 44
+  "ok": 6486,
+  "desvio": 51,
+  "barco": 296,
+  "erro": 107
  },
- "falhadas_total": 10216,
+ "falhadas_total": 10670,
  "componentes": [
   15026,
   2933,
+  2265,
   1148,
   1048,
   945,
@@ -229,8 +218,7 @@
   164,
   139,
   139,
-  104,
-  97
+  104
  ],
  "grupos_isolados": [
   [
@@ -238,6 +226,12 @@
    "Tog Wajaale",
    "Zeila",
    "Ruqi"
+  ],
+  [
+   "Vitorino Freire",
+   "Vitória do Mearim",
+   "Vitória de Santo Antão",
+   "Viseu"
   ],
   [
    "Fort Hunt",
@@ -400,13 +394,7 @@
    "Ualog",
    "Tinongan",
    "Tanjay"
-  ],
-  [
-   "Papar",
-   "Kuala Penyu",
-   "Kota Kinabalu",
-   "Donggongon"
   ]
  ],
- "segundos": 35
+ "segundos": 74
 }
