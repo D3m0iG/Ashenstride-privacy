@@ -1,7 +1,13 @@
 {
- "gerado": "2026-11-28 15:15 UTC",
- "ultimo_grupo": [],
- "modo": "demo",
+ "gerado": "2026-11-28 16:19 UTC",
+ "ultimo_grupo": [
+  "TH",
+  "VN",
+  "KH",
+  "LA",
+  "MM"
+ ],
+ "modo": "local",
  "paises_no_grafo": [
   "MA",
   "DZ",
@@ -129,23 +135,34 @@
   "LK",
   "BT",
   "MV",
-  "IN"
+  "IN",
+  "TH",
+  "VN",
+  "KH",
+  "LA",
+  "MM",
+  "MY",
+  "SG",
+  "BN",
+  "PH",
+  "TL"
  ],
- "nos": 17556,
- "etapas": 49229,
- "km_total": 2477864,
- "bytes_desenho": 29898878,
+ "nos": 19408,
+ "etapas": 51655,
+ "km_total": 2648802,
+ "bytes_desenho": 32277963,
  "esta_corrida": {
-  "erro": 640,
-  "ok": 200,
-  "desvio": 69,
-  "barco": 17
+  "ok": 2426,
+  "desvio": 32,
+  "barco": 111,
+  "erro": 10
  },
- "falhadas_total": 2365,
+ "falhadas_total": 2518,
  "componentes": [
   7072,
   5731,
   2933,
+  873,
   843,
   247,
   97,
@@ -156,8 +173,7 @@
   41,
   26,
   18,
-  16,
-  15
+  16
  ],
  "grupos_isolados": [
   [
@@ -171,6 +187,12 @@
    "Tog Wajaale",
    "Zeila",
    "Ruqi"
+  ],
+  [
+   "Ban Talat Yai",
+   "Ban Talat Nua",
+   "Sam Roi Yot",
+   "Phetchaburi"
   ],
   [
    "York",
@@ -326,12 +348,7 @@
    "Zanzibar",
    "Sokoni",
    "Nungwi"
-  ],
-  [
-   "Wete",
-   "Mkoani",
-   "Chake Chake"
   ]
  ],
- "segundos": 922
+ "segundos": 119
 }
