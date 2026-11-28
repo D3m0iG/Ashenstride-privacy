@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       grupos:
-        description: 'Grupos a calcular, separados por vírgula (iberia,franca,...,leste-grecia,ilhas-atlanticas,africa-norte,africa-oeste,africa-centro-leste,africa-sul,asia-medio-oriente-a,asia-medio-oriente-b,asia-central,asia-sul-a,asia-india,asia-sudeste-a,asia-sudeste-b,asia-coreias-taiwan,asia-japao) ou "todos"'
+        description: 'Grupos a calcular, separados por vírgula (iberia,franca,...,leste-grecia,ilhas-atlanticas,africa-norte,africa-oeste,africa-centro-leste,africa-sul,asia-medio-oriente-a,asia-medio-oriente-b,asia-central,asia-sul-a,asia-india,asia-sudeste-a,asia-sudeste-b,asia-coreias-taiwan,asia-japao,asia-china,asia-indonesia,oceania-a,oceania-b,russia-oeste,russia-leste) ou "todos"'
         default: 'todos'
       max_km:
         description: 'Distância máxima de cada etapa em km (150 por omissão; 300 para zonas esparsas como o Norte)'
@@ -16,7 +16,7 @@ permissions:
   contents: write
 concurrency: etapas
 env:
-  TODOS: "MA DZ TN LY EG MR SN GM GW GN SL LR CI GH TG BJ NG BF ML NE CV CM TD CF GA GQ CG CD AO SD SS ET ER DJ SO KE UG RW BI TZ ZM MW MZ ZW BW NA ZA LS SZ MG MU KM SC PT ES AD FR MC BE NL LU CH LI AT DE IT SI HR BA RS ME AL MK XK MT GB IE PL CZ SK HU RO BG DK SE NO FI EE LV LT UA BY MD GR CY TR GE AM AZ IL PS LB SY JO IQ IR SA AE QA BH KW OM YE KZ UZ TM KG TJ AF MN PK BD NP LK BT MV IN TH VN KH LA MM MY SG BN PH TL KR KP TW JP"
+  TODOS: "MA DZ TN LY EG MR SN GM GW GN SL LR CI GH TG BJ NG BF ML NE CV CM TD CF GA GQ CG CD AO SD SS ET ER DJ SO KE UG RW BI TZ ZM MW MZ ZW BW NA ZA LS SZ MG MU KM SC PT ES AD FR MC BE NL LU CH LI AT DE IT SI HR BA RS ME AL MK XK MT GB IE PL CZ SK HU RO BG DK SE NO FI EE LV LT UA BY MD GR CY TR GE AM AZ IL PS LB SY JO IQ IR SA AE QA BH KW OM YE KZ UZ TM KG TJ AF MN PK BD NP LK BT MV IN TH VN KH LA MM MY SG BN PH TL KR KP TW JP CN HK MO ID AU NZ PG FJ SB VU NC PF WS TO RU"
 jobs:
   grupo:
     runs-on: ubuntu-latest
@@ -49,6 +49,12 @@ jobs:
           - { nome: asia-sudeste-b, paises: "MY SG BN PH TL", regioes: "asia/malaysia-singapore-brunei asia/philippines asia/east-timor" }
           - { nome: asia-coreias-taiwan, paises: "KR KP TW", regioes: "asia/south-korea asia/north-korea asia/taiwan" }
           - { nome: asia-japao, paises: "JP", regioes: "asia/japan/hokkaido asia/japan/tohoku asia/japan/kanto asia/japan/chubu asia/japan/kansai asia/japan/chugoku asia/japan/shikoku asia/japan/kyushu" }
+          - { nome: asia-china, paises: "CN HK MO", regioes: "asia/china/anhui asia/china/beijing asia/china/chongqing asia/china/fujian asia/china/gansu asia/china/guangdong asia/china/guangxi asia/china/guizhou asia/china/hainan asia/china/hebei asia/china/heilongjiang asia/china/henan asia/china/hong-kong asia/china/hubei asia/china/hunan asia/china/inner-mongolia asia/china/jiangsu asia/china/jiangxi asia/china/jilin asia/china/liaoning asia/china/macao asia/china/ningxia asia/china/qinghai asia/china/shaanxi asia/china/shandong asia/china/shanghai asia/china/shanxi asia/china/sichuan asia/china/tianjin asia/china/tibet asia/china/xinjiang asia/china/yunnan asia/china/zhejiang" }
+          - { nome: asia-indonesia, paises: "ID", regioes: "asia/indonesia/java asia/indonesia/sumatra asia/indonesia/nusa-tenggara asia/indonesia/sulawesi asia/indonesia/kalimantan asia/indonesia/papua asia/indonesia/maluku" }
+          - { nome: oceania-a, paises: "AU NZ", regioes: "australia-oceania/australia australia-oceania/new-zealand" }
+          - { nome: oceania-b, paises: "PG FJ SB VU NC PF WS TO", regioes: "australia-oceania/papua-new-guinea australia-oceania/fiji australia-oceania/solomon-islands australia-oceania/vanuatu australia-oceania/new-caledonia australia-oceania/polynesie-francaise australia-oceania/samoa australia-oceania/tonga" }
+          - { nome: russia-oeste, paises: "RU", regioes: "russia/northwestern-fed-district russia/central-fed-district russia/volga-fed-district russia/south-fed-district russia/north-caucasus-fed-district russia/crimean-fed-district" }
+          - { nome: russia-leste, paises: "RU", regioes: "russia/ural-fed-district russia/siberian-fed-district russia/far-eastern-fed-district" }
     steps:
       - name: Decidir se este grupo corre
         id: dec
@@ -72,7 +78,7 @@ jobs:
         if: steps.dec.outputs.run == '1'
         run: |
           mkdir -p vh
-          for r in ${{ matrix.regioes }}; do curl -fL --retry 6 --retry-delay 15 --retry-all-errors -sS -o vh/$(basename $r).osm.pbf https://download.geofabrik.de/$r-latest.osm.pbf; done
+          for r in ${{ matrix.regioes }}; do curl -fL --retry 6 --retry-delay 15 --retry-all-errors -sS -o vh/$(basename $r).osm.pbf https://download.geofabrik.de/$r-latest.osm.pbf || { echo "FALTA REGIAO: $r (nome errado no Geofabrik?)"; rm -f vh/$(basename $r).osm.pbf; curl -sS https://download.geofabrik.de/index-v1-nogeom.json | python3 -c "import json,sys; p='$(dirname $r | xargs basename)'; print('ids com pai', p, ':', [f['properties']['id'] for f in json.load(sys.stdin)['features'] if f['properties'].get('parent')==p])" || true; }; done
           ls -la vh; chmod -R 777 vh; df -h / | tail -1
       - name: Construir o grafo do Valhalla
         if: steps.dec.outputs.run == '1'
