@@ -12,7 +12,14 @@ nodes = g['nodes']; edges = g['edges']
 byg = {c[0]: c for c in cities}
 tp = os.path.join(DATA, 'travessias.json')
 cur = json.load(open(tp, encoding='utf-8'))
-cur['links'] = [l for l in cur['links'] if len(l) < 5]  # tira 'g'/'r' antigos
+def _dedupe(ls):
+    seen = set(); out = []
+    for l in ls:
+        k = frozenset((l[0], l[2]))
+        if k in seen: continue
+        seen.add(k); out.append(l)
+    return out
+cur['links'] = _dedupe([l for l in cur['links'] if len(l) < 5])  # tira 'g'/'r' antigos e repetidos
 MAX_AUTO_KM = 1500
 SEA = [('Mahajanga','MG','Pemba','MZ'), ('Toamasina','MG','Port Louis','MU'), ('Moroni','KM','Mahajanga','MG'),
  ('Moroni','KM','Moutsamoudou','KM'), ('Moroni','KM','Fomboni','KM'), ('Victoria','SC','Mombasa','KE'),
@@ -20,7 +27,7 @@ SEA = [('Mahajanga','MG','Pemba','MZ'), ('Toamasina','MG','Port Louis','MU'), ('
  ('Nansio','TZ','Mwanza','TZ'), ('Kirando','TZ','Kigoma','TZ'), ('Lamu','KE','Mombasa','KE'),
  ('Praia','CV','Dakar','SN'), ('Praia','CV','Mindelo','CV'), ('Mindelo','CV','Espargos','CV'),
  ('Santa Cruz de Tenerife','ES','Las Palmas de Gran Canaria','ES'), ('Las Palmas de Gran Canaria','ES','Puerto del Carmen','ES'),
- ('Malabo','GQ','Douala','CM'), ('Port-Gentil','GA','Libreville','GA')]
+ ('Malabo','GQ','Douala','CM'), ('Male','MV','Colombo','LK'), ('Port-Gentil','GA','Libreville','GA')]
 GAP = [('Cairo','EG','Wadi Halfa','SD'), ('Wadi Halfa','SD','Khartoum','SD'), ('Ghardaïa','DZ','Tamanghasset','DZ'),
  ('Tamanghasset','DZ','Agadez','NE'), ('Dakhla','MA','Nouadhibou','MR'), ('Nouadhibou','MR','Nouakchott','MR'),
  ('Alexandria','EG','Tobruk','LY'), ('Benghazi','LY','Sirte','LY'), ('Al Jawf','LY','Benghazi','LY'),
@@ -107,9 +114,10 @@ while True:
         add(A, B, 'r' if d <= 40000 else 'g'); done = True; break
     if not done: break
 # travessias de água que o ligador automático marcou como terra: passam a mar (grátis)
-WATER = [{'Aktau','Xaçmaz'}, {'Khasab','Qeshm'}, {'Maşīrah','Badīyah'}, {'Isle of Lewis','Inverness'}]
+WATER = [{'Aktau','Xaçmaz'}, {'Khasab','Qeshm'}, {'Maşīrah','Badīyah'}, {'Isle of Lewis','Inverness'}, {'Mannar','Rameswaram'}, {'Diglipur','Teknāf'}, {'Male','Kollancode'}, {'Sandwīp','Hāthazāri'}]
 for l in cur['links']:
     if len(l) > 4 and {l[0], l[2]} in WATER: del l[4]
+cur['links'] = _dedupe(cur['links'])
 cur['nota'] = 'Travessias marítimas e ligações virtuais instantâneas (5.º elemento: g ou r = reta a pé que gasta passos, g = zona sem estradas); sem 5.º elemento = mar, instantânea.'
 json.dump(cur, open(tp, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 cs = comps()
