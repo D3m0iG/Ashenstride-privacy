@@ -1,7 +1,9 @@
 {
- "gerado": "2026-11-28 18:00 UTC",
- "ultimo_grupo": [],
- "modo": "demo",
+ "gerado": "2026-11-28 18:33 UTC",
+ "ultimo_grupo": [
+  "ID"
+ ],
+ "modo": "local",
  "paises_no_grafo": [
   "MA",
   "DZ",
@@ -143,17 +145,34 @@
   "KR",
   "KP",
   "TW",
-  "JP"
+  "JP",
+  "CN",
+  "HK",
+  "MO",
+  "ID",
+  "AU",
+  "NZ",
+  "PG",
+  "FJ",
+  "SB",
+  "VU",
+  "NC",
+  "PF",
+  "WS",
+  "TO",
+  "RU"
  ],
- "nos": 21020,
- "etapas": 58689,
- "km_total": 2914339,
- "bytes_desenho": 36525581,
+ "nos": 25253,
+ "etapas": 59713,
+ "km_total": 2984140,
+ "bytes_desenho": 37611773,
  "esta_corrida": {
-  "erro": 682,
-  "barco": 10
+  "ok": 1024,
+  "barco": 139,
+  "erro": 7,
+  "desvio": 1
  },
- "falhadas_total": 3030,
+ "falhadas_total": 3177,
  "componentes": [
   8233,
   5731,
@@ -162,14 +181,14 @@
   843,
   309,
   247,
+  236,
   164,
   139,
   104,
   97,
   97,
   85,
-  65,
-  64
+  69
  ],
  "grupos_isolados": [
   [
@@ -209,6 +228,12 @@
    "Luleå"
   ],
   [
+   "Yogyakarta",
+   "Wonosobo",
+   "Wonosari",
+   "Wonopringgo"
+  ],
+  [
    "Yukuhashi",
    "Yokkaichi",
    "Honmachi",
@@ -243,6 +268,12 @@
    "Sohar",
    "Sufālat Samā’il",
    "Shināş"
+  ],
+  [
+   "Tongging",
+   "Teluk Nibung",
+   "Tebingtinggi",
+   "Tarutung"
   ],
   [
    "Yio Chu Kang",
@@ -311,6 +342,18 @@
    "Nu‘ayjah"
   ],
   [
+   "Watampone",
+   "Macassar",
+   "Tondano",
+   "Tomohon"
+  ],
+  [
+   "Tanjung",
+   "Sungai Raya",
+   "Sintang",
+   "Singkawang"
+  ],
+  [
    "Toledo",
    "Talisay",
    "Sibonga",
@@ -321,31 +364,7 @@
    "Tsuha",
    "Tomigusuku",
    "Nishihara"
-  ],
-  [
-   "Ulã Bator",
-   "Tsetserleg",
-   "Sükhbaatar",
-   "Undurkhaan"
-  ],
-  [
-   "Sinnai",
-   "Sestu",
-   "Selargius",
-   "Quartu Sant'Elena"
-  ],
-  [
-   "Protaras",
-   "Germasógeia",
-   "Stróvolos",
-   "Pafos"
-  ],
-  [
-   "Tanauan",
-   "Tacloban",
-   "Panalanoy",
-   "Palo"
   ]
  ],
- "segundos": 699
+ "segundos": 29
 }
