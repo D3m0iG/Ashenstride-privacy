@@ -1,5 +1,5 @@
 {
- "gerado": "2026-11-28 22:42 UTC",
+ "gerado": "2026-11-28 23:10 UTC",
  "ultimo_grupo": [
   "US"
  ],
@@ -193,20 +193,20 @@
   "SR"
  ],
  "nos": 34100,
- "etapas": 84007,
- "km_total": 4496724,
- "bytes_desenho": 53898200,
+ "etapas": 86360,
+ "km_total": 4607047,
+ "bytes_desenho": 55050695,
  "esta_corrida": {
-  "ok": 4059,
-  "erro": 2420,
-  "desvio": 64,
-  "barco": 37
+  "erro": 43,
+  "ok": 2353,
+  "barco": 17,
+  "desvio": 7
  },
- "falhadas_total": 7095,
+ "falhadas_total": 4742,
  "componentes": [
   15026,
+  3356,
   2933,
-  2545,
   2265,
   1238,
   1048,
@@ -222,16 +222,16 @@
  ],
  "grupos_isolados": [
   [
-   "Wanlaweyn",
-   "Tog Wajaale",
-   "Zeila",
-   "Ruqi"
-  ],
-  [
    "Fort Hunt",
    "Bessemer",
    "Paducah",
    "Birmingham"
+  ],
+  [
+   "Wanlaweyn",
+   "Tog Wajaale",
+   "Zeila",
+   "Ruqi"
   ],
   [
    "Vitorino Freire",
@@ -390,11 +390,11 @@
    "Taupo"
   ],
   [
-   "Vordingborg",
-   "Virum",
-   "Vanløse",
-   "Vallensbæk"
+   "Kailua",
+   "Kaimukī",
+   "Kalihi-Palama",
+   "Kaneohe"
   ]
  ],
- "segundos": 153
+ "segundos": 77
 }
