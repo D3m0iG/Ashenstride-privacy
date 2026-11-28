@@ -1,15 +1,15 @@
 {
- "gerado": "2026-11-28 12:05 UTC",
+ "gerado": "2026-11-28 12:13 UTC",
  "ultimo_grupo": [
-  "TR",
-  "GE",
-  "AM",
-  "AZ",
-  "IL",
-  "PS",
-  "LB",
-  "SY",
-  "JO"
+  "IQ",
+  "IR",
+  "SA",
+  "AE",
+  "QA",
+  "BH",
+  "KW",
+  "OM",
+  "YE"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -128,32 +128,32 @@
   "YE"
  ],
  "nos": 12754,
- "etapas": 33320,
- "km_total": 1655549,
- "bytes_desenho": 20229119,
+ "etapas": 35458,
+ "km_total": 1841069,
+ "bytes_desenho": 21989864,
  "esta_corrida": {
-  "ok": 2339,
-  "erro": 9,
-  "desvio": 39,
-  "barco": 43
+  "ok": 2138,
+  "desvio": 32,
+  "erro": 44,
+  "barco": 42
  },
- "falhadas_total": 1751,
+ "falhadas_total": 1869,
  "componentes": [
   5692,
   2933,
   899,
   843,
   805,
+  675,
   247,
   97,
+  85,
   62,
   61,
   41,
   39,
-  16,
-  15,
-  14,
-  11
+  26,
+  16
  ],
  "grupos_isolados": [
   [
@@ -181,6 +181,12 @@
    "Saatli"
   ],
   [
+   "Shahrak-e Qods",
+   "Lavāsān",
+   "Alvand",
+   "Zīr Āb"
+  ],
+  [
    "Umeå",
    "Skellefteå",
    "Piteå",
@@ -191,6 +197,12 @@
    "Vondrozo",
    "Vohipeno",
    "Vohipaho"
+  ],
+  [
+   "Sur",
+   "Sohar",
+   "Sufālat Samā’il",
+   "Shināş"
   ],
   [
    "Vittoria",
@@ -215,6 +227,12 @@
    "Zekeriya",
    "Yakuplu",
    "Uzunköprü"
+  ],
+  [
+   "Al ‘Unayzah",
+   "Umm Şalāl Muḩammad",
+   "Umm Ghuwaylīnah",
+   "Nu‘ayjah"
   ],
   [
    "Sinnai",
@@ -251,6 +269,12 @@
    "San Isidro",
    "Realejo Alto",
    "Puerto de la Cruz"
+  ],
+  [
+   "Sitrah",
+   "Madinat 'Isa",
+   "Jidd Ḩafş",
+   "Madinat Hamad"
   ],
   [
    "Santa Lucía",
@@ -302,27 +326,7 @@
    "Rethymno",
    "Chania",
    "Iráclio"
-  ],
-  [
-   "Nioki",
-   "Mushie",
-   "Bolobo"
-  ],
-  [
-   "Santa Eulalia del Río",
-   "San Antonio",
-   "Ibiza"
-  ],
-  [
-   "Puerto del Rosario",
-   "Pájara",
-   "La Oliva"
-  ],
-  [
-   "Ischia Porto",
-   "Ischia",
-   "Forio"
   ]
  ],
- "segundos": 74
+ "segundos": 43
 }
