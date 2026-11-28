@@ -1,17 +1,7 @@
 {
- "gerado": "2026-11-28 21:42 UTC",
+ "gerado": "2026-11-28 22:42 UTC",
  "ultimo_grupo": [
-  "AR",
-  "CL",
-  "UY",
-  "PY",
-  "BO",
-  "PE",
-  "EC",
-  "CO",
-  "VE",
-  "GY",
-  "SR"
+  "US"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -203,22 +193,22 @@
   "SR"
  ],
  "nos": 34100,
- "etapas": 79948,
- "km_total": 4347813,
- "bytes_desenho": 52631029,
+ "etapas": 84007,
+ "km_total": 4496724,
+ "bytes_desenho": 53898200,
  "esta_corrida": {
-  "barco": 178,
-  "ok": 3266,
-  "desvio": 125,
-  "erro": 181
+  "ok": 4059,
+  "erro": 2420,
+  "desvio": 64,
+  "barco": 37
  },
- "falhadas_total": 11154,
+ "falhadas_total": 7095,
  "componentes": [
   15026,
   2933,
+  2545,
   2265,
   1238,
-  1148,
   1048,
   945,
   843,
@@ -238,6 +228,12 @@
    "Ruqi"
   ],
   [
+   "Fort Hunt",
+   "Bessemer",
+   "Paducah",
+   "Birmingham"
+  ],
+  [
    "Vitorino Freire",
    "Vitória do Mearim",
    "Vitória de Santo Antão",
@@ -248,12 +244,6 @@
    "Colonia Wanda",
    "Villa Ortúzar",
    "Villa Ocampo"
-  ],
-  [
-   "Fort Hunt",
-   "Bessemer",
-   "Paducah",
-   "Birmingham"
   ],
   [
    "Shingu",
@@ -406,5 +396,5 @@
    "Vallensbæk"
   ]
  ],
- "segundos": 150
+ "segundos": 153
 }
