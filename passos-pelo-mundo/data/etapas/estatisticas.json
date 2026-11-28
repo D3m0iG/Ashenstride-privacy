@@ -1,7 +1,17 @@
 {
- "gerado": "2026-11-28 04:11 UTC",
- "ultimo_grupo": [],
- "modo": "demo",
+ "gerado": "2026-11-28 12:05 UTC",
+ "ultimo_grupo": [
+  "TR",
+  "GE",
+  "AM",
+  "AZ",
+  "IL",
+  "PS",
+  "LB",
+  "SY",
+  "JO"
+ ],
+ "modo": "local",
  "paises_no_grafo": [
   "MA",
   "DZ",
@@ -97,34 +107,52 @@
   "BY",
   "MD",
   "GR",
-  "CY"
+  "CY",
+  "TR",
+  "GE",
+  "AM",
+  "AZ",
+  "IL",
+  "PS",
+  "LB",
+  "SY",
+  "JO",
+  "IQ",
+  "IR",
+  "SA",
+  "AE",
+  "QA",
+  "BH",
+  "KW",
+  "OM",
+  "YE"
  ],
- "nos": 11104,
- "etapas": 30981,
- "km_total": 1532956,
- "bytes_desenho": 18559424,
+ "nos": 12754,
+ "etapas": 33320,
+ "km_total": 1655549,
+ "bytes_desenho": 20229119,
  "esta_corrida": {
-  "erro": 423,
-  "ok": 27,
-  "desvio": 2,
-  "barco": 12
+  "ok": 2339,
+  "erro": 9,
+  "desvio": 39,
+  "barco": 43
  },
- "falhadas_total": 1660,
+ "falhadas_total": 1751,
  "componentes": [
   5692,
   2933,
   899,
   843,
+  805,
   247,
   97,
   62,
   61,
   41,
+  39,
   16,
   15,
   14,
-  11,
-  11,
   11
  ],
  "grupos_isolados": [
@@ -145,6 +173,12 @@
    "Yeovil",
    "Yeadon",
    "Yate"
+  ],
+  [
+   "Əhmədbəyli",
+   "Susa",
+   "Salyan",
+   "Saatli"
   ],
   [
    "Umeå",
@@ -175,6 +209,12 @@
    "Virum",
    "Vanløse",
    "Vallensbæk"
+  ],
+  [
+   "Zeytinburnu",
+   "Zekeriya",
+   "Yakuplu",
+   "Uzunköprü"
   ],
   [
    "Sinnai",
@@ -282,15 +322,7 @@
    "Ischia Porto",
    "Ischia",
    "Forio"
-  ],
-  [
-   "At Tāj",
-   "Al Jawf"
-  ],
-  [
-   "Nansio",
-   "Muriti"
   ]
  ],
- "segundos": 460
+ "segundos": 74
 }
