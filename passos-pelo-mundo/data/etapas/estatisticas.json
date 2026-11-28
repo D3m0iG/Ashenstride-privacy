@@ -1,7 +1,8 @@
 {
- "gerado": "2026-11-28 18:33 UTC",
+ "gerado": "2026-11-28 18:43 UTC",
  "ultimo_grupo": [
-  "ID"
+  "AU",
+  "NZ"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -163,16 +164,15 @@
   "RU"
  ],
  "nos": 25253,
- "etapas": 59713,
- "km_total": 2984140,
- "bytes_desenho": 37611773,
+ "etapas": 60665,
+ "km_total": 3028972,
+ "bytes_desenho": 38144373,
  "esta_corrida": {
-  "ok": 1024,
-  "barco": 139,
-  "erro": 7,
-  "desvio": 1
+  "ok": 952,
+  "barco": 12,
+  "desvio": 2
  },
- "falhadas_total": 3177,
+ "falhadas_total": 3191,
  "componentes": [
   8233,
   5731,
@@ -180,6 +180,7 @@
   1047,
   843,
   309,
+  266,
   247,
   236,
   164,
@@ -187,8 +188,7 @@
   104,
   97,
   97,
-  85,
-  69
+  85
  ],
  "grupos_isolados": [
   [
@@ -220,6 +220,12 @@
    "Vinzons",
    "Villasis",
    "Cidade Histórica de Vigan"
+  ],
+  [
+   "Yarraville",
+   "Wollert",
+   "Wodonga",
+   "Wheelers Hill"
   ],
   [
    "Umeå",
@@ -312,6 +318,12 @@
    "Tomakomai"
   ],
   [
+   "Wellington",
+   "Whanganui",
+   "Wainuiomata",
+   "Taupo"
+  ],
+  [
    "Vordingborg",
    "Virum",
    "Vanløse",
@@ -352,19 +364,7 @@
    "Sungai Raya",
    "Sintang",
    "Singkawang"
-  ],
-  [
-   "Toledo",
-   "Talisay",
-   "Sibonga",
-   "San Fernando"
-  ],
-  [
-   "Yonabaru",
-   "Tsuha",
-   "Tomigusuku",
-   "Nishihara"
   ]
  ],
- "segundos": 29
+ "segundos": 19
 }
