@@ -27,7 +27,9 @@ GAP = [('Cairo','EG','Wadi Halfa','SD'), ('Wadi Halfa','SD','Khartoum','SD'), ('
  ('Brazzaville','CG','Mindouli','CG'), ('Kinshasa','CD','Mbandaka','CD'), ('Mbandaka','CD','Lisala','CD'), ('Lisala','CD','Kisangani','CD'),
  ('Kinshasa','CD','Nioki','CD'), ('Lubumbashi','CD','Manono','CD'),
  # Médio Oriente
- ('Riyadh','SA','Abu Dhabi','AE'), ('Riyadh','SA','Doha','QA'), ('Abu Dhabi','AE','Muscat','OM'), ('Riyadh','SA','Kuwait City','KW'), ('Sana','YE','Jizan','SA')]
+ ('Riyadh','SA','Abu Dhabi','AE'), ('Riyadh','SA','Doha','QA'), ('Abu Dhabi','AE','Muscat','OM'), ('Riyadh','SA','Kuwait City','KW'), ('Sana','YE','Jizan','SA'),
+ # Ásia Central (só onde a rota actual dá uma volta enorme)
+ ('Almaty','KZ','Balqash','KZ'), ('Balqash','KZ','Karagandy','KZ'), ('Astana','KZ','Kostanay','KZ'), ('Atyrau','KZ','Aktau','KZ'), ('Zhezqazghan','KZ','Karagandy','KZ')]
 # pontes e túneis que o Valhalla a pé não usa: reta a pé
 WALK = [('Eminönü','TR','Üsküdar','TR')]
 ing = {n[0] for n in nodes}
