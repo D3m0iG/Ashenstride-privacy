@@ -1,9 +1,7 @@
 {
- "gerado": "2026-11-28 14:59 UTC",
- "ultimo_grupo": [
-  "IN"
- ],
- "modo": "local",
+ "gerado": "2026-11-28 15:15 UTC",
+ "ultimo_grupo": [],
+ "modo": "demo",
  "paises_no_grafo": [
   "MA",
   "DZ",
@@ -134,39 +132,39 @@
   "IN"
  ],
  "nos": 17556,
- "etapas": 49029,
- "km_total": 2462352,
- "bytes_desenho": 29674996,
+ "etapas": 49229,
+ "km_total": 2477864,
+ "bytes_desenho": 29898878,
  "esta_corrida": {
-  "ok": 10989,
-  "desvio": 62,
-  "barco": 65,
-  "erro": 11
+  "erro": 640,
+  "ok": 200,
+  "desvio": 69,
+  "barco": 17
  },
- "falhadas_total": 2222,
+ "falhadas_total": 2365,
  "componentes": [
+  7072,
   5731,
-  3781,
   2933,
-  2723,
   843,
-  375,
   247,
-  143,
   97,
   85,
   62,
   61,
   60,
-  46,
-  41
+  41,
+  26,
+  18,
+  16,
+  15
  ],
  "grupos_isolados": [
   [
-   "Pūnch",
-   "Kilakarai",
-   "Zunheboto",
-   "Zamānia"
+   "Voúla",
+   "Vólos",
+   "Výronas",
+   "Vári"
   ],
   [
    "Wanlaweyn",
@@ -175,34 +173,16 @@
    "Ruqi"
   ],
   [
-   "Shahrak-e Qods",
-   "Lavāsān",
-   "Alvand",
-   "Zīr Āb"
-  ],
-  [
    "York",
    "Yeovil",
    "Yeadon",
    "Yate"
   ],
   [
-   "Sharifabad",
-   "Chuhar Jamali",
-   "Rawalakot",
-   "Pir Jo Goth"
-  ],
-  [
    "Umeå",
    "Skellefteå",
    "Piteå",
    "Luleå"
-  ],
-  [
-   "Thākurgaon",
-   "Teknāf",
-   "Tungi",
-   "Sylhet"
   ],
   [
    "Toamasina",
@@ -233,12 +213,6 @@
    "Weligama",
    "Wattala",
    "Vavuniya"
-  ],
-  [
-   "Wāliṅ",
-   "Tulsi̇̄pur",
-   "Ṭikāpur",
-   "Tānsen"
   ],
   [
    "Vordingborg",
@@ -335,7 +309,29 @@
    "Uttar Char Fasson",
    "Burhānuddin",
    "Bhola"
+  ],
+  [
+   "Sandown",
+   "Ryde",
+   "Newport",
+   "Cowes"
+  ],
+  [
+   "Nesttun",
+   "Bergen",
+   "Åsane",
+   "Ytrebygda"
+  ],
+  [
+   "Zanzibar",
+   "Sokoni",
+   "Nungwi"
+  ],
+  [
+   "Wete",
+   "Mkoani",
+   "Chake Chake"
   ]
  ],
- "segundos": 164
+ "segundos": 922
 }
