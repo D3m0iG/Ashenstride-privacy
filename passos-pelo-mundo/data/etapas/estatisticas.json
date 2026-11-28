@@ -1,9 +1,7 @@
 {
- "gerado": "2026-11-28 19:11 UTC",
- "ultimo_grupo": [
-  "RU"
- ],
- "modo": "local",
+ "gerado": "2026-11-28 19:28 UTC",
+ "ultimo_grupo": [],
+ "modo": "demo",
  "paises_no_grafo": [
   "MA",
   "DZ",
@@ -163,39 +161,34 @@
   "RU"
  ],
  "nos": 25253,
- "etapas": 63529,
- "km_total": 3269005,
- "bytes_desenho": 40262528,
+ "etapas": 63618,
+ "km_total": 3276611,
+ "bytes_desenho": 40340914,
  "esta_corrida": {
-  "ok": 549,
-  "erro": 23,
-  "barco": 9
+  "erro": 866,
+  "ok": 89,
+  "desvio": 20,
+  "barco": 23
  },
- "falhadas_total": 3297,
+ "falhadas_total": 3519,
  "componentes": [
-  8233,
-  5731,
+  15026,
   2933,
-  1047,
-  923,
+  1048,
   843,
-  309,
+  310,
   266,
   247,
   236,
   164,
   139,
-  111,
   104,
-  97
+  97,
+  97,
+  85,
+  69
  ],
  "grupos_isolados": [
-  [
-   "Voúla",
-   "Vólos",
-   "Výronas",
-   "Vári"
-  ],
   [
    "Wanlaweyn",
    "Tog Wajaale",
@@ -207,12 +200,6 @@
    "Atsugi",
    "Akashi",
    "Zushi"
-  ],
-  [
-   "Udomlya",
-   "Sosnovka",
-   "Sasovo",
-   "Zyuzino"
   ],
   [
    "York",
@@ -255,12 +242,6 @@
    "Yeonil",
    "Neietsu",
    "Yeongju"
-  ],
-  [
-   "Zarinsk",
-   "Yuzhnyy",
-   "Yurga",
-   "Yeniseysk"
   ],
   [
    "Zamboanga",
@@ -323,6 +304,12 @@
    "Vavuniya"
   ],
   [
+   "Tanjung",
+   "Sungai Raya",
+   "Sintang",
+   "Singkawang"
+  ],
+  [
    "Motomachi",
    "Yakumo",
    "Wakkanai",
@@ -347,12 +334,6 @@
    "Tanjay"
   ],
   [
-   "Siburan",
-   "Tebedu",
-   "Bau",
-   "Mukah"
-  ],
-  [
    "Papar",
    "Kuala Penyu",
    "Kota Kinabalu",
@@ -363,7 +344,25 @@
    "Umm Şalāl Muḩammad",
    "Umm Ghuwaylīnah",
    "Nu‘ayjah"
+  ],
+  [
+   "Watampone",
+   "Macassar",
+   "Tondano",
+   "Tomohon"
+  ],
+  [
+   "Vyazemskiy",
+   "Vrangel’",
+   "Vladivostok",
+   "Ussuriysk"
+  ],
+  [
+   "Toledo",
+   "Talisay",
+   "Sibonga",
+   "San Fernando"
   ]
  ],
- "segundos": 10
+ "segundos": 998
 }
