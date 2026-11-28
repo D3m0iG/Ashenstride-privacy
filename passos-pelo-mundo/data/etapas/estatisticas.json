@@ -1,7 +1,14 @@
 {
- "gerado": "2026-11-28 14:06 UTC",
- "ultimo_grupo": [],
- "modo": "demo",
+ "gerado": "2026-11-28 14:36 UTC",
+ "ultimo_grupo": [
+  "PK",
+  "BD",
+  "NP",
+  "LK",
+  "BT",
+  "MV"
+ ],
+ "modo": "local",
  "paises_no_grafo": [
   "MA",
   "DZ",
@@ -122,34 +129,42 @@
   "KG",
   "TJ",
   "AF",
-  "MN"
+  "MN",
+  "PK",
+  "BD",
+  "NP",
+  "LK",
+  "BT",
+  "MV",
+  "IN"
  ],
- "nos": 13131,
- "etapas": 36425,
- "km_total": 1948126,
- "bytes_desenho": 23050795,
+ "nos": 17556,
+ "etapas": 38040,
+ "km_total": 2038606,
+ "bytes_desenho": 24172504,
  "esta_corrida": {
-  "erro": 566,
-  "ok": 22,
-  "barco": 1
+  "ok": 1615,
+  "desvio": 18,
+  "barco": 54,
+  "erro": 8
  },
- "falhadas_total": 2004,
+ "falhadas_total": 2084,
  "componentes": [
   5731,
   2933,
   2723,
   843,
+  375,
   247,
+  143,
   97,
   85,
   62,
   61,
+  60,
+  46,
   41,
-  26,
-  17,
-  16,
-  15,
-  14
+  26
  ],
  "grupos_isolados": [
   [
@@ -171,10 +186,22 @@
    "Yate"
   ],
   [
+   "Sharifabad",
+   "Chuhar Jamali",
+   "Rawalakot",
+   "Pir Jo Goth"
+  ],
+  [
    "Umeå",
    "Skellefteå",
    "Piteå",
    "Luleå"
+  ],
+  [
+   "Thākurgaon",
+   "Teknāf",
+   "Tungi",
+   "Sylhet"
   ],
   [
    "Toamasina",
@@ -199,6 +226,18 @@
    "Omagh",
    "Newtownards",
    "Newtownabbey"
+  ],
+  [
+   "Welisara",
+   "Weligama",
+   "Wattala",
+   "Vavuniya"
+  ],
+  [
+   "Wāliṅ",
+   "Tulsi̇̄pur",
+   "Ṭikāpur",
+   "Tānsen"
   ],
   [
    "Vordingborg",
@@ -291,37 +330,17 @@
    "Atyrau"
   ],
   [
-   "Sandown",
-   "Ryde",
-   "Newport",
-   "Cowes"
+   "Lālmohan",
+   "Uttar Char Fasson",
+   "Burhānuddin",
+   "Bhola"
   ],
   [
-   "Nesttun",
-   "Bergen",
-   "Åsane",
-   "Ytrebygda"
-  ],
-  [
-   "Zanzibar",
-   "Sokoni",
-   "Nungwi"
-  ],
-  [
-   "Wete",
-   "Mkoani",
-   "Chake Chake"
-  ],
-  [
-   "Rethymno",
-   "Chania",
-   "Iráclio"
-  ],
-  [
-   "Zhanaozen",
-   "Mangistau",
-   "Aktau"
+   "Thimbu",
+   "Punakha",
+   "Phuntsholing",
+   "Tsirang"
   ]
  ],
- "segundos": 584
+ "segundos": 21
 }
