@@ -1,9 +1,7 @@
 {
- "gerado": "2026-11-28 19:33 UTC",
+ "gerado": "2026-11-28 20:25 UTC",
  "ultimo_grupo": [
-  "IS",
-  "FO",
-  "GL"
+  "US"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -195,16 +193,20 @@
   "SR"
  ],
  "nos": 34100,
- "etapas": 63628,
- "km_total": 3277559,
- "bytes_desenho": 40355283,
+ "etapas": 66876,
+ "km_total": 3448194,
+ "bytes_desenho": 41724189,
  "esta_corrida": {
-  "ok": 10
+  "desvio": 29,
+  "ok": 3248,
+  "erro": 6580,
+  "barco": 9
  },
- "falhadas_total": 3519,
+ "falhadas_total": 10137,
  "componentes": [
   15026,
   2933,
+  1148,
   1048,
   843,
   310,
@@ -216,8 +218,7 @@
   104,
   97,
   97,
-  85,
-  69
+  85
  ],
  "grupos_isolados": [
   [
@@ -225,6 +226,12 @@
    "Tog Wajaale",
    "Zeila",
    "Ruqi"
+  ],
+  [
+   "Fort Hunt",
+   "Bessemer",
+   "Paducah",
+   "Birmingham"
   ],
   [
    "Shingu",
@@ -387,13 +394,7 @@
    "Vrangel’",
    "Vladivostok",
    "Ussuriysk"
-  ],
-  [
-   "Toledo",
-   "Talisay",
-   "Sibonga",
-   "San Fernando"
   ]
  ],
- "segundos": 1
+ "segundos": 102
 }
