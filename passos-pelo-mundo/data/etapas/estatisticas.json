@@ -1,8 +1,14 @@
 {
- "gerado": "2026-11-28 18:43 UTC",
+ "gerado": "2026-11-28 18:46 UTC",
  "ultimo_grupo": [
-  "AU",
-  "NZ"
+  "PG",
+  "FJ",
+  "SB",
+  "VU",
+  "NC",
+  "PF",
+  "WS",
+  "TO"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -164,15 +170,15 @@
   "RU"
  ],
  "nos": 25253,
- "etapas": 60665,
- "km_total": 3028972,
- "bytes_desenho": 38144373,
+ "etapas": 60706,
+ "km_total": 3033006,
+ "bytes_desenho": 38215036,
  "esta_corrida": {
-  "ok": 952,
-  "barco": 12,
-  "desvio": 2
+  "erro": 2,
+  "ok": 41,
+  "barco": 5
  },
- "falhadas_total": 3191,
+ "falhadas_total": 3198,
  "componentes": [
   8233,
   5731,
@@ -366,5 +372,5 @@
    "Singkawang"
   ]
  ],
- "segundos": 19
+ "segundos": 1
 }
