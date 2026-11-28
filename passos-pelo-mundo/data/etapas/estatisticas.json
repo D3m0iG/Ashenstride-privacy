@@ -1,7 +1,11 @@
 {
- "gerado": "2026-11-28 16:39 UTC",
- "ultimo_grupo": [],
- "modo": "demo",
+ "gerado": "2026-11-28 17:32 UTC",
+ "ultimo_grupo": [
+  "KR",
+  "KP",
+  "TW"
+ ],
+ "modo": "local",
  "paises_no_grafo": [
   "MA",
   "DZ",
@@ -139,19 +143,23 @@
   "SG",
   "BN",
   "PH",
-  "TL"
+  "TL",
+  "KR",
+  "KP",
+  "TW",
+  "JP"
  ],
- "nos": 19408,
- "etapas": 54208,
- "km_total": 2747335,
- "bytes_desenho": 33742873,
+ "nos": 21020,
+ "etapas": 55048,
+ "km_total": 2798204,
+ "bytes_desenho": 34558622,
  "esta_corrida": {
-  "erro": 662,
-  "barco": 10,
-  "desvio": 5,
-  "ok": 28
+  "ok": 840,
+  "barco": 25,
+  "erro": 17,
+  "desvio": 2
  },
- "falhadas_total": 2803,
+ "falhadas_total": 2847,
  "componentes": [
   8233,
   5731,
@@ -159,15 +167,15 @@
   843,
   309,
   247,
+  139,
   104,
+  97,
   97,
   85,
   65,
+  64,
   62,
-  61,
-  60,
-  41,
-  37
+  61
  ],
  "grupos_isolados": [
   [
@@ -201,6 +209,12 @@
    "Luleå"
   ],
   [
+   "Heunghae",
+   "Yeonil",
+   "Neietsu",
+   "Yeongju"
+  ],
+  [
    "Zamboanga",
    "Wao",
    "Veruela",
@@ -213,6 +227,12 @@
    "Vohipaho"
   ],
   [
+   "Yŏnan-ŭp",
+   "Wonsan",
+   "Ŭnch’ŏn-ŭp",
+   "Ŭllyul"
+  ],
+  [
    "Sur",
    "Sohar",
    "Sufālat Samā’il",
@@ -223,6 +243,12 @@
    "Yew Tee",
    "Ulu Bedok",
    "Toa Payoh New Town"
+  ],
+  [
+   "Douliu",
+   "Yongkang",
+   "Yongjing",
+   "Yujing"
   ],
   [
    "Vittoria",
@@ -325,25 +351,7 @@
    "Pollença",
    "Palma de Maiorca",
    "Marratxí"
-  ],
-  [
-   "San Miguel De Abona",
-   "San Isidro",
-   "Realejo Alto",
-   "Puerto de la Cruz"
-  ],
-  [
-   "Suai",
-   "Maubara",
-   "Maliana",
-   "Liquiçá"
-  ],
-  [
-   "Sitrah",
-   "Madinat 'Isa",
-   "Jidd Ḩafş",
-   "Madinat Hamad"
   ]
  ],
- "segundos": 701
+ "segundos": 57
 }
