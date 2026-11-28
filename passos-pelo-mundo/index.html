@@ -740,7 +740,7 @@ function addStages(g, ferries) {
   ((ferries && ferries.links) || []).forEach(function (l) {
     var a = snapNode(g.nodes, l[1][0], l[1][1]), b = snapNode(g.nodes, l[3][0], l[3][1]);
     if (a < 0 || b < 0 || a === b) return;
-    var dd = hav([g.nodes[a][1], g.nodes[a][2]], [g.nodes[b][1], g.nodes[b][2]]), kind = l[4] === 'g' ? 2 : l[4] === 'r' ? 3 : 1; // 1 mar, 2 ligação virtual, 3 reta a pé
+    var dd = hav([g.nodes[a][1], g.nodes[a][2]], [g.nodes[b][1], g.nodes[b][2]]), kind = (l[4] === 'g' || l[4] === 'r') ? 3 : 1; // 1 mar (grátis), 3 reta a pé (gasta passos; 'g' = zona sem estradas)
     var fw = kind === 3 ? dd * 1.2 : kind === 2 ? Math.max(20000, dd) : Math.max(20000, 0.5 * dd); // custo só para escolher o caminho: prefere terra quando é comparável
     adj[a].push([b, fw]); adj[b].push([a, fw]); ferry[Math.min(a, b) + '-' + Math.max(a, b)] = kind;
   });

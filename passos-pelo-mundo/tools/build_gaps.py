@@ -106,7 +106,11 @@ while True:
         A, B = byg[nodes[i][0]], byg[nodes[j][0]]
         add(A, B, 'r' if d <= 40000 else 'g'); done = True; break
     if not done: break
-cur['nota'] = 'Travessias marítimas e ligações virtuais instantâneas (5.º elemento: g = virtual, r = reta a pé); sem 5.º elemento = mar.'
+# travessias de água que o ligador automático marcou como terra: passam a mar (grátis)
+WATER = [{'Aktau','Xaçmaz'}, {'Khasab','Qeshm'}, {'Maşīrah','Badīyah'}, {'Isle of Lewis','Inverness'}]
+for l in cur['links']:
+    if len(l) > 4 and {l[0], l[2]} in WATER: del l[4]
+cur['nota'] = 'Travessias marítimas e ligações virtuais instantâneas (5.º elemento: g ou r = reta a pé que gasta passos, g = zona sem estradas); sem 5.º elemento = mar, instantânea.'
 json.dump(cur, open(tp, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 cs = comps()
 print('acrescentadas:', dict(added), 'total:', len(cur['links']), 'em falta:', miss)
