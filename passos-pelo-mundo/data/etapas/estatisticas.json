@@ -1,7 +1,19 @@
 {
- "gerado": "2026-11-28 20:25 UTC",
+ "gerado": "2026-11-28 21:03 UTC",
  "ultimo_grupo": [
-  "US"
+  "MX",
+  "GT",
+  "BZ",
+  "SV",
+  "HN",
+  "NI",
+  "CR",
+  "PA",
+  "CU",
+  "HT",
+  "DO",
+  "JM",
+  "BS"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -193,21 +205,22 @@
   "SR"
  ],
  "nos": 34100,
- "etapas": 66876,
- "km_total": 3448194,
- "bytes_desenho": 41724189,
+ "etapas": 70196,
+ "km_total": 3656559,
+ "bytes_desenho": 44485460,
  "esta_corrida": {
-  "desvio": 29,
-  "ok": 3248,
-  "erro": 6580,
-  "barco": 9
+  "ok": 3320,
+  "erro": 22,
+  "desvio": 13,
+  "barco": 44
  },
- "falhadas_total": 10137,
+ "falhadas_total": 10216,
  "componentes": [
   15026,
   2933,
   1148,
   1048,
+  945,
   843,
   310,
   266,
@@ -215,10 +228,9 @@
   236,
   164,
   139,
+  139,
   104,
-  97,
-  97,
-  85
+  97
  ],
  "grupos_isolados": [
   [
@@ -238,6 +250,12 @@
    "Atsugi",
    "Akashi",
    "Zushi"
+  ],
+  [
+   "San Fernando",
+   "Ciudad Valles",
+   "Zumpango",
+   "Zumpango del Río"
   ],
   [
    "York",
@@ -282,6 +300,12 @@
    "Yeongju"
   ],
   [
+   "Yara",
+   "Yaguajay",
+   "Viñales",
+   "Víbora Park"
+  ],
+  [
    "Zamboanga",
    "Wao",
    "Veruela",
@@ -304,6 +328,12 @@
    "Sohar",
    "Sufālat Samā’il",
    "Shināş"
+  ],
+  [
+   "Villa Francisca",
+   "Villa Consuelo",
+   "Villa Bisonó",
+   "Villa Altagracia"
   ],
   [
    "Tongging",
@@ -376,25 +406,7 @@
    "Kuala Penyu",
    "Kota Kinabalu",
    "Donggongon"
-  ],
-  [
-   "Al ‘Unayzah",
-   "Umm Şalāl Muḩammad",
-   "Umm Ghuwaylīnah",
-   "Nu‘ayjah"
-  ],
-  [
-   "Watampone",
-   "Macassar",
-   "Tondano",
-   "Tomohon"
-  ],
-  [
-   "Vyazemskiy",
-   "Vrangel’",
-   "Vladivostok",
-   "Ussuriysk"
   ]
  ],
- "segundos": 102
+ "segundos": 35
 }
