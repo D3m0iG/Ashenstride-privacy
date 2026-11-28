@@ -1,17 +1,7 @@
 {
- "gerado": "2026-11-28 12:13 UTC",
- "ultimo_grupo": [
-  "IQ",
-  "IR",
-  "SA",
-  "AE",
-  "QA",
-  "BH",
-  "KW",
-  "OM",
-  "YE"
- ],
- "modo": "local",
+ "gerado": "2026-11-28 12:24 UTC",
+ "ultimo_grupo": [],
+ "modo": "demo",
  "paises_no_grafo": [
   "MA",
   "DZ",
@@ -128,32 +118,32 @@
   "YE"
  ],
  "nos": 12754,
- "etapas": 35458,
- "km_total": 1841069,
- "bytes_desenho": 21989864,
+ "etapas": 35515,
+ "km_total": 1846497,
+ "bytes_desenho": 22064032,
  "esta_corrida": {
-  "ok": 2138,
-  "desvio": 32,
-  "erro": 44,
-  "barco": 42
+  "erro": 547,
+  "ok": 57,
+  "barco": 17,
+  "desvio": 11
  },
- "falhadas_total": 1869,
+ "falhadas_total": 1972,
  "componentes": [
-  5692,
+  5731,
   2933,
-  899,
+  2379,
   843,
-  805,
-  675,
   247,
   97,
   85,
   62,
   61,
   41,
-  39,
   26,
-  16
+  16,
+  15,
+  14,
+  11
  ],
  "grupos_isolados": [
   [
@@ -163,28 +153,16 @@
    "Ruqi"
   ],
   [
-   "Tobruk",
-   "Qaryat Sulūq",
-   "Derna",
-   "Bengasi"
+   "Shahrak-e Qods",
+   "Lavāsān",
+   "Alvand",
+   "Zīr Āb"
   ],
   [
    "York",
    "Yeovil",
    "Yeadon",
    "Yate"
-  ],
-  [
-   "Əhmədbəyli",
-   "Susa",
-   "Salyan",
-   "Saatli"
-  ],
-  [
-   "Shahrak-e Qods",
-   "Lavāsān",
-   "Alvand",
-   "Zīr Āb"
   ],
   [
    "Umeå",
@@ -221,12 +199,6 @@
    "Virum",
    "Vanløse",
    "Vallensbæk"
-  ],
-  [
-   "Zeytinburnu",
-   "Zekeriya",
-   "Yakuplu",
-   "Uzunköprü"
   ],
   [
    "Al ‘Unayzah",
@@ -326,7 +298,22 @@
    "Rethymno",
    "Chania",
    "Iráclio"
+  ],
+  [
+   "Nioki",
+   "Mushie",
+   "Bolobo"
+  ],
+  [
+   "Santa Eulalia del Río",
+   "San Antonio",
+   "Ibiza"
+  ],
+  [
+   "Puerto del Rosario",
+   "Pájara",
+   "La Oliva"
   ]
  ],
- "segundos": 43
+ "segundos": 628
 }
