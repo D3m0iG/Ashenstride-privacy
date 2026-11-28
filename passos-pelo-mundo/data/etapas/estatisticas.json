@@ -1,13 +1,7 @@
 {
- "gerado": "2026-11-28 16:27 UTC",
- "ultimo_grupo": [
-  "MY",
-  "SG",
-  "BN",
-  "PH",
-  "TL"
- ],
- "modo": "local",
+ "gerado": "2026-11-28 16:39 UTC",
+ "ultimo_grupo": [],
+ "modo": "demo",
  "paises_no_grafo": [
   "MA",
   "DZ",
@@ -148,32 +142,32 @@
   "TL"
  ],
  "nos": 19408,
- "etapas": 54180,
- "km_total": 2745186,
- "bytes_desenho": 33710839,
+ "etapas": 54208,
+ "km_total": 2747335,
+ "bytes_desenho": 33742873,
  "esta_corrida": {
-  "barco": 232,
-  "ok": 2525,
-  "desvio": 22,
-  "erro": 12
+  "erro": 662,
+  "barco": 10,
+  "desvio": 5,
+  "ok": 28
  },
- "falhadas_total": 2784,
+ "falhadas_total": 2803,
  "componentes": [
-  7072,
+  8233,
   5731,
   2933,
-  873,
   843,
   309,
-  287,
   247,
   104,
   97,
   85,
-  64,
+  65,
   62,
   61,
-  60
+  60,
+  41,
+  37
  ],
  "grupos_isolados": [
   [
@@ -189,12 +183,6 @@
    "Ruqi"
   ],
   [
-   "Ban Talat Yai",
-   "Ban Talat Nua",
-   "Sam Roi Yot",
-   "Phetchaburi"
-  ],
-  [
    "York",
    "Yeovil",
    "Yeadon",
@@ -205,12 +193,6 @@
    "Vinzons",
    "Villasis",
    "Cidade Histórica de Vigan"
-  ],
-  [
-   "Jerantut",
-   "Maran",
-   "Raub",
-   "Bentung"
   ],
   [
    "Umeå",
@@ -349,7 +331,19 @@
    "San Isidro",
    "Realejo Alto",
    "Puerto de la Cruz"
+  ],
+  [
+   "Suai",
+   "Maubara",
+   "Maliana",
+   "Liquiçá"
+  ],
+  [
+   "Sitrah",
+   "Madinat 'Isa",
+   "Jidd Ḩafş",
+   "Madinat Hamad"
   ]
  ],
- "segundos": 33
+ "segundos": 701
 }
