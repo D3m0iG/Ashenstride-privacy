@@ -1,15 +1,7 @@
 {
- "gerado": "2026-11-28 13:56 UTC",
- "ultimo_grupo": [
-  "KZ",
-  "UZ",
-  "TM",
-  "KG",
-  "TJ",
-  "AF",
-  "MN"
- ],
- "modo": "local",
+ "gerado": "2026-11-28 14:06 UTC",
+ "ultimo_grupo": [],
+ "modo": "demo",
  "paises_no_grafo": [
   "MA",
   "DZ",
@@ -133,22 +125,20 @@
   "MN"
  ],
  "nos": 13131,
- "etapas": 36403,
- "km_total": 1945621,
- "bytes_desenho": 23019003,
+ "etapas": 36425,
+ "km_total": 1948126,
+ "bytes_desenho": 23050795,
  "esta_corrida": {
-  "ok": 888,
-  "erro": 10,
-  "desvio": 5,
-  "barco": 4
+  "erro": 566,
+  "ok": 22,
+  "barco": 1
  },
- "falhadas_total": 1991,
+ "falhadas_total": 2004,
  "componentes": [
   5731,
   2933,
-  2379,
+  2723,
   843,
-  330,
   247,
   97,
   85,
@@ -158,7 +148,8 @@
   26,
   17,
   16,
-  15
+  15,
+  14
  ],
  "grupos_isolados": [
   [
@@ -178,12 +169,6 @@
    "Yeovil",
    "Yeadon",
    "Yate"
-  ],
-  [
-   "Kaka",
-   "Nukus",
-   "Qŭnghirot",
-   "Xo‘jayli Shahri"
   ],
   [
    "Umeå",
@@ -244,12 +229,6 @@
    "Germasógeia",
    "Stróvolos",
    "Pafos"
-  ],
-  [
-   "Balkanabat",
-   "Gyzylarbat",
-   "Gämi",
-   "Gumdag"
   ],
   [
    "Vacoas",
@@ -332,7 +311,17 @@
    "Wete",
    "Mkoani",
    "Chake Chake"
+  ],
+  [
+   "Rethymno",
+   "Chania",
+   "Iráclio"
+  ],
+  [
+   "Zhanaozen",
+   "Mangistau",
+   "Aktau"
   ]
  ],
- "segundos": 101
+ "segundos": 584
 }
