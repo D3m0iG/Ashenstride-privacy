@@ -28,7 +28,7 @@ SEA = [('Mahajanga','MG','Pemba','MZ'), ('Toamasina','MG','Port Louis','MU'), ('
  ('Nansio','TZ','Mwanza','TZ'), ('Kirando','TZ','Kigoma','TZ'), ('Lamu','KE','Mombasa','KE'),
  ('Praia','CV','Dakar','SN'), ('Praia','CV','Mindelo','CV'), ('Mindelo','CV','Espargos','CV'),
  ('Santa Cruz de Tenerife','ES','Las Palmas de Gran Canaria','ES'), ('Las Palmas de Gran Canaria','ES','Puerto del Carmen','ES'),
- ('Malabo','GQ','Douala','CM'), ('Male','MV','Colombo','LK'), ('Busan','KR','Fukuoka','JP'), ('Jeju City','KR','Busan','KR'), ('Manila','PH','Cebu City','PH'), ('Cebu City','PH','Davao','PH'), ('Manila','PH','Iloilo','PH'), ('Cebu City','PH','Cagayan de Oro','PH'), ('Manila','PH','Puerto Princesa','PH'), ('Manila','PH','Davao','PH'), ('Port-Gentil','GA','Libreville','GA')]
+ ('Malabo','GQ','Douala','CM'), ('Male','MV','Colombo','LK'), ('Makassar','ID','Surabaya','ID'), ('Balikpapan','ID','Makassar','ID'), ('Ambon','ID','Makassar','ID'), ('Jayapura','ID','Ambon','ID'), ('Ternate','ID','Manado','ID'), ('Sydney','AU','Auckland','NZ'), ('Auckland','NZ','Apia','WS'), ("Nuku'alofa",'TO','Auckland','NZ'), ('Papeete','PF','Auckland','NZ'), ('Melbourne','AU','Hobart','AU'), ('Darwin','AU','Dili','TL'), ('Port Moresby','PG','Cairns','AU'), ('Busan','KR','Fukuoka','JP'), ('Jeju City','KR','Busan','KR'), ('Manila','PH','Cebu City','PH'), ('Cebu City','PH','Davao','PH'), ('Manila','PH','Iloilo','PH'), ('Cebu City','PH','Cagayan de Oro','PH'), ('Manila','PH','Puerto Princesa','PH'), ('Manila','PH','Davao','PH'), ('Port-Gentil','GA','Libreville','GA')]
 GAP = [('Cairo','EG','Wadi Halfa','SD'), ('Wadi Halfa','SD','Khartoum','SD'), ('Ghardaïa','DZ','Tamanghasset','DZ'),
  ('Tamanghasset','DZ','Agadez','NE'), ('Dakhla','MA','Nouadhibou','MR'), ('Nouadhibou','MR','Nouakchott','MR'),
  ('Alexandria','EG','Tobruk','LY'), ('Benghazi','LY','Sirte','LY'), ('Al Jawf','LY','Benghazi','LY'),
@@ -36,6 +36,8 @@ GAP = [('Cairo','EG','Wadi Halfa','SD'), ('Wadi Halfa','SD','Khartoum','SD'), ('
  ('Kinshasa','CD','Nioki','CD'), ('Lubumbashi','CD','Manono','CD'),
  # Médio Oriente
  ('Riyadh','SA','Abu Dhabi','AE'), ('Riyadh','SA','Doha','QA'), ('Abu Dhabi','AE','Muscat','OM'), ('Riyadh','SA','Kuwait City','KW'), ('Sana','YE','Jizan','SA'),
+ # Austrália e Sibéria (grandes vazios)
+ ('Kalgoorlie','AU','Adelaide','AU'), ('Adelaide','AU','Alice Springs','AU'), ('Alice Springs','AU','Darwin','AU'), ('Ulan-Ude','RU','Chita','RU'), ('Chita','RU','Khabarovsk','RU'), ('Yakutsk','RU','Chita','RU'), ('Tyumen','RU','Omsk','RU'),
  # Ásia Central (só onde a rota actual dá uma volta enorme)
  ('Almaty','KZ','Balqash','KZ'), ('Balqash','KZ','Karagandy','KZ'), ('Astana','KZ','Kostanay','KZ'), ('Atyrau','KZ','Aktau','KZ'), ('Zhezqazghan','KZ','Karagandy','KZ')]
 # pontes e túneis que o Valhalla a pé não usa: reta a pé
@@ -65,7 +67,10 @@ par = list(range(len(nodes)))
 def f(x):
     while par[x] != x: par[x] = par[par[x]]; x = par[x]
     return x
-def un(a, b): par[f(a)] = f(b)
+SZ = [1] * len(nodes)
+def un(a, b):
+    ra, rb = f(a), f(b)
+    if ra != rb: par[ra] = rb; SZ[rb] += SZ[ra]
 for a, b, m in edges: un(idx[a], idx[b])
 grid = collections.defaultdict(list)
 for i, n in enumerate(nodes): grid[(int(math.floor(n[1])), int(math.floor(n[2])))].append(i)
@@ -88,6 +93,13 @@ for lst, kind in ((SEA, None), (WALK, 'r'), (GAP, 'g')):
         A, B = find(a, ca), find(b, cb)
         if not A or not B: miss.append((a, ca, b, cb, bool(A), bool(B))); continue
         add(A, B, kind)
+# países ainda sem etapas (o grupo ainda não correu): não os ligar às cegas
+deg = collections.Counter()
+for a_, b_, m_ in edges: deg[a_] += 1; deg[b_] += 1
+tot_cc = collections.Counter(byg[n[0]][3] for n in nodes); com_cc = collections.Counter(byg[n[0]][3] for n in nodes if deg[n[0]])
+# países cujo grupo ainda está a correr ou por refazer: ficam de fora até estarem completos (variável GAPS_IGNORAR a substituir)
+IGNORAR = set(os.environ.get('GAPS_IGNORAR', 'CN HK MO IS FO GL US CA MX GT BZ SV HN NI CR PA CU HT DO JM BS BR AR CL UY PY BO PE EC CO VE GY SR').split())
+COBERTOS = {cc for cc in tot_cc if cc not in IGNORAR and (com_cc[cc] >= 0.3 * tot_cc[cc] or tot_cc[cc] <= 3)}
 def comps():
     d = collections.defaultdict(list)
     for i in range(len(nodes)): d[f(i)].append(i)
@@ -95,6 +107,7 @@ def comps():
 def nearest_outside(c):
     inside = set(f(i) for i in c); root = f(c[0]); best = (1e18, None, None)
     for i in c:
+        if byg[nodes[i][0]][3] not in COBERTOS: continue
         lo, la = nodes[i][1], nodes[i][2]; cx, cy = int(math.floor(lo)), int(math.floor(la))
         for r in range(0, 16):
             found = False
@@ -102,21 +115,27 @@ def nearest_outside(c):
                 for y in range(cy - r, cy + r + 1):
                     if max(abs(x - cx), abs(y - cy)) != r: continue
                     for j in grid.get((x, y), []):
-                        if f(j) == root: continue
+                        if f(j) == root or byg[nodes[j][0]][3] not in COBERTOS: continue
                         d = hav(lo, la, nodes[j][1], nodes[j][2])
                         if d < 200: continue  # cidades sobrepostas: o jogo escolheria uma ao acaso e a ligação perdia-se
                         if d < best[0]: best = (d, i, j)
             if best[1] is not None and best[0] < r * 90000: break
     return best
+DESISTIU = set()
 while True:
     cs = comps()
     if len(cs) <= 1: break
     done = False
     for c in cs[:-1]:
+        if not any(byg[nodes[k][0]][3] in COBERTOS for k in c): continue  # componente só de países por fazer
+        if SZ[f(c[0])] != len(c): continue  # já mudou nesta ronda
+        if (c[0], len(c)) in DESISTIU: continue
+        import time as _t; _t0 = _t.time()
         d, i, j = nearest_outside(c)
-        if i is None or d > MAX_AUTO_KM * 1000: continue
+        if os.environ.get('DEBUG_GAPS'): print('comp', len(c), byg[nodes[c[0]][0]][3], round(_t.time() - _t0, 2), 's', round(d / 1000) if i is not None else None, flush=True)
+        if i is None or d > MAX_AUTO_KM * 1000: DESISTIU.add((c[0], len(c))); continue
         A, B = byg[nodes[i][0]], byg[nodes[j][0]]
-        add(A, B, None if eh_barco(A[0], B[0]) else ('r' if d <= 40000 else 'g')); done = True; break
+        add(A, B, None if eh_barco(A[0], B[0]) else ('r' if d <= 40000 else 'g')); done = True
     if not done: break
 # travessias de água que o ligador automático marcou como terra: passam a mar (grátis)
 WATER = [{'Aktau','Xaçmaz'}, {'Khasab','Qeshm'}, {'Maşīrah','Badīyah'}, {'Isle of Lewis','Inverness'}, {'Mannar','Rameswaram'}, {'Diglipur','Teknāf'}, {'Male','Kollancode'}, {'Sandwīp','Hāthazāri'}, {'Mapun','Sandakan'}, {'Lundu','Pengerang'}, {'Ishigaki','Hirara'}, {'Ryōtsu-minato','Maki'}, {'Iki','Karatsu'}, {'Kamigotō','Saikai'}, {'Ishigaki','Yilan'}, {'Jeju City','Haenam'}, {'Itoman','Hirara'}, {'Sanchez-Mira','Hengchun'}]
@@ -127,4 +146,4 @@ cur['nota'] = 'Travessias marítimas e ligações virtuais instantâneas (5.º e
 json.dump(cur, open(tp, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 cs = comps()
 print('acrescentadas:', dict(added), 'total:', len(cur['links']), 'em falta:', miss)
-print('componentes:', [len(c) for c in cs[::-1][:10]], 'total', len(cs))
+print('países por fazer (ignorados):', sorted(set(tot_cc) - COBERTOS)); print('componentes:', [len(c) for c in cs[::-1][:10]], 'total', len(cs))
