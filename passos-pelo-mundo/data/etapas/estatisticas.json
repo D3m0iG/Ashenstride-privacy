@@ -1,7 +1,11 @@
 {
- "gerado": "2026-11-28 19:28 UTC",
- "ultimo_grupo": [],
- "modo": "demo",
+ "gerado": "2026-11-28 19:33 UTC",
+ "ultimo_grupo": [
+  "IS",
+  "FO",
+  "GL"
+ ],
+ "modo": "local",
  "paises_no_grafo": [
   "MA",
   "DZ",
@@ -158,17 +162,44 @@
   "PF",
   "WS",
   "TO",
-  "RU"
+  "RU",
+  "IS",
+  "FO",
+  "GL",
+  "US",
+  "CA",
+  "MX",
+  "GT",
+  "BZ",
+  "SV",
+  "HN",
+  "NI",
+  "CR",
+  "PA",
+  "CU",
+  "HT",
+  "DO",
+  "JM",
+  "BS",
+  "BR",
+  "AR",
+  "CL",
+  "UY",
+  "PY",
+  "BO",
+  "PE",
+  "EC",
+  "CO",
+  "VE",
+  "GY",
+  "SR"
  ],
- "nos": 25253,
- "etapas": 63618,
- "km_total": 3276611,
- "bytes_desenho": 40340914,
+ "nos": 34100,
+ "etapas": 63628,
+ "km_total": 3277559,
+ "bytes_desenho": 40355283,
  "esta_corrida": {
-  "erro": 866,
-  "ok": 89,
-  "desvio": 20,
-  "barco": 23
+  "ok": 10
  },
  "falhadas_total": 3519,
  "componentes": [
@@ -364,5 +395,5 @@
    "San Fernando"
   ]
  ],
- "segundos": 998
+ "segundos": 1
 }
