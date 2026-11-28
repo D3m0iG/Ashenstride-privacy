@@ -19,7 +19,8 @@ def _dedupe(ls):
         if k in seen: continue
         seen.add(k); out.append(l)
     return out
-cur['links'] = _dedupe([l for l in cur['links'] if len(l) < 5])  # tira 'g'/'r' antigos e repetidos
+BASE_N = 91  # as 91 travessias originais (build_ferries.py); tudo o resto é gerado aqui, por isso recomeça sempre destas
+cur['links'] = _dedupe(cur['links'][:BASE_N])
 MAX_AUTO_KM = 1500
 SEA = [('Mahajanga','MG','Pemba','MZ'), ('Toamasina','MG','Port Louis','MU'), ('Moroni','KM','Mahajanga','MG'),
  ('Moroni','KM','Moutsamoudou','KM'), ('Moroni','KM','Fomboni','KM'), ('Victoria','SC','Mombasa','KE'),
@@ -27,7 +28,7 @@ SEA = [('Mahajanga','MG','Pemba','MZ'), ('Toamasina','MG','Port Louis','MU'), ('
  ('Nansio','TZ','Mwanza','TZ'), ('Kirando','TZ','Kigoma','TZ'), ('Lamu','KE','Mombasa','KE'),
  ('Praia','CV','Dakar','SN'), ('Praia','CV','Mindelo','CV'), ('Mindelo','CV','Espargos','CV'),
  ('Santa Cruz de Tenerife','ES','Las Palmas de Gran Canaria','ES'), ('Las Palmas de Gran Canaria','ES','Puerto del Carmen','ES'),
- ('Malabo','GQ','Douala','CM'), ('Male','MV','Colombo','LK'), ('Port-Gentil','GA','Libreville','GA')]
+ ('Malabo','GQ','Douala','CM'), ('Male','MV','Colombo','LK'), ('Manila','PH','Cebu City','PH'), ('Cebu City','PH','Davao','PH'), ('Manila','PH','Iloilo','PH'), ('Cebu City','PH','Cagayan de Oro','PH'), ('Manila','PH','Puerto Princesa','PH'), ('Manila','PH','Davao','PH'), ('Port-Gentil','GA','Libreville','GA')]
 GAP = [('Cairo','EG','Wadi Halfa','SD'), ('Wadi Halfa','SD','Khartoum','SD'), ('Ghardaïa','DZ','Tamanghasset','DZ'),
  ('Tamanghasset','DZ','Agadez','NE'), ('Dakhla','MA','Nouadhibou','MR'), ('Nouadhibou','MR','Nouakchott','MR'),
  ('Alexandria','EG','Tobruk','LY'), ('Benghazi','LY','Sirte','LY'), ('Al Jawf','LY','Benghazi','LY'),
@@ -39,6 +40,9 @@ GAP = [('Cairo','EG','Wadi Halfa','SD'), ('Wadi Halfa','SD','Khartoum','SD'), ('
  ('Almaty','KZ','Balqash','KZ'), ('Balqash','KZ','Karagandy','KZ'), ('Astana','KZ','Kostanay','KZ'), ('Atyrau','KZ','Aktau','KZ'), ('Zhezqazghan','KZ','Karagandy','KZ')]
 # pontes e túneis que o Valhalla a pé não usa: reta a pé
 WALK = [('Eminönü','TR','Üsküdar','TR')]
+try: FAIL = json.load(open(os.path.join(DATA, 'etapas', 'falhadas.json')))
+except Exception: FAIL = {}
+def eh_barco(ga, gb): return FAIL.get('%d-%d' % (min(ga, gb), max(ga, gb))) == 'barco'  # o Valhalla só acha caminho de barco
 ing = {n[0] for n in nodes}
 def find(name, cc):
     n = name.lower(); best = None
@@ -100,6 +104,7 @@ def nearest_outside(c):
                     for j in grid.get((x, y), []):
                         if f(j) == root: continue
                         d = hav(lo, la, nodes[j][1], nodes[j][2])
+                        if d < 200: continue  # cidades sobrepostas: o jogo escolheria uma ao acaso e a ligação perdia-se
                         if d < best[0]: best = (d, i, j)
             if best[1] is not None and best[0] < r * 90000: break
     return best
@@ -111,10 +116,10 @@ while True:
         d, i, j = nearest_outside(c)
         if i is None or d > MAX_AUTO_KM * 1000: continue
         A, B = byg[nodes[i][0]], byg[nodes[j][0]]
-        add(A, B, 'r' if d <= 40000 else 'g'); done = True; break
+        add(A, B, None if eh_barco(A[0], B[0]) else ('r' if d <= 40000 else 'g')); done = True; break
     if not done: break
 # travessias de água que o ligador automático marcou como terra: passam a mar (grátis)
-WATER = [{'Aktau','Xaçmaz'}, {'Khasab','Qeshm'}, {'Maşīrah','Badīyah'}, {'Isle of Lewis','Inverness'}, {'Mannar','Rameswaram'}, {'Diglipur','Teknāf'}, {'Male','Kollancode'}, {'Sandwīp','Hāthazāri'}]
+WATER = [{'Aktau','Xaçmaz'}, {'Khasab','Qeshm'}, {'Maşīrah','Badīyah'}, {'Isle of Lewis','Inverness'}, {'Mannar','Rameswaram'}, {'Diglipur','Teknāf'}, {'Male','Kollancode'}, {'Sandwīp','Hāthazāri'}, {'Mapun','Sandakan'}, {'Lundu','Pengerang'}]
 for l in cur['links']:
     if len(l) > 4 and {l[0], l[2]} in WATER: del l[4]
 cur['links'] = _dedupe(cur['links'])
