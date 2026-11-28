@@ -135,6 +135,7 @@ jobs:
         env:
           PAISES: ""
           MODO: demo
+          MAX_DEMO: "12000"
           MAX_KM: ${{ inputs.max_km }}
         run: python passos-pelo-mundo/tools/build_stages.py
       - name: Guardar no repositório

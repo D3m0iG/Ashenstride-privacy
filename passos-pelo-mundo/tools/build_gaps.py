@@ -28,7 +28,7 @@ SEA = [('Mahajanga','MG','Pemba','MZ'), ('Toamasina','MG','Port Louis','MU'), ('
  ('Nansio','TZ','Mwanza','TZ'), ('Kirando','TZ','Kigoma','TZ'), ('Lamu','KE','Mombasa','KE'),
  ('Praia','CV','Dakar','SN'), ('Praia','CV','Mindelo','CV'), ('Mindelo','CV','Espargos','CV'),
  ('Santa Cruz de Tenerife','ES','Las Palmas de Gran Canaria','ES'), ('Las Palmas de Gran Canaria','ES','Puerto del Carmen','ES'),
- ('Malabo','GQ','Douala','CM'), ('Male','MV','Colombo','LK'), ('Makassar','ID','Surabaya','ID'), ('Balikpapan','ID','Makassar','ID'), ('Ambon','ID','Makassar','ID'), ('Jayapura','ID','Ambon','ID'), ('Ternate','ID','Manado','ID'), ('Sydney','AU','Auckland','NZ'), ('Auckland','NZ','Apia','WS'), ("Nuku'alofa",'TO','Auckland','NZ'), ('Papeete','PF','Auckland','NZ'), ('Melbourne','AU','Hobart','AU'), ('Darwin','AU','Dili','TL'), ('Port Moresby','PG','Cairns','AU'), ('Busan','KR','Fukuoka','JP'), ('Jeju City','KR','Busan','KR'), ('Manila','PH','Cebu City','PH'), ('Cebu City','PH','Davao','PH'), ('Manila','PH','Iloilo','PH'), ('Cebu City','PH','Cagayan de Oro','PH'), ('Manila','PH','Puerto Princesa','PH'), ('Manila','PH','Davao','PH'), ('Port-Gentil','GA','Libreville','GA')]
+ ('Malabo','GQ','Douala','CM'), ('Male','MV','Colombo','LK'), ('Praia','CV','Natal','BR'), ('Reykjavík','IS','Nuuk','GL'), ('Buenos Aires','AR','Montevideo','UY'), ('Makassar','ID','Surabaya','ID'), ('Balikpapan','ID','Makassar','ID'), ('Ambon','ID','Makassar','ID'), ('Jayapura','ID','Ambon','ID'), ('Ternate','ID','Manado','ID'), ('Sydney','AU','Auckland','NZ'), ('Auckland','NZ','Apia','WS'), ("Nuku'alofa",'TO','Auckland','NZ'), ('Papeete','PF','Auckland','NZ'), ('Melbourne','AU','Hobart','AU'), ('Darwin','AU','Dili','TL'), ('Port Moresby','PG','Cairns','AU'), ('Busan','KR','Fukuoka','JP'), ('Jeju City','KR','Busan','KR'), ('Manila','PH','Cebu City','PH'), ('Cebu City','PH','Davao','PH'), ('Manila','PH','Iloilo','PH'), ('Cebu City','PH','Cagayan de Oro','PH'), ('Manila','PH','Puerto Princesa','PH'), ('Manila','PH','Davao','PH'), ('Port-Gentil','GA','Libreville','GA')]
 GAP = [('Cairo','EG','Wadi Halfa','SD'), ('Wadi Halfa','SD','Khartoum','SD'), ('Ghardaïa','DZ','Tamanghasset','DZ'),
  ('Tamanghasset','DZ','Agadez','NE'), ('Dakhla','MA','Nouadhibou','MR'), ('Nouadhibou','MR','Nouakchott','MR'),
  ('Alexandria','EG','Tobruk','LY'), ('Benghazi','LY','Sirte','LY'), ('Al Jawf','LY','Benghazi','LY'),
@@ -98,7 +98,7 @@ deg = collections.Counter()
 for a_, b_, m_ in edges: deg[a_] += 1; deg[b_] += 1
 tot_cc = collections.Counter(byg[n[0]][3] for n in nodes); com_cc = collections.Counter(byg[n[0]][3] for n in nodes if deg[n[0]])
 # países cujo grupo ainda está a correr ou por refazer: ficam de fora até estarem completos (variável GAPS_IGNORAR a substituir)
-IGNORAR = set(os.environ.get('GAPS_IGNORAR', 'CN HK MO IS FO GL US CA MX GT BZ SV HN NI CR PA CU HT DO JM BS BR AR CL UY PY BO PE EC CO VE GY SR').split())
+IGNORAR = set(os.environ.get('GAPS_IGNORAR', 'CN HK MO US CA').split())
 COBERTOS = {cc for cc in tot_cc if cc not in IGNORAR and (com_cc[cc] >= 0.3 * tot_cc[cc] or tot_cc[cc] <= 3)}
 def comps():
     d = collections.defaultdict(list)
