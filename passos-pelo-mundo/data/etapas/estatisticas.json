@@ -1,9 +1,7 @@
 {
- "gerado": "2026-11-28 17:32 UTC",
+ "gerado": "2026-11-28 17:48 UTC",
  "ultimo_grupo": [
-  "KR",
-  "KP",
-  "TW"
+  "JP"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -150,32 +148,32 @@
   "JP"
  ],
  "nos": 21020,
- "etapas": 55048,
- "km_total": 2798204,
- "bytes_desenho": 34558622,
+ "etapas": 58689,
+ "km_total": 2914339,
+ "bytes_desenho": 36525581,
  "esta_corrida": {
-  "ok": 840,
-  "barco": 25,
-  "erro": 17,
-  "desvio": 2
+  "ok": 3641,
+  "barco": 159,
+  "erro": 15,
+  "desvio": 4
  },
- "falhadas_total": 2847,
+ "falhadas_total": 3025,
  "componentes": [
   8233,
   5731,
   2933,
+  1047,
   843,
   309,
   247,
+  164,
   139,
   104,
   97,
   97,
   85,
   65,
-  64,
-  62,
-  61
+  64
  ],
  "grupos_isolados": [
   [
@@ -189,6 +187,12 @@
    "Tog Wajaale",
    "Zeila",
    "Ruqi"
+  ],
+  [
+   "Shingu",
+   "Atsugi",
+   "Akashi",
+   "Zushi"
   ],
   [
    "York",
@@ -207,6 +211,12 @@
    "Skellefteå",
    "Piteå",
    "Luleå"
+  ],
+  [
+   "Yukuhashi",
+   "Yokkaichi",
+   "Honmachi",
+   "Yanagawa"
   ],
   [
    "Heunghae",
@@ -269,6 +279,12 @@
    "Vavuniya"
   ],
   [
+   "Motomachi",
+   "Yakumo",
+   "Wakkanai",
+   "Tomakomai"
+  ],
+  [
    "Vordingborg",
    "Virum",
    "Vanløse",
@@ -305,6 +321,12 @@
    "San Fernando"
   ],
   [
+   "Yonabaru",
+   "Tsuha",
+   "Tomigusuku",
+   "Nishihara"
+  ],
+  [
    "Ulã Bator",
    "Tsetserleg",
    "Sükhbaatar",
@@ -327,31 +349,7 @@
    "Tacloban",
    "Panalanoy",
    "Palo"
-  ],
-  [
-   "Vacoas",
-   "Triolet",
-   "Saint Pierre",
-   "Quatre Bornes"
-  ],
-  [
-   "Batu Feringgi",
-   "Balik Pulau",
-   "Bayan Lepas",
-   "Penang"
-  ],
-  [
-   "Lisala",
-   "Gbadolite",
-   "Buta",
-   "Businga"
-  ],
-  [
-   "Son Rapinya",
-   "Pollença",
-   "Palma de Maiorca",
-   "Marratxí"
   ]
  ],
- "segundos": 57
+ "segundos": 109
 }
