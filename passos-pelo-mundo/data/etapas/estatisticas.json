@@ -1,12 +1,7 @@
 {
- "gerado": "2026-11-28 14:36 UTC",
+ "gerado": "2026-11-28 14:59 UTC",
  "ultimo_grupo": [
-  "PK",
-  "BD",
-  "NP",
-  "LK",
-  "BT",
-  "MV"
+  "IN"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -139,18 +134,19 @@
   "IN"
  ],
  "nos": 17556,
- "etapas": 38040,
- "km_total": 2038606,
- "bytes_desenho": 24172504,
+ "etapas": 49029,
+ "km_total": 2462352,
+ "bytes_desenho": 29674996,
  "esta_corrida": {
-  "ok": 1615,
-  "desvio": 18,
-  "barco": 54,
-  "erro": 8
+  "ok": 10989,
+  "desvio": 62,
+  "barco": 65,
+  "erro": 11
  },
- "falhadas_total": 2084,
+ "falhadas_total": 2222,
  "componentes": [
   5731,
+  3781,
   2933,
   2723,
   843,
@@ -163,10 +159,15 @@
   61,
   60,
   46,
-  41,
-  26
+  41
  ],
  "grupos_isolados": [
+  [
+   "Pūnch",
+   "Kilakarai",
+   "Zunheboto",
+   "Zamānia"
+  ],
   [
    "Wanlaweyn",
    "Tog Wajaale",
@@ -334,13 +335,7 @@
    "Uttar Char Fasson",
    "Burhānuddin",
    "Bhola"
-  ],
-  [
-   "Thimbu",
-   "Punakha",
-   "Phuntsholing",
-   "Tsirang"
   ]
  ],
- "segundos": 21
+ "segundos": 164
 }
