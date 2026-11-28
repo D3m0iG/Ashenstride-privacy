@@ -1,7 +1,17 @@
 {
- "gerado": "2026-11-28 21:24 UTC",
+ "gerado": "2026-11-28 21:42 UTC",
  "ultimo_grupo": [
-  "BR"
+  "AR",
+  "CL",
+  "UY",
+  "PY",
+  "BO",
+  "PE",
+  "EC",
+  "CO",
+  "VE",
+  "GY",
+  "SR"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -193,20 +203,21 @@
   "SR"
  ],
  "nos": 34100,
- "etapas": 76682,
- "km_total": 4055913,
- "bytes_desenho": 48804007,
+ "etapas": 79948,
+ "km_total": 4347813,
+ "bytes_desenho": 52631029,
  "esta_corrida": {
-  "ok": 6486,
-  "desvio": 51,
-  "barco": 296,
-  "erro": 107
+  "barco": 178,
+  "ok": 3266,
+  "desvio": 125,
+  "erro": 181
  },
- "falhadas_total": 10670,
+ "falhadas_total": 11154,
  "componentes": [
   15026,
   2933,
   2265,
+  1238,
   1148,
   1048,
   945,
@@ -217,8 +228,7 @@
   236,
   164,
   139,
-  139,
-  104
+  139
  ],
  "grupos_isolados": [
   [
@@ -232,6 +242,12 @@
    "Vitória do Mearim",
    "Vitória de Santo Antão",
    "Viseu"
+  ],
+  [
+   "Zárate",
+   "Colonia Wanda",
+   "Villa Ortúzar",
+   "Villa Ocampo"
   ],
   [
    "Fort Hunt",
@@ -388,13 +404,7 @@
    "Virum",
    "Vanløse",
    "Vallensbæk"
-  ],
-  [
-   "Victorias",
-   "Ualog",
-   "Tinongan",
-   "Tanjay"
   ]
  ],
- "segundos": 74
+ "segundos": 150
 }
