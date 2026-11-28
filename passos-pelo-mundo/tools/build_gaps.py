@@ -28,7 +28,7 @@ SEA = [('Mahajanga','MG','Pemba','MZ'), ('Toamasina','MG','Port Louis','MU'), ('
  ('Nansio','TZ','Mwanza','TZ'), ('Kirando','TZ','Kigoma','TZ'), ('Lamu','KE','Mombasa','KE'),
  ('Praia','CV','Dakar','SN'), ('Praia','CV','Mindelo','CV'), ('Mindelo','CV','Espargos','CV'),
  ('Santa Cruz de Tenerife','ES','Las Palmas de Gran Canaria','ES'), ('Las Palmas de Gran Canaria','ES','Puerto del Carmen','ES'),
- ('Malabo','GQ','Douala','CM'), ('Male','MV','Colombo','LK'), ('Manila','PH','Cebu City','PH'), ('Cebu City','PH','Davao','PH'), ('Manila','PH','Iloilo','PH'), ('Cebu City','PH','Cagayan de Oro','PH'), ('Manila','PH','Puerto Princesa','PH'), ('Manila','PH','Davao','PH'), ('Port-Gentil','GA','Libreville','GA')]
+ ('Malabo','GQ','Douala','CM'), ('Male','MV','Colombo','LK'), ('Busan','KR','Fukuoka','JP'), ('Jeju City','KR','Busan','KR'), ('Manila','PH','Cebu City','PH'), ('Cebu City','PH','Davao','PH'), ('Manila','PH','Iloilo','PH'), ('Cebu City','PH','Cagayan de Oro','PH'), ('Manila','PH','Puerto Princesa','PH'), ('Manila','PH','Davao','PH'), ('Port-Gentil','GA','Libreville','GA')]
 GAP = [('Cairo','EG','Wadi Halfa','SD'), ('Wadi Halfa','SD','Khartoum','SD'), ('Ghardaïa','DZ','Tamanghasset','DZ'),
  ('Tamanghasset','DZ','Agadez','NE'), ('Dakhla','MA','Nouadhibou','MR'), ('Nouadhibou','MR','Nouakchott','MR'),
  ('Alexandria','EG','Tobruk','LY'), ('Benghazi','LY','Sirte','LY'), ('Al Jawf','LY','Benghazi','LY'),
@@ -119,7 +119,7 @@ while True:
         add(A, B, None if eh_barco(A[0], B[0]) else ('r' if d <= 40000 else 'g')); done = True; break
     if not done: break
 # travessias de água que o ligador automático marcou como terra: passam a mar (grátis)
-WATER = [{'Aktau','Xaçmaz'}, {'Khasab','Qeshm'}, {'Maşīrah','Badīyah'}, {'Isle of Lewis','Inverness'}, {'Mannar','Rameswaram'}, {'Diglipur','Teknāf'}, {'Male','Kollancode'}, {'Sandwīp','Hāthazāri'}, {'Mapun','Sandakan'}, {'Lundu','Pengerang'}]
+WATER = [{'Aktau','Xaçmaz'}, {'Khasab','Qeshm'}, {'Maşīrah','Badīyah'}, {'Isle of Lewis','Inverness'}, {'Mannar','Rameswaram'}, {'Diglipur','Teknāf'}, {'Male','Kollancode'}, {'Sandwīp','Hāthazāri'}, {'Mapun','Sandakan'}, {'Lundu','Pengerang'}, {'Ishigaki','Hirara'}, {'Ryōtsu-minato','Maki'}, {'Iki','Karatsu'}, {'Kamigotō','Saikai'}, {'Ishigaki','Yilan'}, {'Jeju City','Haenam'}, {'Itoman','Hirara'}, {'Sanchez-Mira','Hengchun'}]
 for l in cur['links']:
     if len(l) > 4 and {l[0], l[2]} in WATER: del l[4]
 cur['links'] = _dedupe(cur['links'])
