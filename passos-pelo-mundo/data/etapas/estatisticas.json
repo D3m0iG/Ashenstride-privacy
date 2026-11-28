@@ -1,5 +1,5 @@
 {
- "gerado": "2026-11-28 19:02 UTC",
+ "gerado": "2026-11-28 19:11 UTC",
  "ultimo_grupo": [
   "RU"
  ],
@@ -163,31 +163,30 @@
   "RU"
  ],
  "nos": 25253,
- "etapas": 62980,
- "km_total": 3193866,
- "bytes_desenho": 39620051,
+ "etapas": 63529,
+ "km_total": 3269005,
+ "bytes_desenho": 40262528,
  "esta_corrida": {
-  "ok": 2274,
-  "desvio": 24,
-  "barco": 43,
-  "erro": 581
+  "ok": 549,
+  "erro": 23,
+  "barco": 9
  },
- "falhadas_total": 3846,
+ "falhadas_total": 3297,
  "componentes": [
   8233,
   5731,
   2933,
   1047,
+  923,
   843,
-  832,
   309,
   266,
   247,
   236,
   164,
   139,
+  111,
   104,
-  97,
   97
  ],
  "grupos_isolados": [
@@ -210,16 +209,16 @@
    "Zushi"
   ],
   [
-   "York",
-   "Yeovil",
-   "Yeadon",
-   "Yate"
-  ],
-  [
    "Udomlya",
    "Sosnovka",
    "Sasovo",
    "Zyuzino"
+  ],
+  [
+   "York",
+   "Yeovil",
+   "Yeadon",
+   "Yate"
   ],
   [
    "Zaragoza",
@@ -256,6 +255,12 @@
    "Yeonil",
    "Neietsu",
    "Yeongju"
+  ],
+  [
+   "Zarinsk",
+   "Yuzhnyy",
+   "Yurga",
+   "Yeniseysk"
   ],
   [
    "Zamboanga",
@@ -358,13 +363,7 @@
    "Umm Şalāl Muḩammad",
    "Umm Ghuwaylīnah",
    "Nu‘ayjah"
-  ],
-  [
-   "Watampone",
-   "Macassar",
-   "Tondano",
-   "Tomohon"
   ]
  ],
- "segundos": 41
+ "segundos": 10
 }
