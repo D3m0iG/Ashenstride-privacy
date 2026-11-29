@@ -44,6 +44,9 @@ GAP = [('Cairo','EG','Wadi Halfa','SD'), ('Wadi Halfa','SD','Khartoum','SD'), ('
  # América do Norte (vazios das Planícies e do Norte do Canadá)
  ('North Platte','US','Cheyenne','US'), ('Mitchell','US','Rapid City','US'), ('Grand Forks','US','Winnipeg','CA'), ('Duluth','US','Thunder Bay','CA'), ('Thunder Bay','CA','Winnipeg','CA'),
  ('Plattsburgh','US','Montréal','CA'), ('Fredericton','CA','Bangor','US'), ('Fairbanks','US','Whitehorse','CA'), ('Prince George','CA','Edmonton','CA'), ('Tocumen','PA','Turbo','CO'), ('Manaus','BR','Boa Vista','BR'), ('Manaus','BR','Porto Velho','BR'), ('Boa Vista','BR','Ciudad Bolívar','VE'), ('Whitehorse','CA','Fort St. John','CA'),
+ # China (vazios do deserto e do planalto)
+ ('Jiuquan','CN','Dunhuang','CN'), ('Dunhuang','CN','Hami','CN'), ('Hami','CN','Turpan','CN'), ('Turpan','CN','Ürümqi','CN'), ('Xining','CN','Lhasa','CN'), ('Kangding','CN','Nyingchi','CN'), ('Nyingchi','CN','Lhasa','CN'),
+ ('Hohhot','CN','Erenhot','CN'), ('Erenhot','CN','Ulan Bator','MN'), ('Lhasa','CN','Kathmandu','NP'), ('Ulan-Ude','RU','Ulan Bator','MN'),
  ('Almaty','KZ','Balqash','KZ'), ('Balqash','KZ','Karagandy','KZ'), ('Astana','KZ','Kostanay','KZ'), ('Atyrau','KZ','Aktau','KZ'), ('Zhezqazghan','KZ','Karagandy','KZ')]
 # pontes e túneis que o Valhalla a pé não usa: reta a pé
 WALK = [('Eminönü','TR','Üsküdar','TR'),
@@ -106,7 +109,7 @@ deg = collections.Counter()
 for a_, b_, m_ in edges: deg[a_] += 1; deg[b_] += 1
 tot_cc = collections.Counter(byg[n[0]][3] for n in nodes); com_cc = collections.Counter(byg[n[0]][3] for n in nodes if deg[n[0]])
 # países cujo grupo ainda está a correr ou por refazer: ficam de fora até estarem completos (variável GAPS_IGNORAR a substituir)
-IGNORAR = set(os.environ.get('GAPS_IGNORAR', 'CN HK MO').split())
+IGNORAR = set(os.environ.get('GAPS_IGNORAR', '').split())
 COBERTOS = {cc for cc in tot_cc if cc not in IGNORAR and (com_cc[cc] >= 0.3 * tot_cc[cc] or tot_cc[cc] <= 3)}
 def comps():
     d = collections.defaultdict(list)
@@ -145,6 +148,39 @@ while True:
         A, B = byg[nodes[i][0]], byg[nodes[j][0]]
         add(A, B, None if eh_barco(A[0], B[0]) else ('r' if d <= 40000 else 'g')); done = True
     if not done: break
+# reparação: pares que o servidor de demonstração recusou ('erro') e cuja rota actual é um desvio enorme ou não existe -> reta a pé (g)
+import heapq
+REPARAR = set(os.environ.get('GAPS_REPARAR', 'CN HK MO').split())
+if REPARAR:
+    adj = collections.defaultdict(list)
+    for a_, b_, m_ in edges:
+        i, j = idx[a_], idx[b_]; adj[i].append((j, m_)); adj[j].append((i, m_))
+    for t in cur['links']:
+        a = snap(*t[1]); b = snap(*t[3])
+        if a is None or b is None or a == b: continue
+        dd = hav(nodes[a][1], nodes[a][2], nodes[b][1], nodes[b][2])
+        w = dd * 1.2 if (len(t) > 4 and t[4] in ('r', 'g')) else max(20000, 0.5 * dd)
+        adj[a].append((b, w)); adj[b].append((a, w))
+    cand = []
+    for k, v in FAIL.items():
+        if v != 'erro': continue
+        ga, gb = map(int, k.split('-'))
+        if ga not in idx or gb not in idx: continue
+        if byg[ga][3] not in REPARAR or byg[gb][3] not in REPARAR: continue
+        i, j = idx[ga], idx[gb]; cand.append((hav(nodes[i][1], nodes[i][2], nodes[j][1], nodes[j][2]), i, j))
+    cand.sort(); rep = 0
+    for d, i, j in cand:
+        lim = 2.2 * d + 30000; dist = {i: 0}; pq = [(0, i)]; found = False
+        while pq:
+            du, u = heapq.heappop(pq)
+            if u == j: found = True; break
+            if du > dist.get(u, 1e18): continue
+            for v_, w_ in adj[u]:
+                nd = du + w_
+                if nd <= lim and nd < dist.get(v_, 1e18): dist[v_] = nd; heapq.heappush(pq, (nd, v_))
+        if not found:
+            add(byg[nodes[i][0]], byg[nodes[j][0]], 'g'); adj[i].append((j, d * 1.2)); adj[j].append((i, d * 1.2)); rep += 1
+    print('reparação: candidatos', len(cand), 'links g adicionados', rep)
 # travessias de água que o ligador automático marcou como terra: passam a mar (grátis)
 WATER = [{'Aktau','Xaçmaz'}, {'Khasab','Qeshm'}, {'Maşīrah','Badīyah'}, {'Isle of Lewis','Inverness'}, {'Mannar','Rameswaram'}, {'Diglipur','Teknāf'}, {'Male','Kollancode'}, {'Sandwīp','Hāthazāri'}, {'Mapun','Sandakan'}, {'Lundu','Pengerang'}, {'Ishigaki','Hirara'}, {'Ryōtsu-minato','Maki'}, {'Iki','Karatsu'}, {'Kamigotō','Saikai'}, {'Ishigaki','Yilan'}, {'Jeju City','Haenam'}, {'Itoman','Hirara'}, {'Sanchez-Mira','Hengchun'}]
 for l in cur['links']:
