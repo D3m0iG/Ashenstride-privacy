@@ -49,7 +49,7 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .hud-foot button{border:0;background:var(--ink-2);color:#fff;border-radius:9px;width:36px;height:32px;display:grid;place-items:center;padding:0}
 .hud-foot button svg.ic{width:19px;height:19px}
 
-.hud-foot .chip#hudCoins{background:var(--trail);color:var(--ink);font-weight:700}
+.hud-foot .chip#hudCoins{background:var(--ink-2);color:var(--trail);font-weight:700}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
 .seg button{border:1.5px solid var(--rule);background:#fff;border-radius:10px;padding:9px 4px;font-weight:700;font-size:14px}
 .seg button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -158,11 +158,12 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 
 .mk-player{width:26px;height:26px;border-radius:50%;background:var(--trail);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.45)}
 .mk-dest{width:18px;height:18px;border-radius:4px;background:var(--stamp);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);transform:rotate(45deg)}
-.mk-tr{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;cursor:pointer}
-.check{display:block;padding:7px 0;font-size:15px}.check input{margin-right:8px}
-.mk-tr svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.mk-tr.k-plane{background:#2F6FED}.mk-tr.k-train{background:#2A8C5B}.mk-tr.k-boat{background:#0E8AA8}.mk-tr.k-bus{background:#D9822B;width:20px;height:20px;transform:translate(15px,-15px)}
-.mk-tr.k-bus svg{width:12px;height:12px}
+.mk-tr{width:30px;height:30px;cursor:pointer;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
+.mk-tr img{width:100%;height:100%;display:block;pointer-events:none}
+.mk-tr.k-bus{width:24px;height:24px;transform:translate(17px,-17px)}
+.mk-veh{width:48px;height:48px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.mk-veh img{width:100%;height:100%;display:block}
+img.coin{width:17px;height:17px;vertical-align:-4px;margin-right:5px}
 .mk-poi{font-family:var(--display);font-size:11.5px;font-weight:700;background:#fff;color:var(--ink);border-radius:9px;padding:2px 7px;box-shadow:0 1px 4px rgba(0,0,0,.3);white-space:nowrap}
 .mk-poi.locked{background:var(--ink);color:#fff;width:20px;height:20px;padding:0;border-radius:50%;text-align:center;line-height:20px}
 #map.far .mk-poi,#map.far .mk-poi.locked{font-size:0;line-height:0;width:9px;height:9px;padding:0;border-radius:50%;background:var(--ink);border:2px solid #fff}
@@ -1336,6 +1337,7 @@ function loadCountries() {
 /* =====================================================================
    10. MAPA (MapLibre) E NEVOEIRO
    ===================================================================== */
+var playerIn = null, playerMode = null;
 var map = null, mapReady = false, follow = false, player = null, destMk = null, poiMk = {}, fogCanvas = null, countriesGeo = null;
 var EMPTY = { type: 'FeatureCollection', features: [] };
 function line(coords) { return coords && coords.length > 1 ? { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords } } : EMPTY; }
@@ -1370,7 +1372,8 @@ function initMap() {
     var cv = map.getCanvas(); cv.parentNode.insertBefore(fogCanvas, cv.nextSibling);
     map.on('moveend', syncVisible); syncVisible();
     destMk = new maplibregl.Marker({ element: markerEl('mk-dest', 2).outer }).setLngLat(start);
-    player = new maplibregl.Marker({ element: markerEl('mk-player', 3).outer }).setLngLat(start);
+    var pm = markerEl('mk-player', 3); playerIn = pm.inner;
+    player = new maplibregl.Marker({ element: pm.outer }).setLngLat(start);
     map.on('move', drawFog); map.on('resize', drawFog);
     map.on('zoom', zoomClass); zoomClass();
     map.on('dragstart', function () { setFollow(false); });
@@ -1407,12 +1410,7 @@ function syncVisible() {
 }
 /* ---- ícones de aeroportos, estações, portos e paragens no mapa (só com zoom, ESPEC §7) ---- */
 var TM = { sig: '', items: [], mk: {} };
-var TM_ICON = {
-  plane: '<path d="M3 15l18-6-3 5 3 4-18-3z"/><path d="M7 15l-1 4M17 14l1-4"/>',
-  train: '<path d="M7 3h10a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2z"/><path d="M5 10h14M8 21l2-4M16 21l-2-4M9 13.5h.01M15 13.5h.01"/>',
-  boat: '<path d="M3 15h18l-2 5H5z"/><path d="M12 3v12M12 4l6 9h-6"/>',
-  bus: '<path d="M5 5h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M4 11h16M7 20v-3M17 20v-3M8 14h.01M16 14h.01"/>'
-};
+var COIN = '<img class="coin" src="assets/coin.png" alt="">';
 function transportItems() { // lista de pontos; refaz-se quando chegam dados novos
   var sig = [!!AIRPORTS, RAIL ? RAIL.st.length : 0, STG ? STG.nodes.length : 0, POIS.length].join(',');
   if (TM.sig === sig) return TM.items;
@@ -1439,7 +1437,7 @@ function syncTransportMarkers(w, e, so, n, z) {
   Object.keys(want).forEach(function (id) {
     if (TM.mk[id]) return;
     var q = want[id], el2 = markerEl('mk-tr k-' + q.k, 1);
-    el2.inner.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + TM_ICON[q.k] + '</svg>';
+    el2.inner.innerHTML = '<img src="assets/b-' + (q.k === 'plane' ? 'plane' : q.k === 'train' ? 'train' : q.k === 'boat' ? 'boat' : 'bus') + '.png" alt="">';
     el2.outer.addEventListener('click', function (ev) { ev.stopPropagation(); openStop(q); });
     TM.mk[id] = new maplibregl.Marker({ element: el2.outer }).setLngLat(q.p).addTo(map);
   });
@@ -1462,13 +1460,33 @@ function syncTrails() {
 }
 function showMk(mk, lngLat) { mk.setLngLat(lngLat); if (!mk._shown) { mk.addTo(map); mk._shown = true; } }
 function hideMk(mk) { if (mk._shown) { mk.remove(); mk._shown = false; } }
+function setPlayerLook(mode, bearing) { // a viajar: o ponto vira o ícone do transporte, virado para onde vai
+  if (!playerIn) return;
+  if (!mode) { if (playerMode) { playerIn.className = 'mk-player'; playerIn.innerHTML = ''; playerIn.style.transform = ''; playerMode = null; } return; }
+  if (playerMode !== mode) { playerIn.className = 'mk-veh'; playerIn.innerHTML = '<img src="assets/v-' + mode + '.png" alt="">'; playerMode = mode; }
+  playerIn.style.transform = 'rotate(' + Math.round(bearing) + 'deg)';
+}
+function bearingDeg(a, b) {
+  var p1 = a[1] * Math.PI / 180, p2 = b[1] * Math.PI / 180, dl = (b[0] - a[0]) * Math.PI / 180;
+  if (dl > Math.PI) dl -= 2 * Math.PI; else if (dl < -Math.PI) dl += 2 * Math.PI;
+  var y = Math.sin(dl) * Math.cos(p2), x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+function travelBearing(tr, now) {
+  var rt = trRoute(tr);
+  if (rt && rt.total > 0 && rt.coords.length > 1) {
+    var loc = locate(rt, travelFrac(tr, now) * rt.total), i = Math.min(loc.i, rt.coords.length - 2);
+    return bearingDeg(rt.coords[i], rt.coords[i + 1]);
+  }
+  return bearingDeg(tr.fromPt, tr.toPt);
+}
 function syncMap(force) {
   if (!mapReady) return;
   if (S.trip && ROUTE) {
     var d = S.trip.doneM, pt = locate(ROUTE, d).pt;
     map.getSource('done').setData(line(sliceRoute(ROUTE, 0, d)));
     map.getSource('rest').setData(line(sliceRoute(ROUTE, d, ROUTE.total)));
-    showMk(player, pt);
+    showMk(player, pt); setPlayerLook(null);
     showMk(destMk, ROUTE.coords[ROUTE.coords.length - 1]);
     if (follow) map.easeTo({ center: pt, duration: force ? 0 : 200, easing: function (x) { return x; } });
   } else if (S.travel && S.pos) {
@@ -1476,11 +1494,11 @@ function syncMap(force) {
     var trt = trRoute(tv);
     if (trt && trt.total > 0) { var dd = travelFrac(tv, Date.now()) * trt.total; map.getSource('done').setData(line(sliceRoute(trt, 0, dd))); map.getSource('rest').setData(line(sliceRoute(trt, dd, trt.total))); }
     else { map.getSource('done').setData(line([tv.fromPt, cur])); map.getSource('rest').setData(line([cur, tv.toPt])); }
-    showMk(player, cur); showMk(destMk, tv.toPt);
+    showMk(player, cur); showMk(destMk, tv.toPt); setPlayerLook(tv.mode, travelBearing(tv, Date.now()));
     if (follow) map.easeTo({ center: cur, duration: force ? 0 : 200, easing: function (x) { return x; } });
   } else {
     map.getSource('done').setData(EMPTY); map.getSource('rest').setData(EMPTY);
-    hideMk(destMk);
+    hideMk(destMk); setPlayerLook(null);
     if (S.pos) showMk(player, S.pos.pt); else hideMk(player);
   }
   drawFog();
@@ -1585,7 +1603,7 @@ function renderHud() {
   el('hudTrack').setAttribute('aria-valuenow', String(Math.round(pct * 100)));
   var n = Object.keys(S.countries).length;
   el('hudChip').textContent = (S.pos && S.pos.country ? S.pos.country + ' ' : '') + n + '/195';
-  el('hudCoins').textContent = t('hudCoins', { n: nf(S.coins) });
+  el('hudCoins').innerHTML = COIN + esc(t('hudCoins', { n: nf(S.coins) }));
 }
 var toastKeys = {};
 function toast(html, key) {
@@ -1854,7 +1872,7 @@ function openTransport(mode) {
 }
 function renderTransport() {
   if (!tp) return;
-  var h = '<h2>' + esc(t('tpTitle')) + '</h2><div class="sum"><strong>' + esc(t('hudCoins', { n: nf(S.coins) })) + '</strong><span>' + esc(t('tpBal', { n: nf(S.coins) })) + '</span></div>';
+  var h = '<h2>' + esc(t('tpTitle')) + '</h2><div class="sum"><strong>' + COIN + esc(t('hudCoins', { n: nf(S.coins) })) + '</strong><span>' + esc(t('tpBal', { n: nf(S.coins) })) + '</span></div>';
   if (S.travel) { h += '<p class="note">' + esc(t('tpTrip')) + '</p><button type="button" class="btn alt" id="tpClose">' + esc(t('close')) + '</button>'; el('card').innerHTML = h; el('tpClose').onclick = closeModal; return; }
   if (tp.pick) { renderTicket(h); return; }
   h += '<div class="seg" role="tablist">' + ['plane', 'train', 'bus', 'car', 'boat'].map(function (m) { return '<button type="button" role="tab" data-m="' + m + '" aria-selected="' + (tp.mode === m ? 'true' : 'false') + '">' + esc(modeLabel(m)) + '</button>'; }).join('') + '</div>';
@@ -1975,7 +1993,7 @@ function boot() {
 window.__passos = { state: function () { return S; }, route: function () { return ROUTE; }, addSteps: addSteps,
   geo: { hav: hav, decodePolyline: decodePolyline, buildRoute: buildRoute, locate: locate, sliceRoute: sliceRoute, decimate: decimate, geomContains: geomContains },
   iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, travelPoint: travelPoint, saveNow: saveNow, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
-  net: function () { return buildNet(); }, tmarkers: function () { return Object.keys(TM.mk).length; }, titems: function () { return transportItems(); }, openStop: openStop, setAirports: function (a) { AIRPORTS = a; NET = null; }, setRail: function (j) { RAIL = j ? makeRail(j) : false; NET = null; }, setRailLines: function (j) { RAIL_LINES = j.paths; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
+  net: function () { return buildNet(); }, playerMode: function () { return playerMode; }, tmarkers: function () { return Object.keys(TM.mk).length; }, titems: function () { return transportItems(); }, openStop: openStop, setAirports: function (a) { AIRPORTS = a; NET = null; }, setRail: function (j) { RAIL = j ? makeRail(j) : false; NET = null; }, setRailLines: function (j) { RAIL_LINES = j.paths; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>

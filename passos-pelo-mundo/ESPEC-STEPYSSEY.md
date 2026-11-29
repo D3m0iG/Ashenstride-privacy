@@ -138,6 +138,13 @@ portos (8) e paragens de autocarro (11,5, no centro da cidade) aparecem como
 senão mostra a distância e oferece ir a pé até à cidade. Cada tipo pode
 desligar-se nas Definições (Mostrar no mapa).
 
+## 7c. Arte
+
+Ícones feitos no ChatGPT (folha 4x3) cortados para `assets/`: `v-*.png` (veículos vistos de cima, viram-se
+para onde vão durante a viagem), `b-*.png` (círculos dos aeroportos, estações, portos e paragens) e
+`coin.png` (Atlas Coin, ao lado do saldo). Para trocar um, substituir o PNG com o mesmo nome. O comboio
+(`v-train.png`) é provisório.
+
 ## 8. Tutorial (obrigatório)
 
 Tem de explicar: a escala em 3 fases, as Atlas Coins, os transportes e a espera
