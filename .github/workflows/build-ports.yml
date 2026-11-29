@@ -1,0 +1,25 @@
+name: Gerar portos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: portos
+jobs:
+  portos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Procurar os portos no OpenStreetMap
+        run: python passos-pelo-mundo/tools/build_ports.py
+      - name: Guardar no repositório
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add passos-pelo-mundo/data/portos.json
+          git diff --cached --quiet || git commit -m "Portos: posicao real dos portos (OpenStreetMap)"
+          git pull --rebase -q origin main
+          git push
