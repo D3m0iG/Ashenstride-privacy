@@ -1,5 +1,5 @@
 {
- "gerado": "2026-11-29 01:46 UTC",
+ "gerado": "2026-11-29 09:18 UTC",
  "ultimo_grupo": [],
  "modo": "demo",
  "paises_no_grafo": [
@@ -191,32 +191,32 @@
   "SR"
  ],
  "nos": 34100,
- "etapas": 87810,
- "km_total": 4664652,
- "bytes_desenho": 55593384,
+ "etapas": 93126,
+ "km_total": 4890474,
+ "bytes_desenho": 58721502,
  "esta_corrida": {
-  "erro": 1275,
-  "ok": 147,
-  "barco": 34,
-  "desvio": 11
+  "erro": 2306,
+  "ok": 5316,
+  "desvio": 76,
+  "barco": 119
  },
- "falhadas_total": 4937,
+ "falhadas_total": 6163,
  "componentes": [
-  15027,
+  15422,
   4783,
   3508,
   2933,
+  1404,
   1048,
   843,
   310,
+  295,
   266,
   247,
   236,
   164,
   139,
-  139,
-  104,
-  97
+  139
  ],
  "grupos_isolados": [
   [
@@ -238,6 +238,12 @@
    "Ruqi"
   ],
   [
+   "Liangji",
+   "Lanshan",
+   "Qing’an",
+   "Malingshan"
+  ],
+  [
    "Shingu",
    "Atsugi",
    "Akashi",
@@ -254,6 +260,12 @@
    "Vinzons",
    "Villasis",
    "Cidade Histórica de Vigan"
+  ],
+  [
+   "Zhuanghe",
+   "Wafangdian",
+   "Pulandian",
+   "Lüshun"
   ],
   [
    "Yarraville",
@@ -302,12 +314,6 @@
    "Vondrozo",
    "Vohipeno",
    "Vohipaho"
-  ],
-  [
-   "Yŏnan-ŭp",
-   "Wonsan",
-   "Ŭnch’ŏn-ŭp",
-   "Ŭllyul"
   ],
   [
    "Sur",
@@ -386,13 +392,7 @@
    "Virum",
    "Vanløse",
    "Vallensbæk"
-  ],
-  [
-   "Victorias",
-   "Ualog",
-   "Tinongan",
-   "Tanjay"
   ]
  ],
- "segundos": 1463
+ "segundos": 7813
 }
