@@ -76,6 +76,7 @@ Preço = km x tarifa, arredondado para cima, mínimo 1 AC.
 | Barco | 35 km/h | 30 min | 5 AC | linha recta | 1 |
 | Avião | 800 km/h | 45 min | 20 AC | linha recta | 1 |
 | Comboio | 120 km/h | 0 | 10 AC | rede ferroviária | 2 |
+| Carro | 100 km/h | 0 | 8 AC | grafo a pé (estradas) | 1 |
 
 Regras:
 - A espera é em tempo real. Guarda-se a hora de chegada; funciona com a app
