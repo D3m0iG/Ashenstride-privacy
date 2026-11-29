@@ -37,7 +37,10 @@ PONTA_M = 2000            # pontas de linha de regiões vizinhas ligam-se até 2
 SOBREPOR_M = 25           # nós de regiões diferentes a menos de 25 m são o mesmo sítio
 LIGACAO_MAX_M = 700000    # uma ligação directa entre estações vizinhas não passa disto
 GEO_M = 200               # desenho das linhas: pontos pelo menos a 200 m uns dos outros (esqueleto)
-LINHA_M = 400             # desenho final de cada ligação: pontos pelo menos a 400 m uns dos outros
+LINHA_M = 800             # desenho final de cada ligação: pontos pelo menos a 800 m uns dos outros (sobe sozinho se o ficheiro passar de LINHAS_MAX_MB)
+ZONA_M = 1500             # à volta de cada estação escolhida: chegar a esta zona é chegar à estação (linhas paralelas não contornam estações)
+POR_ESTACAO = 8           # cada estação fica ligada, no máximo, às 8 vizinhas mais próximas
+LINHAS_MAX_MB = 25        # o telemóvel descarrega este ficheiro todo ao comprar o primeiro bilhete
 
 
 def enc_poly(coords, prec=5):
@@ -283,27 +286,22 @@ def juntar(pasta, saida=None):
             escolhidas.setdefault(e[3], e)
     print('cidades grandes:', len(hubs), '| com estação:', int(np.isfinite(d).sum()), '| estações distintas:', len(escolhidas))
 
-    # ligações directas entre estações vizinhas (sem passar por outra estação escolhida)
+    # ligações directas entre estações vizinhas: a pesquisa pára ao entrar na zona de outra estação escolhida
     sno = sorted(escolhidas.keys())
     sidx = {n: i for i, n in enumerate(sno)}
-    links = {}   # (a, b) → (metros, nó de partida, nó de chegada, caminho de nós)
-    def desenho(caminho):
-        pts = [(float(lon[caminho[0]]), float(lat[caminho[0]]))]
-        for x, y in zip(caminho, caminho[1:]):
-            g = geoms.get((x, y)) if x < y else geoms.get((y, x))
-            if g:
-                mid = dec_poly(g)
-                if x > y: mid = mid[::-1]
-                pts.extend(mid)
-            pts.append((float(lon[y]), float(lat[y])))
-        return enc_poly(decimar(pts, LINHA_M))
+    snp = xyz(lon[sno], lat[sno])
+    zd, zk = cKDTree(snp).query(xyz(lon, lat), distance_upper_bound=ZONA_M)
+    zona = np.where(np.isfinite(zd), zk, -1)
+    links = {}   # (a, b) → (metros, caminho de nós até à zona de b)
     for s in sno:
+        a = sidx[s]
         dist = {s: 0.0}; prev = {}; pq = [(0.0, s)]
         while pq:
             dd, u = heapq.heappop(pq)
             if dd > dist.get(u, 1e18): continue
-            if u != s and u in sidx:
-                a, b = sidx[s], sidx[u]
+            zu = int(zona[u])
+            if zu >= 0 and zu != a:
+                b = zu
                 if a < b:
                     key = (a, b)
                     if key not in links or dd < links[key][0]:
@@ -312,20 +310,48 @@ def juntar(pasta, saida=None):
                         links[key] = (dd, cam[::-1])
                 elif (b, a) not in links:
                     links[(b, a)] = None   # a outra ponta ainda vai ligar
-                continue   # não atravessa outra estação escolhida
+                continue   # não atravessa a zona de outra estação
             for v, m in adj[u].items():
                 nd = dd + m
                 if nd <= LIGACAO_MAX_M and nd < dist.get(v, 1e18):
                     dist[v] = nd; prev[v] = u; heapq.heappush(pq, (nd, v))
     links = {k: v for k, v in links.items() if v}
+    # cada estação guarda só as POR_ESTACAO ligações mais curtas (de qualquer das pontas)
+    por = {}
+    for (a, b), v in links.items():
+        por.setdefault(a, []).append((v[0], (a, b))); por.setdefault(b, []).append((v[0], (a, b)))
+    manter = set()
+    for lst in por.values():
+        lst.sort()
+        for _, k in lst[:POR_ESTACAO]: manter.add(k)
+    print('ligações directas:', len(links), '| depois de limitar a', POR_ESTACAO, 'por estação:', len(manter))
+    links = {k: v for k, v in links.items() if k in manter}
+    def desenho(a, b, caminho, linha_m):
+        pts = [(float(lon[caminho[0]]), float(lat[caminho[0]]))]
+        for x, y in zip(caminho, caminho[1:]):
+            g = geoms.get((x, y)) if x < y else geoms.get((y, x))
+            if g:
+                mid = dec_poly(g)
+                if x > y: mid = mid[::-1]
+                pts.extend(mid)
+            pts.append((float(lon[y]), float(lat[y])))
+        fim = sno[b]; pts.append((float(lon[fim]), float(lat[fim])))   # até à estação, dentro da zona
+        return enc_poly(decimar(pts, linha_m))
     out = {'v': 1,
            'stations': [[round(escolhidas[n][0], 4), round(escolhidas[n][1], 4), escolhidas[n][2]] for n in sno],
            'links': [[a, b, int(round(v[0]))] for (a, b), v in sorted(links.items())]}
     with open(saida, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
     linhas = os.path.join(os.path.dirname(os.path.abspath(saida)), 'trens_linhas.json')
-    with open(linhas, 'w', encoding='utf-8') as f:   # desenhos, na mesma ordem das ligações
-        json.dump({'v': 1, 'paths': [desenho(v[1]) for _, v in sorted(links.items())]}, f, separators=(',', ':'))
+    ordem = sorted(links.items())
+    linha_m = LINHA_M
+    while True:   # desenhos, na mesma ordem das ligações; se o ficheiro for grande demais, desenha com menos pontos
+        paths = [desenho(k[0], k[1], v[1], linha_m) for k, v in ordem]
+        tam = sum(len(x) for x in paths) / 1048576.0
+        if tam <= LINHAS_MAX_MB or linha_m > 20000: break
+        linha_m = int(linha_m * 1.6); print('desenhos com', round(tam, 1), 'MB: a refazer com pontos a', linha_m, 'm')
+    with open(linhas, 'w', encoding='utf-8') as f:
+        json.dump({'v': 1, 'paths': paths}, f, separators=(',', ':'))
     print('trens_linhas.json:', os.path.getsize(linhas) // 1024, 'KB')
     print('trens.json:', len(out['stations']), 'estações,', len(out['links']), 'ligações,', os.path.getsize(saida) // 1024, 'KB')
 

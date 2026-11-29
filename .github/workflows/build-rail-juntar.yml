@@ -1,0 +1,43 @@
+name: Juntar comboios (a partir de uma execução anterior)
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Número da execução de "Gerar comboios" com os esqueletos'
+        required: true
+permissions:
+  contents: write
+  actions: read
+concurrency: juntar-comboios
+jobs:
+  juntar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rail-*
+          path: sk
+          merge-multiple: true
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Juntar e calcular as ligações
+        run: python passos-pelo-mundo/tools/build_rail.py juntar sk
+      - name: Verificar tamanhos
+        run: |
+          ls -l passos-pelo-mundo/data/trens.json passos-pelo-mundo/data/trens_linhas.json
+          test $(stat -c %s passos-pelo-mundo/data/trens_linhas.json) -lt 90000000
+          test $(stat -c %s passos-pelo-mundo/data/trens.json) -lt 90000000
+      - name: Guardar no repositório
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add passos-pelo-mundo/data/trens.json passos-pelo-mundo/data/trens_linhas.json
+          git diff --cached --quiet || git commit -m "Comboios: estações e ligações (OpenStreetMap)"
+          git pull --rebase -q origin main
+          git push
