@@ -1,0 +1,109 @@
+name: Gerar comboios
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: comboios
+jobs:
+  grupo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      max-parallel: 6
+      fail-fast: false
+      matrix:
+        include:
+          - { nome: iberia, regioes: "europe/portugal europe/spain europe/andorra" }
+          - { nome: franca, regioes: "europe/france europe/monaco" }
+          - { nome: benelux-alpes, regioes: "europe/belgium europe/netherlands europe/luxembourg europe/switzerland europe/liechtenstein europe/austria" }
+          - { nome: alemanha, regioes: "europe/germany" }
+          - { nome: italia-balcas, regioes: "europe/italy europe/slovenia europe/croatia europe/bosnia-herzegovina europe/serbia europe/montenegro europe/albania europe/macedonia europe/kosovo europe/malta" }
+          - { nome: uk-irlanda, regioes: "europe/great-britain europe/ireland-and-northern-ireland" }
+          - { nome: centro-leste, regioes: "europe/poland europe/czech-republic europe/slovakia europe/hungary europe/romania europe/bulgaria" }
+          - { nome: nordicos-balticos, regioes: "europe/denmark europe/sweden europe/norway europe/finland europe/estonia europe/latvia europe/lithuania" }
+          - { nome: leste-grecia, regioes: "europe/ukraine europe/belarus europe/moldova europe/greece europe/cyprus" }
+          - { nome: ilhas-atlanticas, regioes: "europe/azores africa/canary-islands" }
+          - { nome: africa-norte, regioes: "africa/morocco africa/algeria africa/tunisia africa/libya africa/egypt africa/mauritania" }
+          - { nome: africa-oeste, regioes: "africa/senegal-and-gambia africa/guinea-bissau africa/guinea africa/sierra-leone africa/liberia africa/ivory-coast africa/ghana africa/togo africa/benin africa/nigeria africa/burkina-faso africa/mali africa/niger africa/cape-verde" }
+          - { nome: africa-centro-leste, regioes: "africa/cameroon africa/chad africa/central-african-republic africa/gabon africa/equatorial-guinea africa/congo-brazzaville africa/congo-democratic-republic africa/angola africa/sudan africa/south-sudan africa/ethiopia africa/eritrea africa/djibouti africa/somalia africa/kenya africa/uganda africa/rwanda africa/burundi africa/tanzania" }
+          - { nome: africa-sul, regioes: "africa/zambia africa/malawi africa/mozambique africa/zimbabwe africa/botswana africa/namibia africa/south-africa-and-lesotho africa/swaziland africa/madagascar africa/mauritius africa/comores africa/seychelles" }
+          - { nome: asia-medio-oriente-a, regioes: "europe/turkey europe/georgia asia/armenia asia/azerbaijan asia/israel-and-palestine asia/lebanon asia/syria asia/jordan" }
+          - { nome: asia-medio-oriente-b, regioes: "asia/iraq asia/iran asia/gcc-states asia/yemen" }
+          - { nome: asia-central, regioes: "asia/kazakhstan asia/uzbekistan asia/turkmenistan asia/kyrgyzstan asia/tajikistan asia/afghanistan asia/mongolia" }
+          - { nome: asia-sul-a, regioes: "asia/pakistan asia/bangladesh asia/nepal asia/sri-lanka asia/bhutan asia/maldives" }
+          - { nome: asia-india, regioes: "asia/india/central-zone asia/india/eastern-zone asia/india/north-eastern-zone asia/india/northern-zone asia/india/southern-zone asia/india/western-zone" }
+          - { nome: asia-sudeste-a, regioes: "asia/thailand asia/vietnam asia/cambodia asia/laos asia/myanmar" }
+          - { nome: asia-sudeste-b, regioes: "asia/malaysia-singapore-brunei asia/philippines asia/east-timor" }
+          - { nome: asia-coreias-taiwan, regioes: "asia/south-korea asia/north-korea asia/taiwan" }
+          - { nome: asia-japao, regioes: "asia/japan/hokkaido asia/japan/tohoku asia/japan/kanto asia/japan/chubu asia/japan/kansai asia/japan/chugoku asia/japan/shikoku asia/japan/kyushu" }
+          - { nome: asia-china-leste, regioes: "asia/china/beijing asia/china/tianjin asia/china/hebei asia/china/shandong asia/china/jiangsu asia/china/shanghai asia/china/zhejiang asia/china/anhui asia/china/fujian asia/china/jiangxi asia/china/henan asia/china/hubei asia/china/hunan asia/china/shanxi asia/china/shaanxi asia/china/liaoning asia/china/jilin asia/china/heilongjiang" }
+          - { nome: asia-china-oeste, regioes: "asia/china/sichuan asia/china/chongqing asia/china/guizhou asia/china/yunnan asia/china/guangxi asia/china/hainan asia/china/gansu asia/china/ningxia asia/china/qinghai asia/china/tibet asia/china/xinjiang asia/china/inner-mongolia" }
+          - { nome: asia-indonesia, regioes: "asia/indonesia/java asia/indonesia/sumatra asia/indonesia/nusa-tenggara asia/indonesia/sulawesi asia/indonesia/kalimantan asia/indonesia/papua asia/indonesia/maluku" }
+          - { nome: oceania-a, regioes: "australia-oceania/australia australia-oceania/new-zealand" }
+          - { nome: oceania-b, regioes: "australia-oceania/papua-new-guinea australia-oceania/fiji australia-oceania/solomon-islands australia-oceania/vanuatu australia-oceania/new-caledonia australia-oceania/polynesie-francaise australia-oceania/samoa australia-oceania/tonga" }
+          - { nome: russia-oeste, regioes: "russia/northwestern-fed-district russia/central-fed-district russia/volga-fed-district russia/south-fed-district russia/north-caucasus-fed-district russia/crimean-fed-district" }
+          - { nome: russia-leste, regioes: "russia/ural-fed-district russia/siberian-fed-district russia/far-eastern-fed-district" }
+          - { nome: extra-norte, regioes: "europe/iceland europe/faroe-islands north-america/greenland" }
+          - { nome: us-nordeste-centro, regioes: "north-america/us-northeast north-america/us-midwest" }
+          - { nome: us-sul, regioes: "north-america/us-south" }
+          - { nome: us-oeste, regioes: "north-america/us-west north-america/us-pacific" }
+          - { nome: canada, regioes: "north-america/canada/alberta north-america/canada/british-columbia north-america/canada/manitoba north-america/canada/new-brunswick north-america/canada/newfoundland-and-labrador north-america/canada/northwest-territories north-america/canada/nova-scotia north-america/canada/nunavut north-america/canada/ontario north-america/canada/prince-edward-island north-america/canada/quebec north-america/canada/saskatchewan north-america/canada/yukon" }
+          - { nome: mexico-caraibas, regioes: "north-america/mexico central-america/belize central-america/guatemala central-america/el-salvador central-america/honduras central-america/nicaragua central-america/costa-rica central-america/panama central-america/cuba central-america/haiti-and-domrep central-america/jamaica central-america/bahamas" }
+          - { nome: brasil, regioes: "south-america/brazil" }
+          - { nome: america-sul, regioes: "south-america/argentina south-america/chile south-america/uruguay south-america/paraguay south-america/bolivia south-america/peru south-america/ecuador south-america/colombia south-america/venezuela south-america/guyana south-america/suriname" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install numpy scipy
+      - name: Instalar o osmium
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - name: Descarregar e filtrar linhas e estações (Geofabrik)
+        run: |
+          mkdir -p w sk
+          for r in ${{ matrix.regioes }}; do
+            b=$(basename $r)
+            curl -fL --retry 6 --retry-delay 15 --retry-all-errors -sS -o w/$b.osm.pbf https://download.geofabrik.de/$r-latest.osm.pbf || { echo "FALTA REGIAO: $r"; rm -f w/$b.osm.pbf; continue; }
+            osmium tags-filter w/$b.osm.pbf w/railway=rail n/railway=station n/public_transport=station -o w/$b.rail.osm.pbf --overwrite
+            rm -f w/$b.osm.pbf
+          done
+          ls -la w
+          n=$(ls w/*.rail.osm.pbf | wc -l)
+          if [ "$n" -gt 1 ]; then osmium merge w/*.rail.osm.pbf -o w/todos.osm.pbf --overwrite; else cp w/*.rail.osm.pbf w/todos.osm.pbf; fi
+          osmium cat w/todos.osm.pbf -o w/todos.osm --overwrite
+          ls -la w/todos.osm
+      - name: Extrair o esqueleto da rede
+        run: python passos-pelo-mundo/tools/build_rail.py extrair ${{ matrix.nome }} w/todos.osm sk/${{ matrix.nome }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rail-${{ matrix.nome }}
+          path: sk/${{ matrix.nome }}.json
+          retention-days: 3
+
+  juntar:
+    needs: grupo
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rail-*
+          path: sk
+          merge-multiple: true
+      - name: Juntar e calcular as ligações
+        run: python passos-pelo-mundo/tools/build_rail.py juntar sk
+      - name: Guardar no repositório
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add passos-pelo-mundo/data/trens.json
+          git diff --cached --quiet || git commit -m "Comboios: estações e ligações (OpenStreetMap)"
+          git pull --rebase -q origin main
+          git push

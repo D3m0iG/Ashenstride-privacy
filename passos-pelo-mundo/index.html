@@ -50,8 +50,8 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .hud-foot button svg.ic{width:19px;height:19px}
 
 .hud-foot .chip#hudCoins{background:var(--trail);color:var(--ink);font-weight:700}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
-.seg button{border:1.5px solid var(--rule);background:#fff;border-radius:10px;padding:9px 4px;font-weight:700;font-size:14px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.seg button{border:1.5px solid var(--rule);background:#fff;border-radius:10px;padding:9px 2px;font-weight:700;font-size:13px}
 .seg button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .opts{list-style:none;margin:8px 0 4px;padding:0;border-top:1px solid var(--rule);max-height:42vh;overflow:auto}
 .opt{display:flex;flex-direction:column;align-items:flex-start;width:100%;border:0;background:none;border-bottom:1px solid var(--rule);padding:10px 2px;text-align:left}
@@ -260,10 +260,11 @@ var PHASES = [[0, 400], [500000, 800], [5000000, 1400]]; // metros já andados a
 var MEDAL = { silverM: 10000, goldM: 100000, smallNetM: 200000, smallSilverMin: 1000, smallGoldMin: 4000 };
 var MODES = { // km/h, minutos de embarque, Atlas Coins por 100 km
   bus:   { kmh: 70,  board: 0,  rate: 5 },
+  train: { kmh: 120, board: 0,  rate: 10 },
   boat:  { kmh: 35,  board: 30, rate: 5 },
   plane: { kmh: 800, board: 45, rate: 20 }
 };
-var NETC = { hubPop: 50000, stationM: 6000, portM: 8000, busMaxM: 800000, airLinkM: 40000, airMedMaxM: 1500000, airMinM: 200000, snapM: 25000 };
+var NETC = { hubPop: 50000, stationM: 6000, portM: 8000, busMaxM: 800000, airLinkM: 40000, airMedMaxM: 1500000, airMinM: 200000, snapM: 25000, railMaxM: 2000000 };
 
 /* =====================================================================
    2. DADOS DO PROTÓTIPO
@@ -385,8 +386,10 @@ pt: {
   crPlaces:'Cidades: GeoNames, licença CC BY 4.0. Monumentos: Wikidata, CC0. Etapas entre cidades: derivadas do OpenStreetMap, licença ODbL.',
   coinsU:'AC', toCoinsSteps:'+{n} AC', hudCoins:'{n} AC',
   tpTitle:'Transportes', tpBal:'Tens {n} Atlas Coins.', tpAt:'Estás em {place}.', tpTrip:'Estás em viagem. Quando chegares podes comprar outro bilhete.',
-  mBus:'Autocarro', mBoat:'Barco', mPlane:'Avião', modeBus:'autocarro', modeBoat:'barco', modePlane:'avião',
+  mBus:'Autocarro', mBoat:'Barco', mPlane:'Avião', mTrain:'Comboio', modeBus:'autocarro', modeBoat:'barco', modePlane:'avião', modeTrain:'comboio',
   tpNoBus:'Aqui não há estação de autocarros. As estações ficam nas cidades com 50 000 habitantes ou mais, e nas capitais.',
+  tpNoTrain:'Aqui não há estação de comboios. As estações ficam nas cidades com 50 000 habitantes ou mais, e nas capitais.',
+  tpNoRailData:'A rede de comboios ainda não está disponível.',
   tpNoBoat:'Aqui não há porto com ligações. Os barcos partem de cidades costeiras com travessia.',
   tpNoPlane:'Aqui não há aeroporto com voos. Os aeroportos ficam nas grandes cidades.',
   tpNearest:'Mais perto: {name}, a {km} km em linha reta.', tpWalkThere:'Ir a pé até lá',
@@ -407,7 +410,7 @@ pt: {
   tut1t:'Caminha para explorar o mundo', tut1:'Cada passo real faz o teu viajante andar no mapa, sem GPS. Escolhe um destino e vai a pé: as cidades e os monumentos que encontrares ficam descobertos.',
   tut2t:'Os passos rendem cada vez menos km', tut2:'Os primeiros 500 km a pé custam 400 passos por km. Dos 500 aos 5 000 km custam 800. A partir dos 5 000 km custam 1 400. Os km feitos de transporte não contam para estes patamares.',
   tut3t:'Atlas Coins', tut3:'Ganhas 1 Atlas Coin por cada 1 000 passos, 30 por cidade nova, 100 por capital e 150 por monumento, e as descobertas só contam a andar a pé. As moedas não têm valor real: servem para comprar bilhetes.',
-  tut4t:'Autocarros, barcos e aviões', tut4:'Nas grandes cidades, portos e aeroportos podes comprar um bilhete. A viagem demora o tempo real que demoraria, mesmo com a app fechada. Se andares enquanto esperas, os passos dão moedas a dobrar. Para mudar de continente precisas de barco ou avião.',
+  tut4t:'Autocarros, comboios, barcos e aviões', tut4:'Nas grandes cidades, portos e aeroportos podes comprar um bilhete. A viagem demora o tempo real que demoraria, mesmo com a app fechada. Se andares enquanto esperas, os passos dão moedas a dobrar. Para mudar de continente precisas de barco ou avião.',
   tut5t:'Medalhas', tut5:'Bronze ao chegar a um país, por qualquer meio. Prata aos 10 km a pé nesse país, ouro aos 100 km, diamante quando descobrires todos os locais dele. Nos países pequenos a prata pede 10% e o ouro 50% da rede de caminhos.',
   tut6t:'Linhas retas', tut6:'Em zonas sem estradas, como desertos e montanhas, o caminho é uma linha reta a pé, que também gasta passos.'
 },
@@ -453,8 +456,10 @@ en: {
   crPlaces:'Cities: GeoNames, CC BY 4.0 licence. Monuments: Wikidata, CC0. Stages between cities: derived from OpenStreetMap, ODbL licence.',
   coinsU:'AC', toCoinsSteps:'+{n} AC', hudCoins:'{n} AC',
   tpTitle:'Transport', tpBal:'You have {n} Atlas Coins.', tpAt:'You are in {place}.', tpTrip:'You are travelling. When you arrive you can buy another ticket.',
-  mBus:'Bus', mBoat:'Boat', mPlane:'Plane', modeBus:'bus', modeBoat:'boat', modePlane:'plane',
+  mBus:'Bus', mBoat:'Boat', mPlane:'Plane', mTrain:'Train', modeBus:'bus', modeBoat:'boat', modePlane:'plane', modeTrain:'train',
   tpNoBus:'There is no bus station here. Stations are in cities of 50,000 people or more, and in capitals.',
+  tpNoTrain:'There is no train station here. Stations are in cities of 50,000 people or more, and in capitals.',
+  tpNoRailData:'The train network is not available yet.',
   tpNoBoat:'There is no port with connections here. Boats leave from coastal cities with a crossing.',
   tpNoPlane:'There is no airport with flights here. Airports are in the big cities.',
   tpNearest:'Nearest: {name}, {km} km as the crow flies.', tpWalkThere:'Walk there',
@@ -475,7 +480,7 @@ en: {
   tut1t:'Walk to explore the world', tut1:'Every real step moves your traveller on the map, without GPS. Pick a destination and walk: the cities and monuments you find are discovered.',
   tut2t:'Steps buy fewer and fewer km', tut2:'The first 500 km on foot cost 400 steps per km. From 500 to 5,000 km they cost 800. Beyond 5,000 km they cost 1,400. Km travelled by transport do not count towards these stages.',
   tut3t:'Atlas Coins', tut3:'You earn 1 Atlas Coin per 1,000 steps, 30 per new city, 100 per capital and 150 per monument, and discoveries only count on foot. Coins have no real value: they buy tickets.',
-  tut4t:'Buses, boats and planes', tut4:'In big cities, ports and airports you can buy a ticket. The trip takes the real time it would take, even with the app closed. If you walk while waiting, your steps give double coins. To change continent you need a boat or a plane.',
+  tut4t:'Buses, trains, boats and planes', tut4:'In big cities, ports and airports you can buy a ticket. The trip takes the real time it would take, even with the app closed. If you walk while waiting, your steps give double coins. To change continent you need a boat or a plane.',
   tut5t:'Medals', tut5:'Bronze on reaching a country, by any means. Silver at 10 km on foot in that country, gold at 100 km, diamond when you have discovered all its places. In small countries silver needs 10% and gold 50% of the path network.',
   tut6t:'Straight lines', tut6:'In areas without roads, like deserts and mountains, the path is a straight walking line that also costs steps.'
 }
@@ -667,6 +672,13 @@ function addWorld(cities, mons) {
 function loadWorld() {
   fetch(CFG.dataBase + 'paises.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) PAISES = j; }, function () {});
   function get(n) { return fetch(CFG.dataBase + n).then(function (r) { if (!r.ok) throw new Error(n); return r.json(); }); }
+  fetch(CFG.dataBase + 'trens.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j || !j.stations) { RAIL = false; return; }
+    var adj = j.stations.map(function () { return []; }), grid = {};
+    j.links.forEach(function (l) { adj[l[0]].push([l[1], l[2]]); adj[l[1]].push([l[0], l[2]]); });
+    j.stations.forEach(function (st, i) { var k = Math.floor(st[0]) + ',' + Math.floor(st[1]); (grid[k] || (grid[k] = [])).push(i); });
+    RAIL = { st: j.stations.map(function (st) { return [st[0], st[1], st[2], null]; }), adj: adj, grid: grid }; NET = null;
+  }, function () { RAIL = false; });
   fetch(CFG.dataBase + 'aeroportos.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { AIRPORTS = j; NET = null; } }, function () {});
   Promise.all([get('cidades.json'), get('monumentos.json')]).then(function (d) { addWorld(d[0], d[1]); }, function () { /* sem dados mundiais: ficam os pontos de exemplo */ });
 }
@@ -847,6 +859,7 @@ function startTrip(plan) {
    Duração = km / velocidade + embarque. Preço = km × tarifa. A espera é em
    tempo real: guarda-se a hora de chegada, por isso funciona com a app fechada.
    ===================================================================== */
+var RAIL = null; // null = a carregar, false = sem dados; {st:[[lon,lat,nome,hub]], adj:[[[j,m],...]], grid}, data/trens.json
 var AIRPORTS = null; // [[código, lon, lat, 'L'|'M', nome, país]], data/aeroportos.json
 var HAND_HUBS = { 'c-lisboa': 1, 'c-porto': 1, 'c-coimbra': 1, 'c-faro': 1, 'c-evora': 1, 'c-badajoz': 1, 'c-merida': 1, 'c-madrid': 1 };
 function isHub(q) { return q.kind === 'city' && (q.hand ? !!HAND_HUBS[q.id] : q.w >= NETC.hubPop); }
@@ -855,11 +868,22 @@ function buildNet() { // estações = cidades com 50 000 habitantes ou mais e ca
   var hubs = [], byId = {}, grid = {};
   POIS.forEach(function (q) {
     if (!isHub(q)) return;
-    var h = { id: q.id, q: q, p: q.p, cc: q.cc, node: -1, air: null };
+    var h = { id: q.id, q: q, p: q.p, cc: q.cc, node: -1, air: null, rail: -1 };
     hubs.push(h); byId[q.id] = h;
     var k = Math.floor(q.p[0]) + ',' + Math.floor(q.p[1]); (grid[k] || (grid[k] = [])).push(h);
   });
   NET = { hubs: hubs, byId: byId, grid: grid };
+  if (RAIL) {
+    hubs.forEach(function (h) { // estação de comboios: a mais próxima do centro, até 6 km
+      var cx = Math.floor(h.p[0]), cy = Math.floor(h.p[1]), bd = NETC.stationM, bi = -1;
+      for (var dx = -1; dx <= 1; dx++) for (var dy = -1; dy <= 1; dy++) {
+        var a = RAIL.grid[(cx + dx) + ',' + (cy + dy)]; if (!a) continue;
+        for (var i = 0; i < a.length; i++) { var d = hav(h.p, RAIL.st[a[i]]); if (d < bd) { bd = d; bi = a[i]; } }
+      }
+      h.rail = bi;
+      if (bi >= 0) { var cur = RAIL.st[bi][3]; if (!cur || h.q.w > cur.q.w) RAIL.st[bi][3] = h; } // cada estação representa a maior cidade ao pé
+    });
+  }
   if (STG) hubs.forEach(function (h) { var n = nearestNode(h.p); if (n && n.d <= NETC.snapM) h.node = n.i; });
   if (AIRPORTS) AIRPORTS.forEach(function (a) {
     var h = airportHub([a[1], a[2]]); if (!h) return;
@@ -904,7 +928,7 @@ function fmtDur(ms) {
   if (m >= 60) return t('hh', { h: Math.floor(m / 60), m: ('0' + (m % 60)).slice(-2) });
   return t('mm', { m: m });
 }
-function modeWord(mode) { return t(mode === 'bus' ? 'modeBus' : mode === 'boat' ? 'modeBoat' : 'modePlane'); }
+function modeWord(mode) { return t(mode === 'bus' ? 'modeBus' : mode === 'boat' ? 'modeBoat' : mode === 'train' ? 'modeTrain' : 'modePlane'); }
 function mkOpt(mode, from, to, distM) { return { mode: mode, from: from, to: to, distM: distM, cost: tripCost(mode, distM), ms: tripMs(mode, distM) }; }
 function hubPlace(h) { return { id: h.id, name: hubName(h), alt: h.q.pt + ' ' + (h.q.en || ''), pt: h.p.slice(), cc: h.cc }; }
 function reach(si, maxM) { // Dijkstra só por terra, com os metros reais; devolve as distâncias até maxM
@@ -935,6 +959,28 @@ function optsBus(origin) {
   net.hubs.forEach(function (h) {
     if (h === origin || h.node < 0 || h.node === origin.node) return;
     var d = dist[h.node]; if (d <= NETC.busMaxM) out.push(mkOpt('bus', hubPlace(origin), hubPlace(h), d));
+  });
+  return out;
+}
+function railReach(si, maxM) { // Dijkstra na rede de comboios (pequena): distâncias em metros até maxM
+  var dist = {}, heap = [[0, si]]; dist[si] = 0;
+  while (heap.length) {
+    var bi = 0, k; for (k = 1; k < heap.length; k++) if (heap[k][0] < heap[bi][0]) bi = k; // rede pequena: procura linear basta
+    var cur = heap[bi]; heap[bi] = heap[heap.length - 1]; heap.pop();
+    var d = cur[0], u = cur[1]; if (d > dist[u]) continue;
+    var a = RAIL.adj[u];
+    for (k = 0; k < a.length; k++) { var v = a[k][0], nd = d + a[k][1]; if (nd <= maxM && (dist[v] === undefined || nd < dist[v])) { dist[v] = nd; heap.push([nd, v]); } }
+  }
+  return dist;
+}
+function optsTrain(origin) {
+  var out = [], net = buildNet();
+  if (!RAIL || origin.rail < 0) return out;
+  var dist = railReach(origin.rail, NETC.railMaxM);
+  Object.keys(dist).forEach(function (k) {
+    var i = Number(k); if (i === origin.rail) return;
+    var h = RAIL.st[i][3]; if (!h || h === origin) return;
+    out.push(mkOpt('train', hubPlace(origin), hubPlace(h), dist[k]));
   });
   return out;
 }
@@ -978,12 +1024,15 @@ function transportOptions(mode) {
     }
     return r;
   }
-  var origin = nearestHub(here, NETC.stationM, mode === 'plane' ? function (h) { return !!h.air; } : function (h) { return h.node >= 0; });
+  var has = mode === 'plane' ? function (h) { return !!h.air; } : mode === 'train' ? function (h) { return h.rail >= 0; } : function (h) { return h.node >= 0; };
+  if (mode === 'train' && RAIL === false) return { list: [], unavailable: true };
+  if (mode === 'train' && !RAIL) return { loading: true };
+  var origin = nearestHub(here, NETC.stationM, has);
   if (mode === 'plane' && !AIRPORTS) return { loading: true };
   if (mode === 'bus' && !STG) return { loading: true };
-  if (origin) { r.origin = hubName(origin); r.list = mode === 'bus' ? optsBus(origin) : optsPlane(origin); }
+  if (origin) { r.origin = hubName(origin); r.list = mode === 'bus' ? optsBus(origin) : mode === 'train' ? optsTrain(origin) : optsPlane(origin); }
   else {
-    var nh = nearestHub(here, 2e7, mode === 'plane' ? function (h) { return !!h.air; } : function (h) { return h.node >= 0; });
+    var nh = nearestHub(here, 2e7, has);
     if (nh) r.near = { id: nh.id, name: hubName(nh), km: nh._d / 1000 };
   }
   return r;
@@ -1646,7 +1695,7 @@ function showArrival(info) {
 
 /* ---- Transportes: janela de bilhetes ---- */
 function normS(x) { try { return String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); } catch (e) { return String(x).toLowerCase(); } }
-function modeLabel(m) { return t(m === 'bus' ? 'mBus' : m === 'boat' ? 'mBoat' : 'mPlane'); }
+function modeLabel(m) { return t(m === 'bus' ? 'mBus' : m === 'boat' ? 'mBoat' : m === 'train' ? 'mTrain' : 'mPlane'); }
 function openTransport(mode) {
   if (!S.pos) return;
   plan = null; tutOpen = false; tp = { mode: mode || 'plane', q: '', pick: null, info: null };
@@ -1657,13 +1706,13 @@ function renderTransport() {
   var h = '<h2>' + esc(t('tpTitle')) + '</h2><div class="sum"><strong>' + esc(t('hudCoins', { n: nf(S.coins) })) + '</strong><span>' + esc(t('tpBal', { n: nf(S.coins) })) + '</span></div>';
   if (S.travel) { h += '<p class="note">' + esc(t('tpTrip')) + '</p><button type="button" class="btn alt" id="tpClose">' + esc(t('close')) + '</button>'; el('card').innerHTML = h; el('tpClose').onclick = closeModal; return; }
   if (tp.pick) { renderTicket(h); return; }
-  h += '<div class="seg" role="tablist">' + ['plane', 'boat', 'bus'].map(function (m) { return '<button type="button" role="tab" data-m="' + m + '" aria-selected="' + (tp.mode === m ? 'true' : 'false') + '">' + esc(modeLabel(m)) + '</button>'; }).join('') + '</div>';
+  h += '<div class="seg" role="tablist">' + ['plane', 'train', 'bus', 'boat'].map(function (m) { return '<button type="button" role="tab" data-m="' + m + '" aria-selected="' + (tp.mode === m ? 'true' : 'false') + '">' + esc(modeLabel(m)) + '</button>'; }).join('') + '</div>';
   var info = tp.info = transportOptions(tp.mode);
   if (info.loading) h += '<p class="note">' + esc(t('tpLoading')) + '</p>';
   else {
     if (info.origin) h += '<p class="note">' + esc(t('tpAt', { place: info.origin })) + '</p>';
     if (!info.list.length) {
-      h += '<p class="note">' + esc(t(tp.mode === 'bus' ? 'tpNoBus' : tp.mode === 'boat' ? 'tpNoBoat' : 'tpNoPlane')) + '</p>';
+      h += '<p class="note">' + esc(t(info.unavailable ? 'tpNoRailData' : tp.mode === 'bus' ? 'tpNoBus' : tp.mode === 'boat' ? 'tpNoBoat' : tp.mode === 'train' ? 'tpNoTrain' : 'tpNoPlane')) + '</p>';
       if (info.near) h += '<p class="note">' + esc(t('tpNearest', { name: info.near.name, km: nf(info.near.km) })) + '</p>' + (info.near.id ? '<button type="button" class="btn alt" id="tpWalk">' + esc(t('tpWalkThere')) + '</button>' : '');
     } else {
       h += '<input type="text" id="tpQ" autocomplete="off" spellcheck="false" placeholder="' + esc(t('tpFilter')) + '" value="' + esc(tp.q) + '"><ul class="opts" id="tpList"></ul><p class="note" id="tpMore"></p>';
@@ -1775,7 +1824,7 @@ function boot() {
 window.__passos = { state: function () { return S; }, route: function () { return ROUTE; }, addSteps: addSteps,
   geo: { hav: hav, decodePolyline: decodePolyline, buildRoute: buildRoute, locate: locate, sliceRoute: sliceRoute, decimate: decimate, geomContains: geomContains },
   iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
-  net: function () { return buildNet(); }, setAirports: function (a) { AIRPORTS = a; NET = null; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
+  net: function () { return buildNet(); }, setAirports: function (a) { AIRPORTS = a; NET = null; }, setRail: function (j) { RAIL = null; if (!j) { RAIL = false; return; } var adj = j.stations.map(function () { return []; }), grid = {}; j.links.forEach(function (l) { adj[l[0]].push([l[1], l[2]]); adj[l[1]].push([l[0], l[2]]); }); j.stations.forEach(function (st, i) { var k = Math.floor(st[0]) + ',' + Math.floor(st[1]); (grid[k] || (grid[k] = [])).push(i); }); RAIL = { st: j.stations.map(function (st) { return [st[0], st[1], st[2], null]; }), adj: adj, grid: grid }; NET = null; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>

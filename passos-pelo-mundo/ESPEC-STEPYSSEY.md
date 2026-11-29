@@ -121,8 +121,12 @@ Se os valores mudarem, manter este alvo.
 - **Autocarros:** entre cidades com 50 000 habitantes ou mais (ou capitais), na
   mesma rede terrestre, até 800 km pelo grafo. Na fase 1 a estação é o centro
   da cidade; a posição real das estações (OpenStreetMap) fica para depois.
-- **Comboios (fase 2):** estações principais do OpenStreetMap e um grafo
-  ferroviário próprio.
+- **Comboios:** rede própria feita com o OpenStreetMap (`tools/build_rail.py`,
+  workflow `build-rail.yml`). Linhas `railway=rail` sem pátios nem desvios; a
+  estação de cada cidade grande é a mais próxima do centro (até 6 km); as
+  ligações são entre estações vizinhas ao longo da linha (até 700 km) e no jogo
+  somam-se até 2 000 km. Dados em `data/trens.json`. Preço 10 AC por 100 km,
+  120 km/h. Sem `trens.json` o separador mostra que a rede ainda não existe.
 
 ## 8. Tutorial (obrigatório)
 
