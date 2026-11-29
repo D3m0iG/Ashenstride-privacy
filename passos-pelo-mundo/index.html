@@ -64,7 +64,7 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .stamp .md i.b.on{background:#B0713A}.stamp .md i.s.on{background:#9AA3B2}.stamp .md i.g.on{background:#E3A800}.stamp .md i.d.on{background:#4FC3F7}
 .mrow{margin:12px 0}
 .mrow .lb{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:700}
-.mrow .lb span:last-child{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.mrow .lb span:last-child{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .mrow .bar{height:8px;border-radius:5px;background:var(--rule);margin-top:5px;overflow:hidden}
 .mrow .bar i{display:block;height:100%;background:var(--trail)}
 .mrow.done .bar i{background:var(--moss)}
@@ -130,6 +130,17 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .stats div{background:#fff;border:1.5px solid var(--rule);border-radius:12px;padding:10px 12px}
 .stats b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .stats span{font-size:13px;color:var(--muted)}
+.wk{display:block;width:100%;height:auto;margin:8px 0 2px;background:#fff;border:1.5px solid var(--rule);border-radius:12px}
+.wk text{font-family:var(--display);fill:var(--muted);font-size:10px}
+.wk .num{fill:var(--ink);font-weight:700;font-size:9.5px}
+.day{border-bottom:1px solid var(--rule)}
+.day summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 2px;font-size:15px;font-weight:600;cursor:pointer;list-style:none}
+.day summary::-webkit-details-marker{display:none}
+.day summary span:last-child{font-size:13px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.day .dstats{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--muted);margin:0 2px 8px}
+.day .dstats b{color:var(--ink);font-variant-numeric:tabular-nums}
+.day svg.sk{display:block;width:100%;height:auto;background:#fff;border:1.5px solid var(--rule);border-radius:12px;margin-bottom:8px}
+.day .items{margin-bottom:10px}
 
 .field{display:block;margin:14px 0}
 .field>span{display:block;font-size:13.5px;color:var(--muted);margin-bottom:5px}
@@ -271,7 +282,7 @@ var MODES = { // km/h, minutos de embarque, Atlas Coins por 100 km
   boat:  { kmh: 35,  board: 30, rate: 5 },
   plane: { kmh: 800, board: 45, rate: 20 }
 };
-var NETC = { hubPop: 50000, stationM: 6000, portM: 8000, busMaxM: 800000, airLinkM: 40000, airMedMaxM: 1500000, airMinM: 200000, snapM: 25000, railMaxM: 2000000 };
+var NETC = { hubPop: 50000, stationM: 6000, portM: 14000, busMaxM: 800000, airLinkM: 40000, airMedMaxM: 1500000, airMinM: 200000, snapM: 25000, railMaxM: 2000000 };
 
 /* =====================================================================
    2. DADOS DO PROTÓTIPO
@@ -379,6 +390,11 @@ pt: {
   collTitle:'Coleções', cities:'Cidades', capitals:'Capitais', monuments:'Monumentos', locked:'Por descobrir',
   collLead:'Cidades, capitais e monumentos de todo o mundo. Ficam descobertos quando o caminho passa perto.', andMore:'e mais {n} países',
   diaryTitle:'Diário de exploração', stSteps:'passos dados', stKm:'km percorridos', stCountries:'países', stTrips:'viagens concluídas',
+  missTitle:'Missões', missWeek:'Semana de {d}', mDaySteps:'Anda {n} passos hoje', mWeekKmRow:'Anda {n} km esta semana', mWeekDaysRow:'Em {n} dias, anda {g} passos',
+  mDay:'passos de hoje', mWeekKm:'km da semana', mWeekDays:'dias da semana', toMission:'Missão cumprida: <b>{name}</b> · +{n} AC', missGot:'feita',
+  weekSteps:'Passos por dia', goalLbl:'objetivo {n}', daysTitle:'Dias', noDays:'Os teus dias aparecem aqui quando deres passos.', today:'Hoje',
+  dKmWalk:'{n} km a pé', dKmRide:'{n} km em transporte', dCoins:'{n} AC', dPlaces:'{n} locais', dCountries:'{n} países novos', dNoEvents:'Sem descobertas neste dia.',
+  stBest:'melhor dia (passos)', stAvg7:'média de passos, 7 dias', stStreak:'dias seguidos com objetivo', stDays:'dias com passos',
   trips:'Viagens', noTrips:'Ainda não concluíste nenhuma viagem.', events:'Descobertas', noEvents:'As tuas descobertas aparecem aqui.',
   partial:'interrompida', evCountry:'País: {name}', evCity:'Cidade: {name}', evCapital:'Capital: {name}', evMonument:'Monumento: {name}',
   setTitle:'Definições', stride:'Comprimento do passo', scale:'Multiplicador de teste (protótipo)', scaleHint:'1 passo real vale {m} m no mapa.',
@@ -451,6 +467,11 @@ en: {
   collTitle:'Collections', cities:'Cities', capitals:'Capitals', monuments:'Monuments', locked:'Not discovered yet',
   collLead:'Cities, capitals and monuments from all over the world. They are discovered when your path passes nearby.', andMore:'and {n} more countries',
   diaryTitle:'Exploration journal', stSteps:'steps taken', stKm:'km travelled', stCountries:'countries', stTrips:'trips completed',
+  missTitle:'Missions', missWeek:'Week of {d}', mDaySteps:'Walk {n} steps today', mWeekKmRow:'Walk {n} km this week', mWeekDaysRow:'On {n} days, walk {g} steps',
+  mDay:'steps today', mWeekKm:'km this week', mWeekDays:'days this week', toMission:'Mission complete: <b>{name}</b> · +{n} AC', missGot:'done',
+  weekSteps:'Steps per day', goalLbl:'goal {n}', daysTitle:'Days', noDays:'Your days show up here once you take steps.', today:'Today',
+  dKmWalk:'{n} km on foot', dKmRide:'{n} km by transport', dCoins:'{n} AC', dPlaces:'{n} places', dCountries:'{n} new countries', dNoEvents:'No discoveries on this day.',
+  stBest:'best day (steps)', stAvg7:'average steps, 7 days', stStreak:'days in a row with the goal', stDays:'days with steps',
   trips:'Trips', noTrips:'You have not completed a trip yet.', events:'Discoveries', noEvents:'Your discoveries will show up here.',
   partial:'interrupted', evCountry:'Country: {name}', evCity:'City: {name}', evCapital:'Capital: {name}', evMonument:'Monument: {name}',
   setTitle:'Settings', stride:'Step length', scale:'Test multiplier (prototype)', scaleHint:'1 real step is worth {m} m on the map.',
@@ -603,7 +624,7 @@ function freshState() {
   return { v: 2, lang: pt ? 'pt' : 'en', steps: 0, bank: 0, totalM: 0, rideM: 0,
     coins: ECON.start, coinF: 0, cw: {}, medals: {}, travel: null, tut: false,
     settings: { stride: 0.75, scale: 1, autoSpeed: 'turbo', fog: true, engine: 'valhalla', ghKey: '', tmap: { plane: true, train: true, boat: true, bus: true } },
-    pos: null, trip: null, countries: {}, cities: {}, monuments: {}, trails: [], trips: [], log: [] };
+    pos: null, trip: null, countries: {}, cities: {}, monuments: {}, trails: [], trips: [], log: [], days: {}, miss: { c: {}, t: {} } };
 }
 function loadState() {
   try {
@@ -615,6 +636,7 @@ function loadState() {
         var base = freshState(), k;
         for (k in base) if (!(k in o)) o[k] = base[k];
         for (k in base.settings) if (!(k in o.settings)) o.settings[k] = base.settings[k];
+        if (!o.miss.c) o.miss.c = {}; if (!o.miss.t) o.miss.t = {};
         return o;
       }
     }
@@ -715,15 +737,61 @@ function stepsForDistance(distM) { // passos para andar distM a partir do que j�
   return steps;
 }
 /* Atlas Coins */
-function earn(n) { S.coins += n; return n; }
-function stepCoins(n, mult) { S.coinF += n * mult / ECON.stepsPerCoin; var w = Math.floor(S.coinF + 1e-9); if (w > 0) { S.coins += w; S.coinF -= w; } return w; }
+function earn(n) { S.coins += n; dayRec().co += n; return n; }
+function stepCoins(n, mult) { S.coinF += n * mult / ECON.stepsPerCoin; var w = Math.floor(S.coinF + 1e-9); if (w > 0) { S.coins += w; S.coinF -= w; dayRec().co += w; } return w; }
+
+/* Diário por dias e missões (ESPEC §9): S.days[AAAA-MM-DD] com a data local.
+   st passos, wm metros andados a pé (no mapa), rm metros em transporte, co moedas, pl locais descobertos, cn países novos,
+   p percurso a pé (lista de pontos hoje, texto compacto nos dias passados), th distância mínima entre pontos, rd viagens do dia */
+var MISS = { dayGoal: 6000, dayRew: 5, wkRew: 25, daysNeed: 4, daysRew: 15, wkSteps: 42000, pathCap: 800 };
+function dayKey(ts) { var d = new Date(ts == null ? Date.now() : ts); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function keyDate(k) { var a = k.split('-'); return new Date(+a[0], +a[1] - 1, +a[2]); }
+function addDays(k, n) { var d = keyDate(k); d.setDate(d.getDate() + n); return dayKey(d.getTime()); }
+function weekStartKey(ts) { var k = dayKey(ts); return addDays(k, -((keyDate(k).getDay() + 6) % 7)); } // semana de segunda a domingo
+function compactDays(keep) { // dias passados guardam o percurso como texto (poupa espaço no telemóvel)
+  for (var k in S.days) { var r = S.days[k]; if (k !== keep && Array.isArray(r.p)) { r.p = r.p.length > 1 ? encodePolyline(r.p, 5) : ''; delete r.th; } }
+}
+function dayRec(ts) {
+  var k = dayKey(ts), r = S.days[k];
+  if (!r) { compactDays(dayKey()); r = S.days[k] = { st: 0, wm: 0, rm: 0, co: 0, pl: 0, cn: [], p: [], th: 200, rd: [] }; }
+  if (!Array.isArray(r.p)) { r.p = r.p ? decodePolyline(r.p, 5) : []; r.th = r.th || 200; }
+  return r;
+}
+function dayPath(p) {
+  var r = dayRec(), last = r.p[r.p.length - 1];
+  if (last && hav(last, p) < r.th) return;
+  r.p.push([Math.round(p[0] * 1e5) / 1e5, Math.round(p[1] * 1e5) / 1e5]);
+  if (r.p.length > MISS.pathCap) { var keep = []; r.p.forEach(function (q, i) { if (i % 2 === 0 || i === r.p.length - 1) keep.push(q); }); r.p = keep; r.th *= 2; }
+}
+function weekDays(wk) { var o = []; for (var i = 0; i < 7; i++) { var k = addDays(wk, i); o.push({ key: k, rec: S.days[k] || null }); } return o; }
+function weekTarget(wk) { // km da semana: o que dariam 42 000 passos nesta fase, arredondado a 5 km; fica fixo durante a semana
+  var m = S.miss.t;
+  if (!m[wk]) { m[wk] = Math.max(5, Math.round(MISS.wkSteps * mps() / 1000 / 5) * 5); var ks = Object.keys(m).sort(); while (ks.length > 8) delete m[ks.shift()]; }
+  return m[wk];
+}
+function missionState() {
+  var today = dayKey(), wk = weekStartKey(), wd = weekDays(wk), rec = S.days[today], st = rec ? rec.st : 0;
+  var wm = 0, hit = 0; wd.forEach(function (d) { if (d.rec) { wm += d.rec.wm; if (d.rec.st >= MISS.dayGoal) hit++; } });
+  return { today: today, wk: wk, week: wd, daySteps: st, weekKm: wm / 1000, kmTarget: weekTarget(wk), daysHit: hit };
+}
+function claimMission(key, cond, rew, nameKey) {
+  if (!cond || S.miss.c[key]) return;
+  S.miss.c[key] = Date.now(); S.coins += rew;
+  toast(t('toMission', { name: esc(t(nameKey)), n: rew }));
+}
+function checkMissions() {
+  var m = missionState();
+  claimMission('d:' + m.today, m.daySteps >= MISS.dayGoal, MISS.dayRew, 'mDay');
+  claimMission('w:' + m.wk + ':km', m.weekKm >= m.kmTarget, MISS.wkRew, 'mWeekKm');
+  claimMission('w:' + m.wk + ':d', m.daysHit >= MISS.daysNeed, MISS.daysRew, 'mWeekDays');
+}
 
 /* =====================================================================
    7. MOTOR DE VIAGEM: passos → metros → posição → descobertas
    ===================================================================== */
 function addSteps(n) {
   n = Math.max(0, Math.floor(n)); if (!n) return;
-  S.steps += n;
+  S.steps += n; dayRec().st += n; checkMissions();
   if (S.travel) { // a viajar de transporte: os passos não andam, dão moedas a dobrar
     var c = stepCoins(n, ECON.travelMult); S.travel.earned = (S.travel.earned || 0) + c; saveSoon(); requestRender(); return;
   }
@@ -748,16 +816,19 @@ function consumeBank() {
 }
 function walkSegment(d0, d1) { // percorre o troço aos poucos, para não saltar fronteiras nem lugares
   var d = d0;
+  dayPath(locate(ROUTE, d0).pt);
   for (;;) {
     var prev = d;
     d = Math.min(d1, d + CFG.sampleM);
     var p = locate(ROUTE, d).pt, last = walkedFog[walkedFog.length - 1];
     if (!last || hav(last, p) >= 120) walkedFog.push(p);
+    dayRec().wm += d - prev; dayPath(p);
     detect(p);
     var cc = S.pos && S.pos.country;
     if (cc && d > prev) { S.cw[cc] = (S.cw[cc] || 0) + (d - prev); checkMedals(cc); }
     if (d >= d1) break;
   }
+  checkMissions();
   if (ROUTE.jumps && S.trip) {
     while ((S.trip.sea || 0) < ROUTE.jumps.length && ROUTE.jumps[S.trip.sea || 0].d <= d1) { var jk = ROUTE.jumps[S.trip.sea || 0].k; S.trip.sea = (S.trip.sea || 0) + 1; seaCross(jk); }
   }
@@ -790,7 +861,7 @@ function enterCountry(cc) {
   if (A2.indexOf(cc) < 0) return;
   S.pos.country = cc; curFeat = featFor(cc);
   if (!S.countries[cc]) {
-    S.countries[cc] = { at: Date.now() };
+    S.countries[cc] = { at: Date.now() }; dayRec().cn.push(cc);
     S.log.push({ t: Date.now(), k: 'country', id: cc });
     toast(t('toCountry', { name: esc(countryName(cc)) }));
     stampFx(cc); setBadge('passport', true); syncCountryLayer();
@@ -798,7 +869,7 @@ function enterCountry(cc) {
 }
 function discoverPoi(q) {
   var store = q.kind === 'city' ? S.cities : S.monuments;
-  store[q.id] = { at: Date.now() };
+  store[q.id] = { at: Date.now() }; dayRec().pl++;
   S.log.push({ t: Date.now(), k: q.kind === 'city' ? (q.capital ? 'capital' : 'city') : 'monument', id: q.id });
   var n = earn(q.kind === 'city' ? (q.capital ? ECON.capital : ECON.city) : ECON.monument);
   toast(t(q.kind === 'city' ? (q.capital ? 'toCapital' : 'toCity') : 'toMonument', { name: esc(placeName(q)), n: n }));
@@ -1026,10 +1097,11 @@ function optsBoat(here) {
   if (!STG) return null;
   var out = [], seen = {};
   STG.seaLinks.forEach(function (l) {
-    [[l.pa, l.na, l.pb, l.nb], [l.pb, l.nb, l.pa, l.na]].forEach(function (x) {
+    [[l.pa, l.na, l.pb, l.nb, l.ca, l.cb], [l.pb, l.nb, l.pa, l.na, l.cb, l.ca]].forEach(function (x) {
       if (hav(here, x[0]) > NETC.portM) return;
       var key = Math.round(x[2][0] * 50) + ',' + Math.round(x[2][1] * 50); if (seen[key]) return; seen[key] = 1;
-      var to = resolvePlace(x[3], x[2]), pf = resolvePlace(x[1], x[0]);
+      var to = resolvePlace(x[3], x[5]), pf = resolvePlace(x[1], x[4]); // a cidade procura-se pelo centro; o barco chega e parte do porto
+      to.pt = x[2].slice();
       out.push(mkOpt('boat', { id: pf.id, name: pf.name, pt: x[0].slice(), cc: pf.cc }, to, hav(x[0], x[2])));
     });
   });
@@ -1057,8 +1129,8 @@ function transportOptions(mode) {
     if (r.list.length) r.origin = r.list[0].from.name;
     else { // porto mais próximo
       var bestL = null, bd = Infinity;
-      STG.seaLinks.forEach(function (l) { [[l.pa, l.na], [l.pb, l.nb]].forEach(function (x) { var d = hav(here, x[0]); if (d < bd) { bd = d; bestL = x; } }); });
-      if (bestL) { var pp = resolvePlace(bestL[1], bestL[0]); r.near = { id: pp.id, name: pp.name, km: bd / 1000 }; }
+      STG.seaLinks.forEach(function (l) { [[l.pa, l.na, l.ca], [l.pb, l.nb, l.cb]].forEach(function (x) { var d = hav(here, x[0]); if (d < bd) { bd = d; bestL = x; } }); });
+      if (bestL) { var pp = resolvePlace(bestL[1], bestL[2]); r.near = { id: pp.id, name: pp.name, km: bd / 1000 }; }
     }
     return r;
   }
@@ -1108,7 +1180,7 @@ function buyTicket(o) {
   if (S.trip) abandonTrip();
   S.coins -= o.cost;
   var now = Date.now();
-  S.travel = { mode: o.mode, fromId: o.from.id || null, fromName: o.from.name, fromPt: S.pos.pt.slice(), toId: o.to.id || null, toName: o.to.name, toPt: o.to.pt.slice(), cc: o.to.cc || null,
+  S.travel = { mode: o.mode, fromId: o.from.id || null, fromName: o.from.name, fromPt: (o.mode === 'boat' ? o.from.pt : S.pos.pt).slice(), toId: o.to.id || null, toName: o.to.name, toPt: o.to.pt.slice(), cc: o.to.cc || null,
     km: o.distM / 1000, cost: o.cost, start: now, end: now + o.ms, earned: 0 };
   stopAuto(); startTravelTimer(); saveNow();
   toast(t('tpBought', { a: esc(o.from.name), b: esc(o.to.name) }));
@@ -1159,6 +1231,10 @@ function completeTravel() {
   S.pos = S.pos || { cityId: null, pt: tr.toPt.slice(), country: null };
   S.pos.pt = tr.toPt.slice(); S.pos.cityId = tr.toId; S.pos.name = tr.toName; S.pos.country = null; curFeat = null;
   S.rideM += tr.km * 1000;
+  (function () { // diário do dia da chegada
+    var r = dayRec(Math.min(Date.now(), tr.end)), pts = tr.path ? decodePolyline(tr.path, 5) : [tr.fromPt, tr.toPt];
+    r.rm += tr.km * 1000; r.rd.push({ m: tr.mode, a: tr.fromName, b: tr.toName, k: Math.round(tr.km * 10) / 10, pl: encodePolyline(decimate(roundCoords(pts), 1000), 5) });
+  })();
   S.trips.push({ fromId: tr.fromId, toId: tr.toId, fromName: tr.fromName, toName: tr.toName, km: tr.km, steps: 0, start: tr.start, end: Date.now(), source: tr.mode, mode: tr.mode, cost: tr.cost });
   if (cc && A2.indexOf(cc) >= 0) enterCountry(cc); // medalha de bronze à chegada, por qualquer meio
   S.travel = null; saveNow();
@@ -1203,12 +1279,14 @@ function fetchRoute(a, b) {
 /* ---- Etapas pré-calculadas entre cidades vizinhas (data/etapas) ---- */
 var STG = null, NET = null;
 function snapNode(nodes, lon, lat) { var best = -1, bd = 25000; for (var i = 0; i < nodes.length; i++) { var d = hav([lon, lat], [nodes[i][1], nodes[i][2]]); if (d < bd) { bd = d; best = i; } } return best; }
-function addStages(g, ferries) {
+function addStages(g, ferries, ports) {
   if (g.v === 2) { var ix = {}; g.nodes.forEach(function (n, i) { ix[n[0]] = i; }); g = { nodes: g.nodes, edges: g.edges.map(function (e) { return [ix[e[0]], ix[e[1]], e[2]]; }).filter(function (e) { return e[0] !== undefined && e[1] !== undefined; }) }; }
   /* adj: só terra (estradas e retas a pé), é o que se anda a pé e o que os autocarros usam.
      seaAdj: travessias de mar, que só os barcos fazem (o planeador a pé ignora-as, exceto nos testes). */
   var adj = g.nodes.map(function () { return []; }), seaAdj = {}, grid = {}, ferry = {}, seaLinks = [];
   g.edges.forEach(function (e) { adj[e[0]].push([e[1], e[2], e[2]]); adj[e[1]].push([e[0], e[2], e[2]]); });
+  var PP = (ports && ports.ports) || {};
+  function portOf(c) { var r = PP[c[0] + ',' + c[1]]; return r ? [r[0], r[1]] : c; } // porto real (OpenStreetMap); sem ele, fica o centro da cidade
   ((ferries && ferries.links) || []).forEach(function (l) {
     var a = snapNode(g.nodes, l[1][0], l[1][1]), b = snapNode(g.nodes, l[3][0], l[3][1]);
     if (a < 0 || b < 0 || a === b) return;
@@ -1217,7 +1295,7 @@ function addStages(g, ferries) {
     if (kind === 3) { adj[a].push([b, fw, dd]); adj[b].push([a, fw, dd]); }
     else {
       (seaAdj[a] || (seaAdj[a] = [])).push([b, fw, dd]); (seaAdj[b] || (seaAdj[b] = [])).push([a, fw, dd]);
-      seaLinks.push({ a: a, b: b, dd: dd, na: l[0], nb: l[2], pa: l[1], pb: l[3] });
+      seaLinks.push({ a: a, b: b, dd: dd, na: l[0], nb: l[2], pa: portOf(l[1]), pb: portOf(l[3]), ca: l[1], cb: l[3] });
     }
     ferry[Math.min(a, b) + '-' + Math.max(a, b)] = kind;
   });
@@ -1227,7 +1305,7 @@ function addStages(g, ferries) {
 }
 function loadStages() {
   function get(u, soft) { return fetch(CFG.dataBase + u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function (e) { if (soft) return null; throw e; }); }
-  Promise.all([get('etapas/grafo.json'), get('travessias.json', true)]).then(function (d) { addStages(d[0], d[1]); }, function () {});
+  Promise.all([get('etapas/grafo.json'), get('travessias.json', true), get('portos.json', true)]).then(function (d) { addStages(d[0], d[1], d[2]); }, function () {});
 }
 function nearestNode(p) {
   if (!STG) return null;
@@ -1418,7 +1496,7 @@ function transportItems() { // lista de pontos; refaz-se quando chegam dados nov
   if (AIRPORTS) AIRPORTS.forEach(function (a, i) { out.push({ k: 'plane', id: 'a' + i, p: [a[1], a[2]], name: a[4], cc: a[5], mz: a[3] === 'L' ? 6.5 : 8.5 }); });
   if (RAIL) RAIL.st.forEach(function (st, i) { out.push({ k: 'train', id: 't' + i, p: [st[0], st[1]], name: st[2], rail: i, mz: 8.5 }); });
   if (STG) STG.seaLinks.forEach(function (l) {
-    [[l.pa, l.na], [l.pb, l.nb]].forEach(function (x) { var key = Math.round(x[0][0] * 50) + ',' + Math.round(x[0][1] * 50); if (seen[key]) return; seen[key] = 1; out.push({ k: 'boat', id: 'p' + out.length, p: x[0], name: x[1], mz: 8 }); });
+    [[l.pa, l.na, l.ca], [l.pb, l.nb, l.cb]].forEach(function (x) { var key = Math.round(x[0][0] * 50) + ',' + Math.round(x[0][1] * 50); if (seen[key]) return; seen[key] = 1; out.push({ k: 'boat', id: 'p' + out.length, p: x[0], c: x[2], name: x[1], mz: 8 }); });
   });
   if (STG && worldLoaded) buildNet().hubs.forEach(function (h) { if (h.node >= 0) out.push({ k: 'bus', id: 'b' + h.id, p: h.p, hub: h, mz: 11.5 }); });
   TM.sig = sig; TM.items = out;
@@ -1690,23 +1768,99 @@ function collectionsHtml() {
   return '<p class="lead">' + esc(t('collLead')) + '</p><div class="coll">' + collSection('cities', cities, S.cities) + collSection('capitals', caps, S.cities) + collSection('monuments', mons, S.monuments) + '</div>';
 }
 function tripEnds(tr) { var a = tr.fromId && placeById(tr.fromId), b = tr.toId && placeById(tr.toId); return (a ? placeName(a) : (tr.fromName || t('here'))) + ' → ' + (b ? placeName(b) : (tr.toName || '?')) + (tr.mode ? ' (' + modeWord(tr.mode) + ')' : ''); }
+function eventText(e) {
+  if (e.k === 'medal') { var mp = String(e.id).split(':'); return t('evMedal', { m: medalWord(mp[1]), name: countryName(mp[0]) }); }
+  if (e.k === 'sea' || e.k === 'gap') return t(e.k === 'gap' ? 'evGap' : 'evSea');
+  var name = e.k === 'country' ? countryName(e.id) : (function () { var q = POI_BY_ID[e.id]; return q ? placeName(q) : e.id; })();
+  return t(e.k === 'country' ? 'evCountry' : e.k === 'capital' ? 'evCapital' : e.k === 'city' ? 'evCity' : 'evMonument', { name: name });
+}
+var MODE_COL = { plane: '#6B4FD8', train: '#C2274B', bus: '#2F6FED', car: '#E8590C', boat: '#0B7285' };
+function daySketch(rec) { // desenho do percurso do dia: a pé a dourado, transportes a tracejado
+  var walk = Array.isArray(rec.p) ? rec.p : (rec.p ? decodePolyline(rec.p, 5) : []);
+  var rides = (rec.rd || []).map(function (r) { return { m: r.m, pts: r.pl ? decodePolyline(r.pl, 5) : [] }; }).filter(function (r) { return r.pts.length > 1; });
+  var all = walk.slice(); rides.forEach(function (r) { all = all.concat(r.pts); });
+  if (all.length < 2) return '';
+  var W = 300, H = 150, pad = 14, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  all.forEach(function (c) { x0 = Math.min(x0, c[0]); x1 = Math.max(x1, c[0]); y0 = Math.min(y0, c[1]); y1 = Math.max(y1, c[1]); });
+  var kx = Math.cos((y0 + y1) / 2 * Math.PI / 180), sx = Math.max((x1 - x0) * kx, 0.004), sy = Math.max(y1 - y0, 0.004), sc = Math.min((W - 2 * pad) / sx, (H - 2 * pad) / sy);
+  var ox = (W - sx * sc) / 2, oy = (H - sy * sc) / 2;
+  function pt(c) { return [Math.round((ox + (c[0] - x0) * kx * sc) * 10) / 10, Math.round((H - oy - (c[1] - y0) * sc) * 10) / 10]; }
+  function line(pts, col, dash) { return '<polyline fill="none" stroke="' + col + '" stroke-width="' + (dash ? 2.5 : 3.2) + '" stroke-linecap="round" stroke-linejoin="round"' + (dash ? ' stroke-dasharray="1 6"' : '') + ' points="' + pts.map(function (c) { return pt(c).join(','); }).join(' ') + '"/>'; }
+  var h = '<svg class="sk" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(t('daysTitle')) + '">';
+  if (walk.length > 1) h += line(walk, '#F2B705', false);
+  rides.forEach(function (r) { h += line(r.pts, MODE_COL[r.m] || '#2F6FED', true); });
+  var first = walk.length ? walk[0] : rides[0].pts[0], lastPts = rides.length ? rides[rides.length - 1].pts : walk, last = lastPts[lastPts.length - 1];
+  var a = pt(first), b = pt(last);
+  h += '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="5" fill="#237A57" stroke="#fff" stroke-width="2"/><circle cx="' + b[0] + '" cy="' + b[1] + '" r="5" fill="#C2274B" stroke="#fff" stroke-width="2"/></svg>';
+  return h;
+}
+function weekChart(m) {
+  var W = 300, H = 118, top = 16, bot = 20, bh = H - top - bot, mx = Math.max(MISS.dayGoal * 1.25, 1), bw = 26, gap = (W - 7 * bw) / 8, i;
+  m.week.forEach(function (d) { if (d.rec) mx = Math.max(mx, d.rec.st * 1.08); });
+  var gy = top + bh * (1 - MISS.dayGoal / mx);
+  var h = '<svg class="wk" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(t('weekSteps')) + '">';
+  h += '<line x1="4" x2="' + (W - 4) + '" y1="' + gy + '" y2="' + gy + '" stroke="#586581" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/><text x="' + (W - 6) + '" y="' + (gy - 3) + '" text-anchor="end">' + esc(t('goalLbl', { n: nf(MISS.dayGoal) })) + '</text>';
+  for (i = 0; i < 7; i++) {
+    var d = m.week[i], st = d.rec ? d.rec.st : 0, x = gap + i * (bw + gap), hh = Math.max(st ? 3 : 0, bh * st / mx), fut = d.key > m.today, isT = d.key === m.today;
+    var wd = keyDate(d.key).toLocaleDateString(locale(), { weekday: 'narrow' });
+    h += '<rect x="' + x + '" y="' + (top + bh - hh) + '" width="' + bw + '" height="' + hh + '" rx="4" fill="' + (st >= MISS.dayGoal ? '#237A57' : '#F2B705') + '"' + (fut ? ' opacity=".3"' : '') + '/>';
+    if (!st) h += '<rect x="' + x + '" y="' + (top + bh - 3) + '" width="' + bw + '" height="3" rx="1.5" fill="#17233F" opacity=".12"/>';
+    if (st) h += '<text class="num" x="' + (x + bw / 2) + '" y="' + (top + bh - hh - 3) + '" text-anchor="middle">' + (st >= 1000 ? dec(st / 1000, 1) + 'k' : st) + '</text>';
+    h += '<text x="' + (x + bw / 2) + '" y="' + (H - 6) + '" text-anchor="middle"' + (isT ? ' style="fill:#17233F;font-weight:800"' : '') + '>' + esc(wd) + '</text>';
+  }
+  return h + '</svg>';
+}
+function missionsHtml() {
+  var m = missionState();
+  function row(done, label, val, frac, rew) { return '<div class="mrow' + (done ? ' done' : '') + '"><div class="lb"><span>' + esc(label) + '</span><span>' + (done ? '✓' : esc(val)) + ' · +' + rew + ' AC</span></div><div class="bar"><i style="width:' + Math.round(Math.max(0, Math.min(1, frac)) * 100) + '%"></i></div></div>'; }
+  var wkd = keyDate(m.wk).toLocaleDateString(locale(), { day: 'numeric', month: 'short' });
+  var h = '<div class="coll"><h3>' + esc(t('missTitle')) + '<span>' + esc(t('missWeek', { d: wkd })) + '</span></h3>' + weekChart(m);
+  h += row(m.daySteps >= MISS.dayGoal, t('mDaySteps', { n: nf(MISS.dayGoal) }), nf(Math.min(m.daySteps, MISS.dayGoal)) + ' / ' + nf(MISS.dayGoal), m.daySteps / MISS.dayGoal, MISS.dayRew);
+  h += row(m.weekKm >= m.kmTarget, t('mWeekKmRow', { n: nf(m.kmTarget) }), dec(Math.min(m.weekKm, m.kmTarget), 1) + ' / ' + nf(m.kmTarget) + ' km', m.weekKm / m.kmTarget, MISS.wkRew);
+  h += row(m.daysHit >= MISS.daysNeed, t('mWeekDaysRow', { g: nf(MISS.dayGoal), n: MISS.daysNeed }), Math.min(m.daysHit, MISS.daysNeed) + ' / ' + MISS.daysNeed, m.daysHit / MISS.daysNeed, MISS.daysRew);
+  return h + '</div>';
+}
+function dayStatsTiles() {
+  var keys = Object.keys(S.days).filter(function (k) { return S.days[k].st > 0; }), best = 0, today = dayKey(), sum7 = 0, i, streak = 0;
+  keys.forEach(function (k) { best = Math.max(best, S.days[k].st); });
+  for (i = 0; i < 7; i++) { var r = S.days[addDays(today, -i)]; if (r) sum7 += r.st; }
+  var k0 = (S.days[today] && S.days[today].st >= MISS.dayGoal) ? today : addDays(today, -1);
+  while (S.days[k0] && S.days[k0].st >= MISS.dayGoal && streak < 4000) { streak++; k0 = addDays(k0, -1); }
+  return '<div class="stats"><div><b>' + nf(best) + '</b><span>' + esc(t('stBest')) + '</span></div><div><b>' + nf(sum7 / 7) + '</b><span>' + esc(t('stAvg7')) + '</span></div>' +
+    '<div><b>' + streak + '</b><span>' + esc(t('stStreak')) + '</span></div><div><b>' + keys.length + '</b><span>' + esc(t('stDays')) + '</span></div></div>';
+}
+function daysHtml() {
+  var keys = Object.keys(S.days).filter(function (k) { var r = S.days[k]; return r.st > 0 || r.rm > 0 || r.wm > 0; }).sort().reverse().slice(0, 30), today = dayKey();
+  var h = '<h3>' + esc(t('daysTitle')) + '</h3>';
+  if (!keys.length) return h + '<p class="note">' + esc(t('noDays')) + '</p>';
+  keys.forEach(function (k, idx) {
+    var r = S.days[k], title = k === today ? t('today') : keyDate(k).toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' });
+    var evs = S.log.filter(function (e) { return dayKey(e.t) === k; }).reverse();
+    h += '<details class="day"' + (idx === 0 ? ' open' : '') + '><summary><span>' + esc(title) + '</span><span>' + esc(nf(r.st)) + ' ' + esc(t('steps')) + '</span></summary>';
+    h += '<div class="dstats"><span><b>' + esc(t('dKmWalk', { n: km(r.wm) })) + '</b></span>' + (r.rm > 0 ? '<span><b>' + esc(t('dKmRide', { n: km(r.rm) })) + '</b></span>' : '') + '<span>' + esc(t('dCoins', { n: nf(r.co) })) + '</span>' +
+      (r.pl ? '<span>' + esc(t('dPlaces', { n: r.pl })) + '</span>' : '') + (r.cn.length ? '<span>' + esc(t('dCountries', { n: r.cn.length })) + '</span>' : '') + '</div>';
+    h += daySketch(r);
+    if (r.rd && r.rd.length) { h += '<ul class="items">'; r.rd.forEach(function (x) { h += '<li><span>' + esc(x.a + ' → ' + x.b + ' (' + modeWord(x.m) + ')') + '</span><span class="meta">' + dec(x.k, 1) + ' km</span></li>'; }); h += '</ul>'; }
+    if (evs.length) { h += '<ul class="items">'; evs.slice(0, 8).forEach(function (e) { h += '<li><span>' + esc(eventText(e)) + '</span></li>'; }); h += '</ul>'; }
+    h += '</details>';
+  });
+  return h;
+}
 function diaryHtml() {
   var done = S.trips.filter(function (x) { return !x.partial; }).length;
-  var h = '<div class="stats"><div><b>' + nf(S.steps) + '</b><span>' + esc(t('stSteps')) + '</span></div><div><b>' + km(S.totalM) + '</b><span>' + esc(t('stKm')) + '</span></div>' +
+  var h = missionsHtml();
+  h += '<div class="stats"><div><b>' + nf(S.steps) + '</b><span>' + esc(t('stSteps')) + '</span></div><div><b>' + km(S.totalM) + '</b><span>' + esc(t('stKm')) + '</span></div>' +
     '<div><b>' + Object.keys(S.countries).length + '</b><span>' + esc(t('stCountries')) + '</span></div><div><b>' + done + '</b><span>' + esc(t('stTrips')) + '</span></div>' +
     '<div><b>' + nf(S.coins) + '</b><span>' + esc(t('stCoins')) + '</span></div><div><b>' + km(S.rideM) + '</b><span>' + esc(t('stRide')) + '</span></div></div>';
-  h += '<div class="coll"><h3>' + esc(t('trips')) + '</h3>';
+  h += dayStatsTiles();
+  h += '<div class="coll">' + daysHtml();
+  h += '<h3>' + esc(t('trips')) + '</h3>';
   if (!S.trips.length) h += '<p class="note">' + esc(t('noTrips')) + '</p>';
   else { h += '<ul class="items">'; S.trips.slice().reverse().forEach(function (x) {
     h += '<li><span>' + esc(tripEnds(x)) + (x.partial ? ' (' + esc(t('partial')) + ')' : '') + '</span><span class="meta">' + km(x.km * 1000) + ' km, ' + esc(dateStr(x.end)) + '</span></li>'; }); h += '</ul>'; }
   h += '<h3>' + esc(t('events')) + '</h3>';
   if (!S.log.length) h += '<p class="note">' + esc(t('noEvents')) + '</p>';
-  else { h += '<ul class="items">'; S.log.slice().reverse().slice(0, 60).forEach(function (e) {
-    if (e.k === 'medal') { var mp = String(e.id).split(':'); h += '<li><span>' + esc(t('evMedal', { m: medalWord(mp[1]), name: countryName(mp[0]) })) + '</span><time>' + esc(dateStr(e.t)) + '</time></li>'; return; }
-    var name = e.k === 'country' ? countryName(e.id) : (function () { var q = POI_BY_ID[e.id]; return q ? placeName(q) : e.id; })();
-    if (e.k === 'sea' || e.k === 'gap') { h += '<li><span>' + esc(t(e.k === 'gap' ? 'evGap' : 'evSea')) + '</span><time>' + esc(dateStr(e.t)) + '</time></li>'; return; }
-    var key = e.k === 'country' ? 'evCountry' : e.k === 'capital' ? 'evCapital' : e.k === 'city' ? 'evCity' : 'evMonument';
-    h += '<li><span>' + esc(t(key, { name: name })) + '</span><time>' + esc(dateStr(e.t)) + '</time></li>'; }); h += '</ul>'; }
+  else { h += '<ul class="items">'; S.log.slice().reverse().slice(0, 60).forEach(function (e) { h += '<li><span>' + esc(eventText(e)) + '</span><time>' + esc(dateStr(e.t)) + '</time></li>'; }); h += '</ul>'; }
   return h + '</div>';
 }
 function settingsHtml() {
@@ -1844,7 +1998,7 @@ function openStop(q) {
   else {
     var dd = q.k === 'boat' || !hub ? d : (here ? hav(here, hub.p) : null);
     if (dd !== null) h += '<p class="note">' + esc(t('stopFar', { km: km(dd) })) + '</p>';
-    var walkTo = hub || (q.k === 'boat' ? resolvePlace(q.name, q.p) : null);
+    var walkTo = hub || (q.k === 'boat' ? resolvePlace(q.name, q.c || q.p) : null);
     if (walkTo && walkTo.id) h += '<button type="button" class="btn go" id="stWalk">' + esc(t('stopWalk', { name: walkTo.q ? hubName(walkTo) : walkTo.name })) + '</button>';
     q._walk = walkTo && walkTo.id;
   }
@@ -1962,7 +2116,7 @@ function toggleAuto() {
    12. ARRANQUE
    ===================================================================== */
 function boot() {
-  S = loadState(); indexPois();
+  S = loadState(); compactDays(dayKey()); indexPois();
   if (/[?&]notut\b/.test(location.search)) S.tut = true;
   var qs = /[?&]scale=([0-9.]+)/.exec(location.search); if (qs && Number(qs[1]) > 0) S.settings.scale = Number(qs[1]); // só para testes e demonstrações
   if (S.trip) { ROUTE = loadRoute(); if (!ROUTE) S.trip = null; else { S.trip.totalM = ROUTE.total; S.trip.doneM = Math.min(S.trip.doneM, ROUTE.total); walkedFog = decimate(sliceRoute(ROUTE, 0, S.trip.doneM), 120); } }
@@ -1990,7 +2144,7 @@ function boot() {
   loadStages();
   if (!S.tut) openTutorial(); else if (!S.pos) openPlanner();
 }
-window.__passos = { state: function () { return S; }, route: function () { return ROUTE; }, addSteps: addSteps,
+window.__passos = { state: function () { return S; }, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
   geo: { hav: hav, decodePolyline: decodePolyline, buildRoute: buildRoute, locate: locate, sliceRoute: sliceRoute, decimate: decimate, geomContains: geomContains },
   iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, travelPoint: travelPoint, saveNow: saveNow, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
   net: function () { return buildNet(); }, playerMode: function () { return playerMode; }, tmarkers: function () { return Object.keys(TM.mk).length; }, titems: function () { return transportItems(); }, openStop: openStop, setAirports: function (a) { AIRPORTS = a; NET = null; }, setRail: function (j) { RAIL = j ? makeRail(j) : false; NET = null; }, setRailLines: function (j) { RAIL_LINES = j.paths; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };

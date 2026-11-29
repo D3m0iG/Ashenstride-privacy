@@ -161,6 +161,35 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
 - Parâmetros de teste no URL: `?notut` (salta o tutorial) e `?scale=0.3` (multiplicador de escala).
 - Exemplos medidos: autocarro Lisboa–Porto 327 km = 17 AC (4 h 41); barco Lisboa–Funchal 972 km = 49 AC; avião Lisboa–Roterdão 1 807 km = 362 AC (3 h 01); avião Lisboa–Madrid 503 km = 101 AC.
 
+## 8c. Portos reais nos barcos
+
+- `data/travessias.json` guarda os pares de cidades (coordenadas do centro). O script
+  `tools/build_ports.py` (workflow `build-ports.yml`, manual) procura no OpenStreetMap, num raio de
+  12 km de cada cidade, o terminal de ferry mais próximo (`amenity=ferry_terminal`) e, se não houver,
+  o porto (`harbour=yes`, `seamark:type=harbour`, `industrial=port`). Resultado: `data/portos.json`
+  `{"v":1,"ports":{"lon,lat da cidade":[lon,lat,"nome"]}}`.
+- O jogo usa essas coordenadas para o ícone do barco e para a viagem (parte e chega ao porto, junto à
+  água). A cidade (nome, país) continua a ser procurada pelo centro. Sem porto no ficheiro, mantém-se o
+  centro da cidade. O ícone do barco nos portos é estático (não anima).
+- Raio de utilização do porto: 14 km (`NETC.portM`), para quem está no centro de uma cidade grande.
+
+## 9a. Diário por dias e missões
+
+- Estado `S.days["AAAA-MM-DD"]` (data local): `st` passos, `wm` metros a pé no mapa, `rm` metros em
+  transporte, `co` moedas, `pl` locais descobertos, `cn` países novos, `p` percurso a pé (pontos com
+  mínimo de 200 m entre eles, máximo 800; dias passados ficam em texto compacto, polyline 5), `rd`
+  viagens do dia (modo, origem, destino, km, desenho a 1 km). Antes desta funcionalidade não há histórico.
+- Diário (separador): em cima as missões, depois as estatísticas, os dias (hoje aberto, cada dia com
+  km a pé, km em transporte, moedas, locais, países, desenho do percurso e descobertas desse dia),
+  as viagens e as descobertas.
+- Missões (a semana vai de segunda a domingo): gráfico de passos por dia com a linha dos 6 000;
+  (1) 6 000 passos hoje: +5 AC; (2) km a pé na semana: +25 AC, alvo = 42 000 passos na fase atual,
+  arredondado a 5 km e fixo durante a semana (`S.miss.t`); (3) 6 000 passos em 4 dias da semana: +15 AC.
+  Pagamento automático, uma vez (`S.miss.c`), com aviso. Os passos dados em transporte contam para os
+  passos mas não para os km a pé.
+- Estatísticas: melhor dia, média dos últimos 7 dias, dias seguidos com o objetivo e dias com passos.
+- Guardado para depois: cartão "Pelo caminho" (Wikipédia, geosearch a ~10 km, com atribuição).
+
 ## 9. Pendente
 
 - Afinar a tabela de valores com o Luis depois de jogar o protótipo.
