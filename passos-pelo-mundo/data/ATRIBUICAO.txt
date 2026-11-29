@@ -1,2 +1,4 @@
 Cidades: GeoNames (https://www.geonames.org), licença CC BY 4.0.
 Monumentos: Wikidata (https://www.wikidata.org), CC0.
+
+Aeroportos: OurAirports (https://ourairports.com), dominio publico.
