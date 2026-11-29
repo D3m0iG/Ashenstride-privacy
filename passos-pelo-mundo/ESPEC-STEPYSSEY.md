@@ -209,7 +209,18 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
   Pagamento automático, uma vez (`S.miss.c`), com aviso. Os passos dados em transporte contam para os
   passos mas não para os km a pé.
 - Estatísticas: melhor dia, média dos últimos 7 dias, dias seguidos com o objetivo e dias com passos.
-- Guardado para depois: cartão "Pelo caminho" (Wikipédia, geosearch a ~10 km, com atribuição).
+- Cartão "Pelo caminho" (botão de localização nos botões do mapa): ver 9b.
+
+## 9b. Pelo caminho (Wikipédia)
+
+- Ao tocar no botão, o jogo pede à Wikipédia (no idioma do jogo) os artigos a 10 km da posição
+  (`list=geosearch`, até 30) e depois o resumo do artigo escolhido (`/api/rest_v1/page/summary`), que
+  traz o texto curto e o endereço da foto (Wikimedia). Nada é guardado no jogo: sem internet mostra
+  um aviso. O telemóvel guarda as fotos na cache normal do navegador.
+- O cartão mostra foto, título, descrição, distância, o início do texto (cortado a ~420 caracteres),
+  "Ler na Wikipédia" (abre o artigo noutro separador), "Outro lugar" e o crédito: texto CC BY-SA 4.0 e
+  foto com o autor indicado no artigo. Começa por um dos 6 mais próximos.
+- Um pedido por abertura, mais um por cada lugar novo (os já vistos ficam em memória até fechar o jogo).
 
 ## 9. Pendente
 

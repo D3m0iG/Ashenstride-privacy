@@ -73,6 +73,10 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .dots i.on{background:var(--ink)}
 .mapbtns{position:absolute;z-index:4;right:10px;bottom:112px;display:flex;flex-direction:column;gap:8px}
 .mapbtns button{width:42px;height:42px;border-radius:12px;border:0;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(10,18,40,.3);display:grid;place-items:center;padding:0}
+.nb img{display:block;width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin:8px 0;background:var(--rule)}
+.nb .dist{font-size:13px;color:var(--muted);margin:2px 0 6px}
+.nb p.txt{font-size:15px;line-height:1.5;margin:6px 0}
+.nb a.btn{text-decoration:none;text-align:center}
 .mapbtns button[aria-pressed=true]{background:var(--ink);color:var(--trail)}
 
 #toasts{position:absolute;z-index:9;left:0;right:0;bottom:40px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;padding:0 12px}
@@ -217,6 +221,7 @@ img.coin{width:17px;height:17px;vertical-align:-4px;margin-right:5px}
   <div class="mapbtns">
     <button type="button" id="btnWorld"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></button>
     <button type="button" id="btnFollow" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+    <button type="button" id="btnNearby"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></button>
     <button type="button" id="btnFog" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1 .6-7.96A5.5 5.5 0 0 1 18.2 9 3.2 3.2 0 0 1 17.5 15z"/><path d="M5 19h10M9 22h10"/></svg></button>
   </div>
 
@@ -389,6 +394,8 @@ pt: {
   passTitle:'Passaporte', passCount:'de 195 países', passLead:'Cada país onde entras fica com um selo e a medalha de bronze. A prata, o ouro e o diamante ganham-se a andar a pé. Toca num selo para ver o progresso.', entry:'Entrada',
   collTitle:'Coleções', cities:'Cidades', capitals:'Capitais', monuments:'Monumentos', locked:'Por descobrir',
   collLead:'Cidades, capitais e monumentos de todo o mundo. Ficam descobertos quando o caminho passa perto.', andMore:'e mais {n} países',
+  nbTitle:'Pelo caminho', nbLoading:'A procurar lugares perto de ti…', nbNone:'Não encontrei artigos da Wikipédia perto de ti. Caminha mais um pouco e tenta outra vez.', nbOffline:'Sem ligação à internet. Este cartão precisa de internet para mostrar o que há por perto.',
+  nbDist:'a {km} km de ti', nbRead:'Ler na Wikipédia', nbNext:'Outro lugar', nbCredit:'Texto da Wikipédia (CC BY-SA 4.0). A foto tem o autor indicado no artigo.', nbNoPos:'Começa uma viagem para ver o que há pelo caminho.',
   diaryTitle:'Diário de exploração', stSteps:'passos dados', stKm:'km percorridos', stCountries:'países', stTrips:'viagens concluídas',
   missTitle:'Missões', missWeek:'Semana de {d}', mDaySteps:'Anda {n} passos hoje', mWeekKmRow:'Anda {n} km esta semana', mWeekDaysRow:'Em {n} dias, anda {g} passos',
   mDay:'passos de hoje', mWeekKm:'km da semana', mWeekDays:'dias da semana', toMission:'Missão cumprida: <b>{name}</b> · +{n} AC', missGot:'feita',
@@ -466,6 +473,8 @@ en: {
   passTitle:'Passport', passCount:'of 195 countries', passLead:'Every country you enter gets a stamp and the bronze medal. Silver, gold and diamond are earned on foot. Tap a stamp to see your progress.', entry:'Entry',
   collTitle:'Collections', cities:'Cities', capitals:'Capitals', monuments:'Monuments', locked:'Not discovered yet',
   collLead:'Cities, capitals and monuments from all over the world. They are discovered when your path passes nearby.', andMore:'and {n} more countries',
+  nbTitle:'By the road', nbLoading:'Looking for places near you…', nbNone:'No Wikipedia articles found near you. Walk a bit further and try again.', nbOffline:'No internet connection. This card needs internet to show what is nearby.',
+  nbDist:'{km} km from you', nbRead:'Read on Wikipedia', nbNext:'Another place', nbCredit:'Text from Wikipedia (CC BY-SA 4.0). The photo is credited in the article.', nbNoPos:'Start a trip to see what is along the road.',
   diaryTitle:'Exploration journal', stSteps:'steps taken', stKm:'km travelled', stCountries:'countries', stTrips:'trips completed',
   missTitle:'Missions', missWeek:'Week of {d}', mDaySteps:'Walk {n} steps today', mWeekKmRow:'Walk {n} km this week', mWeekDaysRow:'On {n} days, walk {g} steps',
   mDay:'steps today', mWeekKm:'km this week', mWeekDays:'days this week', toMission:'Mission complete: <b>{name}</b> · +{n} AC', missGot:'done',
@@ -1649,6 +1658,7 @@ function renderStatic() {
   el('btnWorld').setAttribute('aria-label', t('aWorld')); el('btnWorld').title = t('aWorld');
   el('btnFollow').setAttribute('aria-label', t('aFollow')); el('btnFollow').title = t('aFollow');
   el('btnFog').setAttribute('aria-label', t('aFog')); el('btnFog').title = t('aFog');
+  el('btnNearby').setAttribute('aria-label', t('nbTitle')); el('btnNearby').title = t('nbTitle');
   el('btnFog').setAttribute('aria-pressed', S.settings.fog ? 'true' : 'false');
   el('sheetClose').setAttribute('aria-label', t('aClose'));
   renderAuto();
@@ -2023,6 +2033,50 @@ function showArrival(info) {
 /* ---- Transportes: janela de bilhetes ---- */
 function normS(x) { try { return String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); } catch (e) { return String(x).toLowerCase(); } }
 function modeLabel(m) { return t(m === 'bus' ? 'mBus' : m === 'boat' ? 'mBoat' : m === 'train' ? 'mTrain' : m === 'car' ? 'mCar' : 'mPlane'); }
+/* ---- Pelo caminho: lugares da Wikipédia perto de ti, com foto a pedido (nada disto fica no jogo) ---- */
+var NB = { list: [], idx: 0, tok: 0, lang: '', at: null, cache: {} };
+function wikiHost() { return 'https://' + (S.lang === 'pt' ? 'pt' : 'en') + '.wikipedia.org'; }
+function wikiGet(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }); }
+function nbShell(inner) { el('card').innerHTML = '<div class="nb"><h2>' + esc(t('nbTitle')) + '</h2>' + inner + '<button type="button" class="btn alt" id="nbClose">' + esc(t('close')) + '</button></div>'; el('nbClose').onclick = closeModal; }
+function openNearby() {
+  if (!S.pos) { toast(t('nbNoPos')); return; }
+  plan = null; tp = null; tutOpen = false;
+  var tok = ++NB.tok, pt = S.pos.pt.slice();
+  el('modal').hidden = false; nbShell('<p class="note">' + esc(t('nbLoading')) + '</p>');
+  var url = wikiHost() + '/w/api.php?action=query&list=geosearch&gscoord=' + pt[1] + '%7C' + pt[0] + '&gsradius=10000&gslimit=30&format=json&origin=*';
+  wikiGet(url).then(function (j) {
+    if (tok !== NB.tok) return;
+    var l = (j && j.query && j.query.geosearch) || [];
+    NB.list = l.map(function (x) { return { title: x.title, dist: x.dist }; }); NB.idx = 0; NB.lang = S.lang; NB.at = pt;
+    if (!NB.list.length) { nbShell('<p class="note">' + esc(t('nbNone')) + '</p>'); return; }
+    NB.idx = Math.floor(Math.random() * Math.min(NB.list.length, 6)); // começa por um dos mais próximos
+    showNearbyPlace(tok);
+  }, function () { if (tok === NB.tok) nbShell('<p class="note warn">' + esc(t('nbOffline')) + '</p>'); });
+}
+function showNearbyPlace(tok) {
+  var it = NB.list[NB.idx]; if (!it) return;
+  function paint(d) {
+    if (tok !== NB.tok) return;
+    var h = '';
+    if (d.thumbnail && d.thumbnail.source) h += '<img src="' + esc(d.thumbnail.source) + '" alt="" loading="lazy" referrerpolicy="no-referrer">';
+    h += '<h3 style="margin:6px 0 0;font-size:19px">' + esc(d.title || it.title) + '</h3>';
+    if (d.description) h += '<p class="note" style="margin:2px 0">' + esc(d.description) + '</p>';
+    h += '<p class="dist">' + esc(t('nbDist', { km: km(it.dist) })) + '</p>';
+    var ex = String(d.extract || ''); if (ex.length > 420) { ex = ex.slice(0, 420); ex = ex.slice(0, Math.max(ex.lastIndexOf(' '), 200)).replace(/[\s.,;:]+$/, '') + '…'; }
+    if (ex) h += '<p class="txt">' + esc(ex) + '</p>';
+    var link = d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page;
+    if (link && /^https:\/\/[a-z]+\.wikipedia\.org\//.test(link)) h += '<a class="btn go" id="nbRead" href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(t('nbRead')) + '</a>';
+    if (NB.list.length > 1) h += '<button type="button" class="btn alt" id="nbNext">' + esc(t('nbNext')) + '</button>';
+    h += '<p class="note">' + esc(t('nbCredit')) + '</p>';
+    nbShell(h);
+    var nx = el('nbNext'); if (nx) nx.onclick = function () { NB.idx = (NB.idx + 1) % NB.list.length; showNearbyPlace(tok); };
+  }
+  var key = NB.lang + ':' + it.title;
+  if (NB.cache[key]) { paint(NB.cache[key]); return; }
+  nbShell('<p class="note">' + esc(t('nbLoading')) + '</p>');
+  wikiGet(wikiHost() + '/api/rest_v1/page/summary/' + encodeURIComponent(it.title.replace(/ /g, '_'))).then(function (d) { NB.cache[key] = d; paint(d); },
+    function () { if (tok === NB.tok) nbShell('<p class="note warn">' + esc(t('nbOffline')) + '</p>'); });
+}
 function openTransport(mode) {
   if (!S.pos) return;
   plan = null; tutOpen = false; tp = { mode: mode || 'plane', q: '', pick: null, info: null };
@@ -2135,6 +2189,7 @@ function boot() {
   el('btnSettings').onclick = function () { showTab(openTab === 'settings' ? 'map' : 'settings'); };
   el('btnWorld').onclick = function () { setFollow(false); if (mapReady) map.flyTo({ center: [S.pos ? S.pos.pt[0] : 0, 25], zoom: 1.4, duration: 1200 }); };
   el('btnFollow').onclick = function () { setFollow(!follow); };
+  el('btnNearby').onclick = function () { openNearby(); };
   el('btnFog').onclick = function () { S.settings.fog = !S.settings.fog; this.setAttribute('aria-pressed', S.settings.fog ? 'true' : 'false'); saveSoon(); drawFog(); };
   el('modal').addEventListener('click', function (e) { if (e.target === this && S.pos && !(tutOpen && !S.tut)) closeModal(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!el('modal').hidden && S.pos) closeModal(); else if (openTab !== 'map') showTab('map'); } });
@@ -2148,7 +2203,7 @@ function boot() {
   loadStages();
   if (!S.tut) openTutorial(); else if (!S.pos) openPlanner();
 }
-window.__passos = { state: function () { return S; }, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
+window.__passos = { state: function () { return S; }, openNearby: openNearby, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
   geo: { hav: hav, decodePolyline: decodePolyline, buildRoute: buildRoute, locate: locate, sliceRoute: sliceRoute, decimate: decimate, geomContains: geomContains },
   iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, travelPoint: travelPoint, saveNow: saveNow, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
   net: function () { return buildNet(); }, playerMode: function () { return playerMode; }, tmarkers: function () { return Object.keys(TM.mk).length; }, titems: function () { return transportItems(); }, openStop: openStop, setAirports: function (a) { AIRPORTS = a; NET = null; }, setRail: function (j) { RAIL = j ? makeRail(j) : false; NET = null; }, setRailLines: function (j) { RAIL_LINES = j.paths; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
