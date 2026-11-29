@@ -680,10 +680,7 @@ function loadWorld() {
   function get(n) { return fetch(CFG.dataBase + n).then(function (r) { if (!r.ok) throw new Error(n); return r.json(); }); }
   fetch(CFG.dataBase + 'trens.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     if (!j || !j.stations) { RAIL = false; return; }
-    var adj = j.stations.map(function () { return []; }), grid = {};
-    j.links.forEach(function (l) { adj[l[0]].push([l[1], l[2]]); adj[l[1]].push([l[0], l[2]]); });
-    j.stations.forEach(function (st, i) { var k = Math.floor(st[0]) + ',' + Math.floor(st[1]); (grid[k] || (grid[k] = [])).push(i); });
-    RAIL = { st: j.stations.map(function (st) { return [st[0], st[1], st[2], null]; }), adj: adj, grid: grid }; NET = null;
+    RAIL = makeRail(j); NET = null;
   }, function () { RAIL = false; });
   fetch(CFG.dataBase + 'aeroportos.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { AIRPORTS = j; NET = null; } }, function () {});
   Promise.all([get('cidades.json'), get('monumentos.json')]).then(function (d) { addWorld(d[0], d[1]); }, function () { /* sem dados mundiais: ficam os pontos de exemplo */ });
@@ -968,6 +965,30 @@ function optsBus(origin) {
   });
   return out;
 }
+function makeRail(j) { // adj: [vizinho, metros, nº da ligação, sentido (+1 = a→b, -1 = b→a)]
+  var adj = j.stations.map(function () { return []; }), grid = {};
+  j.links.forEach(function (l, li) { adj[l[0]].push([l[1], l[2], li, 1]); adj[l[1]].push([l[0], l[2], li, -1]); });
+  j.stations.forEach(function (st, i) { var k = Math.floor(st[0]) + ',' + Math.floor(st[1]); (grid[k] || (grid[k] = [])).push(i); });
+  return { st: j.stations.map(function (st) { return [st[0], st[1], st[2], null]; }), adj: adj, grid: grid, lines: null };
+}
+var RAIL_LINES = null; // desenhos das ligações (data/trens_linhas.json), só se carregam ao comprar um bilhete
+function loadRailLines() {
+  if (RAIL_LINES) return Promise.resolve(RAIL_LINES);
+  return fetch(CFG.dataBase + 'trens_linhas.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { RAIL_LINES = j.paths; return RAIL_LINES; });
+}
+function railRoute(si, ti) { // Dijkstra com caminho: lista de {l: ligação, d: sentido}
+  var dist = {}, prev = {}, heap = [[0, si]]; dist[si] = 0;
+  while (heap.length) {
+    var bi = 0, k; for (k = 1; k < heap.length; k++) if (heap[k][0] < heap[bi][0]) bi = k;
+    var cur = heap[bi]; heap[bi] = heap[heap.length - 1]; heap.pop();
+    var d = cur[0], u = cur[1]; if (u === ti) break; if (d > dist[u]) continue;
+    var a = RAIL.adj[u];
+    for (k = 0; k < a.length; k++) { var v = a[k][0], nd = d + a[k][1]; if (dist[v] === undefined || nd < dist[v]) { dist[v] = nd; prev[v] = [u, a[k][2], a[k][3]]; heap.push([nd, v]); } }
+  }
+  if (dist[ti] === undefined) return null;
+  var steps = [], x = ti; while (x !== si) { var p = prev[x]; steps.unshift({ l: p[1], d: p[2] }); x = p[0]; }
+  return steps;
+}
 function railReach(si, maxM) { // Dijkstra na rede de comboios (pequena): distâncias em metros até maxM
   var dist = {}, heap = [[0, si]]; dist[si] = 0;
   while (heap.length) {
@@ -986,7 +1007,7 @@ function optsTrain(origin) {
   Object.keys(dist).forEach(function (k) {
     var i = Number(k); if (i === origin.rail) return;
     var h = RAIL.st[i][3]; if (!h || h === origin) return;
-    out.push(mkOpt('train', hubPlace(origin), hubPlace(h), dist[k]));
+    var ot = mkOpt('train', hubPlace(origin), hubPlace(h), dist[k]); ot.rails = [origin.rail, i]; out.push(ot);
   });
   return out;
 }
@@ -1082,7 +1103,25 @@ function buyTicket(o) {
   toast(t('tpBought', { a: esc(o.from.name), b: esc(o.to.name) }));
   setFollow(false); renderAll(true); fitTravel();
   if (o.mode === 'bus' && o.nodes && STG) attachRoadPath(S.travel, o.nodes);
+  if (o.mode === 'train' && o.rails && RAIL) attachRailPath(S.travel, o.rails);
   return true;
+}
+function attachRailPath(tr, rails) { // o comboio segue as linhas reais (desenhos de data/trens_linhas.json)
+  var steps = railRoute(rails[0], rails[1]);
+  if (!steps) return Promise.resolve(false);
+  return loadRailLines().then(function (paths) {
+    if (S.travel !== tr) return false;
+    var coords = [];
+    steps.forEach(function (st) {
+      var enc = paths[st.l]; if (!enc) return;
+      var c = decodePolyline(enc, 5); if (st.d < 0) c.reverse();
+      coords = coords.concat(c);
+    });
+    if (coords.length < 2) return false;
+    tr.path = encodePolyline(decimate(roundCoords(coords), 150), 5); saveSoon();
+    if (mapReady) { syncMap(); fitTravel(); }
+    return true;
+  }, function () { return false; }); // sem desenhos: fica a linha reta
 }
 function attachRoadPath(tr, nodes) { // o autocarro segue as estradas: usa os desenhos das etapas que já existem
   var path = nodes[0] !== nodes[1] ? stagePath(nodes[0], nodes[1], false) : null;
@@ -1857,7 +1896,7 @@ function boot() {
 window.__passos = { state: function () { return S; }, route: function () { return ROUTE; }, addSteps: addSteps,
   geo: { hav: hav, decodePolyline: decodePolyline, buildRoute: buildRoute, locate: locate, sliceRoute: sliceRoute, decimate: decimate, geomContains: geomContains },
   iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, travelPoint: travelPoint, saveNow: saveNow, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
-  net: function () { return buildNet(); }, setAirports: function (a) { AIRPORTS = a; NET = null; }, setRail: function (j) { RAIL = null; if (!j) { RAIL = false; return; } var adj = j.stations.map(function () { return []; }), grid = {}; j.links.forEach(function (l) { adj[l[0]].push([l[1], l[2]]); adj[l[1]].push([l[0], l[2]]); }); j.stations.forEach(function (st, i) { var k = Math.floor(st[0]) + ',' + Math.floor(st[1]); (grid[k] || (grid[k] = [])).push(i); }); RAIL = { st: j.stations.map(function (st) { return [st[0], st[1], st[2], null]; }), adj: adj, grid: grid }; NET = null; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
+  net: function () { return buildNet(); }, setAirports: function (a) { AIRPORTS = a; NET = null; }, setRail: function (j) { RAIL = j ? makeRail(j) : false; NET = null; }, setRailLines: function (j) { RAIL_LINES = j.paths; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>

@@ -125,7 +125,7 @@ Se os valores mudarem, manter este alvo.
   workflow `build-rail.yml`). Linhas `railway=rail` sem pátios nem desvios; a
   estação de cada cidade grande é a mais próxima do centro (até 6 km); as
   ligações são entre estações vizinhas ao longo da linha (até 700 km) e no jogo
-  somam-se até 2 000 km. Dados em `data/trens.json`. Preço 10 AC por 100 km,
+  somam-se até 2 000 km. Dados em `data/trens.json` e, com o desenho real das linhas, `data/trens_linhas.json` (só se carrega ao comprar bilhete). O autocarro e o comboio andam pelo percurso real no mapa (estradas das etapas e linhas do OSM). Preço 10 AC por 100 km,
   120 km/h. Sem `trens.json` o separador mostra que a rede ainda não existe.
 
 ## 8. Tutorial (obrigatório)
