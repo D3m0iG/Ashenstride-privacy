@@ -1,9 +1,7 @@
 {
- "gerado": "2026-11-28 23:30 UTC",
- "ultimo_grupo": [
-  "CA"
- ],
- "modo": "local",
+ "gerado": "2026-11-29 01:46 UTC",
+ "ultimo_grupo": [],
+ "modo": "demo",
  "paises_no_grafo": [
   "MA",
   "DZ",
@@ -193,44 +191,39 @@
   "SR"
  ],
  "nos": 34100,
- "etapas": 87663,
- "km_total": 4656818,
- "bytes_desenho": 55521159,
+ "etapas": 87810,
+ "km_total": 4664652,
+ "bytes_desenho": 55593384,
  "esta_corrida": {
-  "ok": 1303,
-  "desvio": 21,
-  "barco": 42
+  "erro": 1275,
+  "ok": 147,
+  "barco": 34,
+  "desvio": 11
  },
- "falhadas_total": 4805,
+ "falhadas_total": 4937,
  "componentes": [
-  15026,
-  3356,
+  15027,
+  4783,
+  3508,
   2933,
-  2265,
-  1238,
   1048,
-  945,
   843,
-  339,
   310,
   266,
   247,
   236,
   164,
-  142
+  139,
+  139,
+  104,
+  97
  ],
  "grupos_isolados": [
   [
-   "Fort Hunt",
-   "Bessemer",
-   "Paducah",
-   "Birmingham"
-  ],
-  [
-   "Wanlaweyn",
-   "Tog Wajaale",
-   "Zeila",
-   "Ruqi"
+   "San Fernando",
+   "Ciudad Valles",
+   "Zumpango",
+   "Zumpango del Río"
   ],
   [
    "Vitorino Freire",
@@ -239,10 +232,10 @@
    "Viseu"
   ],
   [
-   "Zárate",
-   "Colonia Wanda",
-   "Villa Ortúzar",
-   "Villa Ocampo"
+   "Wanlaweyn",
+   "Tog Wajaale",
+   "Zeila",
+   "Ruqi"
   ],
   [
    "Shingu",
@@ -251,22 +244,10 @@
    "Zushi"
   ],
   [
-   "San Fernando",
-   "Ciudad Valles",
-   "Zumpango",
-   "Zumpango del Río"
-  ],
-  [
    "York",
    "Yeovil",
    "Yeadon",
    "Yate"
-  ],
-  [
-   "Agincourt North",
-   "Ahuntsic-Cartierville",
-   "Ajax",
-   "Alliston"
   ],
   [
    "Zaragoza",
@@ -297,12 +278,6 @@
    "Yokkaichi",
    "Honmachi",
    "Yanagawa"
-  ],
-  [
-   "Abbotsford",
-   "Airdrie",
-   "Arbutus Ridge",
-   "Brandon"
   ],
   [
    "Heunghae",
@@ -393,7 +368,31 @@
    "Yakumo",
    "Wakkanai",
    "Tomakomai"
+  ],
+  [
+   "Wellington",
+   "Whanganui",
+   "Wainuiomata",
+   "Taupo"
+  ],
+  [
+   "Kailua",
+   "Kaimukī",
+   "Kalihi-Palama",
+   "Kaneohe"
+  ],
+  [
+   "Vordingborg",
+   "Virum",
+   "Vanløse",
+   "Vallensbæk"
+  ],
+  [
+   "Victorias",
+   "Ualog",
+   "Tinongan",
+   "Tanjay"
   ]
  ],
- "segundos": 34
+ "segundos": 1463
 }
