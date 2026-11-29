@@ -15,7 +15,7 @@ DATA = os.path.join(AQUI, '..', 'data')
 ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter',
              'https://overpass.private.coffee/api/interpreter']
 RAIO_M = 12000
-LOTE = 40
+LOTE = 12
 
 
 def hav(lon1, lat1, lon2, lat2):
@@ -27,16 +27,16 @@ def hav(lon1, lat1, lon2, lat2):
 
 def consultar(q):
     erro = None
-    for tent in range(6):
+    for tent in range(3):
         for ep in ENDPOINTS:
             try:
                 req = urllib.request.Request(ep, data=urllib.parse.urlencode({'data': q}).encode(),
-                                             headers={'User-Agent': 'stepyssey-build-ports/1.0 (github.com/D3m0iG)'})
-                with urllib.request.urlopen(req, timeout=240) as r:
+                                             headers={'User-Agent': 'stepyssey-build-ports/1.1 (github.com/D3m0iG)'})
+                with urllib.request.urlopen(req, timeout=110) as r:
                     return json.loads(r.read().decode('utf-8'))
             except Exception as e:  # noqa
-                erro = e; time.sleep(8)
-    raise SystemExit('Overpass falhou: %s' % erro)
+                erro = e; print('  falhou', ep.split('/')[2], str(e)[:80], flush=True); time.sleep(5 + 5 * tent)
+    return None   # este lote fica para a segunda passagem
 
 
 def query(cidades, filtros):
@@ -44,7 +44,7 @@ def query(cidades, filtros):
     for lon, lat in cidades:
         for f in filtros:
             partes.append('nwr(around:%d,%.5f,%.5f)%s;' % (RAIO_M, lat, lon, f))
-    return '[out:json][timeout:200];(' + ''.join(partes) + ');out center tags;'
+    return '[out:json][timeout:80];(' + ''.join(partes) + ');out center tags;'
 
 
 def pontos(resp):
@@ -59,7 +59,7 @@ def pontos(resp):
 
 
 def melhor(cidade, pts):
-    """O ponto mais próximo do centro da cidade, até RAIO_M; prefere os que têm nome."""
+    """O ponto mais próximo do centro da cidade, até RAIO_M."""
     lon, lat = cidade
     cand = [(hav(lon, lat, p[0], p[1]), p) for p in pts]
     cand = [c for c in cand if c[0] <= RAIO_M]
@@ -76,30 +76,73 @@ def escolher(cidades, pts1, pts2):
     return res
 
 
-def main():
+def lote(lote_cidades):
+    """Devolve (portos do lote, True) ou (None, False) se o Overpass falhou."""
+    r1 = consultar(query(lote_cidades, ['["amenity"="ferry_terminal"]']))
+    if r1 is None: return None, False
+    p1 = pontos(r1); time.sleep(2)
+    sem = [c for c in lote_cidades if not melhor(c, p1)]
+    p2 = []
+    if sem:
+        r2 = consultar(query(sem, ['["harbour"="yes"]', '["seamark:type"="harbour"]', '["industrial"="port"]']))
+        if r2 is None: return None, False
+        p2 = pontos(r2); time.sleep(2)
+    return escolher(lote_cidades, p1, p2), True
+
+
+def cidades_do_ficheiro():
     d = json.load(open(os.path.join(DATA, 'travessias.json'), encoding='utf-8'))
     cidades, vistas = [], set()
     for l in d['links']:
         for pt in (l[1], l[3]):
             k = (pt[0], pt[1])
             if k not in vistas: vistas.add(k); cidades.append(k)
-    print('cidades com travessia:', len(cidades))
-    portos = {}
-    for i in range(0, len(cidades), LOTE):
-        lote = cidades[i:i + LOTE]
-        p1 = pontos(consultar(query(lote, ['["amenity"="ferry_terminal"]'])))
-        time.sleep(4)
-        sem = [c for c in lote if not melhor(c, p1)]
-        p2 = []
-        if sem:
-            p2 = pontos(consultar(query(sem, ['["harbour"="yes"]', '["seamark:type"="harbour"]', '["industrial"="port"]'])))
-            time.sleep(4)
-        portos.update(escolher(lote, p1, p2))
-        print(i + len(lote), '/', len(cidades), 'com porto:', len(portos), flush=True)
-    with open(os.path.join(DATA, 'portos.json'), 'w', encoding='utf-8') as f:
+    return cidades
+
+
+def gravar(caminho, portos, feitas, total):
+    with open(caminho, 'w', encoding='utf-8') as f:
+        json.dump({'v': 1, 'ports': portos, 'feitas': feitas, 'total': total}, f, ensure_ascii=False, separators=(',', ':'))
+
+
+def fatia(i, n, saida):
+    """Trabalha a fatia i de n e grava o que já tem depois de cada lote (nada se perde se parar a meio)."""
+    todas = cidades_do_ficheiro()
+    minhas = [c for k, c in enumerate(todas) if k % n == i]
+    print('fatia %d/%d: %d cidades de %d' % (i, n, len(minhas), len(todas)), flush=True)
+    portos, feitas, falhados = {}, 0, []
+    for k in range(0, len(minhas), LOTE):
+        lt = minhas[k:k + LOTE]
+        r, ok = lote(lt)
+        if ok: portos.update(r); feitas += len(lt)
+        else: falhados.append(lt)
+        gravar(saida, portos, feitas, len(minhas))
+        print(k + len(lt), '/', len(minhas), 'portos:', len(portos), '| lotes por repetir:', len(falhados), flush=True)
+    for lt in falhados:   # segunda passagem, mais devagar
+        time.sleep(20)
+        r, ok = lote(lt)
+        if ok: portos.update(r); feitas += len(lt)
+        gravar(saida, portos, feitas, len(minhas))
+        print('repetição:', 'ok' if ok else 'falhou outra vez', 'portos:', len(portos), flush=True)
+    print('fatia pronta: %d portos, %d/%d cidades tratadas' % (len(portos), feitas, len(minhas)))
+
+
+def juntar_fatias(pasta, saida):
+    portos, feitas, total = {}, 0, len(cidades_do_ficheiro())
+    for f in sorted(os.listdir(pasta)):
+        if f.endswith('.json'):
+            j = json.load(open(os.path.join(pasta, f), encoding='utf-8'))
+            portos.update(j['ports']); feitas += j.get('feitas', 0)
+    with open(saida, 'w', encoding='utf-8') as f:
         json.dump({'v': 1, 'ports': portos}, f, ensure_ascii=False, separators=(',', ':'))
-    print('portos.json:', len(portos), 'portos de', len(cidades), 'cidades')
+    print('portos.json: %d portos; cidades tratadas %d de %d' % (len(portos), feitas, total))
 
 
 if __name__ == '__main__':
-    main()
+    a = sys.argv[1:]
+    if len(a) == 4 and a[0] == 'fatia':
+        fatia(int(a[1]), int(a[2]), a[3])
+    elif len(a) == 3 and a[0] == 'juntar':
+        juntar_fatias(a[1], a[2])
+    else:
+        print(__doc__); print('uso: build_ports.py fatia <i> <n> <saida.json> | juntar <pasta> <portos.json>'); sys.exit(2)

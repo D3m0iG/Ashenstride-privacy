@@ -5,16 +5,47 @@ permissions:
   contents: write
 concurrency: portos
 jobs:
-  portos:
+  fatia:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 80
+    strategy:
+      max-parallel: 3
+      fail-fast: false
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - name: Procurar os portos no OpenStreetMap
-        run: python passos-pelo-mundo/tools/build_ports.py
+      - name: Procurar os portos desta fatia no OpenStreetMap
+        continue-on-error: true
+        run: |
+          mkdir -p out
+          timeout 4200 python passos-pelo-mundo/tools/build_ports.py fatia ${{ matrix.i }} 10 out/fatia-${{ matrix.i }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portos-${{ matrix.i }}
+          path: out/fatia-${{ matrix.i }}.json
+          if-no-files-found: ignore
+  juntar:
+    needs: fatia
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: portos-*
+          path: fatias
+          merge-multiple: true
+      - name: Juntar as fatias
+        run: python passos-pelo-mundo/tools/build_ports.py juntar fatias passos-pelo-mundo/data/portos.json
       - name: Guardar no repositório
         run: |
           git config user.name "github-actions"
