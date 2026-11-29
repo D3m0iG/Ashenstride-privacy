@@ -36,6 +36,48 @@ POR_CIDADE_M = 6000       # estação da cidade: a mais próxima do centro, até
 PONTA_M = 2000            # pontas de linha de regiões vizinhas ligam-se até 2 km
 SOBREPOR_M = 25           # nós de regiões diferentes a menos de 25 m são o mesmo sítio
 LIGACAO_MAX_M = 700000    # uma ligação directa entre estações vizinhas não passa disto
+GEO_M = 200               # desenho das linhas: pontos pelo menos a 200 m uns dos outros (esqueleto)
+LINHA_M = 400             # desenho final de cada ligação: pontos pelo menos a 400 m uns dos outros
+
+
+def enc_poly(coords, prec=5):
+    """Polyline codificada (mesmo formato que o Valhalla/o jogo lêem)."""
+    f = 10 ** prec; out = []; pl = 0; pg = 0
+    def enc(v):
+        v = ~(v << 1) if v < 0 else v << 1
+        while v >= 0x20:
+            out.append(chr((0x20 | (v & 0x1f)) + 63)); v >>= 5
+        out.append(chr(v + 63))
+    for lo, la in coords:
+        a, b = int(round(la * f)), int(round(lo * f))
+        enc(a - pl); enc(b - pg); pl, pg = a, b
+    return ''.join(out)
+
+
+def dec_poly(s, prec=5):
+    f = 10.0 ** prec; i = 0; lat = 0; lng = 0; out = []
+    while i < len(s):
+        for k in (0, 1):
+            shift = 0; res = 0
+            while True:
+                b = ord(s[i]) - 63; i += 1
+                res |= (b & 0x1f) << shift; shift += 5
+                if b < 0x20: break
+            d = ~(res >> 1) if res & 1 else res >> 1
+            if k == 0: lat += d
+            else: lng += d
+        out.append((lng / f, lat / f))
+    return out
+
+
+def decimar(pts, min_m):
+    if len(pts) < 3: return list(pts)
+    out = [pts[0]]; last = pts[0]
+    for p in pts[1:-1]:
+        if hav(last[0], last[1], p[0], p[1]) >= min_m:
+            out.append(p); last = p
+    out.append(pts[-1])
+    return out
 
 
 def hav(lon1, lat1, lon2, lat2):
@@ -140,28 +182,33 @@ def extrair(nome, entrada, saida):
                 no = int(nos_linha[kk]); chave[no] = True; est_nos.append((e, no))
 
     # grafo entre nós-chave, com os metros da linha
-    adj = {}
-    def liga(a, b, m):
+    adj = {}   # adj[a][b] = (metros, pontos intermédios de a para b)
+    def liga(a, b, m, geo):
         if a == b: return
         x = adj.setdefault(a, {}); y = adj.setdefault(b, {})
-        if b not in x or m < x[b]: x[b] = m; y[a] = m
+        if b not in x or m < x[b][0]: x[b] = (m, geo); y[a] = (m, geo[::-1])
     for i in vias2:
-        ult = int(i[0]); acc = 0.0
+        ult = int(i[0]); acc = 0.0; geo = []; ultp = (float(lons[ult]), float(lats[ult]))
         for q in range(1, len(i)):
             a, b = int(i[q - 1]), int(i[q])
             acc += hav(lons[a], lats[a], lons[b], lats[b])
             if chave[b]:
-                liga(ult, b, acc); ult = b; acc = 0.0
+                liga(ult, b, acc, geo); ult = b; acc = 0.0; geo = []; ultp = (float(lons[b]), float(lats[b]))
+            else:
+                pb = (float(lons[b]), float(lats[b]))
+                if hav(ultp[0], ultp[1], pb[0], pb[1]) >= GEO_M:
+                    geo.append(pb); ultp = pb
     # contrai os nós de grau 2 que não são estações
     guarda = {no for _, no in est_nos}
     for no in list(adj.keys()):
         v = adj.get(no)
         if v is None or no in guarda or len(v) != 2: continue
-        (a, ma), (b, mb) = list(v.items())
+        (a, (ma, ga)), (b, (mb, gb)) = list(v.items())
         if a == b: continue
         del adj[a][no]; del adj[b][no]; del adj[no]
         m = ma + mb
-        if b not in adj[a] or m < adj[a][b]: adj[a][b] = m; adj[b][a] = m
+        geo = ga[::-1] + [(float(lons[no]), float(lats[no]))] + gb   # de a para b, passando por no
+        if b not in adj[a] or m < adj[a][b][0]: adj[a][b] = (m, geo); adj[b][a] = (m, geo[::-1])
     nos = sorted(adj.keys())
     for e, no in est_nos:
         if no not in adj: adj[no] = {}
@@ -169,8 +216,8 @@ def extrair(nome, entrada, saida):
     idx = {n: k for k, n in enumerate(nos)}
     edges = []
     for a in nos:
-        for b, m in adj[a].items():
-            if a < b: edges.append([idx[a], idx[b], int(round(m))])
+        for b, (m, geo) in adj[a].items():
+            if a < b: edges.append([idx[a], idx[b], int(round(m)), enc_poly(geo) if geo else ''])
     estacoes_out = [[round(e[1], 5), round(e[2], 5), e[3], idx[no]] for e, no in est_nos]
     json.dump({'nome': nome, 'nodes': [[round(float(lons[n]), 5), round(float(lats[n]), 5)] for n in nos],
                'edges': edges, 'stations': estacoes_out}, open(saida, 'w'), ensure_ascii=False, separators=(',', ':'))
@@ -186,8 +233,8 @@ def juntar(pasta, saida=None):
         j = json.load(open(f, encoding='utf-8'))
         for n in j['nodes']:
             lon.append(n[0]); lat.append(n[1]); reg.append(r)
-        for a, b, m in j['edges']:
-            edges.append((a + off, b + off, m))
+        for e in j['edges']:
+            edges.append((e[0] + off, e[1] + off, e[2], e[3] if len(e) > 3 else ''))
         for s in j['stations']:
             estacoes.append((s[0], s[1], s[2], s[3] + off))
         off += len(j['nodes'])
@@ -197,11 +244,16 @@ def juntar(pasta, saida=None):
         raise SystemExit('sem dados')
     lon = np.array(lon); lat = np.array(lat); reg = np.array(reg)
     adj = [dict() for _ in range(N)]
-    def liga(a, b, m):
+    geoms = {}   # (a, b) com a < b → polyline de a para b (só onde há desenho)
+    def liga(a, b, m, poly=''):
         if a == b: return
-        if b not in adj[a] or m < adj[a][b]: adj[a][b] = m; adj[b][a] = m
-    for a, b, m in edges:
-        liga(a, b, m)
+        if b not in adj[a] or m < adj[a][b]:
+            adj[a][b] = m; adj[b][a] = m
+            if poly and a < b: geoms[(a, b)] = poly
+            elif poly: geoms[(b, a)] = enc_poly(dec_poly(poly)[::-1])
+            else: geoms.pop((min(a, b), max(a, b)), None)
+    for a, b, m, poly in edges:
+        liga(a, b, m, poly)
     # junta regiões vizinhas
     arv = cKDTree(xyz(lon, lat))
     novas = 0
@@ -234,26 +286,47 @@ def juntar(pasta, saida=None):
     # ligações directas entre estações vizinhas (sem passar por outra estação escolhida)
     sno = sorted(escolhidas.keys())
     sidx = {n: i for i, n in enumerate(sno)}
-    links = {}
+    links = {}   # (a, b) → (metros, nó de partida, nó de chegada, caminho de nós)
+    def desenho(caminho):
+        pts = [(float(lon[caminho[0]]), float(lat[caminho[0]]))]
+        for x, y in zip(caminho, caminho[1:]):
+            g = geoms.get((x, y)) if x < y else geoms.get((y, x))
+            if g:
+                mid = dec_poly(g)
+                if x > y: mid = mid[::-1]
+                pts.extend(mid)
+            pts.append((float(lon[y]), float(lat[y])))
+        return enc_poly(decimar(pts, LINHA_M))
     for s in sno:
-        dist = {s: 0.0}; pq = [(0.0, s)]
+        dist = {s: 0.0}; prev = {}; pq = [(0.0, s)]
         while pq:
             dd, u = heapq.heappop(pq)
             if dd > dist.get(u, 1e18): continue
             if u != s and u in sidx:
                 a, b = sidx[s], sidx[u]
-                key = (min(a, b), max(a, b))
-                if key not in links or dd < links[key]: links[key] = dd
+                if a < b:
+                    key = (a, b)
+                    if key not in links or dd < links[key][0]:
+                        cam = [u]
+                        while cam[-1] != s: cam.append(prev[cam[-1]])
+                        links[key] = (dd, cam[::-1])
+                elif (b, a) not in links:
+                    links[(b, a)] = None   # a outra ponta ainda vai ligar
                 continue   # não atravessa outra estação escolhida
             for v, m in adj[u].items():
                 nd = dd + m
                 if nd <= LIGACAO_MAX_M and nd < dist.get(v, 1e18):
-                    dist[v] = nd; heapq.heappush(pq, (nd, v))
+                    dist[v] = nd; prev[v] = u; heapq.heappush(pq, (nd, v))
+    links = {k: v for k, v in links.items() if v}
     out = {'v': 1,
            'stations': [[round(escolhidas[n][0], 4), round(escolhidas[n][1], 4), escolhidas[n][2]] for n in sno],
-           'links': [[a, b, int(round(m))] for (a, b), m in sorted(links.items())]}
+           'links': [[a, b, int(round(v[0]))] for (a, b), v in sorted(links.items())]}
     with open(saida, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
+    linhas = os.path.join(os.path.dirname(os.path.abspath(saida)), 'trens_linhas.json')
+    with open(linhas, 'w', encoding='utf-8') as f:   # desenhos, na mesma ordem das ligações
+        json.dump({'v': 1, 'paths': [desenho(v[1]) for _, v in sorted(links.items())]}, f, separators=(',', ':'))
+    print('trens_linhas.json:', os.path.getsize(linhas) // 1024, 'KB')
     print('trens.json:', len(out['stations']), 'estações,', len(out['links']), 'ligações,', os.path.getsize(saida) // 1024, 'KB')
 
 
