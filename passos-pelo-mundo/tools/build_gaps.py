@@ -22,7 +22,9 @@ def _dedupe(ls):
 BASE_N = 91  # as 91 travessias originais (build_ferries.py); tudo o resto é gerado aqui, por isso recomeça sempre destas
 cur['links'] = _dedupe(cur['links'][:BASE_N])
 MAX_AUTO_KM = 1500
-SEA = [('Mahajanga','MG','Pemba','MZ'), ('Toamasina','MG','Port Louis','MU'), ('Moroni','KM','Mahajanga','MG'),
+SEA = [('Lisbon','PT','New York City','US'), ('Honolulu','US','Los Angeles','US'), ('Honolulu','US','Papeete','PF'), ('Key West','US','Havana','CU'), ('Miami','US','Nassau','BS'),
+ ('San Juan','PR','Santo Domingo','DO'), ('Santiago de Cuba','CU','Port-au-Prince','HT'), ('Port-au-Prince','HT','Kingston','JM'), ('Cancún','MX','Havana','CU'), ('Juneau','US','Vancouver','CA'),
+ ('Nuuk','GL',"St. John's",'CA'),('Mahajanga','MG','Pemba','MZ'), ('Toamasina','MG','Port Louis','MU'), ('Moroni','KM','Mahajanga','MG'),
  ('Moroni','KM','Moutsamoudou','KM'), ('Moroni','KM','Fomboni','KM'), ('Victoria','SC','Mombasa','KE'),
  ('Dar es Salaam','TZ','Zanzibar','TZ'), ('Zanzibar','TZ','Chake Chake','TZ'), ('Kilindoni','TZ','Dar es Salaam','TZ'),
  ('Nansio','TZ','Mwanza','TZ'), ('Kirando','TZ','Kigoma','TZ'), ('Lamu','KE','Mombasa','KE'),
@@ -37,11 +39,17 @@ GAP = [('Cairo','EG','Wadi Halfa','SD'), ('Wadi Halfa','SD','Khartoum','SD'), ('
  # Médio Oriente
  ('Riyadh','SA','Abu Dhabi','AE'), ('Riyadh','SA','Doha','QA'), ('Abu Dhabi','AE','Muscat','OM'), ('Riyadh','SA','Kuwait City','KW'), ('Sana','YE','Jizan','SA'),
  # Austrália e Sibéria (grandes vazios)
- ('Kalgoorlie','AU','Adelaide','AU'), ('Adelaide','AU','Alice Springs','AU'), ('Alice Springs','AU','Darwin','AU'), ('Ulan-Ude','RU','Chita','RU'), ('Chita','RU','Khabarovsk','RU'), ('Yakutsk','RU','Chita','RU'), ('Tyumen','RU','Omsk','RU'),
+ ('Melbourne','AU','Adelaide','AU'), ('Kalgoorlie','AU','Adelaide','AU'), ('Adelaide','AU','Alice Springs','AU'), ('Alice Springs','AU','Darwin','AU'), ('Ulan-Ude','RU','Chita','RU'), ('Chita','RU','Khabarovsk','RU'), ('Yakutsk','RU','Chita','RU'), ('Tyumen','RU','Omsk','RU'),
  # Ásia Central (só onde a rota actual dá uma volta enorme)
+ # América do Norte (vazios das Planícies e do Norte do Canadá)
+ ('North Platte','US','Cheyenne','US'), ('Mitchell','US','Rapid City','US'), ('Grand Forks','US','Winnipeg','CA'), ('Duluth','US','Thunder Bay','CA'), ('Thunder Bay','CA','Winnipeg','CA'),
+ ('Plattsburgh','US','Montréal','CA'), ('Fredericton','CA','Bangor','US'), ('Fairbanks','US','Whitehorse','CA'), ('Prince George','CA','Edmonton','CA'), ('Tocumen','PA','Turbo','CO'), ('Manaus','BR','Boa Vista','BR'), ('Manaus','BR','Porto Velho','BR'), ('Boa Vista','BR','Ciudad Bolívar','VE'), ('Whitehorse','CA','Fort St. John','CA'),
  ('Almaty','KZ','Balqash','KZ'), ('Balqash','KZ','Karagandy','KZ'), ('Astana','KZ','Kostanay','KZ'), ('Atyrau','KZ','Aktau','KZ'), ('Zhezqazghan','KZ','Karagandy','KZ')]
 # pontes e túneis que o Valhalla a pé não usa: reta a pé
-WALK = [('Eminönü','TR','Üsküdar','TR')]
+WALK = [('Eminönü','TR','Üsküdar','TR'),
+ # fronteiras EUA-Canadá-México (pontes e passagens)
+ ('Detroit','US','Windsor','CA'), ('Bellingham','US','Abbotsford','CA'), ('Burlington','US','Montréal','CA'), ('Port Huron','US','Sarnia','CA'), ('San Diego','US','Tijuana','MX'), ('El Paso','US','Ciudad Juárez','MX'), ('Laredo','US','Nuevo Laredo','MX'),
+ ('McAllen','US','Reynosa','MX'), ('Eagle Pass','US','Piedras Negras','MX'), ('Del Rio','US','Ciudad Acuña','MX'), ('Nogales','US','Nogales','MX'), ('Calexico','US','Mexicali','MX')]
 try: FAIL = json.load(open(os.path.join(DATA, 'etapas', 'falhadas.json')))
 except Exception: FAIL = {}
 def eh_barco(ga, gb): return FAIL.get('%d-%d' % (min(ga, gb), max(ga, gb))) == 'barco'  # o Valhalla só acha caminho de barco
@@ -98,7 +106,7 @@ deg = collections.Counter()
 for a_, b_, m_ in edges: deg[a_] += 1; deg[b_] += 1
 tot_cc = collections.Counter(byg[n[0]][3] for n in nodes); com_cc = collections.Counter(byg[n[0]][3] for n in nodes if deg[n[0]])
 # países cujo grupo ainda está a correr ou por refazer: ficam de fora até estarem completos (variável GAPS_IGNORAR a substituir)
-IGNORAR = set(os.environ.get('GAPS_IGNORAR', 'CN HK MO US CA').split())
+IGNORAR = set(os.environ.get('GAPS_IGNORAR', 'CN HK MO').split())
 COBERTOS = {cc for cc in tot_cc if cc not in IGNORAR and (com_cc[cc] >= 0.3 * tot_cc[cc] or tot_cc[cc] <= 3)}
 def comps():
     d = collections.defaultdict(list)
