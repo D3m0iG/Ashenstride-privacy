@@ -161,6 +161,17 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
 - Parâmetros de teste no URL: `?notut` (salta o tutorial) e `?scale=0.3` (multiplicador de escala).
 - Exemplos medidos: autocarro Lisboa–Porto 327 km = 17 AC (4 h 41); barco Lisboa–Funchal 972 km = 49 AC; avião Lisboa–Roterdão 1 807 km = 362 AC (3 h 01); avião Lisboa–Madrid 503 km = 101 AC.
 
+## 8e. Dados reais dos comboios (2026-11-29)
+
+- `data/trens.json`: 6 410 estações e 17 726 ligações; `data/trens_linhas.json`: 13 MB de desenhos.
+  Gerados com `build-rail.yml` (esqueletos por grupo de países) e `build-rail-juntar.yml` (junta os
+  esqueletos de uma execução anterior, indicando o número da execução).
+- A primeira junção deu 219 mil ligações e 674 MB (linhas paralelas contornavam as estações). Agora a
+  pesquisa pára ao entrar a menos de 1,5 km de outra estação escolhida, cada estação guarda as 8
+  ligações mais curtas e os desenhos têm pontos a 800 m (sobe sozinho se passar de 25 MB).
+- Faltam os esqueletos da Índia e das Coreias/Taiwan (o Geofabrik falhou); repetir o grupo e voltar a juntar.
+- Exemplos (dados reais): Lisboa→Porto 352 km; Tóquio→Chiba 49 km.
+
 ## 8c. Portos reais nos barcos
 
 - `data/travessias.json` guarda os pares de cidades (coordenadas do centro). O script
