@@ -129,6 +129,15 @@ Se os valores mudarem, manter este alvo.
   somam-se até 2 000 km. Dados em `data/trens.json` e, com o desenho real das linhas, `data/trens_linhas.json` (só se carrega ao comprar bilhete). O autocarro e o comboio andam pelo percurso real no mapa (estradas das etapas e linhas do OSM). Preço 10 AC por 100 km,
   120 km/h. Sem `trens.json` o separador mostra que a rede ainda não existe.
 
+## 7b. Ícones no mapa
+
+Aeroportos (zoom 6,5 os grandes, 8,5 os médios), estações de comboios (8,5),
+portos (8) e paragens de autocarro (11,5, no centro da cidade) aparecem como
+ícones redondos coloridos. Tocar abre uma janela: se o jogador está na cidade
+(ou a menos de 8 km do porto), "Ver ligações" abre os bilhetes desse transporte;
+senão mostra a distância e oferece ir a pé até à cidade. Cada tipo pode
+desligar-se nas Definições (Mostrar no mapa).
+
 ## 8. Tutorial (obrigatório)
 
 Tem de explicar: a escala em 3 fases, as Atlas Coins, os transportes e a espera

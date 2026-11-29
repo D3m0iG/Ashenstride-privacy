@@ -158,6 +158,11 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 
 .mk-player{width:26px;height:26px;border-radius:50%;background:var(--trail);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.45)}
 .mk-dest{width:18px;height:18px;border-radius:4px;background:var(--stamp);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);transform:rotate(45deg)}
+.mk-tr{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.check{display:block;padding:7px 0;font-size:15px}.check input{margin-right:8px}
+.mk-tr svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mk-tr.k-plane{background:#2F6FED}.mk-tr.k-train{background:#2A8C5B}.mk-tr.k-boat{background:#0E8AA8}.mk-tr.k-bus{background:#D9822B;width:20px;height:20px;transform:translate(15px,-15px)}
+.mk-tr.k-bus svg{width:12px;height:12px}
 .mk-poi{font-family:var(--display);font-size:11.5px;font-weight:700;background:#fff;color:var(--ink);border-radius:9px;padding:2px 7px;box-shadow:0 1px 4px rgba(0,0,0,.3);white-space:nowrap}
 .mk-poi.locked{background:var(--ink);color:#fff;width:20px;height:20px;padding:0;border-radius:50%;text-align:center;line-height:20px}
 #map.far .mk-poi,#map.far .mk-poi.locked{font-size:0;line-height:0;width:9px;height:9px;padding:0;border-radius:50%;background:var(--ink);border:2px solid #fff}
@@ -391,6 +396,7 @@ pt: {
   tpNoBus:'Aqui não há estação de autocarros. As estações ficam nas cidades com 50 000 habitantes ou mais, e nas capitais.',
   tpNoTrain:'Aqui não há estação de comboios. As estações ficam nas cidades com 50 000 habitantes ou mais, e nas capitais.',
   tpNoRailData:'A rede de comboios ainda não está disponível.',
+  stopPlane:'Aeroporto', stopTrain:'Estação de comboios', stopBoat:'Porto', stopBus:'Estação de autocarros', stopHere:'Estás aqui. Podes comprar bilhetes.', stopFar:'Estás a {km} km em linha reta da cidade.', stopSee:'Ver ligações', stopWalk:'Ir a pé até {name}', mapIcons:'Mostrar no mapa', miPlane:'Aeroportos', miTrain:'Comboios', miBoat:'Portos', miBus:'Autocarros',
   tpNoCar:'Aqui não dá para alugar carro. Os carros saem das cidades com 50 000 habitantes ou mais, e das capitais.',
   tpNoBoat:'Aqui não há porto com ligações. Os barcos partem de cidades costeiras com travessia.',
   tpNoPlane:'Aqui não há aeroporto com voos. Os aeroportos ficam nas grandes cidades.',
@@ -462,6 +468,7 @@ en: {
   tpNoBus:'There is no bus station here. Stations are in cities of 50,000 people or more, and in capitals.',
   tpNoTrain:'There is no train station here. Stations are in cities of 50,000 people or more, and in capitals.',
   tpNoRailData:'The train network is not available yet.',
+  stopPlane:'Airport', stopTrain:'Train station', stopBoat:'Port', stopBus:'Bus station', stopHere:'You are here. You can buy tickets.', stopFar:'You are {km} km in a straight line from the city.', stopSee:'See connections', stopWalk:'Walk to {name}', mapIcons:'Show on the map', miPlane:'Airports', miTrain:'Trains', miBoat:'Ports', miBus:'Buses',
   tpNoCar:'You cannot hire a car here. Cars leave from cities of 50,000 people or more, and from capitals.',
   tpNoBoat:'There is no port with connections here. Boats leave from coastal cities with a crossing.',
   tpNoPlane:'There is no airport with flights here. Airports are in the big cities.',
@@ -594,7 +601,7 @@ function freshState() {
   var pt = (navigator.language || 'pt').toLowerCase().indexOf('pt') === 0;
   return { v: 2, lang: pt ? 'pt' : 'en', steps: 0, bank: 0, totalM: 0, rideM: 0,
     coins: ECON.start, coinF: 0, cw: {}, medals: {}, travel: null, tut: false,
-    settings: { stride: 0.75, scale: 1, autoSpeed: 'turbo', fog: true, engine: 'valhalla', ghKey: '' },
+    settings: { stride: 0.75, scale: 1, autoSpeed: 'turbo', fog: true, engine: 'valhalla', ghKey: '', tmap: { plane: true, train: true, boat: true, bus: true } },
     pos: null, trip: null, countries: {}, cities: {}, monuments: {}, trails: [], trips: [], log: [] };
 }
 function loadState() {
@@ -683,9 +690,9 @@ function loadWorld() {
   function get(n) { return fetch(CFG.dataBase + n).then(function (r) { if (!r.ok) throw new Error(n); return r.json(); }); }
   fetch(CFG.dataBase + 'trens.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     if (!j || !j.stations) { RAIL = false; return; }
-    RAIL = makeRail(j); NET = null;
+    RAIL = makeRail(j); NET = null; if (mapReady) syncVisible();
   }, function () { RAIL = false; });
-  fetch(CFG.dataBase + 'aeroportos.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { AIRPORTS = j; NET = null; } }, function () {});
+  fetch(CFG.dataBase + 'aeroportos.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { AIRPORTS = j; NET = null; if (mapReady) syncVisible(); } }, function () {});
   Promise.all([get('cidades.json'), get('monumentos.json')]).then(function (d) { addWorld(d[0], d[1]); }, function () { /* sem dados mundiais: ficam os pontos de exemplo */ });
 }
 function placeName(o) { return (S.lang === 'en' && o.en) ? o.en : o.pt; }
@@ -1396,6 +1403,46 @@ function syncVisible() {
     poiMk[id] = { el: el2.inner, mk: new maplibregl.Marker({ element: el2.outer }).setLngLat(q.p).addTo(map) };
     syncPoiMarker(q);
   });
+  syncTransportMarkers(w, e, so, n, z);
+}
+/* ---- ícones de aeroportos, estações, portos e paragens no mapa (só com zoom, ESPEC §7) ---- */
+var TM = { sig: '', items: [], mk: {} };
+var TM_ICON = {
+  plane: '<path d="M3 15l18-6-3 5 3 4-18-3z"/><path d="M7 15l-1 4M17 14l1-4"/>',
+  train: '<path d="M7 3h10a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2z"/><path d="M5 10h14M8 21l2-4M16 21l-2-4M9 13.5h.01M15 13.5h.01"/>',
+  boat: '<path d="M3 15h18l-2 5H5z"/><path d="M12 3v12M12 4l6 9h-6"/>',
+  bus: '<path d="M5 5h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M4 11h16M7 20v-3M17 20v-3M8 14h.01M16 14h.01"/>'
+};
+function transportItems() { // lista de pontos; refaz-se quando chegam dados novos
+  var sig = [!!AIRPORTS, RAIL ? RAIL.st.length : 0, STG ? STG.nodes.length : 0, POIS.length].join(',');
+  if (TM.sig === sig) return TM.items;
+  var out = [], seen = {};
+  if (AIRPORTS) AIRPORTS.forEach(function (a, i) { out.push({ k: 'plane', id: 'a' + i, p: [a[1], a[2]], name: a[4], cc: a[5], mz: a[3] === 'L' ? 6.5 : 8.5 }); });
+  if (RAIL) RAIL.st.forEach(function (st, i) { out.push({ k: 'train', id: 't' + i, p: [st[0], st[1]], name: st[2], rail: i, mz: 8.5 }); });
+  if (STG) STG.seaLinks.forEach(function (l) {
+    [[l.pa, l.na], [l.pb, l.nb]].forEach(function (x) { var key = Math.round(x[0][0] * 50) + ',' + Math.round(x[0][1] * 50); if (seen[key]) return; seen[key] = 1; out.push({ k: 'boat', id: 'p' + out.length, p: x[0], name: x[1], mz: 8 }); });
+  });
+  if (STG && worldLoaded) buildNet().hubs.forEach(function (h) { if (h.node >= 0) out.push({ k: 'bus', id: 'b' + h.id, p: h.p, hub: h, mz: 11.5 }); });
+  TM.sig = sig; TM.items = out;
+  return out;
+}
+function syncTransportMarkers(w, e, so, n, z) {
+  var on = (S.settings && S.settings.tmap) || {}, items = transportItems(), want = {}, cnt = 0, i;
+  for (i = 0; i < items.length && cnt < 90; i++) {
+    var q = items[i];
+    if (z < q.mz || on[q.k] === false) continue;
+    var x = q.p[0], y = q.p[1];
+    if (y < so || y > n || x < w || x > e) continue;
+    want[q.id] = q; cnt++;
+  }
+  Object.keys(TM.mk).forEach(function (id) { if (!want[id]) { TM.mk[id].remove(); delete TM.mk[id]; } });
+  Object.keys(want).forEach(function (id) {
+    if (TM.mk[id]) return;
+    var q = want[id], el2 = markerEl('mk-tr k-' + q.k, 1);
+    el2.inner.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + TM_ICON[q.k] + '</svg>';
+    el2.outer.addEventListener('click', function (ev) { ev.stopPropagation(); openStop(q); });
+    TM.mk[id] = new maplibregl.Marker({ element: el2.outer }).setLngLat(q.p).addTo(map);
+  });
 }
 function syncPoiMarker(q) {
   var m = poiMk[q.id]; if (!m) return;
@@ -1652,6 +1699,7 @@ function settingsHtml() {
   h += '<label class="field"><span>' + esc(t('autoSpeed')) + '</span><select id="inSpeed">' + [['real', 'spReal'], ['fast', 'spFast'], ['turbo', 'spTurbo']].map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === s.autoSpeed ? ' selected' : '') + '>' + esc(t(x[1])) + '</option>'; }).join('') + '</select></label>';
   h += '<label class="field"><span>' + esc(t('engine')) + '</span><select id="inEngine"><option value="valhalla"' + (s.engine === 'valhalla' ? ' selected' : '') + '>' + esc(t('enValhalla')) + '</option><option value="graphhopper"' + (s.engine === 'graphhopper' ? ' selected' : '') + '>' + esc(t('enGraphhopper')) + '</option></select></label>';
   h += '<label class="field" id="ghField"' + (s.engine === 'graphhopper' ? '' : ' hidden') + '><span>' + esc(t('ghKey')) + '</span><input type="text" id="inKey" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(s.ghKey) + '"></label>';
+  h += '<div class="coll"><h3>' + esc(t('mapIcons')) + '</h3>' + ['plane', 'train', 'boat', 'bus'].map(function (k) { return '<label class="check"><input type="checkbox" data-tm="' + k + '"' + (s.tmap && s.tmap[k] === false ? '' : ' checked') + '> ' + esc(t('mi' + k.charAt(0).toUpperCase() + k.slice(1))) + '</label>'; }).join('') + '</div>';
   h += '<label class="field"><span>' + esc(t('lang')) + '</span><select id="inLang"><option value="pt"' + (S.lang === 'pt' ? ' selected' : '') + '>Português</option><option value="en"' + (S.lang === 'en' ? ' selected' : '') + '>English</option></select></label>';
   h += '<div class="coll"><h3>' + esc(t('credits')) + '</h3><ul class="credits"><li>' + esc(t('crMap')) + ' <a href="https://maplibre.org" target="_blank" rel="noopener">maplibre.org</a></li>' +
     '<li>' + esc(t('crTiles')) + ' <a href="https://openfreemap.org" target="_blank" rel="noopener">openfreemap.org</a>, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">openstreetmap.org/copyright</a></li>' +
@@ -1667,6 +1715,7 @@ function bindSettings() {
   el('inSpeed').onchange = function () { s.autoSpeed = this.value; saveSoon(); };
   el('inEngine').onchange = function () { s.engine = this.value; el('ghField').hidden = s.engine !== 'graphhopper'; saveSoon(); };
   el('inKey').oninput = function () { s.ghKey = this.value; saveSoon(); };
+  Array.prototype.forEach.call(document.querySelectorAll('input[data-tm]'), function (c) { c.onchange = function () { if (!s.tmap) s.tmap = {}; s.tmap[this.getAttribute('data-tm')] = this.checked; saveSoon(); syncVisible(); }; });
   el('inLang').onchange = function () { S.lang = this.value; saveNow(); renderAll(); };
   el('btnReset').onclick = function () {
     if (!resetArmed) { resetArmed = true; renderSheet(); return; }
@@ -1759,6 +1808,33 @@ function openPoi(q) {
   el('card').innerHTML = h; el('modal').hidden = false; plan = null;
   var go = el('poiGo'); if (go) go.onclick = function () { openPlanner(q.id); };
   el('poiClose').onclick = closeModal;
+}
+function stopName(q) { return q.hub ? hubName(q.hub) : q.name; }
+function stopHub(q) { // cidade ligada a este ponto (para ir a pé até lá)
+  if (q.k === 'bus') return q.hub;
+  if (q.k === 'plane') return airportHub(q.p);
+  if (q.k === 'train') return RAIL && RAIL.st[q.rail][3];
+  return null;
+}
+function openStop(q) {
+  var here = S.pos ? S.pos.pt : null, d = here ? hav(here, q.p) : null, rad = q.k === 'boat' ? NETC.portM : NETC.stationM;
+  var hub = stopHub(q), cc = q.cc || (hub && hub.cc) || null;
+  var kind = t(q.k === 'plane' ? 'stopPlane' : q.k === 'train' ? 'stopTrain' : q.k === 'boat' ? 'stopBoat' : 'stopBus');
+  var h = '<h2>' + esc(stopName(q)) + '</h2><p class="note">' + esc(kind + (cc ? ' · ' + countryName(cc) : '')) + '</p>';
+  var near = q.k === 'boat' ? (d !== null && d <= rad) : !!(hub && here && hav(here, hub.p) <= NETC.stationM); // aeroportos, estações e paragens usam-se a partir da cidade a que pertencem
+  if (near) h += '<p class="note">' + esc(t('stopHere')) + '</p><button type="button" class="btn go" id="stSee">' + esc(t('stopSee')) + '</button>';
+  else {
+    var dd = q.k === 'boat' || !hub ? d : (here ? hav(here, hub.p) : null);
+    if (dd !== null) h += '<p class="note">' + esc(t('stopFar', { km: km(dd) })) + '</p>';
+    var walkTo = hub || (q.k === 'boat' ? resolvePlace(q.name, q.p) : null);
+    if (walkTo && walkTo.id) h += '<button type="button" class="btn go" id="stWalk">' + esc(t('stopWalk', { name: walkTo.q ? hubName(walkTo) : walkTo.name })) + '</button>';
+    q._walk = walkTo && walkTo.id;
+  }
+  h += '<button type="button" class="btn alt" id="stClose">' + esc(t('close')) + '</button>';
+  el('card').innerHTML = h; el('modal').hidden = false; plan = null; tutOpen = false;
+  var see = el('stSee'); if (see) see.onclick = function () { openTransport(q.k); };
+  var wk = el('stWalk'); if (wk) wk.onclick = function () { openPlanner(q._walk); };
+  el('stClose').onclick = closeModal;
 }
 function showArrival(info) {
   var h = '<h2>' + esc(t('arriveTitle', { city: info.city })) + '</h2><p class="note">' + esc(t('arriveBody', { km: info.kmTxt, n: info.steps })) + '</p>';
@@ -1899,7 +1975,7 @@ function boot() {
 window.__passos = { state: function () { return S; }, route: function () { return ROUTE; }, addSteps: addSteps,
   geo: { hav: hav, decodePolyline: decodePolyline, buildRoute: buildRoute, locate: locate, sliceRoute: sliceRoute, decimate: decimate, geomContains: geomContains },
   iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, travelPoint: travelPoint, saveNow: saveNow, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
-  net: function () { return buildNet(); }, setAirports: function (a) { AIRPORTS = a; NET = null; }, setRail: function (j) { RAIL = j ? makeRail(j) : false; NET = null; }, setRailLines: function (j) { RAIL_LINES = j.paths; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
+  net: function () { return buildNet(); }, tmarkers: function () { return Object.keys(TM.mk).length; }, titems: function () { return transportItems(); }, openStop: openStop, setAirports: function (a) { AIRPORTS = a; NET = null; }, setRail: function (j) { RAIL = j ? makeRail(j) : false; NET = null; }, setRailLines: function (j) { RAIL_LINES = j.paths; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
