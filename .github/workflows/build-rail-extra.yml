@@ -1,0 +1,46 @@
+name: Gerar comboios (Índia e Coreias)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: comboios-extra
+jobs:
+  grupo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      max-parallel: 6
+      fail-fast: false
+      matrix:
+        include:
+          - { nome: asia-india, regioes: "asia/india/central-zone asia/india/eastern-zone asia/india/north-eastern-zone asia/india/northern-zone asia/india/southern-zone asia/india/western-zone" }
+          - { nome: asia-coreias-taiwan, regioes: "asia/south-korea asia/north-korea asia/taiwan" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install numpy scipy
+      - name: Instalar o osmium
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - name: Descarregar e filtrar linhas e estações (Geofabrik)
+        run: |
+          mkdir -p w sk
+          for r in ${{ matrix.regioes }}; do
+            b=$(basename $r)
+            curl -fL --retry 6 --retry-delay 15 --retry-all-errors -sS -o w/$b.osm.pbf https://download.geofabrik.de/$r-latest.osm.pbf || { echo "FALTA REGIAO: $r"; rm -f w/$b.osm.pbf; continue; }
+            osmium tags-filter w/$b.osm.pbf w/railway=rail n/railway=station n/public_transport=station -o w/$b.rail.osm.pbf --overwrite
+            rm -f w/$b.osm.pbf
+          done
+          ls -la w
+          n=$(ls w/*.rail.osm.pbf | wc -l)
+          if [ "$n" -gt 1 ]; then osmium merge w/*.rail.osm.pbf -o w/todos.osm.pbf --overwrite; else cp w/*.rail.osm.pbf w/todos.osm.pbf; fi
+          osmium cat w/todos.osm.pbf -o w/todos.osm --overwrite
+          ls -la w/todos.osm
+      - name: Extrair o esqueleto da rede
+        run: python passos-pelo-mundo/tools/build_rail.py extrair ${{ matrix.nome }} w/todos.osm sk/${{ matrix.nome }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rail-${{ matrix.nome }}
+          path: sk/${{ matrix.nome }}.json
+          retention-days: 3

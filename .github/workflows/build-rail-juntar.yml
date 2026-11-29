@@ -5,6 +5,10 @@ on:
       run_id:
         description: 'Número da execução de "Gerar comboios" com os esqueletos'
         required: true
+      run_id_extra:
+        description: 'Número da execução de "Gerar comboios (Índia e Coreias)" (opcional)'
+        required: false
+        default: ''
 permissions:
   contents: write
   actions: read
@@ -25,6 +29,14 @@ jobs:
           path: sk
           merge-multiple: true
           run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.run_id_extra != '' }}
+        with:
+          pattern: rail-*
+          path: sk
+          merge-multiple: true
+          run-id: ${{ inputs.run_id_extra }}
           github-token: ${{ github.token }}
       - name: Juntar e calcular as ligações
         run: python passos-pelo-mundo/tools/build_rail.py juntar sk
