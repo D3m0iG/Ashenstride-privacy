@@ -169,8 +169,8 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
 - A primeira junção deu 219 mil ligações e 674 MB (linhas paralelas contornavam as estações). Agora a
   pesquisa pára ao entrar a menos de 1,5 km de outra estação escolhida, cada estação guarda as 8
   ligações mais curtas e os desenhos têm pontos a 800 m (sobe sozinho se passar de 25 MB).
-- Faltam os esqueletos da Índia e das Coreias/Taiwan (o Geofabrik falhou); repetir o grupo e voltar a juntar.
-- Exemplos (dados reais): Lisboa→Porto 352 km; Tóquio→Chiba 49 km.
+- Os 38 grupos entraram (incluindo Índia, Coreias e Taiwan). Exemplos com dados reais: Lisboa→Porto 352 km; Tóquio→Chiba 49 km; Seul→Busan 426 km; Deli tem 756 destinos de comboio.
+- Para refazer: `build-rail.yml` (todos) ou `build-rail-extra.yml` (Índia e Coreias) e depois `build-rail-juntar.yml` com os números das execuções.
 
 ## 8c. Portos reais nos barcos
 
