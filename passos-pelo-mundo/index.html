@@ -543,6 +543,12 @@ function decimate(coords, minM) { // tira pontos demasiado juntos
   out.push(coords[coords.length - 1]);
   return out;
 }
+function encodePolyline(coords, precision) { // inverso de decodePolyline (guarda percursos compactos no estado)
+  var f = Math.pow(10, precision || 5), out = '', pl = 0, pg = 0;
+  function enc(v) { v = v < 0 ? ~(v << 1) : (v << 1); while (v >= 0x20) { out += String.fromCharCode((0x20 | (v & 0x1f)) + 63); v >>= 5; } out += String.fromCharCode(v + 63); }
+  coords.forEach(function (c) { var la = Math.round(c[1] * f), lo = Math.round(c[0] * f); enc(la - pl); enc(lo - pg); pl = la; pg = lo; });
+  return out;
+}
 function roundCoords(coords) { return coords.map(function (c) { return [Math.round(c[0] * 1e5) / 1e5, Math.round(c[1] * 1e5) / 1e5]; }); }
 function ringContains(ring, x, y) { // ponto dentro de um anel (ray casting)
   var inside = false, i, j = ring.length - 1;
@@ -958,7 +964,7 @@ function optsBus(origin) {
   var dist = reach(origin.node, NETC.busMaxM);
   net.hubs.forEach(function (h) {
     if (h === origin || h.node < 0 || h.node === origin.node) return;
-    var d = dist[h.node]; if (d <= NETC.busMaxM) out.push(mkOpt('bus', hubPlace(origin), hubPlace(h), d));
+    var d = dist[h.node]; if (d <= NETC.busMaxM) { var ob = mkOpt('bus', hubPlace(origin), hubPlace(h), d); ob.nodes = [origin.node, h.node]; out.push(ob); }
   });
   return out;
 }
@@ -1039,8 +1045,20 @@ function transportOptions(mode) {
 }
 /* ---- viagem em curso ---- */
 var travelTimer = null;
+var TR_CACHE = { key: null, route: null };
+function trRoute(tr) { // percurso pela estrada (autocarro), se já foi carregado
+  if (!tr || !tr.path) return null;
+  if (TR_CACHE.key !== tr.start + ':' + tr.path.length) {
+    TR_CACHE.key = tr.start + ':' + tr.path.length;
+    TR_CACHE.route = buildRoute([tr.fromPt].concat(decodePolyline(tr.path, 5), [tr.toPt]));
+  }
+  return TR_CACHE.route;
+}
+function travelFrac(tr, now) { return Math.max(0, Math.min(1, (now - tr.start) / Math.max(1, tr.end - tr.start))); }
 function travelPoint(tr, now) {
-  var f = Math.max(0, Math.min(1, (now - tr.start) / Math.max(1, tr.end - tr.start))), a = tr.fromPt, b = tr.toPt, dl = b[0] - a[0];
+  var f = travelFrac(tr, now), rt = trRoute(tr);
+  if (rt && rt.total > 0) return locate(rt, f * rt.total).pt;
+  var a = tr.fromPt, b = tr.toPt, dl = b[0] - a[0];
   if (dl > 180) dl -= 360; else if (dl < -180) dl += 360;
   var lon = a[0] + dl * f; if (lon > 180) lon -= 360; else if (lon < -180) lon += 360;
   return [lon, a[1] + (b[1] - a[1]) * f];
@@ -1063,11 +1081,24 @@ function buyTicket(o) {
   stopAuto(); startTravelTimer(); saveNow();
   toast(t('tpBought', { a: esc(o.from.name), b: esc(o.to.name) }));
   setFollow(false); renderAll(true); fitTravel();
+  if (o.mode === 'bus' && o.nodes && STG) attachRoadPath(S.travel, o.nodes);
   return true;
+}
+function attachRoadPath(tr, nodes) { // o autocarro segue as estradas: usa os desenhos das etapas que já existem
+  var path = nodes[0] !== nodes[1] ? stagePath(nodes[0], nodes[1], false) : null;
+  if (!path) return Promise.resolve(false);
+  return stageCoords(path).then(function (coords) {
+    if (S.travel !== tr) return false; // a viagem já acabou
+    var pts = decimate(roundCoords(coords.map(function (c) { return [c[0], c[1]]; })), 150);
+    tr.path = encodePolyline(pts, 5); saveSoon();
+    if (mapReady) { syncMap(); fitTravel(); }
+    return true;
+  }, function () { return false; }); // sem desenho: fica a linha reta
 }
 function fitTravel() {
   if (!mapReady || !S.travel) return;
-  var a = S.travel.fromPt, b = S.travel.toPt;
+  var a = S.travel.fromPt, b = S.travel.toPt, rt = trRoute(S.travel);
+  if (rt) { var bb = lineBbox(rt.coords); a = [bb[0], bb[1]]; b = [bb[2], bb[3]]; }
   map.fitBounds([[Math.min(a[0], b[0]), Math.min(a[1], b[1])], [Math.max(a[0], b[0]), Math.max(a[1], b[1])]], { padding: { top: 150, bottom: 50, left: 40, right: 70 }, duration: 700, maxZoom: 9 });
 }
 function completeTravel() {
@@ -1353,7 +1384,9 @@ function syncMap(force) {
     if (follow) map.easeTo({ center: pt, duration: force ? 0 : 200, easing: function (x) { return x; } });
   } else if (S.travel && S.pos) {
     var tv = S.travel, cur = S.pos.pt;
-    map.getSource('done').setData(line([tv.fromPt, cur])); map.getSource('rest').setData(line([cur, tv.toPt]));
+    var trt = trRoute(tv);
+    if (trt && trt.total > 0) { var dd = travelFrac(tv, Date.now()) * trt.total; map.getSource('done').setData(line(sliceRoute(trt, 0, dd))); map.getSource('rest').setData(line(sliceRoute(trt, dd, trt.total))); }
+    else { map.getSource('done').setData(line([tv.fromPt, cur])); map.getSource('rest').setData(line([cur, tv.toPt])); }
     showMk(player, cur); showMk(destMk, tv.toPt);
     if (follow) map.easeTo({ center: cur, duration: force ? 0 : 200, easing: function (x) { return x; } });
   } else {
@@ -1823,7 +1856,7 @@ function boot() {
 }
 window.__passos = { state: function () { return S; }, route: function () { return ROUTE; }, addSteps: addSteps,
   geo: { hav: hav, decodePolyline: decodePolyline, buildRoute: buildRoute, locate: locate, sliceRoute: sliceRoute, decimate: decimate, geomContains: geomContains },
-  iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
+  iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, travelPoint: travelPoint, saveNow: saveNow, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
   net: function () { return buildNet(); }, setAirports: function (a) { AIRPORTS = a; NET = null; }, setRail: function (j) { RAIL = null; if (!j) { RAIL = false; return; } var adj = j.stations.map(function () { return []; }), grid = {}; j.links.forEach(function (l) { adj[l[0]].push([l[1], l[2]]); adj[l[1]].push([l[0], l[2]]); }); j.stations.forEach(function (st, i) { var k = Math.floor(st[0]) + ',' + Math.floor(st[1]); (grid[k] || (grid[k] = [])).push(i); }); RAIL = { st: j.stations.map(function (st) { return [st[0], st[1], st[2], null]; }), adj: adj, grid: grid }; NET = null; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
