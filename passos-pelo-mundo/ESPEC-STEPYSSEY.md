@@ -129,9 +129,20 @@ Se os valores mudarem, manter este alvo.
 Tem de explicar: a escala em 3 fases, as Atlas Coins, os transportes e a espera
 em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
 
+## 8b. Notas da implementação da fase 1
+
+- Aeroporto → a maior cidade-estação a menos de 25 km (senão a mais próxima até 40 km). Voo mínimo: 200 km.
+- Para usar um transporte o viajante tem de estar a menos de 6 km do centro da cidade (8 km no caso do porto).
+- Medalhas de prata/ouro em países pequenos: mínimos de 1 km e 4 km, limitados a 10 e 100 km.
+- O planeador a pé deixou de atravessar o mar; só os barcos usam os links de mar.
+- Comprar bilhete a meio de uma viagem a pé abandona essa viagem (o caminho já feito fica).
+- Não há cancelamento depois de partir.
+- Parâmetros de teste no URL: `?notut` (salta o tutorial) e `?scale=0.3` (multiplicador de escala).
+- Exemplos medidos: autocarro Lisboa–Porto 327 km = 17 AC (4 h 41); barco Lisboa–Funchal 972 km = 49 AC; avião Lisboa–Roterdão 1 807 km = 362 AC (3 h 01); avião Lisboa–Madrid 503 km = 101 AC.
+
 ## 9. Pendente
 
-- Afinar a tabela de valores no protótipo e mostrá-la ao Luis.
+- Afinar a tabela de valores com o Luis depois de jogar o protótipo.
 - Alojamento dos dados (73 MB e a crescer): proposta Cloudflare R2, precisa do aval do Luis.
 - App Android com passos reais (Health Connect): só com ordem explícita.
 - Confirmar "Stepyssey" na Play Console e preparar o ícone quadrado.

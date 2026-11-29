@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17233F">
-<title>Passos pelo Mundo, protótipo</title>
+<title>Stepyssey, protótipo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
@@ -49,6 +49,28 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .hud-foot button{border:0;background:var(--ink-2);color:#fff;border-radius:9px;width:36px;height:32px;display:grid;place-items:center;padding:0}
 .hud-foot button svg.ic{width:19px;height:19px}
 
+.hud-foot .chip#hudCoins{background:var(--trail);color:var(--ink);font-weight:700}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.seg button{border:1.5px solid var(--rule);background:#fff;border-radius:10px;padding:9px 4px;font-weight:700;font-size:14px}
+.seg button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opts{list-style:none;margin:8px 0 4px;padding:0;border-top:1px solid var(--rule);max-height:42vh;overflow:auto}
+.opt{display:flex;flex-direction:column;align-items:flex-start;width:100%;border:0;background:none;border-bottom:1px solid var(--rule);padding:10px 2px;text-align:left}
+.opt .nm{font-weight:700;font-size:15.5px}
+.opt .mt{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stampbtn{border:0;background:none;padding:0;text-align:inherit;color:inherit;display:block;width:100%}
+.stamp .md{display:flex;gap:4px;margin-top:3px}
+.stamp .md i{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;opacity:.3}
+.stamp .md i.on{opacity:1}
+.stamp .md i.b.on{background:#B0713A}.stamp .md i.s.on{background:#9AA3B2}.stamp .md i.g.on{background:#E3A800}.stamp .md i.d.on{background:#4FC3F7}
+.mrow{margin:12px 0}
+.mrow .lb{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:700}
+.mrow .lb span:last-child{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.mrow .bar{height:8px;border-radius:5px;background:var(--rule);margin-top:5px;overflow:hidden}
+.mrow .bar i{display:block;height:100%;background:var(--trail)}
+.mrow.done .bar i{background:var(--moss)}
+.dots{display:flex;gap:6px;margin:12px 0 2px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.dots i.on{background:var(--ink)}
 .mapbtns{position:absolute;z-index:4;right:10px;bottom:112px;display:flex;flex-direction:column;gap:8px}
 .mapbtns button{width:42px;height:42px;border-radius:12px;border:0;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(10,18,40,.3);display:grid;place-items:center;padding:0}
 .mapbtns button[aria-pressed=true]{background:var(--ink);color:var(--trail)}
@@ -167,7 +189,9 @@ input[type=range]{width:100%;accent-color:var(--ink)}
     <div class="hud-nums"><span id="hudL"></span><span id="hudR"></span></div>
     <div class="hud-foot">
       <span class="msg" id="hudMsg"></span>
+      <span class="chip" id="hudCoins"></span>
       <span class="chip" id="hudChip"></span>
+      <button type="button" id="btnTransport"><svg class="ic" viewBox="0 0 24 24"><path d="M3 15l18-6-3 5 3 4-18-3z"/><path d="M7 15l-1 4M17 14l1-4"/></svg></button>
       <button type="button" id="btnPlan"><svg class="ic" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></button>
       <button type="button" id="btnSettings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
     </div>
@@ -229,7 +253,17 @@ var CFG = {
   routeTimeoutMs: 25000
 };
 var SPEEDS = { real: 2, fast: 200, turbo: 2000 };  // passos por segundo na caminhada automática
-var SCALES = [1, 2, 5, 10, 25];
+var SCALES = [1, 2, 5, 10, 25];                    // multiplicador de teste do protótipo (no jogo final é sempre 1)
+/* Economia e transportes (valores de ESPEC-STEPYSSEY.md; afinar aqui) */
+var ECON = { stepsPerCoin: 1000, travelMult: 2, city: 30, capital: 100, monument: 150, silver: 100, gold: 300, diamond: 1000, start: 20 };
+var PHASES = [[0, 400], [500000, 800], [5000000, 1400]]; // metros já andados a pé → passos por km
+var MEDAL = { silverM: 10000, goldM: 100000, smallNetM: 200000, smallSilverMin: 1000, smallGoldMin: 4000 };
+var MODES = { // km/h, minutos de embarque, Atlas Coins por 100 km
+  bus:   { kmh: 70,  board: 0,  rate: 5 },
+  boat:  { kmh: 35,  board: 30, rate: 5 },
+  plane: { kmh: 800, board: 45, rate: 20 }
+};
+var NETC = { hubPop: 50000, stationM: 6000, portM: 8000, busMaxM: 800000, airLinkM: 40000, airMedMaxM: 1500000, airMinM: 200000, snapM: 25000 };
 
 /* =====================================================================
    2. DADOS DO PROTÓTIPO
@@ -310,7 +344,7 @@ for (var _i = 0; _i < ISO.length; _i += 5) { A2.push(ISO.substr(_i, 2)); N3_TO_A
    ===================================================================== */
 var T = {
 pt: {
-  appTitle:'Passos pelo Mundo', steps:'passos', tabMap:'Mapa', tabPassport:'Passaporte', tabCollections:'Coleções', tabDiary:'Diário',
+  appTitle:'Stepyssey', steps:'passos', tabMap:'Mapa', tabPassport:'Passaporte', tabCollections:'Coleções', tabDiary:'Diário',
   kCity:'Cidade', kCapital:'Capital', kMonument:'Monumento', undiscovered:'Por descobrir', straight:'{km} km em linha reta', poiHint:'O nome revela-se quando lá chegares ou passares perto.', alreadyHere:'Já estás aqui.', goThere:'Ir até lá', close:'Fechar',
   toSea:'Travessia marítima concluída', evSea:'Travessia marítima', toGap:'Ligação virtual concluída', evGap:'Ligação virtual', gapNote:'Esta viagem inclui {n} ligação(ões) virtual(is) (zona sem estradas, deserto ou mar): apareces do outro lado, sem gastar passos.', seaNote:'Esta viagem inclui {n} travessia(s) marítima(s): chegas ao porto e apareces do outro lado, sem gastar passos.',
   walk:'Caminhar', stop:'Parar', autoSub:'automático', here:'Posição atual',
@@ -320,7 +354,7 @@ pt: {
   planTitle:'Nova viagem', planIntro:'Cada passo real avança o teu viajante no mapa. Neste protótipo os passos são simulados com os botões em baixo.',
   planChange:'Mudar de destino termina a viagem atual. O caminho já feito fica guardado.',
   from:'Partida', to:'Destino', calc:'Calcular percurso', calculating:'A calcular o percurso pedonal…',
-  sumKm:'{km} km a pé', sumSteps:'Cerca de {n} passos, com 1 passo a valer {m} m.', sumDays:'A 8 000 passos por dia: {d} dias.',
+  sumKm:'{km} km a pé', sumSteps:'Cerca de {n} passos, a {spk} passos por km nesta fase.', sumDays:'A 8 000 passos por dia: {d} dias.',
   srcEtapas:'Percurso real a pé, feito de etapas já calculadas entre cidades. Dados OpenStreetMap.',
   srcValhalla:'Percurso real calculado pelo Valhalla sobre dados OpenStreetMap.',
   srcGraphhopper:'Percurso real calculado pelo GraphHopper sobre dados OpenStreetMap.',
@@ -330,16 +364,16 @@ pt: {
   errFailed:'Não foi possível calcular o percurso. Verifica a ligação à internet e tenta outra vez.',
   errKey:'Falta a chave da API GraphHopper. Podes escrevê-la nas definições.',
   arriveTitle:'Chegaste a {city}', arriveBody:'{km} km em {n} passos.', arriveNext:'Escolher novo destino', arriveStay:'Ficar por aqui',
-  toCountry:'Novo país no passaporte: <b>{name}</b>', toCity:'Cidade descoberta: <b>{name}</b>', toCapital:'Capital descoberta: <b>{name}</b>',
-  toMonument:'Monumento descoberto: <b>{name}</b>', toBank:'{n} passos guardados para a próxima viagem', toNoSave:'Este navegador não deixa gravar o progresso.',
+  toCountry:'Novo país no passaporte: <b>{name}</b>', toCity:'Cidade descoberta: <b>{name}</b> · +{n} AC', toCapital:'Capital descoberta: <b>{name}</b> · +{n} AC',
+  toMonument:'Monumento descoberto: <b>{name}</b> · +{n} AC', toBank:'{n} passos guardados para a próxima viagem', toNoSave:'Este navegador não deixa gravar o progresso.',
   toCountries:'Sem dados de fronteiras: os países só são detetados à chegada.',
-  passTitle:'Passaporte', passCount:'de 195 países', passLead:'Cada país onde entras fica com um selo permanente. As fronteiras são detetadas pelo caminho, sem GPS.', entry:'Entrada',
+  passTitle:'Passaporte', passCount:'de 195 países', passLead:'Cada país onde entras fica com um selo e a medalha de bronze. A prata, o ouro e o diamante ganham-se a andar a pé. Toca num selo para ver o progresso.', entry:'Entrada',
   collTitle:'Coleções', cities:'Cidades', capitals:'Capitais', monuments:'Monumentos', locked:'Por descobrir',
   collLead:'Cidades, capitais e monumentos de todo o mundo. Ficam descobertos quando o caminho passa perto.', andMore:'e mais {n} países',
   diaryTitle:'Diário de exploração', stSteps:'passos dados', stKm:'km percorridos', stCountries:'países', stTrips:'viagens concluídas',
   trips:'Viagens', noTrips:'Ainda não concluíste nenhuma viagem.', events:'Descobertas', noEvents:'As tuas descobertas aparecem aqui.',
   partial:'interrompida', evCountry:'País: {name}', evCity:'Cidade: {name}', evCapital:'Capital: {name}', evMonument:'Monumento: {name}',
-  setTitle:'Definições', stride:'Comprimento do passo', scale:'Escala do jogo', scaleHint:'1 passo real vale {m} m no mapa.',
+  setTitle:'Definições', stride:'Comprimento do passo', scale:'Multiplicador de teste (protótipo)', scaleHint:'1 passo real vale {m} m no mapa.',
   autoSpeed:'Velocidade da caminhada automática', spReal:'Real, 2 passos por segundo', spFast:'Rápida, 200 passos por segundo', spTurbo:'Turbo, 2 000 passos por segundo',
   engine:'Motor de percursos', enValhalla:'Valhalla, servidor de demonstração', enGraphhopper:'GraphHopper, com a tua chave', ghKey:'Chave da API GraphHopper',
   lang:'Língua', credits:'Créditos e licenças', reset:'Reiniciar o jogo', resetConfirm:'Apagar todo o progresso', resetDone:'Progresso apagado.',
@@ -348,10 +382,37 @@ pt: {
   crTiles:'Tiles: OpenFreeMap © OpenMapTiles. Dados © contribuidores do OpenStreetMap, licença ODbL.',
   crRoute:'Percursos pedonais: Valhalla (MIT) no servidor de demonstração da FOSSGIS, ou GraphHopper (Apache 2.0). Dados OpenStreetMap.',
   crBorders:'Fronteiras: Natural Earth, domínio público, através do pacote world-atlas.',
-  crPlaces:'Cidades: GeoNames, licença CC BY 4.0. Monumentos: Wikidata, CC0. Etapas entre cidades: derivadas do OpenStreetMap, licença ODbL.'
+  crPlaces:'Cidades: GeoNames, licença CC BY 4.0. Monumentos: Wikidata, CC0. Etapas entre cidades: derivadas do OpenStreetMap, licença ODbL.',
+  coinsU:'AC', toCoinsSteps:'+{n} AC', hudCoins:'{n} AC',
+  tpTitle:'Transportes', tpBal:'Tens {n} Atlas Coins.', tpAt:'Estás em {place}.', tpTrip:'Estás em viagem. Quando chegares podes comprar outro bilhete.',
+  mBus:'Autocarro', mBoat:'Barco', mPlane:'Avião', modeBus:'autocarro', modeBoat:'barco', modePlane:'avião',
+  tpNoBus:'Aqui não há estação de autocarros. As estações ficam nas cidades com 50 000 habitantes ou mais, e nas capitais.',
+  tpNoBoat:'Aqui não há porto com ligações. Os barcos partem de cidades costeiras com travessia.',
+  tpNoPlane:'Aqui não há aeroporto com voos. Os aeroportos ficam nas grandes cidades.',
+  tpNearest:'Mais perto: {name}, a {km} km em linha reta.', tpWalkThere:'Ir a pé até lá',
+  tpFilter:'Procurar destino', tpMore:'Mostrados os {n} mais próximos. Escreve para procurar.', tpEmpty:'Nenhum destino encontrado.', tpLoading:'A carregar a rede de transportes…',
+  stCoins:'Atlas Coins', stRide:'km de transporte', tpRow:'{km} km · {time} · {cost} AC', tpMissing:'faltam {n} AC',
+  tpBuy:'Comprar bilhete', tpBack:'Voltar', tpDur:'Viagem de {time}', tpDist:'{km} km', tpCost:'{n} AC',
+  tpRules:'Durante a viagem os teus passos valem o dobro em moedas e não fazem andar o viajante. Depois de partires não podes cancelar. Ao chegar ganhas a medalha de bronze do país; as descobertas só contam a andar a pé.',
+  tpInterrupt:'A viagem a pé em curso fica interrompida (o caminho já feito fica guardado).', tpNotEnough:'Faltam {n} AC para este bilhete.',
+  tpBought:'Bilhete comprado: {a} → {b}', tpAirHere:'Aeroporto', tpPortHere:'Porto', tpBusHere:'Estação',
+  hudTravel:'Viagem de {mode}', hudEta:'Chegas em {time}', hudRide:'{km} km', hudEarned:'+{n} AC',
+  arriveRide:'De {mode}: {km} km em {time}. Moedas ganhas com passos durante a viagem: {n} AC.',
+  kmSuffix:'km', dd:'{d} d {h} h', hh:'{h} h {m} min', mm:'{m} min',
+  mBronze:'bronze', mSilver:'prata', mGold:'ouro', mDiamond:'diamante',
+  toMedal:'Medalha de {m}: <b>{name}</b> · +{n} AC', evMedal:'Medalha de {m}: {name}',
+  cWalked:'{a} km a pé neste país', cBronze:'Bronze: chegar ao país', cSilver:'Prata: {t} km a pé', cGold:'Ouro: {t} km a pé', cDiamond:'Diamante: {a} de {b} locais descobertos a pé', cSmall:'País pequeno: a prata e o ouro pedem menos km.',
+  phaseHint:'Fase {p}: {n} passos por km a pé.', tutBtn:'Rever o tutorial', tutNext:'Seguinte', tutPrev:'Anterior', tutDone:'Começar', tutPage:'{a} de {b}',
+  errNoLand:'Não há caminho a pé até lá: há mar pelo meio. Usa um barco ou um avião a partir de uma cidade com porto ou aeroporto.', seeTransport:'Ver transportes',
+  tut1t:'Caminha para explorar o mundo', tut1:'Cada passo real faz o teu viajante andar no mapa, sem GPS. Escolhe um destino e vai a pé: as cidades e os monumentos que encontrares ficam descobertos.',
+  tut2t:'Os passos rendem cada vez menos km', tut2:'Os primeiros 500 km a pé custam 400 passos por km. Dos 500 aos 5 000 km custam 800. A partir dos 5 000 km custam 1 400. Os km feitos de transporte não contam para estes patamares.',
+  tut3t:'Atlas Coins', tut3:'Ganhas 1 Atlas Coin por cada 1 000 passos, 30 por cidade nova, 100 por capital e 150 por monumento, e as descobertas só contam a andar a pé. As moedas não têm valor real: servem para comprar bilhetes.',
+  tut4t:'Autocarros, barcos e aviões', tut4:'Nas grandes cidades, portos e aeroportos podes comprar um bilhete. A viagem demora o tempo real que demoraria, mesmo com a app fechada. Se andares enquanto esperas, os passos dão moedas a dobrar. Para mudar de continente precisas de barco ou avião.',
+  tut5t:'Medalhas', tut5:'Bronze ao chegar a um país, por qualquer meio. Prata aos 10 km a pé nesse país, ouro aos 100 km, diamante quando descobrires todos os locais dele. Nos países pequenos a prata pede 10% e o ouro 50% da rede de caminhos.',
+  tut6t:'Linhas retas', tut6:'Em zonas sem estradas, como desertos e montanhas, o caminho é uma linha reta a pé, que também gasta passos.'
 },
 en: {
-  appTitle:'Steps Around the World', steps:'steps', tabMap:'Map', tabPassport:'Passport', tabCollections:'Collections', tabDiary:'Journal',
+  appTitle:'Stepyssey', steps:'steps', tabMap:'Map', tabPassport:'Passport', tabCollections:'Collections', tabDiary:'Journal',
   kCity:'City', kCapital:'Capital', kMonument:'Monument', undiscovered:'Undiscovered', straight:'{km} km as the crow flies', poiHint:'The name is revealed when you arrive or pass nearby.', alreadyHere:'You are already here.', goThere:'Go there', close:'Close',
   toSea:'Sea crossing completed', evSea:'Sea crossing', toGap:'Virtual link completed', evGap:'Virtual link', gapNote:'This trip includes {n} virtual link(s) (roadless area, desert or sea): you appear on the other side, without spending steps.', seaNote:'This trip includes {n} sea crossing(s): you reach the port and appear on the other side, without spending steps.',
   walk:'Walk', stop:'Stop', autoSub:'automatic', here:'Current position',
@@ -361,7 +422,7 @@ en: {
   planTitle:'New trip', planIntro:'Every real step moves your traveller on the map. In this prototype, steps are simulated with the buttons below.',
   planChange:'Changing destination ends the current trip. The path already walked is kept.',
   from:'From', to:'Destination', calc:'Calculate route', calculating:'Calculating the walking route…',
-  sumKm:'{km} km on foot', sumSteps:'About {n} steps, with 1 step worth {m} m.', sumDays:'At 8,000 steps a day: {d} days.',
+  sumKm:'{km} km on foot', sumSteps:'About {n} steps, at {spk} steps per km in this phase.', sumDays:'At 8,000 steps a day: {d} days.',
   srcEtapas:'Real walking route, built from stages already calculated between cities. OpenStreetMap data.',
   srcValhalla:'Real route calculated by Valhalla on OpenStreetMap data.',
   srcGraphhopper:'Real route calculated by GraphHopper on OpenStreetMap data.',
@@ -371,16 +432,16 @@ en: {
   errFailed:'The route could not be calculated. Check your internet connection and try again.',
   errKey:'The GraphHopper API key is missing. You can enter it in Settings.',
   arriveTitle:'You reached {city}', arriveBody:'{km} km in {n} steps.', arriveNext:'Choose a new destination', arriveStay:'Stay here',
-  toCountry:'New country in your passport: <b>{name}</b>', toCity:'City discovered: <b>{name}</b>', toCapital:'Capital discovered: <b>{name}</b>',
-  toMonument:'Monument discovered: <b>{name}</b>', toBank:'{n} steps saved for the next trip', toNoSave:'This browser does not allow saving progress.',
+  toCountry:'New country in your passport: <b>{name}</b>', toCity:'City discovered: <b>{name}</b> · +{n} AC', toCapital:'Capital discovered: <b>{name}</b> · +{n} AC',
+  toMonument:'Monument discovered: <b>{name}</b> · +{n} AC', toBank:'{n} steps saved for the next trip', toNoSave:'This browser does not allow saving progress.',
   toCountries:'No border data: countries are only detected on arrival.',
-  passTitle:'Passport', passCount:'of 195 countries', passLead:'Every country you enter gets a permanent stamp. Borders are detected along the path, without GPS.', entry:'Entry',
+  passTitle:'Passport', passCount:'of 195 countries', passLead:'Every country you enter gets a stamp and the bronze medal. Silver, gold and diamond are earned on foot. Tap a stamp to see your progress.', entry:'Entry',
   collTitle:'Collections', cities:'Cities', capitals:'Capitals', monuments:'Monuments', locked:'Not discovered yet',
   collLead:'Cities, capitals and monuments from all over the world. They are discovered when your path passes nearby.', andMore:'and {n} more countries',
   diaryTitle:'Exploration journal', stSteps:'steps taken', stKm:'km travelled', stCountries:'countries', stTrips:'trips completed',
   trips:'Trips', noTrips:'You have not completed a trip yet.', events:'Discoveries', noEvents:'Your discoveries will show up here.',
   partial:'interrupted', evCountry:'Country: {name}', evCity:'City: {name}', evCapital:'Capital: {name}', evMonument:'Monument: {name}',
-  setTitle:'Settings', stride:'Step length', scale:'Game scale', scaleHint:'1 real step is worth {m} m on the map.',
+  setTitle:'Settings', stride:'Step length', scale:'Test multiplier (prototype)', scaleHint:'1 real step is worth {m} m on the map.',
   autoSpeed:'Automatic walking speed', spReal:'Real, 2 steps per second', spFast:'Fast, 200 steps per second', spTurbo:'Turbo, 2,000 steps per second',
   engine:'Routing engine', enValhalla:'Valhalla, demo server', enGraphhopper:'GraphHopper, with your key', ghKey:'GraphHopper API key',
   lang:'Language', credits:'Credits and licences', reset:'Restart the game', resetConfirm:'Erase all progress', resetDone:'Progress erased.',
@@ -389,7 +450,34 @@ en: {
   crTiles:'Tiles: OpenFreeMap © OpenMapTiles. Data © OpenStreetMap contributors, ODbL licence.',
   crRoute:'Walking routes: Valhalla (MIT) on the FOSSGIS demo server, or GraphHopper (Apache 2.0). OpenStreetMap data.',
   crBorders:'Borders: Natural Earth, public domain, through the world-atlas package.',
-  crPlaces:'Cities: GeoNames, CC BY 4.0 licence. Monuments: Wikidata, CC0. Stages between cities: derived from OpenStreetMap, ODbL licence.'
+  crPlaces:'Cities: GeoNames, CC BY 4.0 licence. Monuments: Wikidata, CC0. Stages between cities: derived from OpenStreetMap, ODbL licence.',
+  coinsU:'AC', toCoinsSteps:'+{n} AC', hudCoins:'{n} AC',
+  tpTitle:'Transport', tpBal:'You have {n} Atlas Coins.', tpAt:'You are in {place}.', tpTrip:'You are travelling. When you arrive you can buy another ticket.',
+  mBus:'Bus', mBoat:'Boat', mPlane:'Plane', modeBus:'bus', modeBoat:'boat', modePlane:'plane',
+  tpNoBus:'There is no bus station here. Stations are in cities of 50,000 people or more, and in capitals.',
+  tpNoBoat:'There is no port with connections here. Boats leave from coastal cities with a crossing.',
+  tpNoPlane:'There is no airport with flights here. Airports are in the big cities.',
+  tpNearest:'Nearest: {name}, {km} km as the crow flies.', tpWalkThere:'Walk there',
+  tpFilter:'Search destination', tpMore:'Showing the {n} nearest. Type to search.', tpEmpty:'No destination found.', tpLoading:'Loading the transport network…',
+  stCoins:'Atlas Coins', stRide:'km by transport', tpRow:'{km} km · {time} · {cost} AC', tpMissing:'{n} AC short',
+  tpBuy:'Buy ticket', tpBack:'Back', tpDur:'Trip of {time}', tpDist:'{km} km', tpCost:'{n} AC',
+  tpRules:'During the trip your steps give double coins and do not move the traveller. Once you leave you cannot cancel. On arrival you earn the country\'s bronze medal; discoveries only count on foot.',
+  tpInterrupt:'The walking trip in progress will be interrupted (the path already walked is kept).', tpNotEnough:'You need {n} more AC for this ticket.',
+  tpBought:'Ticket bought: {a} → {b}', tpAirHere:'Airport', tpPortHere:'Port', tpBusHere:'Station',
+  hudTravel:'{mode} trip', hudEta:'Arriving in {time}', hudRide:'{km} km', hudEarned:'+{n} AC',
+  arriveRide:'By {mode}: {km} km in {time}. Coins earned from steps during the trip: {n} AC.',
+  kmSuffix:'km', dd:'{d} d {h} h', hh:'{h} h {m} min', mm:'{m} min',
+  mBronze:'bronze', mSilver:'silver', mGold:'gold', mDiamond:'diamond',
+  toMedal:'{m} medal: <b>{name}</b> · +{n} AC', evMedal:'{m} medal: {name}',
+  cWalked:'{a} km on foot in this country', cBronze:'Bronze: reach the country', cSilver:'Silver: {t} km on foot', cGold:'Gold: {t} km on foot', cDiamond:'Diamond: {a} of {b} places discovered on foot', cSmall:'Small country: silver and gold need fewer km.',
+  phaseHint:'Phase {p}: {n} steps per km on foot.', tutBtn:'Review the tutorial', tutNext:'Next', tutPrev:'Back', tutDone:'Start', tutPage:'{a} of {b}',
+  errNoLand:'There is no walking path there: there is sea in between. Use a boat or a plane from a city with a port or an airport.', seeTransport:'See transport',
+  tut1t:'Walk to explore the world', tut1:'Every real step moves your traveller on the map, without GPS. Pick a destination and walk: the cities and monuments you find are discovered.',
+  tut2t:'Steps buy fewer and fewer km', tut2:'The first 500 km on foot cost 400 steps per km. From 500 to 5,000 km they cost 800. Beyond 5,000 km they cost 1,400. Km travelled by transport do not count towards these stages.',
+  tut3t:'Atlas Coins', tut3:'You earn 1 Atlas Coin per 1,000 steps, 30 per new city, 100 per capital and 150 per monument, and discoveries only count on foot. Coins have no real value: they buy tickets.',
+  tut4t:'Buses, boats and planes', tut4:'In big cities, ports and airports you can buy a ticket. The trip takes the real time it would take, even with the app closed. If you walk while waiting, your steps give double coins. To change continent you need a boat or a plane.',
+  tut5t:'Medals', tut5:'Bronze on reaching a country, by any means. Silver at 10 km on foot in that country, gold at 100 km, diamond when you have discovered all its places. In small countries silver needs 10% and gold 50% of the path network.',
+  tut6t:'Straight lines', tut6:'In areas without roads, like deserts and mountains, the path is a straight walking line that also costs steps.'
 }
 };
 
@@ -490,7 +578,8 @@ function lineBbox(coords) {
 var S, ROUTE = null, walkedFog = [], COUNTRIES = null, curFeat = null, storageOk = true;
 function freshState() {
   var pt = (navigator.language || 'pt').toLowerCase().indexOf('pt') === 0;
-  return { v: 1, lang: pt ? 'pt' : 'en', steps: 0, bank: 0, totalM: 0,
+  return { v: 2, lang: pt ? 'pt' : 'en', steps: 0, bank: 0, totalM: 0, rideM: 0,
+    coins: ECON.start, coinF: 0, cw: {}, medals: {}, travel: null, tut: false,
     settings: { stride: 0.75, scale: 1, autoSpeed: 'turbo', fog: true, engine: 'valhalla', ghKey: '' },
     pos: null, trip: null, countries: {}, cities: {}, monuments: {}, trails: [], trips: [], log: [] };
 }
@@ -499,7 +588,8 @@ function loadState() {
     var raw = localStorage.getItem(CFG.saveKey);
     if (raw) {
       var o = JSON.parse(raw);
-      if (o && o.v === 1) {
+      if (o && (o.v === 1 || o.v === 2)) {
+        o.v = 2;
         var base = freshState(), k;
         for (k in base) if (!(k in o)) o[k] = base[k];
         for (k in base.settings) if (!(k in o.settings)) o.settings[k] = base.settings[k];
@@ -535,15 +625,16 @@ function km(m) { return new Intl.NumberFormat(locale(), { minimumFractionDigits:
 function dec(n, d) { return new Intl.NumberFormat(locale(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n); }
 function dateStr(ts) { try { return new Date(ts).toLocaleDateString(locale(), { day: '2-digit', month: 'short', year: 'numeric' }); } catch (e) { return ''; } }
 function cityById(id) { for (var i = 0; i < CITIES.length; i++) if (CITIES[i].id === id) return CITIES[i]; return null; }
-var POI_BY_ID = {}, POI_GRID = {}, POI_SORTED = [];
+var POI_BY_ID = {}, POI_GRID = {}, POI_SORTED = [], POI_TOTAL = {}, worldLoaded = false, PAISES = null;
 function mzOf(q) {
   if (q.hand) return q.capital ? 3 : 6;
   if (q.kind === 'city') { if (q.capital) return 3; var p = q.w; return p >= 1e6 ? 4 : p >= 3e5 ? 6 : p >= 1e5 ? 8 : p >= 3e4 ? 9.5 : 11; }
   var sl = q.w / 1000; return sl >= 150 ? 5 : sl >= 80 ? 7 : sl >= 40 ? 9 : 10.5;
 }
 function indexPois() {
-  POI_BY_ID = {}; POI_GRID = {};
+  POI_BY_ID = {}; POI_GRID = {}; POI_TOTAL = {};
   POIS.forEach(function (q) {
+    if (q.cc) POI_TOTAL[q.cc] = (POI_TOTAL[q.cc] || 0) + 1;
     if (q.w === undefined) { q.hand = true; q.w = 2e12; }
     q.mz = mzOf(q); POI_BY_ID[q.id] = q;
     var k = Math.floor(q.p[0]) + ',' + Math.floor(q.p[1]); (POI_GRID[k] || (POI_GRID[k] = [])).push(q);
@@ -569,11 +660,14 @@ function addWorld(cities, mons) {
     if (!near(q, 'monument', 600)) add.push(q);
   });
   add.forEach(function (q) { POIS.push(q); });
+  worldLoaded = true; NET = null;
   indexPois();
   syncVisible(); renderAll();
 }
 function loadWorld() {
+  fetch(CFG.dataBase + 'paises.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) PAISES = j; }, function () {});
   function get(n) { return fetch(CFG.dataBase + n).then(function (r) { if (!r.ok) throw new Error(n); return r.json(); }); }
+  fetch(CFG.dataBase + 'aeroportos.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { AIRPORTS = j; NET = null; } }, function () {});
   Promise.all([get('cidades.json'), get('monumentos.json')]).then(function (d) { addWorld(d[0], d[1]); }, function () { /* sem dados mundiais: ficam os pontos de exemplo */ });
 }
 function placeName(o) { return (S.lang === 'en' && o.en) ? o.en : o.pt; }
@@ -581,24 +675,47 @@ var dnCache = {};
 function countryName(cc) {
   try { var loc = locale(); if (!dnCache[loc]) dnCache[loc] = new Intl.DisplayNames([loc], { type: 'region' }); return dnCache[loc].of(cc) || cc; } catch (e) { return cc; }
 }
-function mps() { return S.settings.stride * S.settings.scale; } // metros no mapa por passo real
+/* Escala variável: passos por km conforme os km já andados a pé (ESPEC §2) */
+function spk(w) { var n = PHASES[0][1]; for (var i = 0; i < PHASES.length; i++) if (w >= PHASES[i][0]) n = PHASES[i][1]; return n; }
+function phaseNo(w) { var k = 1; for (var i = 0; i < PHASES.length; i++) if (w >= PHASES[i][0]) k = i + 1; return k; }
+function nextPhaseM(w) { for (var i = 0; i < PHASES.length; i++) if (w < PHASES[i][0]) return PHASES[i][0]; return Infinity; }
+function mps() { return 1000 / spk(S.totalM) * S.settings.scale; } // metros no mapa por passo real, na fase atual
+function stepsForDistance(distM) { // passos para andar distM a partir do que já foi andado, atravessando as fases
+  var w = S.totalM, left = distM, steps = 0, sc = S.settings.scale, guard = 0;
+  while (left > 1e-9 && guard++ < 10) {
+    var m = 1000 / spk(w) * sc, chunk = Math.min(left, nextPhaseM(w) - w);
+    steps += Math.ceil(chunk / m - 1e-9); left -= chunk; w += chunk;
+  }
+  return steps;
+}
+/* Atlas Coins */
+function earn(n) { S.coins += n; return n; }
+function stepCoins(n, mult) { S.coinF += n * mult / ECON.stepsPerCoin; var w = Math.floor(S.coinF + 1e-9); if (w > 0) { S.coins += w; S.coinF -= w; } return w; }
 
 /* =====================================================================
    7. MOTOR DE VIAGEM: passos → metros → posição → descobertas
    ===================================================================== */
 function addSteps(n) {
   n = Math.max(0, Math.floor(n)); if (!n) return;
-  S.steps += n; S.bank += n;
+  S.steps += n;
+  if (S.travel) { // a viajar de transporte: os passos não andam, dão moedas a dobrar
+    var c = stepCoins(n, ECON.travelMult); S.travel.earned = (S.travel.earned || 0) + c; saveSoon(); requestRender(); return;
+  }
+  stepCoins(n, 1); S.bank += n;
   if (S.trip && ROUTE) consumeBank();
   else { toast(t('toBank', { n: nf(S.bank) }), 'bank'); saveSoon(); requestRender(); }
 }
 function consumeBank() {
   var tr = S.trip; if (!tr || !ROUTE || S.bank <= 0) return;
-  var m = mps(), remaining = tr.totalM - tr.doneM;
-  var need = Math.max(0, Math.ceil(remaining / m - 1e-9));
-  var use = Math.min(S.bank, need), from = tr.doneM;
-  tr.doneM = (use >= need) ? tr.totalM : Math.min(tr.totalM, from + use * m);
-  S.bank -= use; tr.stepsUsed += use; S.totalM += tr.doneM - from;
+  var from = tr.doneM, guard = 0;
+  while (S.bank > 0 && tr.doneM < tr.totalM - 1e-6 && guard++ < 20) {
+    var m = mps(), toEnd = tr.totalM - tr.doneM, nextTh = nextPhaseM(S.totalM), gap = nextTh - S.totalM;
+    var chunk = Math.min(toEnd, gap), need = Math.max(1, Math.ceil(chunk / m - 1e-9));
+    var use = Math.min(S.bank, need), full = use >= need, dm = full ? chunk : use * m;
+    tr.doneM += dm; S.totalM += dm; S.bank -= use; tr.stepsUsed += use;
+    if (full && chunk >= gap - 1e-9) S.totalM = nextTh; // fecha a fase exatamente
+  }
+  if (tr.totalM - tr.doneM < 1e-6) tr.doneM = tr.totalM;
   walkSegment(from, tr.doneM);
   S.pos.pt = locate(ROUTE, tr.doneM).pt;
   if (tr.doneM >= tr.totalM - 0.005) arrive(); else { saveSoon(); requestRender(); }
@@ -606,10 +723,13 @@ function consumeBank() {
 function walkSegment(d0, d1) { // percorre o troço aos poucos, para não saltar fronteiras nem lugares
   var d = d0;
   for (;;) {
+    var prev = d;
     d = Math.min(d1, d + CFG.sampleM);
     var p = locate(ROUTE, d).pt, last = walkedFog[walkedFog.length - 1];
     if (!last || hav(last, p) >= 120) walkedFog.push(p);
     detect(p);
+    var cc = S.pos && S.pos.country;
+    if (cc && d > prev) { S.cw[cc] = (S.cw[cc] || 0) + (d - prev); checkMedals(cc); }
     if (d >= d1) break;
   }
   if (ROUTE.jumps && S.trip) {
@@ -654,8 +774,35 @@ function discoverPoi(q) {
   var store = q.kind === 'city' ? S.cities : S.monuments;
   store[q.id] = { at: Date.now() };
   S.log.push({ t: Date.now(), k: q.kind === 'city' ? (q.capital ? 'capital' : 'city') : 'monument', id: q.id });
-  toast(t(q.kind === 'city' ? (q.capital ? 'toCapital' : 'toCity') : 'toMonument', { name: esc(placeName(q)) }));
-  setBadge('collections', true); syncPoiMarker(q);
+  var n = earn(q.kind === 'city' ? (q.capital ? ECON.capital : ECON.city) : ECON.monument);
+  toast(t(q.kind === 'city' ? (q.capital ? 'toCapital' : 'toCity') : 'toMonument', { name: esc(placeName(q)), n: n }));
+  setBadge('collections', true); syncPoiMarker(q); checkDiamond(q.cc);
+}
+/* Medalhas: bronze à chegada (selo), prata e ouro por km a pé no país, diamante com todos os locais */
+function medalTargets(cc) {
+  var rec = PAISES && PAISES[cc], net = rec ? rec[0] * 1000 : 0, small = PAISES ? (!rec || net < MEDAL.smallNetM) : false;
+  if (!small) return { s: MEDAL.silverM, g: MEDAL.goldM, small: false, net: net };
+  return { s: Math.min(MEDAL.silverM, Math.max(MEDAL.smallSilverMin, net * 0.1)), g: Math.min(MEDAL.goldM, Math.max(MEDAL.smallGoldMin, net * 0.5)), small: true, net: net };
+}
+function medalWord(k) { return t(k === 's' ? 'mSilver' : k === 'g' ? 'mGold' : 'mDiamond'); }
+function awardMedal(cc, k) {
+  var m = S.medals[cc] || (S.medals[cc] = {}); if (m[k]) return;
+  m[k] = Date.now();
+  var n = earn(k === 's' ? ECON.silver : k === 'g' ? ECON.gold : ECON.diamond);
+  S.log.push({ t: Date.now(), k: 'medal', id: cc + ':' + k });
+  toast(t('toMedal', { m: medalWord(k), name: esc(countryName(cc)), n: n }));
+  setBadge('passport', true);
+}
+function checkMedals(cc) {
+  if (A2.indexOf(cc) < 0) return;
+  var w = S.cw[cc] || 0, tg = medalTargets(cc), m = S.medals[cc] || {};
+  if (!m.s && w >= tg.s) awardMedal(cc, 's');
+  if (!m.g && w >= tg.g) awardMedal(cc, 'g');
+}
+function foundIn(cc) { var n = 0; [S.cities, S.monuments].forEach(function (st) { for (var id in st) { var q = POI_BY_ID[id]; if (q && q.cc === cc) n++; } }); return n; }
+function checkDiamond(cc) {
+  if (!worldLoaded || !cc || A2.indexOf(cc) < 0 || (S.medals[cc] && S.medals[cc].d)) return;
+  var tot = POI_TOTAL[cc] || 0; if (tot && foundIn(cc) >= tot) awardMedal(cc, 'd');
 }
 function arrive() {
   var tr = S.trip, dest = placeById(tr.toId);
@@ -696,6 +843,199 @@ function startTrip(plan) {
 }
 
 /* =====================================================================
+   7b. TRANSPORTES: autocarro, barco e avião (ESPEC §6 e §7)
+   Duração = km / velocidade + embarque. Preço = km × tarifa. A espera é em
+   tempo real: guarda-se a hora de chegada, por isso funciona com a app fechada.
+   ===================================================================== */
+var AIRPORTS = null; // [[código, lon, lat, 'L'|'M', nome, país]], data/aeroportos.json
+var HAND_HUBS = { 'c-lisboa': 1, 'c-porto': 1, 'c-coimbra': 1, 'c-faro': 1, 'c-evora': 1, 'c-badajoz': 1, 'c-merida': 1, 'c-madrid': 1 };
+function isHub(q) { return q.kind === 'city' && (q.hand ? !!HAND_HUBS[q.id] : q.w >= NETC.hubPop); }
+function buildNet() { // estações = cidades com 50 000 habitantes ou mais e capitais; aeroportos ligam-se à cidade mais próxima (até 40 km)
+  if (NET) return NET;
+  var hubs = [], byId = {}, grid = {};
+  POIS.forEach(function (q) {
+    if (!isHub(q)) return;
+    var h = { id: q.id, q: q, p: q.p, cc: q.cc, node: -1, air: null };
+    hubs.push(h); byId[q.id] = h;
+    var k = Math.floor(q.p[0]) + ',' + Math.floor(q.p[1]); (grid[k] || (grid[k] = [])).push(h);
+  });
+  NET = { hubs: hubs, byId: byId, grid: grid };
+  if (STG) hubs.forEach(function (h) { var n = nearestNode(h.p); if (n && n.d <= NETC.snapM) h.node = n.i; });
+  if (AIRPORTS) AIRPORTS.forEach(function (a) {
+    var h = airportHub([a[1], a[2]]); if (!h) return;
+    if (!h.air) h.air = { L: false, names: [] };
+    if (a[3] === 'L') h.air.L = true;
+    if (h.air.names.length < 3) h.air.names.push(a[4]);
+  });
+  return NET;
+}
+function airportHub(p) { // aeroporto → a maior cidade (estação) num raio de 25 km; se não houver, a mais próxima até 40 km
+  var net = buildNet(), cx = Math.floor(p[0]), cy = Math.floor(p[1]), big = null, near = null, nd = NETC.airLinkM;
+  for (var dx = -1; dx <= 1; dx++) for (var dy = -1; dy <= 1; dy++) {
+    var a = net.grid[(cx + dx) + ',' + (cy + dy)]; if (!a) continue;
+    for (var i = 0; i < a.length; i++) {
+      var d = hav(p, a[i].p);
+      if (d <= 25000 && (!big || a[i].q.w > big.q.w)) big = a[i];
+      if (d < nd) { nd = d; near = a[i]; }
+    }
+  }
+  return big || near;
+}
+function nearestHub(p, maxM, pred) {
+  var net = buildNet(), best = null, bd = maxM, i;
+  if (maxM > 150000) { // procura larga: percorre todas
+    for (i = 0; i < net.hubs.length; i++) { var h = net.hubs[i]; if (pred && !pred(h)) continue; var d0 = hav(p, h.p); if (d0 < bd) { bd = d0; best = h; } }
+  } else {
+    var cx = Math.floor(p[0]), cy = Math.floor(p[1]);
+    for (var dx = -1; dx <= 1; dx++) for (var dy = -1; dy <= 1; dy++) {
+      var a = net.grid[(cx + dx) + ',' + (cy + dy)]; if (!a) continue;
+      for (i = 0; i < a.length; i++) { if (pred && !pred(a[i])) continue; var d = hav(p, a[i].p); if (d < bd) { bd = d; best = a[i]; } }
+    }
+  }
+  if (best) best._d = bd;
+  return best;
+}
+function hubName(h) { return placeName(h.q); }
+function tripCost(mode, distM) { return Math.max(1, Math.ceil(distM / 1000 * MODES[mode].rate / 100 - 1e-9)); }
+function tripMs(mode, distM) { var M = MODES[mode]; return Math.round((distM / 1000 / M.kmh * 60 + M.board) * 60000); }
+function fmtDur(ms) {
+  var m = Math.max(0, Math.round(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60);
+  if (d > 0) return t('dd', { d: d, h: h });
+  if (m >= 60) return t('hh', { h: Math.floor(m / 60), m: ('0' + (m % 60)).slice(-2) });
+  return t('mm', { m: m });
+}
+function modeWord(mode) { return t(mode === 'bus' ? 'modeBus' : mode === 'boat' ? 'modeBoat' : 'modePlane'); }
+function mkOpt(mode, from, to, distM) { return { mode: mode, from: from, to: to, distM: distM, cost: tripCost(mode, distM), ms: tripMs(mode, distM) }; }
+function hubPlace(h) { return { id: h.id, name: hubName(h), alt: h.q.pt + ' ' + (h.q.en || ''), pt: h.p.slice(), cc: h.cc }; }
+function reach(si, maxM) { // Dijkstra só por terra, com os metros reais; devolve as distâncias até maxM
+  var N = STG.nodes.length, dist = new Float64Array(N).fill(Infinity), heap = [[0, si]];
+  dist[si] = 0;
+  function push(x) { heap.push(x); var i = heap.length - 1; while (i > 0) { var p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; var tm = heap[p]; heap[p] = heap[i]; heap[i] = tm; i = p; } }
+  function pop() { var top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; var i = 0; for (;;) { var l = 2 * i + 1, r = l + 1, m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; var tm = heap[m]; heap[m] = heap[i]; heap[i] = tm; i = m; } } return top; }
+  while (heap.length) {
+    var cur = pop(), d = cur[0], u = cur[1];
+    if (d > dist[u]) continue;
+    var a = STG.adj[u];
+    for (var k = 0; k < a.length; k++) { var v = a[k][0], nd = d + a[k][2]; if (nd <= maxM && nd < dist[v]) { dist[v] = nd; push([nd, v]); } }
+  }
+  return dist;
+}
+function resolvePlace(name, pt) { // porto de destino → cidade mais próxima (para país e nome)
+  var best = null, bd = 25000, near = nearPois(pt);
+  for (var i = 0; i < near.length; i++) { var q = near[i]; if (q.kind !== 'city') continue; var d = hav(pt, q.p); if (d < bd) { bd = d; best = q; } }
+  var cc = best ? best.cc : null;
+  if (!cc && COUNTRIES) { var f = countryAt(pt[0], pt[1]); cc = f && f.iso2; }
+  return { id: best && bd <= 8000 ? best.id : null, name: best && bd <= 8000 ? placeName(best) : name, pt: pt.slice(), cc: cc || null };
+}
+function optsBus(origin) {
+  var out = [], net = buildNet();
+  if (!STG) return null;
+  if (origin.node < 0) return out;
+  var dist = reach(origin.node, NETC.busMaxM);
+  net.hubs.forEach(function (h) {
+    if (h === origin || h.node < 0 || h.node === origin.node) return;
+    var d = dist[h.node]; if (d <= NETC.busMaxM) out.push(mkOpt('bus', hubPlace(origin), hubPlace(h), d));
+  });
+  return out;
+}
+function optsBoat(here) {
+  if (!STG) return null;
+  var out = [], seen = {};
+  STG.seaLinks.forEach(function (l) {
+    [[l.pa, l.na, l.pb, l.nb], [l.pb, l.nb, l.pa, l.na]].forEach(function (x) {
+      if (hav(here, x[0]) > NETC.portM) return;
+      var key = Math.round(x[2][0] * 50) + ',' + Math.round(x[2][1] * 50); if (seen[key]) return; seen[key] = 1;
+      var to = resolvePlace(x[3], x[2]), pf = resolvePlace(x[1], x[0]);
+      out.push(mkOpt('boat', { id: pf.id, name: pf.name, pt: x[0].slice(), cc: pf.cc }, to, hav(x[0], x[2])));
+    });
+  });
+  return out;
+}
+function optsPlane(origin) {
+  if (!AIRPORTS) return null;
+  var out = [], net = buildNet();
+  if (!origin.air) return out;
+  net.hubs.forEach(function (h) {
+    if (h === origin || !h.air) return;
+    var d = hav(origin.p, h.p); if (d < NETC.airMinM) return;
+    if (origin.air.L || h.air.L || d <= NETC.airMedMaxM) out.push(mkOpt('plane', hubPlace(origin), hubPlace(h), d));
+  });
+  return out;
+}
+/* O que há a partir de onde estás: {origin, list} ou {loading} ou {list: [], near} */
+function transportOptions(mode) {
+  var here = S.pos && S.pos.pt; if (!here) return { list: [] };
+  buildNet();
+  var r = { list: [], origin: null, near: null };
+  if (mode === 'boat') {
+    if (!STG) return { loading: true };
+    r.list = optsBoat(here);
+    if (r.list.length) r.origin = r.list[0].from.name;
+    else { // porto mais próximo
+      var bestL = null, bd = Infinity;
+      STG.seaLinks.forEach(function (l) { [[l.pa, l.na], [l.pb, l.nb]].forEach(function (x) { var d = hav(here, x[0]); if (d < bd) { bd = d; bestL = x; } }); });
+      if (bestL) { var pp = resolvePlace(bestL[1], bestL[0]); r.near = { id: pp.id, name: pp.name, km: bd / 1000 }; }
+    }
+    return r;
+  }
+  var origin = nearestHub(here, NETC.stationM, mode === 'plane' ? function (h) { return !!h.air; } : function (h) { return h.node >= 0; });
+  if (mode === 'plane' && !AIRPORTS) return { loading: true };
+  if (mode === 'bus' && !STG) return { loading: true };
+  if (origin) { r.origin = hubName(origin); r.list = mode === 'bus' ? optsBus(origin) : optsPlane(origin); }
+  else {
+    var nh = nearestHub(here, 2e7, mode === 'plane' ? function (h) { return !!h.air; } : function (h) { return h.node >= 0; });
+    if (nh) r.near = { id: nh.id, name: hubName(nh), km: nh._d / 1000 };
+  }
+  return r;
+}
+/* ---- viagem em curso ---- */
+var travelTimer = null;
+function travelPoint(tr, now) {
+  var f = Math.max(0, Math.min(1, (now - tr.start) / Math.max(1, tr.end - tr.start))), a = tr.fromPt, b = tr.toPt, dl = b[0] - a[0];
+  if (dl > 180) dl -= 360; else if (dl < -180) dl += 360;
+  var lon = a[0] + dl * f; if (lon > 180) lon -= 360; else if (lon < -180) lon += 360;
+  return [lon, a[1] + (b[1] - a[1]) * f];
+}
+function startTravelTimer() { stopTravelTimer(); travelTimer = setInterval(tickTravel, 1000); }
+function stopTravelTimer() { if (travelTimer) { clearInterval(travelTimer); travelTimer = null; } }
+function tickTravel() {
+  var tr = S.travel; if (!tr) { stopTravelTimer(); return; }
+  var now = Date.now();
+  if (now >= tr.end) { completeTravel(); return; }
+  S.pos.pt = travelPoint(tr, now); renderHud(); syncMap();
+}
+function buyTicket(o) {
+  if (S.travel || S.coins < o.cost) return false;
+  if (S.trip) abandonTrip();
+  S.coins -= o.cost;
+  var now = Date.now();
+  S.travel = { mode: o.mode, fromId: o.from.id || null, fromName: o.from.name, fromPt: S.pos.pt.slice(), toId: o.to.id || null, toName: o.to.name, toPt: o.to.pt.slice(), cc: o.to.cc || null,
+    km: o.distM / 1000, cost: o.cost, start: now, end: now + o.ms, earned: 0 };
+  stopAuto(); startTravelTimer(); saveNow();
+  toast(t('tpBought', { a: esc(o.from.name), b: esc(o.to.name) }));
+  setFollow(false); renderAll(true); fitTravel();
+  return true;
+}
+function fitTravel() {
+  if (!mapReady || !S.travel) return;
+  var a = S.travel.fromPt, b = S.travel.toPt;
+  map.fitBounds([[Math.min(a[0], b[0]), Math.min(a[1], b[1])], [Math.max(a[0], b[0]), Math.max(a[1], b[1])]], { padding: { top: 150, bottom: 50, left: 40, right: 70 }, duration: 700, maxZoom: 9 });
+}
+function completeTravel() {
+  var tr = S.travel; if (!tr) return;
+  stopTravelTimer();
+  var cc = tr.cc;
+  if (!cc && COUNTRIES) { var f = countryAt(tr.toPt[0], tr.toPt[1]); cc = f && f.iso2; }
+  S.pos = S.pos || { cityId: null, pt: tr.toPt.slice(), country: null };
+  S.pos.pt = tr.toPt.slice(); S.pos.cityId = tr.toId; S.pos.name = tr.toName; S.pos.country = null; curFeat = null;
+  S.rideM += tr.km * 1000;
+  S.trips.push({ fromId: tr.fromId, toId: tr.toId, fromName: tr.fromName, toName: tr.toName, km: tr.km, steps: 0, start: tr.start, end: Date.now(), source: tr.mode, mode: tr.mode, cost: tr.cost });
+  if (cc && A2.indexOf(cc) >= 0) enterCountry(cc); // medalha de bronze à chegada, por qualquer meio
+  S.travel = null; saveNow();
+  syncTrails(); renderAll(true); showArrivalRide(tr);
+}
+
+/* =====================================================================
    8. PERCURSOS: Valhalla, GraphHopper e reserva local
    ===================================================================== */
 function mkErr(code, msg) { var e = new Error(msg || code); e.code = code; return e; }
@@ -731,21 +1071,29 @@ function fetchRoute(a, b) {
   return S.settings.engine === 'graphhopper' ? routeGraphhopper(a, b, S.settings.ghKey.trim()) : routeValhalla(a, b);
 }
 /* ---- Etapas pré-calculadas entre cidades vizinhas (data/etapas) ---- */
-var STG = null;
+var STG = null, NET = null;
 function snapNode(nodes, lon, lat) { var best = -1, bd = 25000; for (var i = 0; i < nodes.length; i++) { var d = hav([lon, lat], [nodes[i][1], nodes[i][2]]); if (d < bd) { bd = d; best = i; } } return best; }
 function addStages(g, ferries) {
   if (g.v === 2) { var ix = {}; g.nodes.forEach(function (n, i) { ix[n[0]] = i; }); g = { nodes: g.nodes, edges: g.edges.map(function (e) { return [ix[e[0]], ix[e[1]], e[2]]; }).filter(function (e) { return e[0] !== undefined && e[1] !== undefined; }) }; }
-  var adj = g.nodes.map(function () { return []; }), grid = {}, ferry = {};
-  g.edges.forEach(function (e) { adj[e[0]].push([e[1], e[2]]); adj[e[1]].push([e[0], e[2]]); });
+  /* adj: só terra (estradas e retas a pé), é o que se anda a pé e o que os autocarros usam.
+     seaAdj: travessias de mar, que só os barcos fazem (o planeador a pé ignora-as, exceto nos testes). */
+  var adj = g.nodes.map(function () { return []; }), seaAdj = {}, grid = {}, ferry = {}, seaLinks = [];
+  g.edges.forEach(function (e) { adj[e[0]].push([e[1], e[2], e[2]]); adj[e[1]].push([e[0], e[2], e[2]]); });
   ((ferries && ferries.links) || []).forEach(function (l) {
     var a = snapNode(g.nodes, l[1][0], l[1][1]), b = snapNode(g.nodes, l[3][0], l[3][1]);
     if (a < 0 || b < 0 || a === b) return;
-    var dd = hav([g.nodes[a][1], g.nodes[a][2]], [g.nodes[b][1], g.nodes[b][2]]), kind = (l[4] === 'g' || l[4] === 'r') ? 3 : 1; // 1 mar (grátis), 3 reta a pé (gasta passos; 'g' = zona sem estradas)
-    var fw = kind === 3 ? dd * 1.2 : kind === 2 ? Math.max(20000, dd) : Math.max(20000, 0.5 * dd); // custo só para escolher o caminho: prefere terra quando é comparável
-    adj[a].push([b, fw]); adj[b].push([a, fw]); ferry[Math.min(a, b) + '-' + Math.max(a, b)] = kind;
+    var dd = hav([g.nodes[a][1], g.nodes[a][2]], [g.nodes[b][1], g.nodes[b][2]]), kind = (l[4] === 'g' || l[4] === 'r') ? 3 : 1; // 1 mar (barco), 3 reta a pé (gasta passos; 'g' = zona sem estradas)
+    var fw = kind === 3 ? dd * 1.2 : Math.max(20000, 0.5 * dd); // custo só para escolher o caminho: prefere terra quando é comparável
+    if (kind === 3) { adj[a].push([b, fw, dd]); adj[b].push([a, fw, dd]); }
+    else {
+      (seaAdj[a] || (seaAdj[a] = [])).push([b, fw, dd]); (seaAdj[b] || (seaAdj[b] = [])).push([a, fw, dd]);
+      seaLinks.push({ a: a, b: b, dd: dd, na: l[0], nb: l[2], pa: l[1], pb: l[3] });
+    }
+    ferry[Math.min(a, b) + '-' + Math.max(a, b)] = kind;
   });
-  g.nodes.forEach(function (n, i) { if (!adj[i].length) return; var k = Math.floor(n[1]) + ',' + Math.floor(n[2]); (grid[k] || (grid[k] = [])).push(i); });
-  STG = { nodes: g.nodes, adj: adj, grid: grid, ferry: ferry, chunks: (STG && STG.chunks) || {} };
+  g.nodes.forEach(function (n, i) { if (!adj[i].length && !seaAdj[i]) return; var k = Math.floor(n[1]) + ',' + Math.floor(n[2]); (grid[k] || (grid[k] = [])).push(i); });
+  STG = { nodes: g.nodes, adj: adj, seaAdj: seaAdj, seaLinks: seaLinks, grid: grid, ferry: ferry, chunks: (STG && STG.chunks) || {} };
+  NET = null;
 }
 function loadStages() {
   function get(u, soft) { return fetch(CFG.dataBase + u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function (e) { if (soft) return null; throw e; }); }
@@ -760,7 +1108,7 @@ function nearestNode(p) {
   }
   return best;
 }
-function stagePath(si, ti) { // Dijkstra com fila de prioridade
+function stagePath(si, ti, withSea) { // Dijkstra com fila de prioridade
   var N = STG.nodes.length, dist = new Float64Array(N).fill(Infinity), prev = new Int32Array(N).fill(-1), heap = [[0, si]];
   dist[si] = 0;
   function push(x) { heap.push(x); var i = heap.length - 1; while (i > 0) { var p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; var t = heap[p]; heap[p] = heap[i]; heap[i] = t; i = p; } }
@@ -768,8 +1116,9 @@ function stagePath(si, ti) { // Dijkstra com fila de prioridade
   while (heap.length) {
     var cur = pop(), d = cur[0], u = cur[1];
     if (u === ti) break; if (d > dist[u]) continue;
-    var a = STG.adj[u];
-    for (var k = 0; k < a.length; k++) { var v = a[k][0], nd = d + a[k][1]; if (nd < dist[v]) { dist[v] = nd; prev[v] = u; push([nd, v]); } }
+    var a = STG.adj[u], k;
+    for (k = 0; k < a.length; k++) { var v = a[k][0], nd = d + a[k][1]; if (nd < dist[v]) { dist[v] = nd; prev[v] = u; push([nd, v]); } }
+    if (withSea && STG.seaAdj[u]) { var sa = STG.seaAdj[u]; for (k = 0; k < sa.length; k++) { var v2 = sa[k][0], nd2 = d + sa[k][1]; if (nd2 < dist[v2]) { dist[v2] = nd2; prev[v2] = u; push([nd2, v2]); } } }
   }
   if (dist[ti] === Infinity) return null;
   var path = [ti]; while (path[0] !== si) path.unshift(prev[path[0]]);
@@ -805,9 +1154,9 @@ function stageCoords(path) {
     return out;
   });
 }
-function viaStages(a, b, na, nb, live) {
-  var path = stagePath(na.i, nb.i);
-  if (!path) return Promise.reject(mkErr(hav(a, b) > 250000 ? 'too_far' : 'failed'));
+function viaStages(a, b, na, nb, live, withSea) {
+  var path = stagePath(na.i, nb.i, withSea);
+  if (!path) return Promise.reject(mkErr('no_land'));
   function link(from, to, d) { // troço entre o ponto livre e a cidade mais próxima
     if (d < 150) return Promise.resolve(null);
     var f2 = [from[0], from[1]], t2 = [to[0], to[1]];
@@ -822,13 +1171,15 @@ function viaStages(a, b, na, nb, live) {
     });
   });
 }
-function planRoute(a, b) {
+var TEST_SEA = false; // só para testes: volta a deixar o planeador a pé atravessar o mar
+function planRoute(a, b, withSea) { // withSea: só os testes; no jogo o mar faz-se de barco ou avião
+  withSea = withSea || TEST_SEA;
   var na = nearestNode(a), nb = nearestNode(b);
   var can = na && nb && na.i !== nb.i && na.d <= 60000 && nb.d <= 60000;
-  if (can && na.d <= 2500 && nb.d <= 2500) return viaStages(a, b, na, nb, false).catch(function () { return fetchRoute(a, b); });
+  if (can && na.d <= 2500 && nb.d <= 2500) return viaStages(a, b, na, nb, false, withSea).catch(function (e) { return fetchRoute(a, b).catch(function (e2) { throw (e && e.code === 'no_land') ? e : e2; }); });
   if (!can) return fetchRoute(a, b);
-  if (hav(a, b) <= 150000) return fetchRoute(a, b).catch(function () { return viaStages(a, b, na, nb, true); });
-  return viaStages(a, b, na, nb, true);
+  if (hav(a, b) <= 150000) return fetchRoute(a, b).catch(function () { return viaStages(a, b, na, nb, true, withSea); });
+  return viaStages(a, b, na, nb, true, withSea);
 }
 function offlineRoute(fromId, toId) {
   if (fromId === 'lisboa' && toId === 'santarem') return { coords: OFFLINE_LIS_STR.slice(), source: 'offline' };
@@ -951,6 +1302,11 @@ function syncMap(force) {
     showMk(player, pt);
     showMk(destMk, ROUTE.coords[ROUTE.coords.length - 1]);
     if (follow) map.easeTo({ center: pt, duration: force ? 0 : 200, easing: function (x) { return x; } });
+  } else if (S.travel && S.pos) {
+    var tv = S.travel, cur = S.pos.pt;
+    map.getSource('done').setData(line([tv.fromPt, cur])); map.getSource('rest').setData(line([cur, tv.toPt]));
+    showMk(player, cur); showMk(destMk, tv.toPt);
+    if (follow) map.easeTo({ center: cur, duration: force ? 0 : 200, easing: function (x) { return x; } });
   } else {
     map.getSource('done').setData(EMPTY); map.getSource('rest').setData(EMPTY);
     hideMk(destMk);
@@ -970,7 +1326,7 @@ function setFollow(on) {
 function fogPaths() {
   var paths = S.trails.slice();
   if (S.trip && ROUTE && walkedFog.length) paths.push(walkedFog.concat([S.pos.pt]));
-  else if (S.pos) paths.push([S.pos.pt]);
+  else if (S.pos && !S.travel) paths.push([S.pos.pt]);
   return paths;
 }
 function drawFog() {
@@ -1017,6 +1373,7 @@ function renderStatic() {
   for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute('data-t'));
   el('lbl1k').textContent = '+' + nf(1000); el('lbl10k').textContent = '+' + nf(10000);
   el('btnPlan').setAttribute('aria-label', t('aPlan')); el('btnPlan').title = t('aPlan');
+  el('btnTransport').setAttribute('aria-label', t('tpTitle')); el('btnTransport').title = t('tpTitle');
   el('btnSettings').setAttribute('aria-label', t('aSettings')); el('btnSettings').title = t('aSettings');
   el('btnWorld').setAttribute('aria-label', t('aWorld')); el('btnWorld').title = t('aWorld');
   el('btnFollow').setAttribute('aria-label', t('aFollow')); el('btnFollow').title = t('aFollow');
@@ -1031,17 +1388,23 @@ function renderAuto() {
   el('btnAuto').setAttribute('aria-pressed', on ? 'true' : 'false');
   el('autoLbl').textContent = on ? t('stop') : t('walk'); el('autoSub').textContent = t('autoSub');
 }
-function posLabel() { if (!S.pos) return t('appTitle'); var c = S.pos.cityId && placeById(S.pos.cityId); return c ? placeName(c) : t('here'); }
+function posLabel() { if (!S.pos) return t('appTitle'); var c = S.pos.cityId && placeById(S.pos.cityId); return c ? placeName(c) : (S.pos.name || t('here')); }
 function renderHud() {
-  var tr = S.trip, pct = 0;
-  if (tr && ROUTE) {
+  var tr = S.trip, tv = S.travel, pct = 0;
+  if (tv) {
+    var now = Date.now(); pct = Math.max(0, Math.min(1, (now - tv.start) / Math.max(1, tv.end - tv.start)));
+    el('hudFrom').textContent = tv.fromName; el('hudTo').textContent = tv.toName;
+    el('hudL').textContent = t('hudTravel', { mode: modeWord(tv.mode) }) + ' · ' + t('hudRide', { km: nf(tv.km) });
+    el('hudR').textContent = t('hudEta', { time: fmtDur(tv.end - now) });
+    el('hudMsg').textContent = t('hudEarned', { n: tv.earned || 0 });
+  } else if (tr && ROUTE) {
     pct = tr.totalM > 0 ? Math.min(1, tr.doneM / tr.totalM) : 0;
     var fc = tr.fromId && placeById(tr.fromId);
     el('hudFrom').textContent = fc ? placeName(fc) : t('here');
     el('hudTo').textContent = placeName(placeById(tr.toId) || { pt: '?' });
     el('hudL').textContent = t('hudDone', { a: km(tr.doneM) });
     el('hudR').textContent = t('hudLeft', { b: km(tr.totalM - tr.doneM) });
-    el('hudMsg').textContent = t('hudStepsLeft', { n: nf(Math.max(0, Math.ceil((tr.totalM - tr.doneM) / mps() - 1e-9))) });
+    el('hudMsg').textContent = t('hudStepsLeft', { n: nf(stepsForDistance(tr.totalM - tr.doneM)) });
   } else {
     el('hudFrom').textContent = posLabel(); el('hudTo').textContent = '';
     el('hudL').textContent = t('hudNoTrip'); el('hudR').textContent = '';
@@ -1051,6 +1414,7 @@ function renderHud() {
   el('hudTrack').setAttribute('aria-valuenow', String(Math.round(pct * 100)));
   var n = Object.keys(S.countries).length;
   el('hudChip').textContent = (S.pos && S.pos.country ? S.pos.country + ' ' : '') + n + '/195';
+  el('hudCoins').textContent = t('hudCoins', { n: nf(S.coins) });
 }
 var toastKeys = {};
 function toast(html, key) {
@@ -1063,8 +1427,20 @@ function toast(html, key) {
 function setBadge(tab, on) { var b = el(tab === 'passport' ? 'badgePassport' : 'badgeCollections'); if (b) b.hidden = !on || openTab === tab; }
 var INKS = ['#C2274B', '#1F4E9E', '#237A57', '#6A3FA0', '#9A5A00'];
 function stampHtml(cc, at) {
-  var h = cc.charCodeAt(0) * 7 + cc.charCodeAt(1) * 13;
-  return '<div class="stamp" style="--inkc:' + INKS[h % INKS.length] + ';--rot:' + ((h % 11) - 5) + 'deg"><span class="code">' + cc + '</span><span class="nm">' + esc(countryName(cc)) + '</span><span class="dt">' + esc(t('entry')) + ' ' + esc(dateStr(at)) + '</span></div>';
+  var h = cc.charCodeAt(0) * 7 + cc.charCodeAt(1) * 13, m = S.medals[cc] || {};
+  var md = '<span class="md"><i class="b on"></i><i class="s' + (m.s ? ' on' : '') + '"></i><i class="g' + (m.g ? ' on' : '') + '"></i><i class="d' + (m.d ? ' on' : '') + '"></i></span>';
+  return '<div class="stamp" style="--inkc:' + INKS[h % INKS.length] + ';--rot:' + ((h % 11) - 5) + 'deg"><span class="code">' + cc + '</span><span class="nm">' + esc(countryName(cc)) + '</span><span class="dt">' + esc(t('entry')) + ' ' + esc(dateStr(at)) + '</span>' + md + '</div>';
+}
+function openCountry(cc) {
+  var tg = medalTargets(cc), w = S.cw[cc] || 0, m = S.medals[cc] || {}, tot = POI_TOTAL[cc] || 0, fnd = foundIn(cc);
+  function row(done, label, val, frac) { return '<div class="mrow' + (done ? ' done' : '') + '"><div class="lb"><span>' + esc(label) + '</span><span>' + esc(val) + '</span></div><div class="bar"><i style="width:' + Math.round(Math.max(0, Math.min(1, frac)) * 100) + '%"></i></div></div>'; }
+  var h = '<h2>' + esc(countryName(cc)) + '</h2><p class="note">' + esc(t('cWalked', { a: km(w) })) + (tg.small ? ' · ' + esc(t('cSmall')) : '') + '</p>';
+  h += row(true, t('cBronze'), dateStr(S.countries[cc] ? S.countries[cc].at : Date.now()), 1);
+  h += row(!!m.s, t('cSilver', { t: km(tg.s) }), m.s ? dateStr(m.s) : km(w) + ' / ' + km(tg.s), w / tg.s);
+  h += row(!!m.g, t('cGold', { t: km(tg.g) }), m.g ? dateStr(m.g) : km(w) + ' / ' + km(tg.g), w / tg.g);
+  h += row(!!m.d, t('cDiamond', { a: nf(fnd), b: nf(tot) }), m.d ? dateStr(m.d) : nf(fnd) + ' / ' + nf(tot), tot ? fnd / tot : 0);
+  h += '<button type="button" class="btn alt" id="cClose">' + esc(t('close')) + '</button>';
+  plan = null; tp = null; el('card').innerHTML = h; el('modal').hidden = false; el('cClose').onclick = closeModal;
 }
 var fxTimer = null;
 function stampFx(cc) {
@@ -1089,7 +1465,7 @@ function showTab(tab) {
 function renderSheet() {
   var body = el('sheetBody'), title = el('sheetTitle');
   body.className = 'sheet-body' + (openTab === 'passport' ? ' guilloche' : '');
-  if (openTab === 'passport') { title.textContent = t('passTitle'); body.innerHTML = passportHtml(); }
+  if (openTab === 'passport') { title.textContent = t('passTitle'); body.innerHTML = passportHtml(); var sb = body.querySelectorAll('.stampbtn'); for (var si = 0; si < sb.length; si++) sb[si].onclick = function () { openCountry(this.getAttribute('data-cc')); }; }
   else if (openTab === 'collections') { title.textContent = t('collTitle'); body.innerHTML = collectionsHtml(); }
   else if (openTab === 'diary') { title.textContent = t('diaryTitle'); body.innerHTML = diaryHtml(); }
   else if (openTab === 'settings') { title.textContent = t('setTitle'); body.innerHTML = settingsHtml(); bindSettings(); }
@@ -1100,7 +1476,7 @@ function passportHtml() {
   var mrz = ('P<PASSOS<PELO<MUNDO<<' + ('000' + found.length).slice(-3) + '<195<<<<<<<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44);
   var h = '<div class="passport-top"><div class="big">' + found.length + '</div><div class="sub">' + esc(t('passCount')) + '</div><div class="mrz">' + esc(mrz) + '</div></div>';
   h += '<p class="lead">' + esc(t('passLead')) + '</p><div class="stamps">';
-  found.forEach(function (cc) { h += stampHtml(cc, S.countries[cc].at); });
+  found.forEach(function (cc) { h += '<button type="button" class="stampbtn" data-cc="' + cc + '">' + stampHtml(cc, S.countries[cc].at) + '</button>'; });
   rest.forEach(function (cc) { h += '<div class="slot">' + esc(countryName(cc)) + '</div>'; });
   return h + '</div>';
 }
@@ -1124,11 +1500,12 @@ function collectionsHtml() {
   var mons = POIS.filter(function (q) { return q.kind === 'monument'; });
   return '<p class="lead">' + esc(t('collLead')) + '</p><div class="coll">' + collSection('cities', cities, S.cities) + collSection('capitals', caps, S.cities) + collSection('monuments', mons, S.monuments) + '</div>';
 }
-function tripEnds(tr) { var a = tr.fromId && placeById(tr.fromId), b = placeById(tr.toId); return (a ? placeName(a) : t('here')) + ' → ' + (b ? placeName(b) : '?'); }
+function tripEnds(tr) { var a = tr.fromId && placeById(tr.fromId), b = tr.toId && placeById(tr.toId); return (a ? placeName(a) : (tr.fromName || t('here'))) + ' → ' + (b ? placeName(b) : (tr.toName || '?')) + (tr.mode ? ' (' + modeWord(tr.mode) + ')' : ''); }
 function diaryHtml() {
   var done = S.trips.filter(function (x) { return !x.partial; }).length;
   var h = '<div class="stats"><div><b>' + nf(S.steps) + '</b><span>' + esc(t('stSteps')) + '</span></div><div><b>' + km(S.totalM) + '</b><span>' + esc(t('stKm')) + '</span></div>' +
-    '<div><b>' + Object.keys(S.countries).length + '</b><span>' + esc(t('stCountries')) + '</span></div><div><b>' + done + '</b><span>' + esc(t('stTrips')) + '</span></div></div>';
+    '<div><b>' + Object.keys(S.countries).length + '</b><span>' + esc(t('stCountries')) + '</span></div><div><b>' + done + '</b><span>' + esc(t('stTrips')) + '</span></div>' +
+    '<div><b>' + nf(S.coins) + '</b><span>' + esc(t('stCoins')) + '</span></div><div><b>' + km(S.rideM) + '</b><span>' + esc(t('stRide')) + '</span></div></div>';
   h += '<div class="coll"><h3>' + esc(t('trips')) + '</h3>';
   if (!S.trips.length) h += '<p class="note">' + esc(t('noTrips')) + '</p>';
   else { h += '<ul class="items">'; S.trips.slice().reverse().forEach(function (x) {
@@ -1136,6 +1513,7 @@ function diaryHtml() {
   h += '<h3>' + esc(t('events')) + '</h3>';
   if (!S.log.length) h += '<p class="note">' + esc(t('noEvents')) + '</p>';
   else { h += '<ul class="items">'; S.log.slice().reverse().slice(0, 60).forEach(function (e) {
+    if (e.k === 'medal') { var mp = String(e.id).split(':'); h += '<li><span>' + esc(t('evMedal', { m: medalWord(mp[1]), name: countryName(mp[0]) })) + '</span><time>' + esc(dateStr(e.t)) + '</time></li>'; return; }
     var name = e.k === 'country' ? countryName(e.id) : (function () { var q = POI_BY_ID[e.id]; return q ? placeName(q) : e.id; })();
     if (e.k === 'sea' || e.k === 'gap') { h += '<li><span>' + esc(t(e.k === 'gap' ? 'evGap' : 'evSea')) + '</span><time>' + esc(dateStr(e.t)) + '</time></li>'; return; }
     var key = e.k === 'country' ? 'evCountry' : e.k === 'capital' ? 'evCapital' : e.k === 'city' ? 'evCity' : 'evMonument';
@@ -1144,7 +1522,7 @@ function diaryHtml() {
 }
 function settingsHtml() {
   var s = S.settings, h = '';
-  h += '<label class="field"><span>' + esc(t('stride')) + '<output id="oStride">' + dec(s.stride, 2) + ' m</output></span><input type="range" id="inStride" min="0.5" max="1" step="0.01" value="' + s.stride + '"></label>';
+  h += '<p class="note">' + esc(t('phaseHint', { p: phaseNo(S.totalM), n: nf(spk(S.totalM)) })) + '</p>';
   h += '<label class="field"><span>' + esc(t('scale')) + '</span><select id="inScale">' + SCALES.map(function (x) { return '<option value="' + x + '"' + (x === s.scale ? ' selected' : '') + '>×' + x + '</option>'; }).join('') + '</select></label>';
   h += '<p class="note" id="scaleHint">' + esc(t('scaleHint', { m: dec(mps(), 2) })) + '</p>';
   h += '<label class="field"><span>' + esc(t('autoSpeed')) + '</span><select id="inSpeed">' + [['real', 'spReal'], ['fast', 'spFast'], ['turbo', 'spTurbo']].map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === s.autoSpeed ? ' selected' : '') + '>' + esc(t(x[1])) + '</option>'; }).join('') + '</select></label>';
@@ -1154,12 +1532,13 @@ function settingsHtml() {
   h += '<div class="coll"><h3>' + esc(t('credits')) + '</h3><ul class="credits"><li>' + esc(t('crMap')) + ' <a href="https://maplibre.org" target="_blank" rel="noopener">maplibre.org</a></li>' +
     '<li>' + esc(t('crTiles')) + ' <a href="https://openfreemap.org" target="_blank" rel="noopener">openfreemap.org</a>, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">openstreetmap.org/copyright</a></li>' +
     '<li>' + esc(t('crRoute')) + '</li><li>' + esc(t('crBorders')) + '</li><li>' + esc(t('crPlaces')) + ' <a href="https://www.geonames.org" target="_blank" rel="noopener">geonames.org</a></li></ul></div>';
+  h += '<button type="button" class="btn alt" id="btnTut">' + esc(t('tutBtn')) + '</button>';
   h += '<button type="button" class="btn ' + (resetArmed ? 'danger' : 'alt') + '" id="btnReset">' + esc(t(resetArmed ? 'resetConfirm' : 'reset')) + '</button>';
   return h;
 }
 function bindSettings() {
   var s = S.settings;
-  el('inStride').oninput = function () { s.stride = Number(this.value); el('oStride').textContent = dec(s.stride, 2) + ' m'; el('scaleHint').textContent = t('scaleHint', { m: dec(mps(), 2) }); saveSoon(); renderHud(); };
+  el('btnTut').onclick = function () { showTab('map'); openTutorial(); };
   el('inScale').onchange = function () { s.scale = Number(this.value); el('scaleHint').textContent = t('scaleHint', { m: dec(mps(), 2) }); saveSoon(); renderHud(); };
   el('inSpeed').onchange = function () { s.autoSpeed = this.value; saveSoon(); };
   el('inEngine').onchange = function () { s.engine = this.value; el('ghField').hidden = s.engine !== 'graphhopper'; saveSoon(); };
@@ -1169,21 +1548,30 @@ function bindSettings() {
     if (!resetArmed) { resetArmed = true; renderSheet(); return; }
     stopAuto(); try { localStorage.removeItem(CFG.saveKey); localStorage.removeItem(CFG.saveKey + ':route'); } catch (e) {}
     var lang = S.lang; S = freshState(); S.lang = lang; ROUTE = null; walkedFog = []; curFeat = null; resetArmed = false;
-    syncCountryLayer(); syncTrails(); showTab('map'); renderAll(true); toast(t('resetDone')); openPlanner();
+    stopTravelTimer(); syncCountryLayer(); syncTrails(); showTab('map'); renderAll(true); toast(t('resetDone')); openTutorial();
   };
 }
 
 /* ---- Janela de viagem ---- */
-var plan = null;
+var plan = null, tp = null, tutOpen = false, tutPage = 0;
 function openPlanner(toPoi) {
+  if (S.travel) { toast(t('tpTrip')); return; }
   stopAuto();
   var fromId = S.pos ? S.pos.cityId : 'lisboa', fc = fromId && placeById(fromId);
   plan = { fromId: fromId, toId: (fc && fc.next) || (fromId === 'santarem' ? 'tomar' : 'santarem'), status: 'idle', err: null, route: null };
   if (plan.toId === plan.fromId) plan.toId = CITIES[0].id === plan.fromId ? CITIES[1].id : CITIES[0].id;
+  if (S.pos && farFromHand(S.pos.pt)) { var nbq = nearbyCities(S.pos.pt, 30).filter(function (q) { return q.id !== plan.fromId; }); if (nbq.length) plan.toId = nbq[0].id; }
   if (toPoi) { plan.toId = toPoi; plan.toPicked = true; }
   renderPlanner(); el('modal').hidden = false; if (toPoi) calcRoute();
 }
-function closeModal() { el('modal').hidden = true; el('card').innerHTML = ''; plan = null; }
+function farFromHand(pt) { for (var i = 0; i < CITIES.length; i++) if (hav(pt, CITIES[i].p) < 400000) return false; return true; }
+function nearbyCities(pt, n) { // as cidades mais próximas, para escolher destino a pé longe dos exemplos
+  var arr = [];
+  POIS.forEach(function (q) { if (q.kind !== 'city') return; var d = hav(pt, q.p); if (d < 600000) arr.push({ q: q, d: d }); });
+  arr.sort(function (a, b) { return a.d - b.d; });
+  return arr.slice(0, n).map(function (x) { return x.q; });
+}
+function closeModal() { el('modal').hidden = true; el('card').innerHTML = ''; plan = null; tp = null; tutOpen = false; }
 function originPoint() { if (S.pos) return S.pos.pt; return cityById(plan.fromId).p; }
 function renderPlanner() {
   if (!plan) return;
@@ -1191,13 +1579,14 @@ function renderPlanner() {
   h += '<p class="note">' + esc(S.trip ? t('planChange') : t('planIntro')) + '</p>';
   if (!S.pos) h += '<label class="field"><span>' + esc(t('from')) + '</span><select id="plFrom">' + CITIES.map(function (c) { return '<option value="' + c.id + '"' + (c.id === plan.fromId ? ' selected' : '') + '>' + esc(placeName(c)) + ', ' + esc(countryName(c.cc)) + '</option>'; }).join('') + '</select></label>';
   else h += '<div class="field"><span>' + esc(t('from')) + '</span><div class="fixed">' + esc(posLabel()) + '</div></div>';
-  var toList = CITIES.filter(function (c) { return c.id !== plan.fromId; }), extra = cityById(plan.toId) ? null : placeById(plan.toId); if (extra) toList = [extra].concat(toList);
+  var far = S.pos && farFromHand(S.pos.pt), toList = far ? nearbyCities(S.pos.pt, 30).filter(function (c) { return c.id !== plan.fromId; }) : CITIES.filter(function (c) { return c.id !== plan.fromId; });
+  var extra = (far ? toList.some(function (c) { return c.id === plan.toId; }) : cityById(plan.toId)) ? null : placeById(plan.toId); if (extra) toList = [extra].concat(toList);
   h += '<label class="field"><span>' + esc(t('to')) + '</span><select id="plTo">' + toList.map(function (c) { return '<option value="' + c.id + '"' + (c.id === plan.toId ? ' selected' : '') + '>' + esc(placeName(c)) + ', ' + esc(countryName(c.cc)) + '</option>'; }).join('') + '</select></label>';
   if (plan.status === 'loading') h += '<p class="note">' + esc(t('calculating')) + '</p>';
-  if (plan.status === 'error') h += '<p class="note warn">' + esc(t(plan.err)) + '</p>';
+  if (plan.status === 'error') { h += '<p class="note warn">' + esc(t(plan.err)) + '</p>'; if (plan.err === 'errNoLand' && S.pos) h += '<button type="button" class="btn go" id="plTrans">' + esc(t('seeTransport')) + '</button>'; }
   if (plan.status === 'ready') {
-    var r = buildRoute(plan.route.coords), steps = Math.ceil(r.total / mps());
-    h += '<div class="sum"><strong>' + esc(t('sumKm', { km: km(r.total) })) + '</strong><span>' + esc(t('sumSteps', { n: nf(steps), m: dec(mps(), 2) })) + '</span><span>' + esc(t('sumDays', { d: nf(Math.max(1, Math.ceil(steps / 8000))) })) + '</span></div>';
+    var r = buildRoute(plan.route.coords), steps = stepsForDistance(r.total);
+    h += '<div class="sum"><strong>' + esc(t('sumKm', { km: km(r.total) })) + '</strong><span>' + esc(t('sumSteps', { n: nf(steps), spk: nf(spk(S.totalM)) })) + '</span><span>' + esc(t('sumDays', { d: nf(Math.max(1, Math.ceil(steps / 8000))) })) + '</span></div>';
     h += '<p class="note' + (plan.route.source === 'offline' ? ' warn' : '') + '">' + esc(t(plan.route.source === 'etapas' ? 'srcEtapas' : plan.route.source === 'valhalla' ? 'srcValhalla' : plan.route.source === 'graphhopper' ? 'srcGraphhopper' : 'srcOffline')) + '</p>';
     h += '<button type="button" class="btn go" id="plStart">' + esc(t('start')) + '</button>';
     if (plan.route.sea) h += '<p class="note">' + esc(t('seaNote', { n: plan.route.sea })) + '</p>';
@@ -1214,6 +1603,7 @@ function renderPlanner() {
   if (pc) pc.onclick = calcRoute;
   if (ps) ps.onclick = function () { var p = plan; closeModal(); if (!startTrip(p)) toast(t('errFailed')); };
   if (px) px.onclick = closeModal;
+  var ptr = el('plTrans'); if (ptr) ptr.onclick = function () { closeModal(); openTransport('plane'); };
 }
 function calcRoute() {
   if (!plan || plan.status === 'loading') return;
@@ -1224,7 +1614,8 @@ function calcRoute() {
   }, function (e) {
     if (plan !== mine) return;
     var off = (S.pos ? S.pos.cityId : plan.fromId) ? offlineRoute(S.pos ? S.pos.cityId : plan.fromId, plan.toId) : null;
-    if (e && e.code === 'too_far') { plan.status = 'error'; plan.err = 'errTooFar'; }
+    if (e && e.code === 'no_land') { plan.status = 'error'; plan.err = 'errNoLand'; }
+    else if (e && e.code === 'too_far') { plan.status = 'error'; plan.err = 'errTooFar'; }
     else if (e && e.code === 'nokey') { plan.status = 'error'; plan.err = 'errKey'; }
     else if (off) { plan.route = off; plan.status = 'ready'; }
     else { plan.status = 'error'; plan.err = 'errFailed'; }
@@ -1253,12 +1644,94 @@ function showArrival(info) {
   el('arStay').onclick = closeModal;
 }
 
+/* ---- Transportes: janela de bilhetes ---- */
+function normS(x) { try { return String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); } catch (e) { return String(x).toLowerCase(); } }
+function modeLabel(m) { return t(m === 'bus' ? 'mBus' : m === 'boat' ? 'mBoat' : 'mPlane'); }
+function openTransport(mode) {
+  if (!S.pos) return;
+  plan = null; tutOpen = false; tp = { mode: mode || 'plane', q: '', pick: null, info: null };
+  renderTransport(); el('modal').hidden = false;
+}
+function renderTransport() {
+  if (!tp) return;
+  var h = '<h2>' + esc(t('tpTitle')) + '</h2><div class="sum"><strong>' + esc(t('hudCoins', { n: nf(S.coins) })) + '</strong><span>' + esc(t('tpBal', { n: nf(S.coins) })) + '</span></div>';
+  if (S.travel) { h += '<p class="note">' + esc(t('tpTrip')) + '</p><button type="button" class="btn alt" id="tpClose">' + esc(t('close')) + '</button>'; el('card').innerHTML = h; el('tpClose').onclick = closeModal; return; }
+  if (tp.pick) { renderTicket(h); return; }
+  h += '<div class="seg" role="tablist">' + ['plane', 'boat', 'bus'].map(function (m) { return '<button type="button" role="tab" data-m="' + m + '" aria-selected="' + (tp.mode === m ? 'true' : 'false') + '">' + esc(modeLabel(m)) + '</button>'; }).join('') + '</div>';
+  var info = tp.info = transportOptions(tp.mode);
+  if (info.loading) h += '<p class="note">' + esc(t('tpLoading')) + '</p>';
+  else {
+    if (info.origin) h += '<p class="note">' + esc(t('tpAt', { place: info.origin })) + '</p>';
+    if (!info.list.length) {
+      h += '<p class="note">' + esc(t(tp.mode === 'bus' ? 'tpNoBus' : tp.mode === 'boat' ? 'tpNoBoat' : 'tpNoPlane')) + '</p>';
+      if (info.near) h += '<p class="note">' + esc(t('tpNearest', { name: info.near.name, km: nf(info.near.km) })) + '</p>' + (info.near.id ? '<button type="button" class="btn alt" id="tpWalk">' + esc(t('tpWalkThere')) + '</button>' : '');
+    } else {
+      h += '<input type="text" id="tpQ" autocomplete="off" spellcheck="false" placeholder="' + esc(t('tpFilter')) + '" value="' + esc(tp.q) + '"><ul class="opts" id="tpList"></ul><p class="note" id="tpMore"></p>';
+    }
+  }
+  h += '<button type="button" class="btn alt" id="tpClose">' + esc(t('close')) + '</button>';
+  el('card').innerHTML = h;
+  var tabs = el('card').querySelectorAll('.seg button');
+  for (var i = 0; i < tabs.length; i++) tabs[i].onclick = function () { tp.mode = this.getAttribute('data-m'); tp.q = ''; renderTransport(); };
+  el('tpClose').onclick = closeModal;
+  var w = el('tpWalk'); if (w) w.onclick = function () { var id = info.near.id; closeModal(); openPlanner(id); };
+  if (el('tpList')) { fillTpList(); el('tpQ').oninput = function () { tp.q = this.value; fillTpList(); }; }
+}
+function fillTpList() {
+  var info = tp.info, q = normS(tp.q.trim()), arr = info.list.slice();
+  arr.forEach(function (o) { o._s = normS(o.to.name + ' ' + (o.to.alt || '') + ' ' + (o.to.cc ? countryName(o.to.cc) : '')); });
+  if (q) arr = arr.filter(function (o) { return o._s.indexOf(q) >= 0; });
+  arr.sort(function (a, b) { return a.distM - b.distM; });
+  var shown = arr.slice(0, 40), ul = el('tpList');
+  ul.innerHTML = shown.length ? shown.map(function (o, i) {
+    return '<li><button type="button" class="opt" data-i="' + i + '"><span class="nm">' + esc(o.to.name) + (o.to.cc ? ', ' + esc(countryName(o.to.cc)) : '') + '</span><span class="mt">' +
+      esc(t('tpRow', { km: nf(o.distM / 1000), time: fmtDur(o.ms), cost: nf(o.cost) })) + (o.cost > S.coins ? ' · ' + esc(t('tpMissing', { n: nf(o.cost - S.coins) })) : '') + '</span></button></li>';
+  }).join('') : '<li class="note">' + esc(t('tpEmpty')) + '</li>';
+  el('tpMore').textContent = arr.length > shown.length ? t('tpMore', { n: shown.length }) : '';
+  var bs = ul.querySelectorAll('.opt');
+  for (var i = 0; i < bs.length; i++) bs[i].onclick = function () { tp.pick = shown[Number(this.getAttribute('data-i'))]; renderTransport(); };
+}
+function renderTicket(head) {
+  var o = tp.pick, miss = o.cost - S.coins;
+  var h = head.replace(/<h2>.*?<\/h2>/, '<h2>' + esc(o.from.name + ' → ' + o.to.name) + '</h2>');
+  h += '<div class="sum"><strong>' + esc(t('tpCost', { n: nf(o.cost) })) + '</strong><span>' + esc(modeLabel(o.mode) + ', ' + t('tpDist', { km: nf(o.distM / 1000) })) + '</span><span>' + esc(t('tpDur', { time: fmtDur(o.ms) })) + '</span></div>';
+  h += '<p class="note">' + esc(t('tpRules')) + '</p>';
+  if (S.trip) h += '<p class="note warn">' + esc(t('tpInterrupt')) + '</p>';
+  if (miss > 0) h += '<p class="note warn">' + esc(t('tpNotEnough', { n: nf(miss) })) + '</p>';
+  h += '<button type="button" class="btn go" id="tpBuy"' + (miss > 0 ? ' disabled' : '') + '>' + esc(t('tpBuy')) + '</button><button type="button" class="btn alt" id="tpBack">' + esc(t('tpBack')) + '</button>';
+  el('card').innerHTML = h;
+  el('tpBack').onclick = function () { tp.pick = null; renderTransport(); };
+  el('tpBuy').onclick = function () { var oo = tp.pick; closeModal(); buyTicket(oo); };
+}
+function showArrivalRide(tr) {
+  var h = '<h2>' + esc(t('arriveTitle', { city: tr.toName })) + '</h2><p class="note">' + esc(t('arriveRide', { mode: modeWord(tr.mode), km: nf(tr.km), time: fmtDur(tr.end - tr.start), n: nf(tr.earned || 0) })) + '</p>';
+  h += '<button type="button" class="btn go" id="arNext">' + esc(t('arriveNext')) + '</button><button type="button" class="btn alt" id="arTrans">' + esc(t('tpTitle')) + '</button><button type="button" class="btn alt" id="arStay">' + esc(t('arriveStay')) + '</button>';
+  el('card').innerHTML = h; el('modal').hidden = false; plan = null; tp = null;
+  el('arNext').onclick = function () { openPlanner(); };
+  el('arTrans').onclick = function () { openTransport('plane'); };
+  el('arStay').onclick = closeModal;
+}
+/* ---- Tutorial ---- */
+var TUT_N = 6;
+function openTutorial() { plan = null; tp = null; tutOpen = true; tutPage = 0; renderTutorial(); el('modal').hidden = false; }
+function renderTutorial() {
+  var n = tutPage + 1, last = tutPage === TUT_N - 1;
+  var h = '<h2>' + esc(t('tut' + n + 't')) + '</h2><p class="note" style="font-size:16px;color:var(--ink)">' + esc(t('tut' + n)) + '</p><div class="dots">';
+  for (var i = 0; i < TUT_N; i++) h += '<i' + (i === tutPage ? ' class="on"' : '') + '></i>';
+  h += '</div><p class="note">' + esc(t('tutPage', { a: n, b: TUT_N })) + '</p>';
+  h += '<button type="button" class="btn go" id="tutNext">' + esc(t(last ? 'tutDone' : 'tutNext')) + '</button>';
+  if (tutPage > 0) h += '<button type="button" class="btn alt" id="tutPrev">' + esc(t('tutPrev')) + '</button>';
+  el('card').innerHTML = h;
+  el('tutNext').onclick = function () { if (last) { S.tut = true; saveNow(); closeModal(); if (!S.pos) openPlanner(); } else { tutPage++; renderTutorial(); } };
+  var pv = el('tutPrev'); if (pv) pv.onclick = function () { tutPage--; renderTutorial(); };
+}
+
 /* ---- Caminhada automática (simulação de passos) ---- */
 var autoTimer = null, autoAcc = 0;
 function stopAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } renderAuto(); }
 function toggleAuto() {
   if (autoTimer) { stopAuto(); return; }
-  if (!S.trip) { openPlanner(); return; }
+  if (!S.trip && !S.travel) { openPlanner(); return; }
   autoAcc = 0;
   autoTimer = setInterval(function () {
     autoAcc += (SPEEDS[S.settings.autoSpeed] || 200) / 10;
@@ -1272,6 +1745,8 @@ function toggleAuto() {
    ===================================================================== */
 function boot() {
   S = loadState(); indexPois();
+  if (/[?&]notut\b/.test(location.search)) S.tut = true;
+  var qs = /[?&]scale=([0-9.]+)/.exec(location.search); if (qs && Number(qs[1]) > 0) S.settings.scale = Number(qs[1]); // só para testes e demonstrações
   if (S.trip) { ROUTE = loadRoute(); if (!ROUTE) S.trip = null; else { S.trip.totalM = ROUTE.total; S.trip.doneM = Math.min(S.trip.doneM, ROUTE.total); walkedFog = decimate(sliceRoute(ROUTE, 0, S.trip.doneM), 120); } }
   var adds = document.querySelectorAll('[data-add]');
   for (var i = 0; i < adds.length; i++) adds[i].onclick = function () { addSteps(Number(this.getAttribute('data-add'))); };
@@ -1280,24 +1755,27 @@ function boot() {
   el('btnAuto').onclick = toggleAuto;
   el('sheetClose').onclick = function () { showTab('map'); };
   el('btnPlan').onclick = function () { openPlanner(); };
+  el('btnTransport').onclick = function () { if (S.pos) openTransport('plane'); else openPlanner(); };
   el('btnSettings').onclick = function () { showTab(openTab === 'settings' ? 'map' : 'settings'); };
   el('btnWorld').onclick = function () { setFollow(false); if (mapReady) map.flyTo({ center: [S.pos ? S.pos.pt[0] : 0, 25], zoom: 1.4, duration: 1200 }); };
   el('btnFollow').onclick = function () { setFollow(!follow); };
   el('btnFog').onclick = function () { S.settings.fog = !S.settings.fog; this.setAttribute('aria-pressed', S.settings.fog ? 'true' : 'false'); saveSoon(); drawFog(); };
-  el('modal').addEventListener('click', function (e) { if (e.target === this && S.pos) closeModal(); });
+  el('modal').addEventListener('click', function (e) { if (e.target === this && S.pos && !(tutOpen && !S.tut)) closeModal(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!el('modal').hidden && S.pos) closeModal(); else if (openTab !== 'map') showTab('map'); } });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) saveNow(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) saveNow(); else tickTravel(); });
   window.addEventListener('pagehide', saveNow);
+  if (S.travel) { if (Date.now() >= S.travel.end) completeTravel(); else startTravelTimer(); }
   renderAll();
   initMap();
   loadCountries();
   loadWorld();
   loadStages();
-  if (!S.pos) openPlanner();
+  if (!S.tut) openTutorial(); else if (!S.pos) openPlanner();
 }
 window.__passos = { state: function () { return S; }, route: function () { return ROUTE; }, addSteps: addSteps,
   geo: { hav: hav, decodePolyline: decodePolyline, buildRoute: buildRoute, locate: locate, sliceRoute: sliceRoute, decimate: decimate, geomContains: geomContains },
-  iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute };
+  iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
+  net: function () { return buildNet(); }, setAirports: function (a) { AIRPORTS = a; NET = null; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
