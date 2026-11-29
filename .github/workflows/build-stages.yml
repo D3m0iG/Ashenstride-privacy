@@ -94,7 +94,7 @@ jobs:
           IMG=ghcr.io/valhalla/valhalla:latest
           EXTRA=""
           # zonas muito densas (delta do Rio das Pérolas) rebentam o limite de arestas por bloco: só ruas de peões
-          if [ "${{ matrix.nome }}" = "asia-china" ]; then EXTRA="--mjolnir-include-driving False --mjolnir-include-bicycle False --mjolnir-include-bus False"; fi
+          if [ "${{ matrix.nome }}" = "asia-china" ]; then EXTRA="--mjolnir-include-driving False --mjolnir-include-bicycle False"; fi
           docker run --rm -u root -v $PWD/vh:/data $IMG bash -c "valhalla_build_config --mjolnir-tile-dir /data/tiles --mjolnir-concurrency 4 --service-limits-pedestrian-max-distance 400000 $EXTRA > /data/valhalla.json && valhalla_build_tiles -c /data/valhalla.json /data/*.osm.pbf" > build.log 2>&1 || (tail -60 build.log; exit 1)
           tail -3 build.log; du -sh vh/tiles; rm -f vh/*.osm.pbf; df -h / | tail -1
       - name: Arrancar o Valhalla
