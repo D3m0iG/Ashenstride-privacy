@@ -984,6 +984,8 @@ function buildNet() { // estações = cidades com 50 000 habitantes ou mais e ca
     if (!h.air) h.air = { L: false, names: [] };
     if (a[3] === 'L') h.air.L = true;
     if (h.air.names.length < 3) h.air.names.push(a[4]);
+    var dA = hav([a[1], a[2]], h.p), isL = a[3] === 'L'; // o aeroporto onde se parte e chega: o grande (L) e, entre iguais, o mais perto da cidade
+    if (!h.air.pt || (isL && !h.air.ptL) || (isL === !!h.air.ptL && dA < h.air.pd)) { h.air.pt = [a[1], a[2]]; h.air.pn = a[4]; h.air.ptL = isL; h.air.pd = dA; }
   });
   return NET;
 }
@@ -999,15 +1001,21 @@ function airportHub(p) { // aeroporto → a maior cidade (estação) num raio de
   }
   return big || near;
 }
-function nearestHub(p, maxM, pred) {
+function hubPt(h, mode) { // onde se apanha e se sai: aeroporto, estação ou o centro da cidade (autocarros e carros)
+  if (mode === 'plane' && h.air && h.air.pt) return h.air.pt;
+  if (mode === 'train' && RAIL && h.rail >= 0 && RAIL.st[h.rail]) return [RAIL.st[h.rail][0], RAIL.st[h.rail][1]];
+  return h.p;
+}
+function hubDist(h, p, mode) { var d = hav(p, h.p); if (mode === 'plane' || mode === 'train') d = Math.min(d, hav(p, hubPt(h, mode))); return d; }
+function nearestHub(p, maxM, pred, mode) {
   var net = buildNet(), best = null, bd = maxM, i;
   if (maxM > 150000) { // procura larga: percorre todas
-    for (i = 0; i < net.hubs.length; i++) { var h = net.hubs[i]; if (pred && !pred(h)) continue; var d0 = hav(p, h.p); if (d0 < bd) { bd = d0; best = h; } }
+    for (i = 0; i < net.hubs.length; i++) { var h = net.hubs[i]; if (pred && !pred(h)) continue; var d0 = hubDist(h, p, mode); if (d0 < bd) { bd = d0; best = h; } }
   } else {
     var cx = Math.floor(p[0]), cy = Math.floor(p[1]);
     for (var dx = -1; dx <= 1; dx++) for (var dy = -1; dy <= 1; dy++) {
       var a = net.grid[(cx + dx) + ',' + (cy + dy)]; if (!a) continue;
-      for (i = 0; i < a.length; i++) { if (pred && !pred(a[i])) continue; var d = hav(p, a[i].p); if (d < bd) { bd = d; best = a[i]; } }
+      for (i = 0; i < a.length; i++) { if (pred && !pred(a[i])) continue; var d = hubDist(a[i], p, mode); if (d < bd) { bd = d; best = a[i]; } }
     }
   }
   if (best) best._d = bd;
@@ -1024,7 +1032,7 @@ function fmtDur(ms) {
 }
 function modeWord(mode) { return t(mode === 'bus' ? 'modeBus' : mode === 'boat' ? 'modeBoat' : mode === 'train' ? 'modeTrain' : mode === 'car' ? 'modeCar' : 'modePlane'); }
 function mkOpt(mode, from, to, distM) { return { mode: mode, from: from, to: to, distM: distM, cost: tripCost(mode, distM), ms: tripMs(mode, distM) }; }
-function hubPlace(h) { return { id: h.id, name: hubName(h), alt: h.q.pt + ' ' + (h.q.en || ''), pt: h.p.slice(), cc: h.cc }; }
+function hubPlace(h, mode) { return { id: h.id, name: hubName(h), alt: h.q.pt + ' ' + (h.q.en || ''), pt: hubPt(h, mode).slice(), cc: h.cc }; } // com 'plane' ou 'train' o ponto é o aeroporto ou a estação
 function reach(si, maxM) { // Dijkstra só por terra, com os metros reais; devolve as distâncias até maxM
   var N = STG.nodes.length, dist = new Float64Array(N).fill(Infinity), heap = [[0, si]];
   dist[si] = 0;
@@ -1098,7 +1106,7 @@ function optsTrain(origin) {
   Object.keys(dist).forEach(function (k) {
     var i = Number(k); if (i === origin.rail) return;
     var h = RAIL.st[i][3]; if (!h || h === origin) return;
-    var ot = mkOpt('train', hubPlace(origin), hubPlace(h), dist[k]); ot.rails = [origin.rail, i]; out.push(ot);
+    var ot = mkOpt('train', hubPlace(origin, 'train'), hubPlace(h, 'train'), dist[k]); ot.rails = [origin.rail, i]; out.push(ot);
   });
   return out;
 }
@@ -1122,8 +1130,8 @@ function optsPlane(origin) {
   if (!origin.air) return out;
   net.hubs.forEach(function (h) {
     if (h === origin || !h.air) return;
-    var d = hav(origin.p, h.p); if (d < NETC.airMinM) return;
-    if (origin.air.L || h.air.L || d <= NETC.airMedMaxM) out.push(mkOpt('plane', hubPlace(origin), hubPlace(h), d));
+    var d = hav(hubPt(origin, 'plane'), hubPt(h, 'plane')); if (d < NETC.airMinM) return;
+    if (origin.air.L || h.air.L || d <= NETC.airMedMaxM) out.push(mkOpt('plane', hubPlace(origin, 'plane'), hubPlace(h, 'plane'), d));
   });
   return out;
 }
@@ -1146,12 +1154,12 @@ function transportOptions(mode) {
   var has = mode === 'plane' ? function (h) { return !!h.air; } : mode === 'train' ? function (h) { return h.rail >= 0; } : function (h) { return h.node >= 0; };
   if (mode === 'train' && RAIL === false) return { list: [], unavailable: true };
   if (mode === 'train' && !RAIL) return { loading: true };
-  var origin = nearestHub(here, NETC.stationM, has);
+  var origin = nearestHub(here, NETC.stationM, has, mode);
   if (mode === 'plane' && !AIRPORTS) return { loading: true };
   if ((mode === 'bus' || mode === 'car') && !STG) return { loading: true };
   if (origin) { r.origin = hubName(origin); r.list = (mode === 'bus' || mode === 'car') ? optsBus(origin, mode) : mode === 'train' ? optsTrain(origin) : optsPlane(origin); }
   else {
-    var nh = nearestHub(here, 2e7, has);
+    var nh = nearestHub(here, 2e7, has, mode);
     if (nh) r.near = { id: nh.id, name: hubName(nh), km: nh._d / 1000 };
   }
   return r;
@@ -1189,7 +1197,7 @@ function buyTicket(o) {
   if (S.trip) abandonTrip();
   S.coins -= o.cost;
   var now = Date.now();
-  S.travel = { mode: o.mode, fromId: o.from.id || null, fromName: o.from.name, fromPt: (o.mode === 'boat' ? o.from.pt : S.pos.pt).slice(), toId: o.to.id || null, toName: o.to.name, toPt: o.to.pt.slice(), cc: o.to.cc || null,
+  S.travel = { mode: o.mode, fromId: o.from.id || null, fromName: o.from.name, fromPt: (o.mode === 'boat' || o.mode === 'plane' || o.mode === 'train' ? o.from.pt : S.pos.pt).slice(), toId: o.to.id || null, toName: o.to.name, toPt: o.to.pt.slice(), cc: o.to.cc || null,
     km: o.distM / 1000, cost: o.cost, start: now, end: now + o.ms, earned: 0 };
   stopAuto(); startTravelTimer(); saveNow();
   toast(t('tpBought', { a: esc(o.from.name), b: esc(o.to.name) }));
@@ -2007,10 +2015,10 @@ function openStop(q) {
   var hub = stopHub(q), cc = q.cc || (hub && hub.cc) || null;
   var kind = t(q.k === 'plane' ? 'stopPlane' : q.k === 'train' ? 'stopTrain' : q.k === 'boat' ? 'stopBoat' : 'stopBus');
   var h = '<h2>' + esc(stopName(q)) + '</h2><p class="note">' + esc(kind + (cc ? ' · ' + countryName(cc) : '')) + '</p>';
-  var near = q.k === 'boat' ? (d !== null && d <= rad) : !!(hub && here && hav(here, hub.p) <= NETC.stationM); // aeroportos, estações e paragens usam-se a partir da cidade a que pertencem
+  var near = q.k === 'boat' ? (d !== null && d <= rad) : !!(hub && here && hubDist(hub, here, q.k) <= NETC.stationM); // aeroportos, estações e paragens usam-se a partir da cidade a que pertencem
   if (near) h += '<p class="note">' + esc(t('stopHere')) + '</p><button type="button" class="btn go" id="stSee">' + esc(t('stopSee')) + '</button>';
   else {
-    var dd = q.k === 'boat' || !hub ? d : (here ? hav(here, hub.p) : null);
+    var dd = q.k === 'boat' || !hub ? d : (here ? hubDist(hub, here, q.k) : null);
     if (dd !== null) h += '<p class="note">' + esc(t('stopFar', { km: km(dd) })) + '</p>';
     var walkTo = hub || (q.k === 'boat' ? resolvePlace(q.name, q.c || q.p) : null);
     if (walkTo && walkTo.id) h += '<button type="button" class="btn go" id="stWalk">' + esc(t('stopWalk', { name: walkTo.q ? hubName(walkTo) : walkTo.name })) + '</button>';

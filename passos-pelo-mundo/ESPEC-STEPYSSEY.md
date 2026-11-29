@@ -184,6 +184,16 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
   centro da cidade. O ícone do barco nos portos é estático (não anima).
 - Raio de utilização do porto: 14 km (`NETC.portM`), para quem está no centro de uma cidade grande.
 
+## 8f. Onde se parte e onde se chega
+
+- Avião: parte do aeroporto e chega ao aeroporto (não ao centro da cidade). Cada cidade usa o seu
+  aeroporto principal: o grande (L) e, entre iguais, o mais perto do centro. A distância e o preço
+  contam de aeroporto a aeroporto.
+- Comboio: parte e chega à estação (coordenadas da estação escolhida da cidade). Barco: ao porto (8c).
+- Autocarro e carro: centro da cidade (paragens reais do OpenStreetMap ficam para depois).
+- Quem está no aeroporto ou na estação (até 6 km) conta como estando nessa cidade, mesmo que o
+  centro fique mais longe (ex.: aeroporto de Lisboa a ~7 km). Ao chegar, o viajante fica no aeroporto.
+
 ## 8d. Territórios remotos
 
 - Verificação (2026-11-29): todas as massas de terra com cidades têm aeroporto ou porto, exceto 4
