@@ -8,6 +8,10 @@ on:
       max_km:
         description: 'Distância máxima de cada etapa em km (150 por omissão; 300 para zonas esparsas como o Norte)'
         default: '150'
+      forcar:
+        description: 'Países (códigos) a calcular só pelo servidor de demonstração, sem construir o Valhalla (ex.: CN HK MO)'
+        type: string
+        default: ''
       fronteiras:
         description: 'Calcular no fim as ligações entre grupos (servidor de demonstração)'
         type: boolean
@@ -137,6 +141,7 @@ jobs:
           PAISES: ""
           MODO: demo
           MAX_DEMO: "12000"
+          FORCAR: ${{ inputs.forcar }}
           MAX_KM: ${{ inputs.max_km }}
         run: python passos-pelo-mundo/tools/build_stages.py
       - name: Guardar no repositório

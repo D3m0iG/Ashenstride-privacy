@@ -145,6 +145,7 @@ def main():
     covered = set()
     for (ga, gb) in edges:
         covered.add(nodes[byg[ga]][3]); covered.add(nodes[byg[gb]][3])
+    covered |= set(os.environ.get('FORCAR', '').split())  # países a calcular só pelo servidor de demonstração
     todo = []
     for p in pairs:
         ga, gb = nodes[p[0]][0], nodes[p[1]][0]; key = '%d-%d' % (ga, gb)
