@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       grupos:
-        description: 'Grupos a calcular, separados por vírgula (iberia,franca,...,leste-grecia,ilhas-atlanticas,africa-norte,africa-oeste,africa-centro-leste,africa-sul,asia-medio-oriente-a,asia-medio-oriente-b,asia-central,asia-sul-a,asia-india,asia-sudeste-a,asia-sudeste-b,asia-coreias-taiwan,asia-japao,asia-china,asia-indonesia,oceania-a,oceania-b,russia-oeste,russia-leste,extra-norte,us-nordeste-centro,us-sul,us-oeste,canada,mexico-caraibas,brasil,america-sul) ou "todos"'
+        description: 'Grupos a calcular, separados por vírgula (iberia,franca,...,leste-grecia,ilhas-atlanticas,africa-norte,africa-oeste,africa-centro-leste,africa-sul,asia-medio-oriente-a,asia-medio-oriente-b,asia-central,asia-sul-a,asia-india,asia-sudeste-a,asia-sudeste-b,asia-coreias-taiwan,asia-japao,asia-china-leste,asia-china-oeste,asia-indonesia,oceania-a,oceania-b,russia-oeste,russia-leste,extra-norte,us-nordeste-centro,us-sul,us-oeste,canada,mexico-caraibas,brasil,america-sul) ou "todos"'
         default: 'todos'
       max_km:
         description: 'Distância máxima de cada etapa em km (150 por omissão; 300 para zonas esparsas como o Norte)'
@@ -49,7 +49,8 @@ jobs:
           - { nome: asia-sudeste-b, paises: "MY SG BN PH TL", regioes: "asia/malaysia-singapore-brunei asia/philippines asia/east-timor" }
           - { nome: asia-coreias-taiwan, paises: "KR KP TW", regioes: "asia/south-korea asia/north-korea asia/taiwan" }
           - { nome: asia-japao, paises: "JP", regioes: "asia/japan/hokkaido asia/japan/tohoku asia/japan/kanto asia/japan/chubu asia/japan/kansai asia/japan/chugoku asia/japan/shikoku asia/japan/kyushu" }
-          - { nome: asia-china, paises: "CN HK MO", regioes: "asia/china/anhui asia/china/beijing asia/china/chongqing asia/china/fujian asia/china/gansu asia/china/guangxi asia/china/guizhou asia/china/hainan asia/china/hebei asia/china/heilongjiang asia/china/henan asia/china/hubei asia/china/hunan asia/china/inner-mongolia asia/china/jiangsu asia/china/jiangxi asia/china/jilin asia/china/liaoning asia/china/ningxia asia/china/qinghai asia/china/shaanxi asia/china/shandong asia/china/shanghai asia/china/shanxi asia/china/sichuan asia/china/tianjin asia/china/tibet asia/china/xinjiang asia/china/yunnan asia/china/zhejiang" }
+          - { nome: asia-china-leste, paises: "CN HK MO", regioes: "asia/china/beijing asia/china/tianjin asia/china/hebei asia/china/shandong asia/china/jiangsu asia/china/shanghai asia/china/zhejiang asia/china/anhui asia/china/fujian asia/china/jiangxi asia/china/henan asia/china/hubei asia/china/hunan asia/china/shanxi asia/china/shaanxi asia/china/liaoning asia/china/jilin asia/china/heilongjiang" }
+          - { nome: asia-china-oeste, paises: "CN HK MO", regioes: "asia/china/sichuan asia/china/chongqing asia/china/guizhou asia/china/yunnan asia/china/guangxi asia/china/hainan asia/china/gansu asia/china/ningxia asia/china/qinghai asia/china/tibet asia/china/xinjiang asia/china/inner-mongolia" }
           - { nome: asia-indonesia, paises: "ID", regioes: "asia/indonesia/java asia/indonesia/sumatra asia/indonesia/nusa-tenggara asia/indonesia/sulawesi asia/indonesia/kalimantan asia/indonesia/papua asia/indonesia/maluku" }
           - { nome: oceania-a, paises: "AU NZ", regioes: "australia-oceania/australia australia-oceania/new-zealand" }
           - { nome: oceania-b, paises: "PG FJ SB VU NC PF WS TO", regioes: "australia-oceania/papua-new-guinea australia-oceania/fiji australia-oceania/solomon-islands australia-oceania/vanuatu australia-oceania/new-caledonia australia-oceania/polynesie-francaise australia-oceania/samoa australia-oceania/tonga" }
@@ -94,7 +95,7 @@ jobs:
           IMG=ghcr.io/valhalla/valhalla:latest
           EXTRA=""
           # zonas muito densas (delta do Rio das Pérolas) rebentam o limite de arestas por bloco: só ruas de peões
-          if [ "${{ matrix.nome }}" = "asia-china" ]; then EXTRA="--mjolnir-include-driving False --mjolnir-include-bicycle False"; fi
+          if [ "${{ matrix.nome }}" = "asia-china-leste" ] || [ "${{ matrix.nome }}" = "asia-china-oeste" ]; then EXTRA="--mjolnir-include-driving False --mjolnir-include-bicycle False"; fi
           docker run --rm -u root -v $PWD/vh:/data $IMG bash -c "valhalla_build_config --mjolnir-tile-dir /data/tiles --mjolnir-concurrency 4 --service-limits-pedestrian-max-distance 400000 $EXTRA > /data/valhalla.json && valhalla_build_tiles -c /data/valhalla.json /data/*.osm.pbf" > build.log 2>&1 || (tail -60 build.log; exit 1)
           tail -3 build.log; du -sh vh/tiles; rm -f vh/*.osm.pbf; df -h / | tail -1
       - name: Arrancar o Valhalla
