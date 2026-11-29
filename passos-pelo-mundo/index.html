@@ -282,7 +282,7 @@ var MODES = { // km/h, minutos de embarque, Atlas Coins por 100 km
   boat:  { kmh: 35,  board: 30, rate: 5 },
   plane: { kmh: 800, board: 45, rate: 20 }
 };
-var NETC = { hubPop: 50000, stationM: 6000, portM: 14000, busMaxM: 800000, airLinkM: 40000, airMedMaxM: 1500000, airMinM: 200000, snapM: 25000, railMaxM: 2000000 };
+var NETC = { hubPop: 50000, stationM: 6000, portM: 14000, busMaxM: 800000, airLinkM: 50000, airMedMaxM: 1500000, airMinM: 200000, snapM: 25000, railMaxM: 2000000 };
 
 /* =====================================================================
    2. DADOS DO PROTÓTIPO
@@ -1289,6 +1289,10 @@ function addStages(g, ferries, ports) {
   function portOf(c) { var r = PP[c[0] + ',' + c[1]]; return r ? [r[0], r[1]] : c; } // porto real (OpenStreetMap); sem ele, fica o centro da cidade
   ((ferries && ferries.links) || []).forEach(function (l) {
     var a = snapNode(g.nodes, l[1][0], l[1][1]), b = snapNode(g.nodes, l[3][0], l[3][1]);
+    if ((a < 0 || b < 0) && l[4] !== 'g' && l[4] !== 'r') { // cidade de ilha sem estradas no grafo: o barco liga na mesma, só pelos portos
+      seaLinks.push({ a: -1, b: -1, dd: hav(l[1], l[3]), na: l[0], nb: l[2], pa: portOf(l[1]), pb: portOf(l[3]), ca: l[1], cb: l[3] });
+      return;
+    }
     if (a < 0 || b < 0 || a === b) return;
     var dd = hav([g.nodes[a][1], g.nodes[a][2]], [g.nodes[b][1], g.nodes[b][2]]), kind = (l[4] === 'g' || l[4] === 'r') ? 3 : 1; // 1 mar (barco), 3 reta a pé (gasta passos; 'g' = zona sem estradas)
     var fw = kind === 3 ? dd * 1.2 : Math.max(20000, 0.5 * dd); // custo só para escolher o caminho: prefere terra quando é comparável

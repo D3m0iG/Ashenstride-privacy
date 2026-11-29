@@ -173,6 +173,16 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
   centro da cidade. O ícone do barco nos portos é estático (não anima).
 - Raio de utilização do porto: 14 km (`NETC.portM`), para quem está no centro de uma cidade grande.
 
+## 8d. Territórios remotos
+
+- Verificação (2026-11-29): todas as massas de terra com cidades têm aeroporto ou porto, exceto 4
+  territórios. Port Stanley (Malvinas) tem aeroporto a 43 km: `NETC.airLinkM` passou a 50 km.
+- Sem aeroporto nem porto regular, ligam-se com barcos de abastecimento/expedição reais, definidos em
+  `tools/add_remote_links.py` (acrescenta a `data/travessias.json`): Papeete↔Adamstown (Pitcairn),
+  Saint-Denis (Reunião)↔Port-aux-Français (Kerguelen), Port Stanley↔Grytviken (Geórgia do Sul).
+- As cidades de ilhas fora do grafo a pé (Porto Rico, Reunião, Martinica, etc.) passam a ter também
+  ligações de barco (antes eram ignoradas por não terem nó no grafo).
+
 ## 9a. Diário por dias e missões
 
 - Estado `S.days["AAAA-MM-DD"]` (data local): `st` passos, `wm` metros a pé no mapa, `rm` metros em
