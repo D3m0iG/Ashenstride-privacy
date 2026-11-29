@@ -1,5 +1,5 @@
 {
- "gerado": "2026-11-29 09:18 UTC",
+ "gerado": "2026-11-29 10:03 UTC",
  "ultimo_grupo": [],
  "modo": "demo",
  "paises_no_grafo": [
@@ -195,10 +195,7 @@
  "km_total": 4890474,
  "bytes_desenho": 58721502,
  "esta_corrida": {
-  "erro": 2306,
-  "ok": 5316,
-  "desvio": 76,
-  "barco": 119
+  "erro": 2306
  },
  "falhadas_total": 6163,
  "componentes": [
@@ -394,5 +391,5 @@
    "Vallensbæk"
   ]
  ],
- "segundos": 7813
+ "segundos": 2302
 }
