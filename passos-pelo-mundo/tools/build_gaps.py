@@ -22,7 +22,7 @@ def _dedupe(ls):
 BASE_N = 91  # as 91 travessias originais (build_ferries.py); tudo o resto é gerado aqui, por isso recomeça sempre destas
 cur['links'] = _dedupe(cur['links'][:BASE_N])
 MAX_AUTO_KM = 1500
-SEA = [('Lisbon','PT','New York City','US'), ('Honolulu','US','Los Angeles','US'), ('Honolulu','US','Papeete','PF'), ('Key West','US','Havana','CU'), ('Miami','US','Nassau','BS'),
+SEA = [('Jeddah','SA','Port Sudan','SD'), ('Kingston','JM','Cartagena','CO'),('Lisbon','PT','New York City','US'), ('Honolulu','US','Los Angeles','US'), ('Honolulu','US','Papeete','PF'), ('Key West','US','Havana','CU'), ('Miami','US','Nassau','BS'),
  ('San Juan','PR','Santo Domingo','DO'), ('Santiago de Cuba','CU','Port-au-Prince','HT'), ('Port-au-Prince','HT','Kingston','JM'), ('Cancún','MX','Havana','CU'), ('Juneau','US','Vancouver','CA'),
  ('Nuuk','GL',"St. John's",'CA'),('Mahajanga','MG','Pemba','MZ'), ('Toamasina','MG','Port Louis','MU'), ('Moroni','KM','Mahajanga','MG'),
  ('Moroni','KM','Moutsamoudou','KM'), ('Moroni','KM','Fomboni','KM'), ('Victoria','SC','Mombasa','KE'),
@@ -47,6 +47,7 @@ GAP = [('Cairo','EG','Wadi Halfa','SD'), ('Wadi Halfa','SD','Khartoum','SD'), ('
  # China (vazios do deserto e do planalto)
  ('Jiuquan','CN','Dunhuang','CN'), ('Dunhuang','CN','Hami','CN'), ('Hami','CN','Turpan','CN'), ('Turpan','CN','Ürümqi','CN'), ('Xining','CN','Lhasa','CN'), ('Kangding','CN','Nyingchi','CN'), ('Nyingchi','CN','Lhasa','CN'),
  ('Hohhot','CN','Erenhot','CN'), ('Erenhot','CN','Ulan Bator','MN'), ('Lhasa','CN','Kathmandu','NP'), ('Ulan-Ude','RU','Ulan Bator','MN'),
+ ('Chelyabinsk','RU','Kostanay','KZ'),
  ('Almaty','KZ','Balqash','KZ'), ('Balqash','KZ','Karagandy','KZ'), ('Astana','KZ','Kostanay','KZ'), ('Atyrau','KZ','Aktau','KZ'), ('Zhezqazghan','KZ','Karagandy','KZ')]
 # pontes e túneis que o Valhalla a pé não usa: reta a pé
 WALK = [('Eminönü','TR','Üsküdar','TR'),
