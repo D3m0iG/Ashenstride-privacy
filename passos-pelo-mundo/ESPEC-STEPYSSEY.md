@@ -1,0 +1,146 @@
+# Stepyssey — especificação de jogo (v1)
+
+Decisões do Luis fechadas a 2026-11-29. Este ficheiro é a referência para quem
+implementar a seguir. "Stepyssey" substitui o nome de trabalho "Passos pelo Mundo".
+
+- Protótipo publicado: `passos-pelo-mundo/index.html` (GitHub Pages).
+- Dados: `passos-pelo-mundo/data/` (cidades, monumentos, travessias, etapas).
+- Ferramentas: `passos-pelo-mundo/tools/` (build_places, build_stages, build_gaps).
+- Bateria de testes do protótipo: `run.mjs` (Playwright), 222 verificações a passar.
+
+## 1. Identidade
+
+| Item | Decisão |
+|---|---|
+| Nome do jogo | **Stepyssey** (não foi encontrada nenhuma app com este nome; confirmar na Play Console) |
+| Moeda | **Atlas Coins** (AC), duas palavras; sem valor real |
+| Ícone | `assets/icon-stepyssey.png` (falta versão quadrada para a Play Store) |
+| Idioma no lançamento | Só inglês (o protótipo mantém PT-PT e EN) |
+| Concorrente directo | Farwalker: Walk the World (Google Play) |
+| O que nos distingue | Passaporte com medalhas por país, coleções, nevoeiro da descoberta, economia de transportes, sem GPS |
+
+## 2. Escala dos passos
+
+Passos reais por km virtual, conforme os km já andados **a pé**:
+
+| Km a pé acumulados | Passos por km |
+|---|---|
+| 0 a 500 | 400 |
+| 500 a 5 000 | 800 |
+| mais de 5 000 | 1 400 |
+
+Os km feitos de transporte não contam para estes patamares.
+
+## 3. Passaporte
+
+195 países: 193 membros da ONU mais Vaticano e Palestina. Territórios
+(Gronelândia, Hong Kong, Taiwan, etc.) são uma coleção à parte.
+
+## 4. Medalhas por país
+
+| Medalha | Condição |
+|---|---|
+| Bronze | Chegar ao país, por qualquer meio |
+| Prata | 10 km a pé no país |
+| Ouro | 100 km a pé no país |
+| Diamante | Todos os locais do país visitados a pé |
+
+Países pequenos (rede a pé do país com menos de 200 km): prata aos 10% e ouro
+aos 50% dos km da rede do país.
+
+## 5. Atlas Coins: rendimento
+
+| Origem | Atlas Coins |
+|---|---|
+| Passos | 1 por cada 1 000 passos |
+| Cidade nova, a pé | 30 |
+| Capital nova, a pé | 100 |
+| Monumento novo, a pé | 150 |
+| Medalha de prata | 100 |
+| Medalha de ouro | 300 |
+| Medalha de diamante | 1 000 |
+| Saldo inicial | 20 |
+
+**Regra contra abusos:** descobertas e moedas só se ganham a pé. Chegar de
+transporte dá a medalha de bronze e mais nada. Sem esta regra, saltar de
+autocarro entre cidades rendia mais do que custava.
+
+## 6. Transportes
+
+Duração = distância / velocidade + tempo de embarque.
+Preço = km x tarifa, arredondado para cima, mínimo 1 AC.
+
+| Transporte | Velocidade | Embarque | Preço por 100 km | Distância usada | Fase |
+|---|---|---|---|---|---|
+| Autocarro | 70 km/h | 0 | 5 AC | grafo a pé | 1 |
+| Barco | 35 km/h | 30 min | 5 AC | linha recta | 1 |
+| Avião | 800 km/h | 45 min | 20 AC | linha recta | 1 |
+| Comboio | 120 km/h | 0 | 10 AC | rede ferroviária | 2 |
+
+Regras:
+- A espera é em tempo real. Guarda-se a hora de chegada; funciona com a app
+  fechada e sem internet.
+- Durante a viagem, os passos não dão distância: dão moedas a dobrar
+  (2 AC por 1 000 passos).
+- Todas as travessias de mar existentes (`travessias.json` sem 5.º elemento)
+  passam a ser viagens de barco, pagas e com tempo. Deixam de ser grátis e
+  instantâneas.
+- As rectas a pé (`g` e `r`) continuam iguais: custam passos.
+- Proposta por confirmar: depois de partir, a viagem não se cancela.
+
+Exemplos:
+
+| Viagem | Km | Preço | Duração |
+|---|---|---|---|
+| Autocarro Lisboa–Porto | 326 | 17 AC | 4 h 39 |
+| Barco Lisboa–Funchal | 970 | 49 AC | 28 h 13 |
+| Avião Lisboa–Roterdão | 1 850 | 370 AC | 3 h 04 |
+| Barco Lisboa–Nova Iorque | 5 400 | 270 AC | 6 dias e 11 h |
+| Avião Lisboa–Nova Iorque | 5 400 | 1 080 AC | 7 h 30 |
+
+### Calibração (escolha do Luis: bilhetes baratos)
+
+Alvo: um voo Lisboa–Roterdão custa cerca de 2 semanas de caminhada a 10 000
+passos por dia, com descobertas normais.
+
+Contas: nas rotas directas há uma cidade nova a cada 25 km, em média (medido no
+grafo). Na fase intermédia, 10 000 passos são 12,5 km, ou seja 10 AC de passos
+mais 15 AC de cidades, cerca de 25 AC por dia. 370 / 25 = 15 dias.
+Monumentos e medalhas são um extra para quem explora mais.
+
+Se os valores mudarem, manter este alvo.
+
+## 7. Rede de transportes (propostas técnicas, ajustáveis)
+
+- **Aeroportos:** base OurAirports (domínio público). Entram os `large_airport`
+  e os `medium_airport` com serviço regular. Cada aeroporto liga-se ao nó de
+  cidade mais próximo (até 40 km) por uma recta a pé. Há voo entre dois
+  aeroportos se pelo menos um for grande, ou se forem ambos médios e estiverem
+  a menos de 1 500 km. Não há horários reais.
+- **Barcos:** os links de mar que já existem. Portos adicionais ficam para depois.
+- **Autocarros:** entre cidades com 50 000 habitantes ou mais (ou capitais), na
+  mesma rede terrestre, até 800 km pelo grafo. Na fase 1 a estação é o centro
+  da cidade; a posição real das estações (OpenStreetMap) fica para depois.
+- **Comboios (fase 2):** estações principais do OpenStreetMap e um grafo
+  ferroviário próprio.
+
+## 8. Tutorial (obrigatório)
+
+Tem de explicar: a escala em 3 fases, as Atlas Coins, os transportes e a espera
+em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
+
+## 9. Pendente
+
+- Afinar a tabela de valores no protótipo e mostrá-la ao Luis.
+- Alojamento dos dados (73 MB e a crescer): proposta Cloudflare R2, precisa do aval do Luis.
+- App Android com passos reais (Health Connect): só com ordem explícita.
+- Confirmar "Stepyssey" na Play Console e preparar o ícone quadrado.
+
+## 10. Regras de trabalho com o Luis
+
+- Responder em português de Portugal, com explicações simples.
+- Decisões: opções com prós e contras e uma recomendação; quem decide é ele.
+- Sem subagentes, salvo ordem dele. Sem lembretes recorrentes.
+- A bateria de testes deste protótipo está autorizada. Builds APK/AAB e a
+  bateria do Ashenstride nunca correm sem autorização explícita.
+- Implementação: Sonnet 5.5 high.
