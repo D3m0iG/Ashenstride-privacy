@@ -270,3 +270,9 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
 
 - `tools/build_admin.py` (workflow `build-admin.yml`, manual) marca no `data/cidades.json` a capital de cada distrito, província ou região (GeoNames `PPLA`) com um 9.º campo `1`, e acrescenta as que têm menos de 15 000 habitantes. Resultado: 3 476 capitais de distrito em 216 países (Portugal: 18 distritos mais Funchal e Ponta Delgada; Lisboa já é capital do país). Depois de correr `build_places.py` é preciso correr este script outra vez.
 - No jogo: a capital de distrito aparece no mapa a partir do zoom 7,5 (antes, uma cidade de 35 000 habitantes só aparecia aos 9,5) e conta como ponto de autocarro (`isHub`), por isso todos os distritos têm pelo menos uma paragem. As estações de comboio de cada distrito ficam para a fase 2 (país a país).
+
+## 8j. Comboios em todas as cidades de 15 000 habitantes ou mais (fase 2, opção B)
+
+- `build_rail.py juntar` escolhe agora a estação de **todas** as cidades do ficheiro (`HAB_MIN` 15 000 habitantes, capitais e capitais de distrito) e não só das de 50 000. Resultado: 14 335 estações (antes 6 410), 30 646 ligações, `trens.json` 1 MB, `trens_linhas.json` 14 MB (o limite continua a ser 25 MB e os desenhos mantêm-se a 800 m).
+- No jogo: as cidades pequenas com estação a menos de 6 km entram como "hubs só de comboio" (`railOnly`): têm comboio mas não têm autocarro nem avião (`airportHub` ignora-as). Um bairro de uma cidade grande (a menos de 5 km de uma cidade maior) não conta como cidade de comboio. O `railReach` usa uma fila binária (a rede é agora 2 vezes maior).
+- Os dados de apoio (esqueletos das linhas) ficam no GitHub 3 dias, até 2 de dezembro; para refazer depois é preciso voltar a correr `build-rail.yml` e `build-rail-extra.yml`.

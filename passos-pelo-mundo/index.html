@@ -305,7 +305,7 @@ var MODES = { // km/h, minutos de embarque, Atlas Coins por 100 km
   boat:  { kmh: 35,  board: 30, rate: 5 },
   plane: { kmh: 800, board: 45, rate: 20 }
 };
-var NETC = { hubPop: 50000, stationM: 6000, portM: 14000, busMaxM: 800000, airLinkM: 50000, airMedMaxM: 1500000, airMinM: 200000, snapM: 25000, railMaxM: 2000000 };
+var NETC = { hubPop: 50000, railPop: 15000, districtM: 5000, stationM: 6000, portM: 14000, busMaxM: 800000, airLinkM: 50000, airMedMaxM: 1500000, airMinM: 200000, snapM: 25000, railMaxM: 2000000 };
 
 /* =====================================================================
    2. DADOS DO PROTÓTIPO
@@ -1001,8 +1001,25 @@ function buildNet() { // estações = cidades com 50 000 habitantes ou mais e ca
       h.rail = bi;
       if (bi >= 0) { var cur = RAIL.st[bi][3]; if (!cur || h.q.w > cur.q.w) RAIL.st[bi][3] = h; } // cada estação representa a maior cidade ao pé
     });
+    POIS.forEach(function (q) { // cidades mais pequenas (15 000 habitantes ou mais) com estação: só têm comboio (sem autocarro nem avião)
+      if (q.kind !== 'city' || byId[q.id] || q.w < NETC.railPop) return;
+      var cx = Math.floor(q.p[0]), cy = Math.floor(q.p[1]), bd = NETC.stationM, bi = -1;
+      for (var ex = -1; ex <= 1; ex++) for (var ey = -1; ey <= 1; ey++) { // bairros de uma cidade grande (Moabit, Lyon 02…) não são cidades de comboio
+        var g2 = grid[(cx + ex) + ',' + (cy + ey)]; if (!g2) continue;
+        for (var j2 = 0; j2 < g2.length; j2++) if (!g2[j2].railOnly && g2[j2].q.w > q.w && hav(g2[j2].p, q.p) < NETC.districtM) return;
+      }
+      for (var dx = -1; dx <= 1; dx++) for (var dy = -1; dy <= 1; dy++) {
+        var a = RAIL.grid[(cx + dx) + ',' + (cy + dy)]; if (!a) continue;
+        for (var i = 0; i < a.length; i++) { var d = hav(q.p, RAIL.st[a[i]]); if (d < bd) { bd = d; bi = a[i]; } }
+      }
+      if (bi < 0) return;
+      var h = { id: q.id, q: q, p: q.p, cc: q.cc, node: -1, air: null, rail: bi, railOnly: true };
+      hubs.push(h); byId[q.id] = h;
+      var k = cx + ',' + cy; (grid[k] || (grid[k] = [])).push(h);
+      var cur = RAIL.st[bi][3]; if (!cur || q.w > cur.q.w) RAIL.st[bi][3] = h;
+    });
   }
-  if (STG) hubs.forEach(function (h) { var n = nearestNode(h.p); if (n && n.d <= NETC.snapM) h.node = n.i; });
+  if (STG) hubs.forEach(function (h) { if (h.railOnly) return; var n = nearestNode(h.p); if (n && n.d <= NETC.snapM) h.node = n.i; });
   if (AIRPORTS) AIRPORTS.forEach(function (a) {
     var h = airportHub([a[1], a[2]]); if (!h) return;
     if (!h.air) h.air = { L: false, names: [] };
@@ -1018,6 +1035,7 @@ function airportHub(p) { // aeroporto → a maior cidade (estação) num raio de
   for (var dx = -1; dx <= 1; dx++) for (var dy = -1; dy <= 1; dy++) {
     var a = net.grid[(cx + dx) + ',' + (cy + dy)]; if (!a) continue;
     for (var i = 0; i < a.length; i++) {
+      if (a[i].railOnly) continue;
       var d = hav(p, a[i].p);
       if (d <= 25000 && (!big || a[i].q.w > big.q.w)) big = a[i];
       if (d < nd) { nd = d; near = a[i]; }
@@ -1112,14 +1130,19 @@ function railRoute(si, ti) { // Dijkstra com caminho: lista de {l: ligação, d:
   var steps = [], x = ti; while (x !== si) { var p = prev[x]; steps.unshift({ l: p[1], d: p[2] }); x = p[0]; }
   return steps;
 }
-function railReach(si, maxM) { // Dijkstra na rede de comboios (pequena): distâncias em metros até maxM
-  var dist = {}, heap = [[0, si]]; dist[si] = 0;
-  while (heap.length) {
-    var bi = 0, k; for (k = 1; k < heap.length; k++) if (heap[k][0] < heap[bi][0]) bi = k; // rede pequena: procura linear basta
-    var cur = heap[bi]; heap[bi] = heap[heap.length - 1]; heap.pop();
-    var d = cur[0], u = cur[1]; if (d > dist[u]) continue;
+function railReach(si, maxM) { // Dijkstra na rede de comboios com fila binária: distâncias em metros até maxM
+  var dist = {}, hp = [[0, si]]; dist[si] = 0;
+  function push(x) { var i = hp.length; hp.push(x); while (i > 0) { var pr = (i - 1) >> 1; if (hp[pr][0] <= x[0]) break; hp[i] = hp[pr]; i = pr; } hp[i] = x; }
+  function pop() {
+    var top = hp[0], last = hp.pop(); if (!hp.length) return top;
+    var i = 0, n = hp.length;
+    while (true) { var l = 2 * i + 1, r = l + 1, c = l; if (l >= n) break; if (r < n && hp[r][0] < hp[l][0]) c = r; if (hp[c][0] >= last[0]) break; hp[i] = hp[c]; i = c; }
+    hp[i] = last; return top;
+  }
+  while (hp.length) {
+    var cur = pop(), d = cur[0], u = cur[1]; if (d > dist[u]) continue;
     var a = RAIL.adj[u];
-    for (k = 0; k < a.length; k++) { var v = a[k][0], nd = d + a[k][1]; if (nd <= maxM && (dist[v] === undefined || nd < dist[v])) { dist[v] = nd; heap.push([nd, v]); } }
+    for (var k = 0; k < a.length; k++) { var v = a[k][0], nd = d + a[k][1]; if (nd <= maxM && (dist[v] === undefined || nd < dist[v])) { dist[v] = nd; push([nd, v]); } }
   }
   return dist;
 }
