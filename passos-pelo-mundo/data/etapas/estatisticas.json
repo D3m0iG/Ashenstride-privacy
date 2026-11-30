@@ -1,8 +1,7 @@
 {
- "gerado": "2026-11-30 09:59 UTC",
+ "gerado": "2026-11-30 10:23 UTC",
  "ultimo_grupo": [
-  "FR",
-  "MC"
+  "DE"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -209,11 +208,14 @@
   "TT"
  ],
  "nos": 35030,
- "etapas": 93324,
- "km_total": 4896708,
- "bytes_desenho": 58831019,
- "esta_corrida": {},
- "falhadas_total": 6167,
+ "etapas": 93334,
+ "km_total": 4897518,
+ "bytes_desenho": 58841096,
+ "esta_corrida": {
+  "ok": 10,
+  "barco": 6
+ },
+ "falhadas_total": 6157,
  "componentes": [
   15451,
   4783,
@@ -407,5 +409,5 @@
    "Vallensbæk"
   ]
  ],
- "segundos": 0
+ "segundos": 4
 }
