@@ -1,11 +1,11 @@
 {
- "gerado": "2026-11-30 21:31 UTC",
+ "gerado": "2026-11-30 21:45 UTC",
  "ultimo_grupo": [
-  "TH",
-  "VN",
-  "KH",
-  "LA",
-  "MM"
+  "MY",
+  "SG",
+  "BN",
+  "PH",
+  "TL"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -212,18 +212,18 @@
   "TT"
  ],
  "nos": 35030,
- "etapas": 94396,
- "km_total": 4988384,
- "bytes_desenho": 60092029,
+ "etapas": 94449,
+ "km_total": 4992192,
+ "bytes_desenho": 60153667,
  "esta_corrida": {
-  "barco": 54,
-  "ok": 91,
-  "erro": 7,
-  "desvio": 3
+  "barco": 166,
+  "ok": 53,
+  "desvio": 5,
+  "erro": 2
  },
- "falhadas_total": 6020,
+ "falhadas_total": 5967,
  "componentes": [
-  15651,
+  15664,
   4783,
   3508,
   3010,
@@ -325,16 +325,16 @@
    "Víbora Park"
   ],
   [
-   "Toamasina",
-   "Vondrozo",
-   "Vohipeno",
-   "Vohipaho"
-  ],
-  [
    "Zamboanga",
    "Wao",
    "Veruela",
    "NIA Valencia"
+  ],
+  [
+   "Toamasina",
+   "Vondrozo",
+   "Vohipeno",
+   "Vohipaho"
   ],
   [
    "Villa Francisca",
@@ -415,5 +415,5 @@
    "Tanjay"
   ]
  ],
- "segundos": 63
+ "segundos": 12
 }
