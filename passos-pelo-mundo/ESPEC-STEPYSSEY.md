@@ -307,16 +307,16 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
 
 ## 9. Roteiro das ideias do ChatGPT (ordem acordada em 2026-11-30)
 
-Estado: os pontos 1 a 4 estao feitos; os restantes aguardam, um de cada vez, quando o Luis disser.
+Estado: os pontos 1 a 8 estao feitos (2026-11-30); os restantes aguardam, um de cada vez, quando o Luis disser.
 
 1. **Menu inferior com 5 botoes** (Mapa, Passaporte, Explorar, Coleções, Perfil). FEITO. Explorar = missoes e estatisticas de objetivos; Perfil = totais, diario (dias, viagens, descobertas) e botao para Definicoes (a engrenagem do topo continua).
 2. **Pagina do pais e novo diamante**: FEITO (ver 9.1). diamante = medalhas anteriores + todos os locais de uma lista fixa curada por pais (5 a 15, alcancaveis a pe; cuidado com ilhas e paises pequenos). Novos locais no futuro nao retiram diamantes ja ganhos.
 3. **XP, niveis (1 a 100) e cartao de descoberta**: FEITO (ver 9.2). ponto central onde cada descoberta alimenta XP, conquistas, postais e medalhas. Niveis nao bloqueiam paises nem transportes. Valores de XP por balancear com simulacao.
 4. **Album de bilhetes**: FEITO (ver 9.3). gerado a partir das viagens ja registadas (origem, destino, transporte, distancia, custo, data); um estilo por transporte; partilha como imagem.
-5. **Conquistas** (comecar com cerca de 40, crescer ate ~150): caminhada, exploracao, transportes, colecionismo.
-6. **Capas e identificacao do passaporte** (capas desbloqueaveis por AC ou conquistas).
-7. **Postais** (pelo menos um por pais; ilustracoes proprias, nunca fotos de terceiros).
-8. **Souvenirs e lojas** (sumidouro de Atlas Coins; arte propria; precos a balancear).
+5. **Conquistas**: FEITO (ver 9.4). (comecar com cerca de 40, crescer ate ~150): caminhada, exploracao, transportes, colecionismo.
+6. **Capas e identificacao do passaporte**: FEITO (ver 9.5). (capas desbloqueaveis por AC ou conquistas).
+7. **Postais**: FEITO (ver 9.6; a regra mudou: fotos da Wikimedia Commons com atribuicao). (pelo menos um por pais; ilustracoes proprias, nunca fotos de terceiros).
+8. **Souvenirs e lojas**: FEITO (ver 9.7). (sumidouro de Atlas Coins; arte propria; precos a balancear).
 
 Fora de ambito por agora: expedicoes e eventos temporarios. Antes da Play Store: mover dados pesados (selos, postais) para armazenamento externo e prever copia de seguranca do progresso.
 
@@ -346,3 +346,36 @@ Fora de ambito por agora: expedicoes e eventos temporarios. Antes da Play Store:
 - Mostra resumo (n.º de bilhetes, km, contagem por transporte) e os bilhetes do mais recente para o mais antigo; N.º = ordem da viagem (0001...).
 - **Partilhar**: `ticketCanvas` desenha o bilhete a 1536x1024 num canvas e `shareTicket` usa Web Share com ficheiro (telemóvel) ou descarrega PNG. O canvas só pode ser exportado com a imagem do mesmo domínio (GitHub Pages/app); em `file://` o browser bloqueia (mostra aviso). Os testes T39 correm por http local.
 - Os bilhetes não dão XP nem AC. Ideia futura: conquistas por n.º de bilhetes (ponto 5).
+
+### 9.4 Conquistas (ponto 5, feito em 2026-11-30)
+
+- 52 conquistas em 23 famílias (`ACH_F`), 6 categorias (Coleção: postais 10/50/200 e souvenirs 5/15/30, acrescentadas com os pontos 7 e 8): Caminhada (passos, km a pé, dias com meta), Exploração (países, cidades, capitais, monumentos, 6 continentes pisados, continente completo x6), Medalhas (ouro, diamante), Transportes (bilhetes, os 5 transportes, km de transporte), Carreira (nível, missões).
+- Escalões por família (I, II, III...) com recompensa crescente: AC 50/150/400/1000/2500/10000 e XP 100/300/800/2000/5000/20000. Conquistas de nível não dão XP (evita ciclo). Continente completo: 2000 AC, 5000 XP e a capa desse continente (`S.covers`, usada no ponto 6).
+- Os 195 países repartem-se por 6 continentes (`cont6`): `paises_info.json` dá Europe/Africa/Asia/Oceania/Americas e a lista `SA_CC` separa a América do Sul (12 países) da do Norte.
+- `checkAch()` corre em cada gravação (`saveNow`), compara `achMetrics()` com as metas e grava `S.ach[id] = data`. Até 3 conquistas: um aviso por cada; mais de 3: um só aviso resumo. Jogos antigos recebem tudo o que já cumpriram na primeira gravação.
+- Capitais/cidades só contam com os dados do mundo carregados; continentes só com `paises_info.json`.
+- Ecrã: Perfil > botão Conquistas (contagem e barra) > lista com emblema, descrição, progresso e recompensa. Emblemas do ChatGPT em `assets/conquistas/*.webp` (25 ícones 160 px, ~230 KB no total; 4 de reserva: postcard, shop, passport, chest).
+
+### 9.5 Capas e identificação do passaporte (ponto 6, feito em 2026-11-30)
+
+- Topo do Passaporte: capa atual (com "STEPYSSEY" e "PASSAPORTE" escritos por cima), nome do explorador, título, nível, data do primeiro país, contagem de países e linha MRZ com o nome.
+- **Personalizar** (botão ou toque na capa): nome (máx. 24 caracteres, `S.name`) e escolha da capa (`S.cover`).
+- 11 capas (`COVERS`, `assets/capas/*.webp`, 400x600, arte do ChatGPT): 5 de oferta (navy Clássica, burgundy Caminhante, green Trilhos, black Noturna, sand Expedição) e 6 de continente (eu, af, as, na, sa, oc), ganhas com a conquista "continente completo" (`S.covers`). As bloqueadas mostram "x de y países".
+- Ideia futura: capas compradas com AC ou dadas por níveis.
+
+### 9.6 Postais (ponto 7, feito em 2026-11-30)
+
+- Decisão do Luis: molduras desenhadas no ChatGPT (5, `assets/postais/`) + fotos reais da Wikimedia Commons. Licenças aceites: CC0, domínio público, CC BY, CC BY-SA (nunca NC/ND). O autor e a licença aparecem no verso, com ligação à página do ficheiro.
+- Dados: `tools/build_postais.py` (workflow "Gerar postais") gera `data/postais.json` = `{id: [ficheiro, autor, licença, raridade 0-4]}`. Candidatos: seleções nacionais, capitais, 5 maiores cidades por país, UNESCO e os 20 monumentos mais famosos por país; só fotos deitadas com 900 px ou mais. Resultado de 2026-11-30: 4019 postais (3138 monumentos, 881 cidades), 342 KB. 1393 ficaram de fora por terem a foto em pé.
+- O jogo não guarda imagens: pede-as a `commons.wikimedia.org/wiki/Special:FilePath/<ficheiro>?width=330|960`.
+- Ganha-se o postal ao descobrir o lugar (`grantPostcard` em `discoverPoi`); quem já o tinha descoberto recebe-o com a data original (`syncPostcards`). `S.pc[id] = data`.
+- Raridade pelo nº de edições da Wikipédia (percentis): Lendário 3% (moldura art déco), Épico 9% (selo), Raro 20% (vintage), Incomum 30% (aéreo), Comum (polaroid).
+- Ecrã: Coleções > Postais (grelha, até 80 mais recentes); toque abre a frente grande e o verso.
+- Por fazer: postais em pé (moldura vertical), partilhar postal como imagem, verificação legal antes da Play Store.
+
+### 9.7 Souvenirs e lojas (ponto 8, feito em 2026-11-30)
+
+- 30 souvenirs (`SOUV`), um por país, arte do ChatGPT em `assets/souvenirs/*.webp` (220 px, fundo transparente). Cada um só se compra no seu país (`S.pos.country`), uma vez, com Atlas Coins. `S.sv[id] = data`; fica no diário (`souv`).
+- Preços (`SV_PRICE`): 250 (países fáceis de alcançar a partir da Europa), 500, 1000 (destinos distantes). Total da coleção: 17 250 AC, fora os bilhetes para lá chegar.
+- Conta que justifica os preços: um jogador de 10 000 passos/dia ganha cerca de 10 AC dos passos, ~11 AC/dia de missões e, pelas descobertas (cidade 30, capital 100, monumento 150), cerca de 250 AC/dia na fase rápida (25 km/dia) e 80 a 120 AC/dia nas fases seguintes. Um souvenir comum custa 1 a 3 dias de jogo, um raro 4 a 12; os bilhetes de avião continuam a ser a maior despesa. A rever com dados reais de jogo.
+- Loja: cartão "Loja de souvenirs" no topo de Explorar e de Coleções > Souvenirs quando o país atual tem um souvenir por comprar; aviso ao entrar no país. Prateleira em Coleções > Souvenirs (comprados primeiro, depois o do país atual).

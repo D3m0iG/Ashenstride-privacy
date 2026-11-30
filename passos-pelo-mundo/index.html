@@ -153,7 +153,75 @@ button.slot{background:none;font-family:inherit;width:100%}
 .stamp .dt{font-size:9.5px}
 
 
-.cseg{display:flex;gap:6px;margin:0 0 12px}
+
+.achbtn{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line,#d9d3c4);background:transparent;border-radius:14px;padding:10px 14px;margin:0 0 12px;color:var(--ink);text-align:left}
+.achbtn b{font-size:16px;display:block}.achbtn span{font-size:13px;color:var(--muted)}
+.achbtn .bar,.ach .bar{height:6px;border-radius:3px;background:rgba(0,0,0,.1);overflow:hidden;margin-top:5px}
+.achbtn .bar i,.ach .bar i{display:block;height:100%;background:#c9962b;border-radius:3px}
+.achbtn>div{flex:1;min-width:0}.achbtn img{width:44px;height:44px;border-radius:50%}
+.ach{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.07)}
+.ach .bd{flex:none;width:56px;height:56px;border-radius:50%;padding:3px;background:var(--tc,#b9b3a4);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.ach .bd img{display:block;width:100%;height:100%;border-radius:50%;background:#f4ead2}
+.ach.lock .bd{background:#cfcabd}.ach.lock .bd img{filter:grayscale(1);opacity:.45}
+.ach .tx{flex:1;min-width:0}.ach .tx b{display:block;font-size:15px}.ach .tx span{display:block;font-size:13px;color:var(--muted)}
+.ach .rw{flex:none;font-size:12px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.35}
+.ach.done .rw{color:#237a57;font-weight:700}
+.ach .t0{--tc:#b8763a}.ach .t1{--tc:#a9b1ba}.ach .t2{--tc:#d9a520}.ach .t3{--tc:#3aa6a0}.ach .t4{--tc:#6b4fd8}.ach .t5{--tc:#c2274b}
+.backrow{border:0;background:none;color:var(--ink);font-weight:700;font-size:14px;padding:4px 0 10px}
+
+.pid{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:stretch;background:var(--ink);color:#fff;border-radius:14px;padding:14px;margin-bottom:16px;container-type:inline-size}
+.pcover{position:relative;border:0;padding:0;aspect-ratio:2/3;border-radius:5px 9px 9px 5px;background:#22335c center/cover;box-shadow:2px 3px 10px rgba(0,0,0,.45),inset 3px 0 0 rgba(0,0,0,.25);overflow:hidden;color:#e6c66a}
+.pcover span,.pcover em{position:absolute;left:0;right:0;text-align:center;font-style:normal;font-weight:800;letter-spacing:.14em;text-shadow:0 1px 1px rgba(0,0,0,.5)}
+.pcover span{top:9%;font-size:8.5px}.pcover em{bottom:8%;font-size:6.5px}
+.pinfo{min-width:0;display:flex;flex-direction:column;gap:2px}
+.pinfo small{font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.6)}
+.pinfo .nm{font-size:20px;font-weight:800;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pinfo .ti{font-size:13px;color:rgba(255,255,255,.85)}
+.pinfo .big{font-size:30px;font-weight:800;line-height:1;margin-top:auto;font-variant-numeric:tabular-nums}
+.pinfo .sub{font-size:13px;color:rgba(255,255,255,.82)}
+.pinfo .ed{align-self:flex-start;margin-top:8px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700}
+.pid .mrz{grid-column:1/-1;margin-top:0}
+.covers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 14px}
+.covers button{border:0;background:none;padding:0;color:var(--ink);text-align:center;font-size:12px;line-height:1.25}
+.covers i{display:block;aspect-ratio:2/3;border-radius:4px 8px 8px 4px;background:#ccc center/cover;box-shadow:1px 2px 6px rgba(0,0,0,.3);margin-bottom:5px}
+.covers button[aria-pressed="true"] i{outline:3px solid #c9962b;outline-offset:2px}
+.covers button.lock i{filter:grayscale(.85) brightness(.75);opacity:.7}
+.covers button.lock{color:var(--muted)}
+.card input[type=text]{width:100%;box-sizing:border-box;border:1px solid var(--line,#d9d3c4);border-radius:10px;padding:10px 12px;font:inherit;background:#fff;color:var(--ink)}
+
+.pcgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+.pcgrid button{border:0;background:none;padding:0}
+.pc{position:relative;container-type:inline-size;aspect-ratio:3/2;border-radius:2.2cqw;overflow:hidden;box-shadow:0 2px 8px rgba(10,18,40,.25);background:#3a4258;text-align:left}
+.pc .ph{position:absolute;object-fit:cover;background:#59627a}
+.pc .fr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pc .tt{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.4cqw}
+.pc .gr{font-family:"Segoe Script","Bradley Hand","Brush Script MT","Snell Roundhand",cursive;line-height:1.1;font-weight:700;white-space:nowrap}
+.pc .pl{font-family:Georgia,"Times New Roman",serif;font-size:3cqw;opacity:.85;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pc .ch{position:absolute;font-style:normal;font-size:2.5cqw;font-weight:700;color:#fff;border-radius:99px;padding:.4cqw 2cqw;letter-spacing:.04em;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.pcback{container-type:inline-size;aspect-ratio:3/2;border-radius:10px;background:#f4ecd8;color:#3b3224;box-shadow:0 2px 8px rgba(10,18,40,.25);margin-top:12px}
+.pcback>div{display:flex;gap:4cqw;padding:4cqw 4.5cqw;height:100%;box-sizing:border-box}
+.pcback .l{flex:1.3;font-family:Georgia,serif;font-size:3.3cqw;line-height:1.45;display:flex;flex-direction:column;gap:.8cqw;min-width:0}
+.pcback .l b{font-size:4.4cqw;line-height:1.15}
+.pcback .r{flex:1;border-left:.35cqw solid #b9aa88;padding-left:4cqw;display:flex;flex-direction:column;gap:2cqw}
+.pcback .st{align-self:flex-end;width:13cqw;height:16cqw;border:.5cqw dashed #9c8c68;display:grid;place-items:center;font-size:8cqw}
+.pcback .ln{border-bottom:.3cqw solid #b9aa88;height:5cqw}
+.pcback .cr{font-size:2.7cqw;line-height:1.35;color:#5a4e38;margin-top:auto;overflow-wrap:anywhere}
+.pcback a{color:#1c5aa8}
+
+.svgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.sv{border:1px solid rgba(0,0,0,.09);background:#fffdf6;border-radius:12px;padding:8px 6px 9px;text-align:center;color:var(--ink);font-size:12px;line-height:1.25;display:flex;flex-direction:column;gap:3px;min-width:0}
+.sv img{width:100%;aspect-ratio:1;object-fit:contain}
+.sv b{font-size:12.5px;overflow-wrap:anywhere}.sv span{color:var(--muted)}
+.sv.lock img{filter:grayscale(1);opacity:.35}
+.sv.here{border-color:#c9962b;box-shadow:0 0 0 2px rgba(201,150,43,.35)}
+.sv .pr{color:#8a6410;font-weight:700}
+.shop{display:flex;gap:12px;align-items:center;border:1px solid #c9962b;background:#fff8e3;border-radius:14px;padding:10px 12px;margin:0 0 14px}
+.shop img{width:72px;height:72px;object-fit:contain;flex:none}
+.shop div{flex:1;min-width:0}.shop small{display:block;font-size:11.5px;letter-spacing:.05em;color:#8a6410;font-weight:700}
+.shop b{display:block;font-size:16px}.shop span{font-size:13px;color:var(--muted)}
+.shop .btn{margin-top:6px;padding:7px 12px;font-size:13px;width:auto}
+.shop .btn[disabled]{opacity:.5}
+.cseg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .cseg button{flex:1;border:1px solid var(--line,#d9d3c4);background:transparent;border-radius:999px;padding:8px 10px;font-weight:700;font-size:14px;color:var(--ink)}
 .cseg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .tkchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
@@ -463,7 +531,21 @@ pt: {
   toMonument:'Monumento descoberto: <b>{name}</b> · +{n} AC', toBank:'{n} passos guardados para a próxima viagem', toNoSave:'Este navegador não deixa gravar o progresso.',
   toCountries:'Sem dados de fronteiras: os países só são detetados à chegada.',
   passTitle:'Passaporte', passCount:'de 195 países', passLead:'Cada país onde entras fica com um selo e a medalha de bronze. A prata, o ouro e o diamante ganham-se a andar a pé. Toca num selo para ver o progresso.', entry:'Entrada',
-  tkLead:'Um bilhete por cada viagem de avião, comboio, barco, autocarro ou carro que fizeres.', tkNone:'Ainda não tens bilhetes. Viaja de transporte e o primeiro aparece aqui.', tkShare:'Partilhar bilhete', tkFrom:'DE', tkTo:'PARA', tkNo:'N.º', tkShared:'Bilhete guardado', tkErr:'Não foi possível criar a imagem do bilhete.', collPlaces:'Locais', collTickets:'Bilhetes', tkTotal:'{n} bilhetes, {km} km',
+  tkLead:'Um bilhete por cada viagem de avião, comboio, barco, autocarro ou carro que fizeres.', tkNone:'Ainda não tens bilhetes. Viaja de transporte e o primeiro aparece aqui.', tkShare:'Partilhar bilhete', tkFrom:'DE', tkTo:'PARA', tkNo:'N.º', tkShared:'Bilhete guardado', tkErr:'Não foi possível criar a imagem do bilhete.', collPlaces:'Locais', collTickets:'Bilhetes', tkTotal:'{n} bilhetes, {km} km', tkTotal1:'1 bilhete, {km} km',
+  achTitle:'Conquistas', achBack:'‹ Perfil', achCount:'{a} de {b} conquistas', achToast:'Conquista: <b>{name}</b> · +{n} AC', achToastX:'Conquista: <b>{name}</b> · +{n} AC · +{x} XP', achMany:'<b>{n} conquistas</b> desbloqueadas · +{c} AC', achDone:'Feito', achCover:'capa nova',
+  acWalk:'Caminhada', acExplore:'Exploração', acMedals:'Medalhas', acRide:'Transportes', acCareer:'Carreira',
+  aSteps:'Passo a passo', aStepsD:'Dá {n} passos', aWalk:'Pé na estrada', aWalkD:'Caminha {n} km', aDays:'Rotina de viajante', aDaysD:'Cumpre a meta diária em {n} dias',
+  aCountries:'Carimbos no passaporte', aCountriesD:'Visita {n} países', aCities:'De cidade em cidade', aCitiesD:'Descobre {n} cidades', aCapitals:'Capitais do mundo', aCapitalsD:'Descobre {n} capitais', aMonuments:'Caçador de monumentos', aMonumentsD:'Descobre {n} monumentos',
+  aConts:'Seis continentes', aContsD:'Pisa os 6 continentes', aCEU:'Europa completa', aCAF:'África completa', aCAS:'Ásia completa', aCNA:'América do Norte completa', aCSA:'América do Sul completa', aCOC:'Oceânia completa', aContD:'Visita todos os {n} países do continente',
+  aGold:'Ouro nacional', aGoldD:'Ganha {n} medalhas de ouro', aGold1:'Ganha uma medalha de ouro', aDiamond:'Diamante', aDiamondD:'Ganha {n} medalhas de diamante', aDiamond1:'Ganha uma medalha de diamante',
+  aTickets:'Colecionador de bilhetes', aTicketsD:'Junta {n} bilhetes', aModes:'Todos os transportes', aModesD:'Viaja de avião, comboio, barco, autocarro e carro', aRide:'Milhas no bolso', aRideD:'Percorre {n} km de transporte',
+  aLevel:'Subir na carreira', aLevelD:'Chega ao nível {n}', aMissions:'Missão cumprida', aMissionsD:'Completa {n} missões',
+  pidHead:'PASSAPORTE STEPYSSEY', pidNoName:'Explorador sem nome', pidEdit:'Personalizar', pidTitle:'Personalizar passaporte', pidName:'Nome no passaporte', pidNamePh:'O teu nome de explorador', pidCovers:'Capa', pidSince:'desde {d}', pidWord:'PASSAPORTE', pidSave:'Guardar',
+  cvNavy:'Clássica', cvBurgundy:'Caminhante', cvGreen:'Trilhos', cvBlack:'Noturna', cvSand:'Expedição', cvEu:'Europa', cvAf:'África', cvAs:'Ásia', cvNa:'América do Norte', cvSa:'América do Sul', cvOc:'Oceânia', cvLock:'{a} de {b} países',
+  collPostcards:'Postais', pcLead:'Ganhas um postal quando descobres um lugar com fotografia. As fotos são da Wikimedia Commons, com o autor no verso.', pcNone:'Ainda não tens postais. Descobre capitais, monumentos e locais da seleção nacional.', pcLoading:'A carregar os postais…', pcTotal:'{n} postais', pcTotal1:'1 postal', pcGreet:'{name}, com saudações', pcNew:'postal novo', toPostcard:'Postal novo: <b>{name}</b>', pcPhoto:'Foto: {a}, {l}, via', pcFound:'Descoberto a {d}', pcNo:'Postal n.º {n}',
+  rar0:'Comum', rar1:'Incomum', rar2:'Raro', rar3:'Épico', rar4:'Lendário',
+  collSouv:'Souvenirs', svLead:'Cada souvenir só se vende no seu país. Viaja até lá e compra-o com Atlas Coins.', svTotal:'{a} de {b} souvenirs', svIn:'Vende-se em: {name}', svBuy:'Comprar por {n} AC', svShort:'Faltam {n} AC', svOwned:'Comprado a {d}', svShop:'LOJA DE SOUVENIRS', svHere:'À venda aqui, em {name}', toSouv:'Compraste: <b>{name}</b> · −{n} AC', toShop:'Loja de souvenirs: <b>{name}</b> à venda por {n} AC', evSouv:'Souvenir comprado: {name}',
+  acCollect:'Coleção', aPostcards:'Carteiro', aPostcardsD:'Junta {n} postais', aSouvenirs:'Mala cheia', aSouvenirsD:'Compra {n} souvenirs',
   collTitle:'Coleções', cities:'Cidades', capitals:'Capitais', monuments:'Monumentos', locked:'Por descobrir',
   collLead:'Cidades, capitais e monumentos de todo o mundo. Ficam descobertos quando o caminho passa perto.', andMore:'e mais {n} países',
   nbTitle:'Pelo caminho', nbLoading:'A procurar lugares perto de ti…', nbNone:'Não encontrei artigos da Wikipédia perto de ti. Caminha mais um pouco e tenta outra vez.', nbOffline:'Sem ligação à internet. Este cartão precisa de internet para mostrar o que há por perto.',
@@ -543,7 +625,21 @@ en: {
   toMonument:'Monument discovered: <b>{name}</b> · +{n} AC', toBank:'{n} steps saved for the next trip', toNoSave:'This browser does not allow saving progress.',
   toCountries:'No border data: countries are only detected on arrival.',
   passTitle:'Passport', passCount:'of 195 countries', passLead:'Every country you enter gets a stamp and the bronze medal. Silver, gold and diamond are earned on foot. Tap a stamp to see your progress.', entry:'Entry',
-  tkLead:'One ticket for each plane, train, boat, bus or car trip you take.', tkNone:'No tickets yet. Travel by transport and the first one shows up here.', tkShare:'Share ticket', tkFrom:'FROM', tkTo:'TO', tkNo:'No.', tkShared:'Ticket saved', tkErr:'Could not create the ticket image.', collPlaces:'Places', collTickets:'Tickets', tkTotal:'{n} tickets, {km} km',
+  tkLead:'One ticket for each plane, train, boat, bus or car trip you take.', tkNone:'No tickets yet. Travel by transport and the first one shows up here.', tkShare:'Share ticket', tkFrom:'FROM', tkTo:'TO', tkNo:'No.', tkShared:'Ticket saved', tkErr:'Could not create the ticket image.', collPlaces:'Places', collTickets:'Tickets', tkTotal:'{n} tickets, {km} km', tkTotal1:'1 ticket, {km} km',
+  achTitle:'Achievements', achBack:'‹ Profile', achCount:'{a} of {b} achievements', achToast:'Achievement: <b>{name}</b> · +{n} AC', achToastX:'Achievement: <b>{name}</b> · +{n} AC · +{x} XP', achMany:'<b>{n} achievements</b> unlocked · +{c} AC', achDone:'Done', achCover:'new cover',
+  acWalk:'Walking', acExplore:'Exploring', acMedals:'Medals', acRide:'Transport', acCareer:'Career',
+  aSteps:'Step by step', aStepsD:'Take {n} steps', aWalk:'On the road', aWalkD:'Walk {n} km', aDays:'Traveller routine', aDaysD:'Hit the daily goal on {n} days',
+  aCountries:'Passport stamps', aCountriesD:'Visit {n} countries', aCities:'City to city', aCitiesD:'Discover {n} cities', aCapitals:'World capitals', aCapitalsD:'Discover {n} capitals', aMonuments:'Monument hunter', aMonumentsD:'Discover {n} monuments',
+  aConts:'Six continents', aContsD:'Set foot on all 6 continents', aCEU:'All of Europe', aCAF:'All of Africa', aCAS:'All of Asia', aCNA:'All of North America', aCSA:'All of South America', aCOC:'All of Oceania', aContD:'Visit all {n} countries of the continent',
+  aGold:'National gold', aGoldD:'Earn {n} gold medals', aGold1:'Earn a gold medal', aDiamond:'Diamond', aDiamondD:'Earn {n} diamond medals', aDiamond1:'Earn a diamond medal',
+  aTickets:'Ticket collector', aTicketsD:'Collect {n} tickets', aModes:'Every transport', aModesD:'Travel by plane, train, boat, bus and car', aRide:'Miles in the bag', aRideD:'Travel {n} km by transport',
+  aLevel:'Climbing the ranks', aLevelD:'Reach level {n}', aMissions:'Mission accomplished', aMissionsD:'Complete {n} missions',
+  pidHead:'STEPYSSEY PASSPORT', pidNoName:'Unnamed explorer', pidEdit:'Customise', pidTitle:'Customise passport', pidName:'Name on the passport', pidNamePh:'Your explorer name', pidCovers:'Cover', pidSince:'since {d}', pidWord:'PASSPORT', pidSave:'Save',
+  cvNavy:'Classic', cvBurgundy:'Walker', cvGreen:'Trails', cvBlack:'Night', cvSand:'Expedition', cvEu:'Europe', cvAf:'Africa', cvAs:'Asia', cvNa:'North America', cvSa:'South America', cvOc:'Oceania', cvLock:'{a} of {b} countries',
+  collPostcards:'Postcards', pcLead:'You earn a postcard when you discover a place that has a photo. Photos come from Wikimedia Commons, credited on the back.', pcNone:'No postcards yet. Discover capitals, monuments and national selection places.', pcLoading:'Loading postcards…', pcTotal:'{n} postcards', pcTotal1:'1 postcard', pcGreet:'Greetings from {name}', pcNew:'new postcard', toPostcard:'New postcard: <b>{name}</b>', pcPhoto:'Photo: {a}, {l}, via', pcFound:'Discovered on {d}', pcNo:'Postcard no. {n}',
+  rar0:'Common', rar1:'Uncommon', rar2:'Rare', rar3:'Epic', rar4:'Legendary',
+  collSouv:'Souvenirs', svLead:'Each souvenir is only sold in its own country. Travel there and buy it with Atlas Coins.', svTotal:'{a} of {b} souvenirs', svIn:'Sold in: {name}', svBuy:'Buy for {n} AC', svShort:'{n} AC short', svOwned:'Bought on {d}', svShop:'SOUVENIR SHOP', svHere:'On sale here, in {name}', toSouv:'You bought: <b>{name}</b> · −{n} AC', toShop:'Souvenir shop: <b>{name}</b> on sale for {n} AC', evSouv:'Souvenir bought: {name}',
+  acCollect:'Collection', aPostcards:'Mail carrier', aPostcardsD:'Collect {n} postcards', aSouvenirs:'Full suitcase', aSouvenirsD:'Buy {n} souvenirs',
   collTitle:'Collections', cities:'Cities', capitals:'Capitals', monuments:'Monuments', locked:'Not discovered yet',
   collLead:'Cities, capitals and monuments from all over the world. They are discovered when your path passes nearby.', andMore:'and {n} more countries',
   nbTitle:'By the road', nbLoading:'Looking for places near you…', nbNone:'No Wikipedia articles found near you. Walk a bit further and try again.', nbOffline:'No internet connection. This card needs internet to show what is nearby.',
@@ -704,7 +800,7 @@ var S, ROUTE = null, walkedFog = [], COUNTRIES = null, curFeat = null, storageOk
 function freshState() {
   var pt = (navigator.language || 'pt').toLowerCase().indexOf('pt') === 0;
   return { v: 2, lang: pt ? 'pt' : 'en', steps: 0, bank: 0, totalM: 0, rideM: 0,
-    coins: ECON.start, coinF: 0, xp: 0, xpF: 0, conts: {}, cw: {}, medals: {}, travel: null, tut: false,
+    coins: ECON.start, coinF: 0, xp: 0, xpF: 0, pc: {}, sv: {}, ach: {}, covers: {}, cover: 'navy', name: '', conts: {}, cw: {}, medals: {}, travel: null, tut: false,
     settings: { stride: 0.75, scale: 1, autoSpeed: 'turbo', fog: true, engine: 'valhalla', ghKey: '', tmap: { plane: true, train: true, boat: true, bus: true } },
     pos: null, trip: null, countries: {}, cities: {}, monuments: {}, trails: [], trips: [], log: [], days: {}, miss: { c: {}, t: {} } };
 }
@@ -737,6 +833,7 @@ function retroXp(o) {
 var saveTimer = null;
 function saveNow() {
   if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+  try { checkAch(); } catch (e) {}
   try { localStorage.setItem(CFG.saveKey, JSON.stringify(S)); storageOk = true; }
   catch (e) { if (storageOk) { storageOk = false; toast(t('toNoSave')); } }
 }
@@ -801,13 +898,14 @@ function addWorld(cities, mons) {
     if (!near(q, 'monument', 600)) add.push(q);
   });
   add.forEach(function (q) { POIS.push(q); });
-  worldLoaded = true; NET = null;
+  worldLoaded = true; NET = null; syncPostcards();
   indexPois();
   syncVisible(); renderAll();
 }
 function loadWorld() {
   fetch(CFG.dataBase + 'paises.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) PAISES = j; }, function () {});
   fetch(CFG.dataBase + 'selecao.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.s) SEL = j.s; }, function () {});
+  fetch(CFG.dataBase + 'postais.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.p) { POSTAIS = j.p; syncPostcards(); if (openTab === 'collections') renderSheet(); } }, function () {});
   fetch(CFG.dataBase + 'paises_info.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.i) CINFO = j.i; }, function () {});
   function get(n) { return fetch(CFG.dataBase + n).then(function (r) { if (!r.ok) throw new Error(n); return r.json(); }); }
   fetch(CFG.dataBase + 'trens.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
@@ -969,7 +1067,9 @@ function countryAt(x, y) {
 function featFor(cc) { if (COUNTRIES) for (var i = 0; i < COUNTRIES.length; i++) if (COUNTRIES[i].iso2 === cc) return COUNTRIES[i]; return null; }
 function enterCountry(cc) {
   if (A2.indexOf(cc) < 0) return;
+  var wasCc = S.pos.country;
   S.pos.country = cc; curFeat = featFor(cc);
+  if (wasCc !== cc) SOUV.forEach(function (v) { if (v[1] === cc && !svOwned(v[0])) toast(t('toShop', { name: esc(svName(v)), n: nf(svPrice(v)) }), 'shop'); });
   if (!S.countries[cc]) {
     S.countries[cc] = { at: Date.now() }; dayRec().cn.push(cc);
     S.log.push({ t: Date.now(), k: 'country', id: cc });
@@ -987,8 +1087,9 @@ function discoverPoi(q) {
   var n = earn(q.kind === 'city' ? (q.capital ? ECON.capital : ECON.city) : ECON.monument);
   var x = gainXp(q.kind === 'city' ? (q.capital ? XPV.capital : XPV.city) : XPV.monument);
   var list = q.cc ? selPlaces(q.cc) : null, inSel = !!(list && list.indexOf(q) >= 0);
-  if (q.kind === 'monument' || q.capital || inSel) discFx(q, n, x, inSel ? list : null);
-  else toast(t('toCity', { name: esc(placeName(q)), n: n, x: x }));
+  var pc = grantPostcard(q);
+  if (q.kind === 'monument' || q.capital || inSel) { discFx(q, n, x, inSel ? list : null); if (pc) toast(t('toPostcard', { name: esc(placeName(q)) })); }
+  else toast(t('toCity', { name: esc(placeName(q)), n: n, x: x }) + (pc ? ' · ' + esc(t('pcNew')) : ''));
   setBadge('collections', true); syncPoiMarker(q); checkDiamond(q.cc);
 }
 /* Medalhas: bronze à chegada (selo), prata e ouro por km a pé no país, diamante com as três anteriores e a seleção nacional completa.
@@ -1970,17 +2071,17 @@ function showTab(tab) {
 function renderSheet() {
   var body = el('sheetBody'), title = el('sheetTitle');
   body.className = 'sheet-body' + (openTab === 'passport' ? ' guilloche' : '');
-  if (openTab === 'passport') { title.textContent = t('passTitle'); body.innerHTML = passportHtml(); var sb = body.querySelectorAll('.stampbtn, button.slot'); for (var si = 0; si < sb.length; si++) sb[si].onclick = function () { openCountry(this.getAttribute('data-cc')); }; }
-  else if (openTab === 'collections') { title.textContent = t('collTitle'); body.innerHTML = collectionsHtml(); var cvb = body.querySelectorAll('.cseg button'); for (var ci = 0; ci < cvb.length; ci++) cvb[ci].onclick = function () { collView = this.getAttribute('data-cv'); renderSheet(); }; var tsb = body.querySelectorAll('.tkshare'); for (var ti = 0; ti < tsb.length; ti++) tsb[ti].onclick = function () { shareTicket(+this.getAttribute('data-n')); }; }
-  else if (openTab === 'explore') { title.textContent = t('exploreTitle'); body.innerHTML = exploreHtml(); }
-  else if (openTab === 'profile') { title.textContent = t('profileTitle'); body.innerHTML = profileHtml(); el('btnOpenSet').onclick = function () { showTab('settings'); }; }
+  if (openTab === 'passport') { title.textContent = t('passTitle'); body.innerHTML = passportHtml(); var sb = body.querySelectorAll('.stampbtn, button.slot'); for (var si = 0; si < sb.length; si++) sb[si].onclick = function () { openCountry(this.getAttribute('data-cc')); }; el('btnCover').onclick = el('btnPid').onclick = openPassportEdit; }
+  else if (openTab === 'collections') { title.textContent = t('collTitle'); body.innerHTML = collectionsHtml(); var cvb = body.querySelectorAll('.cseg button'); for (var ci = 0; ci < cvb.length; ci++) cvb[ci].onclick = function () { collView = this.getAttribute('data-cv'); renderSheet(); }; var tsb = body.querySelectorAll('.tkshare'); for (var ti = 0; ti < tsb.length; ti++) tsb[ti].onclick = function () { shareTicket(+this.getAttribute('data-n')); }; bindShop(body); var pcb = body.querySelectorAll('[data-pc]'); for (var pi = 0; pi < pcb.length; pi++) pcb[pi].onclick = function () { openPostcard(this.getAttribute('data-pc')); }; }
+  else if (openTab === 'explore') { title.textContent = t('exploreTitle'); body.innerHTML = exploreHtml(); bindShop(body); }
+  else if (openTab === 'profile') { title.textContent = t('profileTitle'); body.innerHTML = profileHtml(); el('btnOpenSet').onclick = function () { showTab('settings'); }; el('btnAch').onclick = function () { showTab('ach'); }; }
+  else if (openTab === 'ach') { title.textContent = t('achTitle'); body.innerHTML = achHtml(); el('achBack').onclick = function () { showTab('profile'); }; }
   else if (openTab === 'settings') { title.textContent = t('setTitle'); body.innerHTML = settingsHtml(); bindSettings(); }
 }
 function passportHtml() {
   var found = Object.keys(S.countries).sort(function (a, b) { return S.countries[a].at - S.countries[b].at; });
   var rest = A2.filter(function (cc) { return !S.countries[cc]; }).sort(function (a, b) { return countryName(a).localeCompare(countryName(b), locale()); });
-  var mrz = ('P<STEPYSSEY<<' + ('000' + found.length).slice(-3) + '<195<<<<<<<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44);
-  var h = '<div class="passport-top"><div class="big">' + found.length + '</div><div class="sub">' + esc(t('passCount')) + '</div><div class="mrz">' + esc(mrz) + '</div></div>';
+  var h = passportTopHtml(found);
   h += '<p class="lead">' + esc(t('passLead')) + '</p><div class="stamps">';
   found.forEach(function (cc) { h += '<button type="button" class="stampbtn" data-cc="' + cc + '">' + stampHtml(cc, S.countries[cc].at) + '</button>'; });
   rest.forEach(function (cc) { h += '<button type="button" class="slot" data-cc="' + cc + '">' + esc(countryName(cc)) + '</button>'; });
@@ -2025,7 +2126,7 @@ function ticketsHtml() {
   var rt = rideTrips(), h = '<p class="lead">' + esc(t('tkLead')) + '</p>';
   if (!rt.length) return h + '<p class="note">' + esc(t('tkNone')) + '</p>';
   var by = {}, tot = 0; rt.forEach(function (x) { by[x.mode] = (by[x.mode] || 0) + 1; tot += x.km; });
-  h += '<div class="tkchips"><span>' + esc(t('tkTotal', { n: rt.length, km: km(tot * 1000) })) + '</span>' + ['plane', 'train', 'boat', 'bus', 'car'].filter(function (m) { return by[m]; }).map(function (m) { return '<span>' + esc(modeWord(m)) + ' ' + by[m] + '</span>'; }).join('') + '</div>';
+  h += '<div class="tkchips"><span>' + esc(t(rt.length === 1 ? 'tkTotal1' : 'tkTotal', { n: rt.length, km: km(tot * 1000) })) + '</span>' + ['plane', 'train', 'boat', 'bus', 'car'].filter(function (m) { return by[m]; }).map(function (m) { return '<span>' + esc(modeWord(m)) + ' ' + by[m] + '</span>'; }).join('') + '</div>';
   for (var i = rt.length - 1; i >= 0; i--) h += ticketHtml(rt[i], i + 1);
   return h;
 }
@@ -2065,11 +2166,218 @@ function shareTicket(n) {
     }, 'image/png'); } catch (e) { toast(esc(t('tkErr')), 'ticket'); }
   });
 }
+
+/* ---- Conquistas ---- */
+var SA_CC = ['AR', 'BO', 'BR', 'CL', 'CO', 'EC', 'GY', 'PY', 'PE', 'SR', 'UY', 'VE'];
+var CONT6 = ['EU', 'AF', 'AS', 'NA', 'SA', 'OC'];
+function cont6(cc) { var c = CINFO && CINFO[cc] && CINFO[cc][0]; return c === 'Europe' ? 'EU' : c === 'Africa' ? 'AF' : c === 'Asia' ? 'AS' : c === 'Oceania' ? 'OC' : c === 'Americas' ? (SA_CC.indexOf(cc) >= 0 ? 'SA' : 'NA') : null; }
+function contStats() { // por continente: países do passaporte e quantos já visitados (null sem dados)
+  if (!CINFO || !A2.length) return null;
+  var o = {}; CONT6.forEach(function (k) { o[k] = { n: 0, f: 0 }; });
+  A2.forEach(function (cc) { var k = cont6(cc); if (k) { o[k].n++; if (S.countries[cc]) o[k].f++; } });
+  return o;
+}
+var ACH_AC = [50, 150, 400, 1000, 2500, 10000], ACH_XP = [100, 300, 800, 2000, 5000, 20000];
+var ACH_F = [ // família, categoria, ícone, metas (o nome e a descrição vêm das chaves a<Fam> e a<Fam>D)
+  ['Steps', 'acWalk', 'boot', [10000, 100000, 1000000, 5000000]], ['Walk', 'acWalk', 'trail', [100, 1000, 5000]], ['Days', 'acWalk', 'calendar', [7, 30]],
+  ['Countries', 'acExplore', 'globe', [5, 10, 25, 50, 100, 195]], ['Cities', 'acExplore', 'city', [25, 100, 500]], ['Capitals', 'acExplore', 'capital', [5, 25, 100]], ['Monuments', 'acExplore', 'arch', [10, 50, 250]],
+  ['Conts', 'acExplore', 'compass', [6]], ['CEU', 'acExplore', 'c-eu', [1]], ['CAF', 'acExplore', 'c-af', [1]], ['CAS', 'acExplore', 'c-as', [1]], ['CNA', 'acExplore', 'c-na', [1]], ['CSA', 'acExplore', 'c-sa', [1]], ['COC', 'acExplore', 'c-oc', [1]],
+  ['Gold', 'acMedals', 'gold', [1, 10]], ['Diamond', 'acMedals', 'diamond', [1, 5]],
+  ['Tickets', 'acRide', 'tickets', [5, 25, 100]], ['Modes', 'acRide', 'modes', [5]], ['Ride', 'acRide', 'orbit', [1000, 10000, 40075]],
+  ['Postcards', 'acCollect', 'postcard', [10, 50, 200]], ['Souvenirs', 'acCollect', 'shop', [5, 15, 30]],
+  ['Level', 'acCareer', 'star', [10, 50]], ['Missions', 'acCareer', 'check', [10, 50]]
+];
+var ACH = []; ACH_F.forEach(function (f) { f[3].forEach(function (goal, i) { ACH.push({ id: f[0] + ':' + i, fam: f[0], cat: f[1], icon: f[2], goal: goal, tier: f[3].length === 1 ? 2 : i, i: i }); }); });
+function achReward(a) {
+  if (/^C[A-Z]{2}$/.test(a.fam)) return { c: 2000, x: 5000, cover: a.fam.slice(1).toLowerCase() };
+  if (a.fam === 'Conts') return { c: 1000, x: 2000 };
+  if (a.fam === 'Modes') return { c: 150, x: 300 };
+  return { c: ACH_AC[a.i], x: a.fam === 'Level' ? 0 : ACH_XP[a.i] };
+}
+function achMetrics() {
+  var m = { Steps: S.steps, Walk: S.totalM / 1000, Days: 0, Missions: 0, Countries: Object.keys(S.countries).length, Cities: 0, Capitals: null, Monuments: Object.keys(S.monuments).length,
+    Gold: 0, Diamond: 0, Tickets: 0, Modes: 0, Ride: S.rideM / 1000, Level: levelOf(S.xp), Conts: null, Postcards: S.pc ? Object.keys(S.pc).length : 0, Souvenirs: svCount() };
+  for (var k in S.miss.c) { m.Missions++; if (k.charAt(0) === 'd') m.Days++; }
+  for (var cc in S.medals) { if (S.medals[cc].g) m.Gold++; if (S.medals[cc].d) m.Diamond++; }
+  var md = {}; S.trips.forEach(function (x) { if (x.mode && TK[x.mode] && !x.partial) { m.Tickets++; md[x.mode] = 1; } }); m.Modes = Object.keys(md).length;
+  if (worldLoaded) { m.Capitals = 0; for (var id in S.cities) { var q = POI_BY_ID[id]; if (q && q.capital) m.Capitals++; else m.Cities++; } } else { m.Cities = null; }
+  var cs = contStats();
+  if (cs) { m.Conts = 0; CONT6.forEach(function (k2) { if (cs[k2].f > 0) m.Conts++; m['C' + k2] = cs[k2].n > 0 && cs[k2].f >= cs[k2].n ? 1 : 0; m['n' + k2] = cs[k2].n; m['f' + k2] = cs[k2].f; }); }
+  return m;
+}
+function achName(a) { var fam = null; for (var i = 0; i < ACH_F.length; i++) if (ACH_F[i][0] === a.fam) fam = ACH_F[i]; return t('a' + a.fam) + (fam[3].length > 1 ? ' ' + ['I', 'II', 'III', 'IV', 'V', 'VI'][a.i] : ''); }
+function achDesc(a, m) {
+  if (/^C[A-Z]{2}$/.test(a.fam)) return t('aContD', { n: m && m['n' + a.fam.slice(1)] != null ? m['n' + a.fam.slice(1)] : '' }).replace('  ', ' ');
+  if ((a.fam === 'Gold' || a.fam === 'Diamond') && a.goal === 1) return t('a' + a.fam + '1');
+  return t('a' + a.fam + 'D', { n: nf(a.goal) });
+}
+function checkAch(quiet) {
+  if (!S.ach) S.ach = {};
+  var m = achMetrics(), got = [], coins = 0;
+  ACH.forEach(function (a) {
+    if (S.ach[a.id]) return; var v = m[a.fam]; if (v == null || v < a.goal) return;
+    S.ach[a.id] = Date.now(); var r = achReward(a); S.coins += r.c; coins += r.c; got.push([a, r]);
+    if (r.cover) { if (!S.covers) S.covers = {}; S.covers[r.cover] = Date.now(); }
+  });
+  if (!got.length) return 0;
+  got.forEach(function (g) { if (g[1].x) gainXp(g[1].x); });
+  if (!quiet) {
+    if (got.length <= 3) got.forEach(function (g) { toast(t(g[1].x ? 'achToastX' : 'achToast', { name: esc(achName(g[0])), n: nf(g[1].c), x: nf(g[1].x) }) + (g[1].cover ? ' · ' + esc(t('achCover')) : '')); });
+    else toast(t('achMany', { n: got.length, c: nf(coins) }));
+  }
+  return got.length;
+}
+function achCount() { var n = 0; if (S.ach) for (var k in S.ach) n++; return n; }
+function achIcon(icon) { return 'assets/conquistas/' + icon + '.webp'; }
+function achHtml() {
+  var m = achMetrics(), n = achCount(), h = '<button type="button" class="backrow" id="achBack">' + esc(t('achBack')) + '</button><p class="lead">' + esc(t('achCount', { a: n, b: ACH.length })) + '</p>';
+  ['acWalk', 'acExplore', 'acMedals', 'acRide', 'acCollect', 'acCareer'].forEach(function (cat) {
+    h += '<div class="coll"><h3>' + esc(t(cat)) + '</h3></div>';
+    ACH.forEach(function (a) {
+      if (a.cat !== cat) return;
+      var done = !!(S.ach && S.ach[a.id]), r = achReward(a), v = m[a.fam], isC = /^C[A-Z]{2}$/.test(a.fam), cur = isC ? m['f' + a.fam.slice(1)] : v, goal = isC ? m['n' + a.fam.slice(1)] : a.goal;
+      var prog = (!done && cur != null && goal) ? '<div class="bar"><i style="width:' + Math.round(Math.max(0, Math.min(1, cur / goal)) * 100) + '%"></i></div>' : '';
+      h += '<div class="ach ' + (done ? 'done' : 'lock') + '"><div class="bd t' + a.tier + '"><img loading="lazy" alt="" src="' + achIcon(a.icon) + '"></div><div class="tx"><b>' + esc(achName(a)) + '</b><span>' + esc(achDesc(a, m)) + (!done && cur != null && goal ? ' (' + nf(Math.floor(cur)) + ' / ' + nf(goal) + ')' : '') + '</span>' + prog + '</div>' +
+        '<div class="rw">' + (done ? esc(t('achDone')) + '<br>' + esc(dateStr(S.ach[a.id])) : '+' + nf(r.c) + ' AC' + (r.x ? '<br>+' + nf(r.x) + ' XP' : '') + (r.cover ? '<br>' + esc(t('achCover')) : '')) + '</div></div>';
+    });
+  });
+  return h;
+}
+
+/* ---- Capas e identificação do passaporte ---- */
+var COVERS = ['navy', 'burgundy', 'green', 'black', 'sand', 'eu', 'af', 'as', 'na', 'sa', 'oc']; // as 5 primeiras são de oferta; as outras ganham-se ao completar o continente
+function coverFree(id) { return COVERS.indexOf(id) >= 0 && COVERS.indexOf(id) < 5; }
+function coverOwned(id) { return coverFree(id) || !!(S.covers && S.covers[id]); }
+function coverNow() { return S.cover && coverOwned(S.cover) ? S.cover : 'navy'; }
+function coverName(id) { return t('cv' + id.charAt(0).toUpperCase() + id.slice(1)); }
+function coverUrl(id) { return 'assets/capas/' + id + '.webp'; }
+function setCover(id) { if (!coverOwned(id)) return false; S.cover = id; saveSoon(); return true; }
+function setExplorerName(n) { S.name = String(n || '').replace(/\s+/g, ' ').trim().slice(0, 24); saveSoon(); }
+function passportTopHtml(found) {
+  var first = found.length ? S.countries[found[0]].at : null, lv = levelOf(S.xp);
+  var nm = (S.name || '').toUpperCase().replace(/[^A-Z0-9]+/g, '<').slice(0, 14);
+  var mrz = ('P<STEPYSSEY<' + (nm || 'EXPLORER') + '<<' + ('000' + found.length).slice(-3) + '<195<<<<<<<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44);
+  return '<div class="pid"><button type="button" class="pcover" id="btnCover" aria-label="' + esc(t('pidEdit')) + '" style="background-image:url(' + coverUrl(coverNow()) + ')"><span>STEPYSSEY</span><em>' + esc(t('pidWord')) + '</em></button>' +
+    '<div class="pinfo"><small>' + esc(t('pidHead')) + '</small><div class="nm">' + esc(S.name || t('pidNoName')) + '</div><div class="ti">' + esc(titleOf(lv)) + ' · ' + esc(t('lvLevel', { n: lv })) + (first ? ' · ' + esc(t('pidSince', { d: dateStr(first) })) : '') + '</div>' +
+    '<div class="big">' + found.length + '</div><div class="sub">' + esc(t('passCount')) + '</div><button type="button" class="ed" id="btnPid">' + esc(t('pidEdit')) + '</button></div>' +
+    '<div class="mrz">' + esc(mrz) + '</div></div>';
+}
+function openPassportEdit() {
+  var cs = contStats(), sel = coverNow();
+  var h = '<h2>' + esc(t('pidTitle')) + '</h2><label class="field"><span>' + esc(t('pidName')) + '</span><input type="text" id="inName" maxlength="24" autocomplete="off" placeholder="' + esc(t('pidNamePh')) + '" value="' + esc(S.name || '') + '"></label>' +
+    '<div class="coll"><h3>' + esc(t('pidCovers')) + '</h3></div><div class="covers">';
+  COVERS.forEach(function (id) {
+    var own = coverOwned(id), k = id.toUpperCase(), sub = own ? '' : '<br>' + esc(cs && cs[k] ? t('cvLock', { a: cs[k].f, b: cs[k].n }) : t('locked'));
+    h += '<button type="button" data-cv="' + id + '" class="' + (own ? '' : 'lock') + '" aria-pressed="' + (id === sel) + '"' + (own ? '' : ' aria-disabled="true"') + '><i style="background-image:url(' + coverUrl(id) + ')"></i>' + esc(coverName(id)) + sub + '</button>';
+  });
+  h += '</div><button type="button" class="btn" id="pidSave">' + esc(t('pidSave')) + '</button><button type="button" class="btn alt" id="cClose">' + esc(t('close')) + '</button>';
+  plan = null; tp = null; el('card').innerHTML = h; el('modal').hidden = false; el('card').scrollTop = 0; el('cClose').onclick = closeModal;
+  var bs = el('card').querySelectorAll('.covers button');
+  for (var i = 0; i < bs.length; i++) bs[i].onclick = function () { var id = this.getAttribute('data-cv'); if (!coverOwned(id)) return; sel = id; for (var j = 0; j < bs.length; j++) bs[j].setAttribute('aria-pressed', bs[j] === this ? 'true' : 'false'); };
+  el('pidSave').onclick = function () { setExplorerName(el('inName').value); setCover(sel); closeModal(); if (openTab === 'passport') renderSheet(); };
+}
+
+/* ---- Postais (fotos da Wikimedia Commons; o jogo guarda só ficheiro, autor e licença) ---- */
+var POSTAIS = null;
+var PC_FR = { // moldura por raridade: janela da foto e zona do título, em frações da imagem
+  aereo: { win: [0.0319, 0.0557, 0.8262, 0.6924], tt: [0.05, 0.77, 0.9, 0.19], ink: '#1d3557' },
+  vintage: { win: [0.0312, 0.04, 0.9375, 0.7109], tt: [0.05, 0.78, 0.62, 0.18], ink: '#4a3516' },
+  polaroid: { win: [0.0332, 0.0508, 0.9336, 0.7119], tt: [0.05, 0.78, 0.9, 0.18], ink: '#2b2b2b' },
+  selo: { win: [0.0449, 0.0801, 0.7891, 0.6191], tt: [0.06, 0.785, 0.88, 0.15], ink: '#16424a' },
+  deco: { win: [0.0391, 0.1406, 0.9212, 0.5508], tt: [0.06, 0.7, 0.88, 0.22], ink: '#f1d58a' }
+};
+var PC_RAR = [['polaroid', '#7b828f'], ['aereo', '#2f9a62'], ['vintage', '#2f6fe0'], ['selo', '#8a55d6'], ['deco', '#d99a0b']];
+function pcUrl(file, w) { return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file.replace(/ /g, '_')) + '?width=' + w; }
+function pcPage(file) { return 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file.replace(/ /g, '_')); }
+function grantPostcard(q, at) { if (!POSTAIS || !q || !POSTAIS[q.id]) return false; if (!S.pc) S.pc = {}; if (S.pc[q.id]) return false; S.pc[q.id] = at || Date.now(); return true; }
+function syncPostcards() { // quem já tinha descoberto o lugar recebe o postal, com a data da descoberta
+  if (!POSTAIS || !worldLoaded) return 0; var n = 0;
+  [S.cities, S.monuments].forEach(function (st) { for (var id in st) if (grantPostcard(POI_BY_ID[id], st[id].at)) n++; });
+  if (n) saveSoon(); return n;
+}
+function pcList() { var out = []; if (S.pc && POSTAIS) for (var id in S.pc) if (POSTAIS[id] && POI_BY_ID[id]) out.push(id); return out.sort(function (a, b) { return S.pc[b] - S.pc[a]; }); }
+function pcFront(id, w) {
+  var p = POSTAIS[id], q = POI_BY_ID[id], r = PC_RAR[p[3]] || PC_RAR[0], f = PC_FR[r[0]], wn = f.win, tt = f.tt;
+  function pct(x) { return (x * 100).toFixed(2) + '%'; }
+  var g = t('pcGreet', { name: q.cc ? countryName(q.cc) : placeName(q) }), gfs = g.length > 30 ? 3.6 : g.length > 25 ? 4.2 : g.length > 21 ? 4.7 : 5.2;
+  return '<div class="pc"><img class="ph" loading="lazy" referrerpolicy="no-referrer" alt="' + esc(placeName(q)) + '" src="' + esc(pcUrl(p[0], w)) + '" style="left:' + pct(wn[0]) + ';top:' + pct(wn[1]) + ';width:' + pct(wn[2]) + ';height:' + pct(wn[3]) + '">' +
+    '<img class="fr" alt="" src="assets/postais/' + r[0] + '.webp">' +
+    '<div class="tt" style="left:' + pct(tt[0]) + ';top:' + pct(tt[1]) + ';width:' + pct(tt[2]) + ';height:' + pct(tt[3]) + ';color:' + f.ink + '"><span class="gr" style="font-size:' + gfs + 'cqw">' + esc(g) + '</span><span class="pl">' + esc(placeName(q)) + '</span></div>' +
+    '<i class="ch" style="background:' + r[1] + ';left:' + pct(wn[0] + 0.015) + ';top:' + pct(wn[1] + 0.025) + '">' + esc(t('rar' + p[3])) + '</i></div>';
+}
+function postcardsHtml() {
+  var h = '<p class="lead">' + esc(t('pcLead')) + '</p>';
+  if (!POSTAIS || !worldLoaded) return h + '<p class="note">' + esc(t('pcLoading')) + '</p>';
+  var ids = pcList(); if (!ids.length) return h + '<p class="note">' + esc(t('pcNone')) + '</p>';
+  var by = [0, 0, 0, 0, 0]; ids.forEach(function (id) { by[POSTAIS[id][3]]++; });
+  h += '<div class="tkchips"><span>' + esc(t(ids.length === 1 ? 'pcTotal1' : 'pcTotal', { n: ids.length })) + '</span>' + [4, 3, 2, 1, 0].filter(function (r) { return by[r]; }).map(function (r) { return '<span>' + esc(t('rar' + r)) + ' ' + by[r] + '</span>'; }).join('') + '</div><div class="pcgrid">';
+  ids.slice(0, 80).forEach(function (id) { h += '<button type="button" data-pc="' + esc(id) + '">' + pcFront(id, 330) + '</button>'; });
+  return h + '</div>';
+}
+function openPostcard(id) {
+  var p = POSTAIS && POSTAIS[id], q = POI_BY_ID[id]; if (!p || !q) return;
+  var kind = t(q.kind === 'city' ? (q.capital ? 'kCapital' : 'kCity') : 'kMonument'), no = pcList().slice().reverse().indexOf(id) + 1;
+  var h = pcFront(id, 960) + '<div class="pcback"><div><div class="l"><b>' + esc(placeName(q)) + '</b>' + (q.cc ? '<span>' + esc(countryName(q.cc)) + '</span>' : '') + '<span>' + esc(kind) + ' · ' + esc(t('rar' + p[3])) + '</span><span>' + esc(t('pcNo', { n: ('000' + no).slice(-4) })) + '</span><span>' + esc(t('pcFound', { d: dateStr(S.pc[id]) })) + '</span>' +
+    '<span class="cr">' + esc(t('pcPhoto', { a: p[1], l: p[2] })) + ' <a href="' + esc(pcPage(p[0])) + '" target="_blank" rel="noopener">Wikimedia Commons</a></span></div>' +
+    '<div class="r"><div class="st" aria-hidden="true">' + (q.cc ? flagOf(q.cc) : '') + '</div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>' +
+    '<button type="button" class="btn alt" id="cClose" style="margin-top:14px">' + esc(t('close')) + '</button>';
+  plan = null; tp = null; el('card').innerHTML = h; el('modal').hidden = false; el('card').scrollTop = 0; el('cClose').onclick = closeModal;
+}
+
+/* ---- Souvenirs: um objeto por país, à venda só nesse país ---- */
+var SV_PRICE = [250, 500, 1000]; // comum, especial, raro
+var SOUV = [ // id, país, nome pt, nome en, escalão de preço
+  ['galo', 'PT', 'Galo de Barcelos', 'Barcelos rooster', 0], ['eiffel', 'FR', 'Torre Eiffel em miniatura', 'Miniature Eiffel Tower', 1], ['mascara', 'IT', 'Máscara veneziana', 'Venetian mask', 1],
+  ['socas', 'NL', 'Socas de madeira', 'Wooden clogs', 0], ['autocarro', 'GB', 'Autocarro de dois andares', 'Double-decker bus', 0], ['matriosca', 'RU', 'Matriosca', 'Matryoshka doll', 1],
+  ['anfora', 'GR', 'Ânfora grega', 'Greek amphora', 1], ['leque', 'ES', 'Leque de flamenco', 'Flamenco fan', 0], ['escaravelho', 'EG', 'Escaravelho egípcio', 'Egyptian scarab', 2],
+  ['tajine', 'MA', 'Tajine', 'Tagine pot', 0], ['colar', 'KE', 'Colar maasai', 'Maasai necklace', 1], ['djembe', 'GH', 'Djembê', 'Djembe drum', 1],
+  ['girafa', 'ZA', 'Girafa de madeira', 'Wooden giraffe', 1], ['maneki', 'JP', 'Maneki-neko', 'Maneki-neko', 2], ['lanterna', 'CN', 'Lanterna de papel', 'Paper lantern', 1],
+  ['elefante', 'IN', 'Elefante de latão', 'Brass elephant', 1], ['olho', 'TR', 'Olho turco', 'Evil-eye amulet', 0], ['dallah', 'AE', 'Cafeteira dallah', 'Dallah coffee pot', 1],
+  ['chapeu', 'VN', 'Chapéu cónico', 'Conical hat', 1], ['globo', 'US', 'Globo de neve', 'Snow globe', 1], ['maracas', 'MX', 'Maracas', 'Maracas', 1],
+  ['acer', 'CA', 'Xarope de ácer', 'Maple syrup', 1], ['carro', 'CU', 'Carro clássico em miniatura', 'Miniature classic car', 2], ['pandeiro', 'BR', 'Pandeiro', 'Pandeiro', 1],
+  ['lama', 'PE', 'Lama de peluche', 'Plush llama', 2], ['mate', 'AR', 'Cuia de mate', 'Mate gourd', 1], ['moai', 'CL', 'Moai', 'Moai statue', 2],
+  ['bumerangue', 'AU', 'Bumerangue', 'Boomerang', 2], ['kiwi', 'NZ', 'Kiwi de peluche', 'Plush kiwi', 2], ['conchas', 'FJ', 'Colar de conchas', 'Shell necklace', 2]
+];
+function svName(v) { return v[S.lang === 'en' ? 3 : 2]; }
+function svPrice(v) { return SV_PRICE[v[4]]; }
+function svImg(v) { return 'assets/souvenirs/' + v[0] + '.webp'; }
+function svById(id) { for (var i = 0; i < SOUV.length; i++) if (SOUV[i][0] === id) return SOUV[i]; return null; }
+function svOwned(id) { return !!(S.sv && S.sv[id]); }
+function svCount() { var n = 0; if (S.sv) for (var k in S.sv) n++; return n; }
+function hereCc() { return S.pos && S.pos.country || null; }
+function svHere() { var cc = hereCc(), out = []; if (cc) SOUV.forEach(function (v) { if (v[1] === cc) out.push(v); }); return out; }
+function buySouvenir(id) {
+  var v = svById(id); if (!v || svOwned(id) || v[1] !== hereCc() || S.travel) return false;
+  var p = svPrice(v); if (S.coins < p) return false;
+  S.coins -= p; if (!S.sv) S.sv = {}; S.sv[id] = Date.now(); S.log.push({ t: Date.now(), k: 'souv', id: id });
+  toast(t('toSouv', { name: esc(svName(v)), n: nf(p) })); saveNow(); renderAll(); return true;
+}
+function shopHtml() { // cartão da loja do país onde o jogador está (vazio se não houver nada por comprar)
+  var h = ''; svHere().forEach(function (v) {
+    if (svOwned(v[0])) return; var p = svPrice(v), ok = S.coins >= p && !S.travel;
+    h += '<div class="shop"><img alt="" src="' + svImg(v) + '"><div><small>' + esc(t('svShop')) + '</small><b>' + esc(svName(v)) + '</b><span>' + esc(t('svHere', { name: countryName(v[1]) })) + '</span><br>' +
+      '<button type="button" class="btn svbuy" data-sv="' + v[0] + '"' + (ok ? '' : ' disabled') + '>' + esc(S.coins >= p ? t('svBuy', { n: nf(p) }) : t('svShort', { n: nf(p - S.coins) })) + '</button></div></div>';
+  });
+  return h;
+}
+function souvenirsHtml() {
+  var cc = hereCc(), h = '<p class="lead">' + esc(t('svLead')) + '</p>' + shopHtml() + '<div class="tkchips"><span>' + esc(t('svTotal', { a: svCount(), b: SOUV.length })) + '</span></div><div class="svgrid">';
+  SOUV.slice().sort(function (a, b) { return (svOwned(b[0]) ? 1 : 0) - (svOwned(a[0]) ? 1 : 0) || (b[1] === cc ? 1 : 0) - (a[1] === cc ? 1 : 0); }).forEach(function (v) {
+    var own = svOwned(v[0]);
+    h += '<div class="sv ' + (own ? 'own' : 'lock') + (v[1] === cc && !own ? ' here' : '') + '"><img loading="lazy" alt="" src="' + svImg(v) + '"><b>' + esc(svName(v)) + '</b>' +
+      (own ? '<span>' + flagOf(v[1]) + ' ' + esc(dateStr(S.sv[v[0]])) + '</span>' : '<span>' + flagOf(v[1]) + ' ' + esc(countryName(v[1])) + '</span><span class="pr">' + nf(svPrice(v)) + ' AC</span>') + '</div>';
+  });
+  return h + '</div>';
+}
+function bindShop(body) { var b = body.querySelectorAll('.svbuy'); for (var i = 0; i < b.length; i++) b[i].onclick = function () { buySouvenir(this.getAttribute('data-sv')); }; }
 function collectionsHtml() {
   var cities = POIS.filter(function (q) { return q.kind === 'city' && !q.capital; });
   var caps = POIS.filter(function (q) { return q.kind === 'city' && q.capital; });
   var mons = POIS.filter(function (q) { return q.kind === 'monument'; });
-  var seg = '<div class="cseg"><button type="button" data-cv="places" aria-pressed="' + (collView === 'places') + '">' + esc(t('collPlaces')) + '</button><button type="button" data-cv="tickets" aria-pressed="' + (collView === 'tickets') + '">' + esc(t('collTickets')) + '</button></div>';
+  var seg = '<div class="cseg"><button type="button" data-cv="places" aria-pressed="' + (collView === 'places') + '">' + esc(t('collPlaces')) + '</button><button type="button" data-cv="tickets" aria-pressed="' + (collView === 'tickets') + '">' + esc(t('collTickets')) + '</button><button type="button" data-cv="postcards" aria-pressed="' + (collView === 'postcards') + '">' + esc(t('collPostcards')) + '</button></div>';
+  seg = seg.replace('</div>', '<button type="button" data-cv="souv" aria-pressed="' + (collView === 'souv') + '">' + esc(t('collSouv')) + '</button></div>');
+  if (collView === 'postcards') return seg + postcardsHtml();
+  if (collView === 'souv') return seg + souvenirsHtml();
   if (collView === 'tickets') return seg + ticketsHtml();
   return seg + '<p class="lead">' + esc(t('collLead')) + '</p><div class="coll">' + collSection('cities', cities, S.cities) + collSection('capitals', caps, S.cities) + collSection('monuments', mons, S.monuments) + '</div>';
 }
@@ -2077,6 +2385,7 @@ function tripEnds(tr) { var a = tr.fromId && placeById(tr.fromId), b = tr.toId &
 function eventText(e) {
   if (e.k === 'medal') { var mp = String(e.id).split(':'); return t('evMedal', { m: medalWord(mp[1]), name: countryName(mp[0]) }); }
   if (e.k === 'level') return t('evLevel', { n: e.id, name: titleOf(e.id) });
+  if (e.k === 'souv') { var sv = svById(e.id); return t('evSouv', { name: sv ? svName(sv) : e.id }); }
   if (e.k === 'sea' || e.k === 'gap') return t(e.k === 'gap' ? 'evGap' : 'evSea');
   var name = e.k === 'country' ? countryName(e.id) : (function () { var q = POI_BY_ID[e.id]; return q ? placeName(q) : e.id; })();
   return t(e.k === 'country' ? 'evCountry' : e.k === 'capital' ? 'evCapital' : e.k === 'city' ? 'evCity' : 'evMonument', { name: name });
@@ -2153,12 +2462,13 @@ function daysHtml() {
   });
   return h;
 }
-function exploreHtml() { return missionsHtml() + dayStatsTiles(); }
+function exploreHtml() { return shopHtml() + missionsHtml() + dayStatsTiles(); }
 function profileHtml() {
   var done = S.trips.filter(function (x) { return !x.partial; }).length;
   var lv = levelOf(S.xp), a = xpFor(lv), b = lv < XPV.max ? xpFor(lv + 1) : a, fr = b > a ? (S.xp - a) / (b - a) : 1;
   var h = '<div class="lvl"><small>' + esc(t('lvHead')) + '</small><b>' + esc(titleOf(lv)) + '</b><span class="ln">' + esc(t('lvLevel', { n: lv })) + '</span><div class="bar"><i style="width:' + Math.round(Math.max(0, Math.min(1, fr)) * 100) + '%"></i></div>' +
     '<div class="nx"><span>' + nf(Math.floor(S.xp)) + ' XP</span><span>' + (lv < XPV.max ? esc(t('lvNext', { n: nf(Math.ceil(b - S.xp)), l: lv + 1 })) : esc(t('lvMax'))) + '</span></div></div>';
+  h += '<button type="button" class="achbtn" id="btnAch"><img alt="" src="' + achIcon('gold') + '"><div><b>' + esc(t('achTitle')) + '</b><span>' + esc(t('achCount', { a: achCount(), b: ACH.length })) + '</span><div class="bar"><i style="width:' + Math.round(achCount() / ACH.length * 100) + '%"></i></div></div></button>';
   h += '<div class="stats"><div><b>' + nf(S.steps) + '</b><span>' + esc(t('stSteps')) + '</span></div><div><b>' + km(S.totalM) + '</b><span>' + esc(t('stKm')) + '</span></div>' +
     '<div><b>' + Object.keys(S.countries).length + '</b><span>' + esc(t('stCountries')) + '</span></div><div><b>' + done + '</b><span>' + esc(t('stTrips')) + '</span></div>' +
     '<div><b>' + nf(S.coins) + '</b><span>' + esc(t('stCoins')) + '</span></div><div><b>' + km(S.rideM) + '</b><span>' + esc(t('stRide')) + '</span></div></div>';
@@ -2567,7 +2877,7 @@ function boot() {
   loadStages();
   if (!S.tut) openTutorial(); else if (!S.pos) openPlanner();
 }
-window.__passos = { enterCountry: enterCountry, xpv: XPV, rideTrips: rideTrips, ticketsHtml: ticketsHtml, levelOf: levelOf, xpFor: xpFor, titleOf: titleOf, gainXp: gainXp, retroXp: retroXp, setSelecao: function (j) { SEL = j.s || j; }, setInfo: function (j) { CINFO = j.i || j; }, selPlaces: selPlaces, openCountry: openCountry, checkDiamond: checkDiamond, isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, openPoi: openPoi, showArrival: showArrival, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
+window.__passos = { souv: SOUV, svPrice: svPrice, buySouvenir: buySouvenir, svHere: svHere, setPostais: function (j) { POSTAIS = j.p || j; return syncPostcards(); }, pcList: pcList, openPostcard: openPostcard, covers: COVERS, coverOwned: coverOwned, coverNow: coverNow, setCover: setCover, setExplorerName: setExplorerName, openPassportEdit: openPassportEdit, checkAch: checkAch, ach: ACH, achMetrics: achMetrics, achReward: achReward, contStats: contStats, enterCountry: enterCountry, xpv: XPV, rideTrips: rideTrips, ticketsHtml: ticketsHtml, levelOf: levelOf, xpFor: xpFor, titleOf: titleOf, gainXp: gainXp, retroXp: retroXp, setSelecao: function (j) { SEL = j.s || j; }, setInfo: function (j) { CINFO = j.i || j; }, selPlaces: selPlaces, openCountry: openCountry, checkDiamond: checkDiamond, isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, openPoi: openPoi, showArrival: showArrival, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
   geo: { hav: hav, decodePolyline: decodePolyline, buildRoute: buildRoute, locate: locate, sliceRoute: sliceRoute, decimate: decimate, geomContains: geomContains },
   iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, travelPoint: travelPoint, saveNow: saveNow, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
   net: function () { return buildNet(); }, playerMode: function () { return playerMode; }, tmarkers: function () { return Object.keys(TM.mk).length; }, titems: function () { return transportItems(); }, openStop: openStop, setAirports: function (a) { AIRPORTS = a; NET = null; }, setRail: function (j) { RAIL = j ? makeRail(j) : false; NET = null; }, setRailLines: function (j) { RAIL_LINES = j.paths; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
