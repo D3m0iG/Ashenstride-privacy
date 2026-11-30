@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stepyssey: teste de postais</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#16213a;color:#eef1f6;padding:16px 14px 40px}
+h1{font-size:20px;margin:0 0 6px}
+p.lead{margin:0 0 14px;color:#b9c3d8;font-size:14px;line-height:1.45;max-width:640px}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+#chips button{border:1px solid #3a4a73;background:#1f2d4d;color:#eef1f6;border-radius:999px;padding:7px 13px;font-size:13px}
+#chips button.on{background:#f2b705;color:#16213a;border-color:#f2b705;font-weight:700}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;max-width:1100px}
+.pc{container-type:inline-size;perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flip{position:relative;aspect-ratio:3/2;transition:transform .55s;transform-style:preserve-3d}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2.2cqw;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.front{background:#222}
+.ph{position:absolute;object-fit:cover;background:#59627a}
+.fr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tt{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.4cqw}
+.gr{font-family:"Segoe Script","Bradley Hand","Brush Script MT","Snell Roundhand",cursive;font-size:6.2cqw;line-height:1.1;font-weight:700}
+.pl{font-family:Georgia,"Times New Roman",serif;font-size:3.4cqw;opacity:.85}
+.ch{position:absolute;font-style:normal;font-size:2.5cqw;font-weight:700;color:#fff;border-radius:99px;padding:.4cqw 2cqw;letter-spacing:.04em;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.back{transform:rotateY(180deg);background:#f4ecd8;color:#3b3224;padding:4cqw 4.5cqw;display:flex;gap:4cqw}
+.back .l{flex:1.25;font-family:Georgia,serif;font-size:3.1cqw;line-height:1.5;display:flex;flex-direction:column;gap:1cqw}
+.back .l b{font-size:4.1cqw}
+.back .r{flex:1;border-left:.35cqw solid #b9aa88;padding-left:4cqw;display:flex;flex-direction:column;gap:2cqw}
+.back .st{align-self:flex-end;width:13cqw;height:16cqw;border:.5cqw dashed #9c8c68}
+.back .ln{border-bottom:.3cqw solid #b9aa88;height:5cqw}
+.back .cr{font-size:2.35cqw;line-height:1.35;color:#5a4e38;margin-top:auto}
+.back a{color:#1c5aa8}
+.dt{font-size:2.6cqw;color:#7a6b4d}
+.note{max-width:640px;margin-top:26px;font-size:12.5px;color:#9fb0cf;line-height:1.5}
+</style></head><body>
+<h1>Teste de postais</h1>
+<p class="lead">20 locais reais. As fotos vêm da Wikimedia Commons (imagem principal da Wikidata) e as molduras foram desenhadas pelo ChatGPT. Toca num postal para ver o verso, com a atribuição. Os botões mudam o layout de todos os postais para comparares.</p>
+<div id="chips"></div>
+<div id="grid"></div>
+<p class="note">Cada foto mantém o autor e a licença no verso (CC BY, CC BY-SA, CC0 ou domínio público). A raridade vem do número de línguas em que o local tem artigo na Wikipedia. Os postais não alteram a foto além de a cortar para caber na janela.</p>
+<script>
+var FR={
+ aereo:{n:'Clássico',win:[0.0319,0.0557,0.8262,0.6924],tt:[0.05,0.77,0.9,0.19],ink:'#1d3557',chip:[0.74,0.06]},
+ vintage:{n:'Vintage',win:[0.0312,0.04,0.9375,0.7109],tt:[0.05,0.78,0.62,0.18],ink:'#4a3516',chip:[0.74,0.06]},
+ polaroid:{n:'Polaroid',win:[0.0332,0.0508,0.9336,0.7119],tt:[0.05,0.78,0.9,0.18],ink:'#2b2b2b',chip:[0.74,0.06]},
+ selo:{n:'Selo',win:[0.0449,0.0801,0.7891,0.6191],tt:[0.06,0.745,0.88,0.12],ink:'#16424a',chip:[0.74,0.06]},
+ deco:{n:'Art déco',win:[0.0391,0.1406,0.9212,0.5508],tt:[0.06,0.7,0.88,0.22],ink:'#f1d58a',chip:[0.74,0.075]}
+};
+var RAR={lendario:['Lendário','#d99a0b','deco'],epico:['Épico','#8a55d6','selo'],raro:['Raro','#2f6fe0','vintage'],incomum:['Incomum','#2f9a62','aereo'],comum:['Comum','#7b828f','polaroid']};
+var CLS={UNESCO:'Património Mundial (UNESCO)',marco:'Marco',mesquita:'Mesquita','sítio arqueológico':'Sítio arqueológico',museu:'Museu','palácio':'Palácio',catedral:'Catedral','castelo':'Castelo','atração turística':'Atração turística'};
+var rn=null; try{ rn=new Intl.DisplayNames(['en'],{type:'region'}); }catch(e){}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var mode='auto', DATA=[];
+function card(c,i){
+  var r=RAR[c.rar], f=FR[mode==='auto'?r[2]:mode], w=f.win, t=f.tt;
+  var country=(rn&&rn.of(c.cc))||c.cc, pct=function(x){return (x*100).toFixed(2)+'%';};
+  var pos=c.h>c.w*1.2?'50% 25%':'50% 45%';
+  var front='<div class="face front"><img class="ph" loading="lazy" referrerpolicy="no-referrer" alt="'+esc(c.en)+'" src="'+esc(c.thumb)+'" style="left:'+pct(w[0])+';top:'+pct(w[1])+';width:'+pct(w[2])+';height:'+pct(w[3])+';object-position:'+pos+'">'+
+    '<img class="fr" alt="" src="frames/'+(mode==='auto'?r[2]:mode)+'.webp">'+
+    '<div class="tt" style="left:'+pct(t[0])+';top:'+pct(t[1])+';width:'+pct(t[2])+';height:'+pct(t[3])+';color:'+f.ink+'"><span class="gr">Greetings from '+esc(country)+'</span><span class="pl">'+esc(c.en)+'</span></div>'+
+    '<i class="ch" style="background:'+r[1]+';left:'+pct(f.chip[0])+';top:'+pct(f.chip[1])+'">'+r[0]+'</i></div>';
+  var num=c.cc+'-'+('00'+(i+1)).slice(-3);
+  var back='<div class="face back"><div class="l"><b>'+esc(c.en)+'</b><span>'+esc(country)+'</span><span>'+esc(CLS[c.cls]||c.cls)+' · '+r[0]+'</span><span class="dt">Postal nº '+num+' · exemplo de data 30 NOV 2026</span>'+
+    '<span class="cr">Foto: '+esc(c.artist)+', '+esc(c.lic)+', via <a href="'+esc(c.page)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">Wikimedia Commons</a></span></div>'+
+    '<div class="r"><div class="st"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>';
+  return '<div class="pc"><div class="flip">'+front+back+'</div></div>';
+}
+function render(){
+  var g=document.getElementById('grid'); g.innerHTML=DATA.map(card).join('');
+  var fl=g.querySelectorAll('.flip'); for(var i=0;i<fl.length;i++) fl[i].onclick=function(){this.classList.toggle('on');};
+  var ph=g.querySelectorAll('.ph'); for(var j=0;j<ph.length;j++) ph[j].onerror=function(){this.style.background='#59627a';};
+}
+function chips(){
+  var el=document.getElementById('chips'), h='<button data-m="auto" class="on">Automático (por raridade)</button>';
+  Object.keys(FR).forEach(function(k){h+='<button data-m="'+k+'">'+FR[k].n+'</button>';}); el.innerHTML=h;
+  var b=el.querySelectorAll('button'); for(var i=0;i<b.length;i++) b[i].onclick=function(){mode=this.getAttribute('data-m'); for(var k=0;k<b.length;k++) b[k].classList.remove('on'); this.classList.add('on'); render();};
+}
+fetch('cards.json').then(function(r){return r.json();}).then(function(d){ d.sort(function(a,b){return b.n-a.n;}); DATA=d; chips(); render(); });
+</script></body></html>
