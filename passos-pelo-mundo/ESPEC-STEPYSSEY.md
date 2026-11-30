@@ -297,3 +297,9 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
 
 - A pergunta por país não serve para territórios cujos lugares no Wikidata têm o país da metrópole (Guadalupe, Macau, Reunião…) nem funcionou para os Países Baixos. `build_monuments_extra.py caixa` (workflow `build-monuments-caixa.yml`) pesquisa por caixa à volta das cidades do país e só guarda o que fica mais perto de uma cidade desse país. Resultado: 21 385 monumentos; só a Ilha do Natal (CX) e as Terras Austrais (TF) ficam sem monumentos.
 - Depois de cada corrida de `build-stages.yml` refaz-se `data/paises.json` com `python3 tools/build_transport.py --so-paises` (km da rede a pé por país).
+
+## 8o. Carimbos ilustrados do passaporte
+
+- Os 195 países têm um carimbo ilustrado em `data/selos/<CC>.webp` (360 px de largura, fundo transparente, uma cor de tinta por país). Foram gerados no ChatGPT em folhas de 10 (texto em inglês fixo: nome do país em maiúsculas e o monumento) e recortados com `cut.py` (componentes ligados + transparência por luminância). A lista `SELOS` no `index.html` diz quais usam imagem; os restantes caem no carimbo desenhado em CSS.
+- No passaporte e no efeito de carimbo o selo aparece com a data por baixo, os quatro pontos de medalha e um brilho à volta na cor da medalha mais alta (bronze, prata, ouro, diamante; classes `t-b/t-s/t-g/t-d` com `--halo`).
+- Peso total ~14 MB; as imagens só são pedidas para países já visitados (`loading="lazy"`). Antes da Play Store, mover para o armazenamento externo com o resto dos dados.
