@@ -1,0 +1,24 @@
+name: Marcar capitais de distrito
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: admin
+jobs:
+  admin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python passos-pelo-mundo/tools/build_admin.py
+      - name: Guardar os dados no repositório
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add passos-pelo-mundo/data/cidades.json passos-pelo-mundo/data/estatisticas.json
+          git diff --cached --quiet || git commit -m "Cidades: capitais de distrito (GeoNames PPLA)"
+          git pull --rebase -q origin main
+          git push
