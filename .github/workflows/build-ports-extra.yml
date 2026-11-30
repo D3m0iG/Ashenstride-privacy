@@ -1,0 +1,26 @@
+name: Gerar portos (segunda passagem)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: portos-extra
+jobs:
+  completar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Procurar portos mais longe para as cidades que ficaram sem porto
+        run: timeout 4200 python passos-pelo-mundo/tools/build_ports.py completar passos-pelo-mundo/data/portos.json
+      - name: Guardar no repositório
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add passos-pelo-mundo/data/portos.json
+          git diff --cached --quiet || git commit -m "Portos: segunda passagem (raio maior) para cidades sem porto"
+          git pull --rebase -q origin main
+          git push

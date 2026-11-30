@@ -138,9 +138,44 @@ def juntar_fatias(pasta, saida):
     print('portos.json: %d portos; cidades tratadas %d de %d' % (len(portos), feitas, total))
 
 
+def cidades_de_mar():
+    """Cidades que aparecem em ligações de barco (não nas ligações 'g' e 'r')."""
+    d = json.load(open(os.path.join(DATA, 'travessias.json'), encoding='utf-8'))
+    out, vistas = [], set()
+    for l in d['links']:
+        if len(l) > 4 and l[4] in ('g', 'r'): continue
+        for pt in (l[1], l[3]):
+            k = (pt[0], pt[1])
+            if k not in vistas: vistas.add(k); out.append(k)
+    return out
+
+
+def completar(caminho, raio_m=35000):
+    """Segunda passagem: só as cidades de barco que ficaram sem porto, com um raio maior.
+    Cidades grandes têm o porto longe do centro (ex.: Los Angeles, Sassari). Acrescenta ao ficheiro."""
+    global RAIO_M, LOTE
+    RAIO_M, LOTE = raio_m, 4
+    j = json.load(open(caminho, encoding='utf-8'))
+    portos = j['ports']
+    falta = [c for c in cidades_de_mar() if '%s,%s' % (c[0], c[1]) not in portos]
+    print('segunda passagem: %d cidades sem porto, raio %d m' % (len(falta), RAIO_M), flush=True)
+    novos = 0
+    for k in range(0, len(falta), LOTE):
+        r, ok = lote(falta[k:k + LOTE])
+        if not ok:
+            time.sleep(20); r, ok = lote(falta[k:k + LOTE])
+        if ok and r: portos.update(r); novos += len(r)
+        with open(caminho, 'w', encoding='utf-8') as f:
+            json.dump({'v': 1, 'ports': portos}, f, ensure_ascii=False, separators=(',', ':'))
+        print(k + len(falta[k:k + LOTE]), '/', len(falta), 'novos:', novos, flush=True)
+    print('segunda passagem pronta: +%d portos, total %d' % (novos, len(portos)))
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if len(a) == 4 and a[0] == 'fatia':
+    if len(a) == 2 and a[0] == 'completar':
+        completar(a[1])
+    elif len(a) == 4 and a[0] == 'fatia':
         fatia(int(a[1]), int(a[2]), a[3])
     elif len(a) == 3 and a[0] == 'juntar':
         juntar_fatias(a[1], a[2])

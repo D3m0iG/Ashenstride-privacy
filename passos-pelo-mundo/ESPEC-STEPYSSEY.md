@@ -183,6 +183,12 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
   água). A cidade (nome, país) continua a ser procurada pelo centro. Sem porto no ficheiro, mantém-se o
   centro da cidade. O ícone do barco nos portos é estático (não anima).
 - Raio de utilização do porto: 14 km (`NETC.portM`), para quem está no centro de uma cidade grande.
+- Resultado da 1.ª passagem (raio 12 km): 691 portos em 1 176 cidades (Lisboa → Terminal Fluvial do
+  Terreiro do Paço; Funchal → porto do Funchal). As restantes são sobretudo ligações por terra/rio
+  sem terminal no OpenStreetMap e ficam no centro da cidade. Das 578 cidades das ligações de barco,
+  76 ficaram sem porto (ex.: Los Angeles, Sassari, Port Sudan), muitas porque o porto fica a mais de 12 km.
+- 2.ª passagem (`build-ports-extra.yml`, `build_ports.py completar`): só essas 76 cidades, raio 35 km.
+  Acrescenta ao `portos.json`; o que continuar sem porto fica no centro da cidade.
 
 ## 8f. Onde se parte e onde se chega
 
