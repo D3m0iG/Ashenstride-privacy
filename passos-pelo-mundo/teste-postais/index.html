@@ -58,7 +58,7 @@ function card(c,i){
   var pos=c.h>c.w*1.2?'50% 25%':'50% 45%';
   var gl=('Greetings from '+country).length, gfs=gl>30?3.6:gl>25?4.2:gl>21?4.7:5.2;
   var front='<div class="face front"><img class="ph" loading="lazy" referrerpolicy="no-referrer" alt="'+esc(c.en)+'" src="'+esc(c.thumb)+'" style="left:'+pct(w[0])+';top:'+pct(w[1])+';width:'+pct(w[2])+';height:'+pct(w[3])+';object-position:'+pos+'">'+
-    '<img class="fr" alt="" src="frames/'+(mode==='auto'?r[2]:mode)+'.webp?v=2">'+
+    '<img class="fr" alt="" src="frames/'+(mode==='auto'?r[2]:mode)+'.webp?v=3">'+
     '<div class="tt" style="left:'+pct(t[0])+';top:'+pct(t[1])+';width:'+pct(t[2])+';height:'+pct(t[3])+';color:'+f.ink+'"><span class="gr" style="font-size:'+gfs+'cqw">Greetings from '+esc(country)+'</span><span class="pl">'+esc(c.en)+'</span></div>'+
     '<i class="ch" style="background:'+r[1]+';left:'+pct(w[0]+0.015)+';top:'+pct(w[1]+0.025)+'">'+r[0]+'</i></div>';
   var num=c.cc+'-'+('00'+(i+1)).slice(-3);
