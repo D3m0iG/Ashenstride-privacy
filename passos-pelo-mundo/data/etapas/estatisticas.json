@@ -1,15 +1,39 @@
 {
- "gerado": "2026-11-30 20:14 UTC",
+ "gerado": "2026-11-30 20:27 UTC",
  "ultimo_grupo": [
-  "TR",
-  "GE",
-  "AM",
-  "AZ",
-  "IL",
-  "PS",
-  "LB",
-  "SY",
-  "JO"
+  "IQ",
+  "IR",
+  "SA",
+  "AE",
+  "QA",
+  "BH",
+  "KW",
+  "OM",
+  "YE",
+  "KZ",
+  "UZ",
+  "TM",
+  "KG",
+  "TJ",
+  "AF",
+  "MN",
+  "PK",
+  "BD",
+  "NP",
+  "LK",
+  "BT",
+  "MV",
+  "IN",
+  "TH",
+  "VN",
+  "KH",
+  "LA",
+  "MM",
+  "MY",
+  "SG",
+  "BN",
+  "PH",
+  "TL"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -216,18 +240,18 @@
   "TT"
  ],
  "nos": 35030,
- "etapas": 94162,
- "km_total": 4963953,
- "bytes_desenho": 59663801,
+ "etapas": 94206,
+ "km_total": 4968359,
+ "bytes_desenho": 59734198,
  "esta_corrida": {
-  "ok": 149,
-  "erro": 5,
-  "desvio": 1,
+  "ok": 44,
+  "desvio": 3,
+  "erro": 757,
   "barco": 16
  },
- "falhadas_total": 5970,
+ "falhadas_total": 6210,
  "componentes": [
-  15513,
+  15604,
   4783,
   3508,
   3010,
@@ -341,12 +365,6 @@
    "NIA Valencia"
   ],
   [
-   "Sur",
-   "Sohar",
-   "Sufālat Samā’il",
-   "Shināş"
-  ],
-  [
    "Villa Francisca",
    "Villa Consuelo",
    "Villa Bisonó",
@@ -417,7 +435,13 @@
    "Virum",
    "Vanløse",
    "Vallensbæk"
+  ],
+  [
+   "Victorias",
+   "Ualog",
+   "Tinongan",
+   "Tanjay"
   ]
  ],
- "segundos": 7
+ "segundos": 6
 }
