@@ -116,10 +116,10 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;str
 }
 
 .lead{font-size:14px;color:var(--muted);line-height:1.45;margin:0 0 12px}
-.passport-top{background:var(--ink);color:#fff;border-radius:14px;padding:14px 14px 12px;margin-bottom:16px;overflow:hidden}
+.passport-top{background:var(--ink);color:#fff;border-radius:14px;padding:14px 14px 12px;margin-bottom:16px;overflow:hidden;container-type:inline-size}
 .passport-top .big{font-size:36px;font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .passport-top .sub{font-size:14px;color:rgba(255,255,255,.82);margin-top:4px}
-.mrz{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:rgba(255,255,255,.66);margin-top:12px;white-space:nowrap;overflow:hidden}
+.mrz{font-family:var(--mono);font-size:10px;font-size:calc(100cqw / 28.8);letter-spacing:.04em;color:rgba(255,255,255,.66);margin-top:12px;white-space:nowrap;overflow:hidden}
 .stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px 10px}
 .slot{aspect-ratio:1.18;border:1.5px dashed var(--rule);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:12px;line-height:1.2;color:var(--muted)}
 .stamp{--inkc:var(--stamp);aspect-ratio:1.18;border:2.5px solid var(--inkc);border-radius:12px;outline:1.5px solid var(--inkc);outline-offset:-7px;color:var(--inkc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:9px;text-align:center;transform:rotate(var(--rot,-4deg));font-family:var(--mono);text-transform:uppercase;line-height:1.15;background:rgba(255,255,255,.42)}
@@ -1766,7 +1766,7 @@ function renderSheet() {
 function passportHtml() {
   var found = Object.keys(S.countries).sort(function (a, b) { return S.countries[a].at - S.countries[b].at; });
   var rest = A2.filter(function (cc) { return !S.countries[cc]; }).sort(function (a, b) { return countryName(a).localeCompare(countryName(b), locale()); });
-  var mrz = ('P<PASSOS<PELO<MUNDO<<' + ('000' + found.length).slice(-3) + '<195<<<<<<<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44);
+  var mrz = ('P<STEPYSSEY<<' + ('000' + found.length).slice(-3) + '<195<<<<<<<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44);
   var h = '<div class="passport-top"><div class="big">' + found.length + '</div><div class="sub">' + esc(t('passCount')) + '</div><div class="mrz">' + esc(mrz) + '</div></div>';
   h += '<p class="lead">' + esc(t('passLead')) + '</p><div class="stamps">';
   found.forEach(function (cc) { h += '<button type="button" class="stampbtn" data-cc="' + cc + '">' + stampHtml(cc, S.countries[cc].at) + '</button>'; });
