@@ -1,8 +1,12 @@
 {
- "gerado": "2026-11-30 18:04 UTC",
+ "gerado": "2026-11-30 18:23 UTC",
  "ultimo_grupo": [
-  "PT",
-  "ES"
+  "MA",
+  "DZ",
+  "TN",
+  "LY",
+  "EG",
+  "MR"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -209,20 +213,20 @@
   "TT"
  ],
  "nos": 35030,
- "etapas": 93523,
- "km_total": 4905968,
- "bytes_desenho": 58954541,
+ "etapas": 93563,
+ "km_total": 4909433,
+ "bytes_desenho": 58981380,
  "esta_corrida": {
-  "erro": 38,
-  "ok": 50,
-  "barco": 23
+  "ok": 40,
+  "desvio": 1,
+  "barco": 5
  },
- "falhadas_total": 6098,
+ "falhadas_total": 6076,
  "componentes": [
-  15476,
+  15484,
   4783,
   3508,
-  2933,
+  2934,
   1404,
   1048,
   844,
