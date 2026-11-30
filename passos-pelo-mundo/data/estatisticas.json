@@ -1,7 +1,8 @@
 {
  "gerado": "2026-11-27 13:31 UTC",
- "cidades": 34248,
+ "cidades": 35305,
  "capitais": 241,
  "monumentos": 1922,
- "monumentos_sem_pais": 25
+ "monumentos_sem_pais": 25,
+ "capitais_distrito": 3476
 }
