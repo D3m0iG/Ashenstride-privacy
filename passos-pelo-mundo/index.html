@@ -2049,13 +2049,14 @@ function openPoi(q) {
   var h = '<h2>' + esc(found ? placeName(q) : t('undiscovered')) + '</h2>';
   h += '<p class="note">' + esc(kind + (q.cc ? ' · ' + countryName(q.cc) : '')) + (d !== null && !hereAlready ? ' · ' + esc(t('straight', { km: km(d) })) : '') + '</p>';
   if (!found) h += '<p class="note">' + esc(t('poiHint')) + '</p>';
-  if (hereAlready) h += '<p class="note">' + esc(t('alreadyHere')) + '</p>' + (found ? hereBox(q) : '');
+  if (found) h += hereBox(q); // já descobriste este lugar: podes ler sobre ele, estejas onde estiveres
+  if (hereAlready) h += '<p class="note">' + esc(t('alreadyHere')) + '</p>';
   else h += '<button type="button" class="btn go" id="poiGo">' + esc(t('goThere')) + '</button>';
   h += '<button type="button" class="btn alt" id="poiClose">' + esc(t('close')) + '</button>';
   el('card').innerHTML = h; el('modal').hidden = false; plan = null;
   var go = el('poiGo'); if (go) go.onclick = function () { openPlanner(q.id); };
   el('poiClose').onclick = closeModal;
-  if (hereAlready && found) hereFill(q);
+  if (found) hereFill(q);
 }
 var TM_KINDS = ['plane', 'train', 'boat', 'bus'];
 function tmRefresh() { // o botão fica com um ponto quando algum transporte está escondido
