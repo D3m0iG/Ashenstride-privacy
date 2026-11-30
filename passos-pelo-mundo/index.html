@@ -58,6 +58,10 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .opt .nm{font-weight:700;font-size:15.5px}
 .opt .mt{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .stampbtn{border:0;background:none;padding:0;text-align:inherit;color:inherit;display:block;width:100%}
+.stamp.t-b{--inkc:#9C5F2A;background:linear-gradient(145deg,rgba(214,150,92,.34),rgba(255,255,255,.5))}
+.stamp.t-s{--inkc:#5F6B80;background:linear-gradient(145deg,rgba(190,198,212,.62),rgba(255,255,255,.55) 55%,rgba(170,180,198,.5));box-shadow:0 1px 6px rgba(95,107,128,.25)}
+.stamp.t-g{--inkc:#A87800;background:linear-gradient(145deg,rgba(247,200,60,.5),rgba(255,248,214,.7) 55%,rgba(232,176,20,.42));box-shadow:0 1px 8px rgba(214,160,0,.38)}
+.stamp.t-d{--inkc:#0E7FB8;background:linear-gradient(145deg,rgba(120,214,250,.55),rgba(240,251,255,.8) 55%,rgba(90,190,240,.5));box-shadow:0 1px 10px rgba(40,170,230,.45)}
 .stamp .md{display:flex;gap:4px;margin-top:3px}
 .stamp .md i{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;opacity:.3}
 .stamp .md i.on{opacity:1}
@@ -1714,11 +1718,11 @@ function toast(html, key) {
   d._t = setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); if (key) delete toastKeys[key]; }, 3200);
 }
 function setBadge(tab, on) { var b = el(tab === 'passport' ? 'badgePassport' : 'badgeCollections'); if (b) b.hidden = !on || openTab === tab; }
-var INKS = ['#C2274B', '#1F4E9E', '#237A57', '#6A3FA0', '#9A5A00'];
 function stampHtml(cc, at) {
   var h = cc.charCodeAt(0) * 7 + cc.charCodeAt(1) * 13, m = S.medals[cc] || {};
   var md = '<span class="md"><i class="b on"></i><i class="s' + (m.s ? ' on' : '') + '"></i><i class="g' + (m.g ? ' on' : '') + '"></i><i class="d' + (m.d ? ' on' : '') + '"></i></span>';
-  return '<div class="stamp" style="--inkc:' + INKS[h % INKS.length] + ';--rot:' + ((h % 11) - 5) + 'deg"><span class="code">' + cc + '</span><span class="nm">' + esc(countryName(cc)) + '</span><span class="dt">' + esc(t('entry')) + ' ' + esc(dateStr(at)) + '</span>' + md + '</div>';
+  var tier = m.d ? 'd' : m.g ? 'g' : m.s ? 's' : 'b';
+  return '<div class="stamp t-' + tier + '" style="--rot:' + ((h % 11) - 5) + 'deg"><span class="code">' + cc + '</span><span class="nm">' + esc(countryName(cc)) + '</span><span class="dt">' + esc(t('entry')) + ' ' + esc(dateStr(at)) + '</span>' + md + '</div>';
 }
 function openCountry(cc) {
   var tg = medalTargets(cc), w = S.cw[cc] || 0, m = S.medals[cc] || {}, tot = POI_TOTAL[cc] || 0, fnd = foundIn(cc);

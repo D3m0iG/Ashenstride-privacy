@@ -256,3 +256,7 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
 - A bateria de testes deste protótipo está autorizada. Builds APK/AAB e a
   bateria do Ashenstride nunca correm sem autorização explícita.
 - Implementação: Sonnet 5.5 high.
+
+## 8g. Cor do selo do passaporte
+
+- O selo de cada país toma a cor da medalha mais alta: bronze (castanho acobreado), prata (cinzento prateado), ouro (dourado) e diamante (azul-gelo), com fundo e brilho da mesma cor. As quatro bolinhas de medalha por baixo mantêm-se. Antes a cor era aleatória por país.
