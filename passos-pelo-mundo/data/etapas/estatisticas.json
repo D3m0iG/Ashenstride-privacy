@@ -1,25 +1,19 @@
 {
- "gerado": "2026-11-30 19:31 UTC",
+ "gerado": "2026-11-30 19:55 UTC",
  "ultimo_grupo": [
-  "CM",
-  "TD",
-  "CF",
-  "GA",
-  "GQ",
-  "CG",
-  "CD",
-  "AO",
-  "SD",
-  "SS",
-  "ET",
-  "ER",
-  "DJ",
-  "SO",
-  "KE",
-  "UG",
-  "RW",
-  "BI",
-  "TZ"
+  "ZM",
+  "MW",
+  "MZ",
+  "ZW",
+  "BW",
+  "NA",
+  "ZA",
+  "LS",
+  "SZ",
+  "MG",
+  "MU",
+  "KM",
+  "SC"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -226,21 +220,21 @@
   "TT"
  ],
  "nos": 35030,
- "etapas": 93897,
- "km_total": 4943276,
- "bytes_desenho": 59368440,
+ "etapas": 94013,
+ "km_total": 4953502,
+ "bytes_desenho": 59512240,
  "esta_corrida": {
-  "ok": 179,
-  "barco": 36,
-  "erro": 49,
-  "desvio": 15
+  "ok": 116,
+  "erro": 12,
+  "barco": 14,
+  "desvio": 6
  },
- "falhadas_total": 6011,
+ "falhadas_total": 5987,
  "componentes": [
   15484,
   4783,
   3508,
-  2999,
+  3010,
   1404,
   1048,
   844,
@@ -339,16 +333,16 @@
    "Víbora Park"
   ],
   [
-   "Zamboanga",
-   "Wao",
-   "Veruela",
-   "NIA Valencia"
-  ],
-  [
    "Toamasina",
    "Vondrozo",
    "Vohipeno",
    "Vohipaho"
+  ],
+  [
+   "Zamboanga",
+   "Wao",
+   "Veruela",
+   "NIA Valencia"
   ],
   [
    "Sur",
@@ -429,5 +423,5 @@
    "Vallensbæk"
   ]
  ],
- "segundos": 127
+ "segundos": 3
 }
