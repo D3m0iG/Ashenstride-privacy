@@ -215,6 +215,25 @@ img.coin{width:17px;height:17px;vertical-align:-4px;margin-right:5px}
 #map.mid .mk-poi:not(.locked){width:12px;height:12px;padding:0;border-radius:50%;background:var(--trail);border:2px solid #fff;font-size:0;line-height:0}
 
 #stampfx{position:absolute;z-index:11;inset:0;display:grid;place-items:center;pointer-events:none}
+#discfx{position:absolute;z-index:10;left:0;right:0;bottom:96px;display:flex;justify-content:center;padding:0 14px;pointer-events:none}
+#discfx[hidden]{display:none}
+.dcard{pointer-events:auto;border:0;text-align:left;font-family:inherit;color:var(--ink);width:100%;max-width:360px;background:var(--paper);border-radius:16px;padding:13px 15px 12px;box-shadow:0 14px 40px rgba(10,18,40,.4);border-left:6px solid var(--trail);animation:dcin .35s ease}
+.dcard small{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.dcard b.nm{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em;margin:1px 0 0}
+.dcard .wh{font-size:13px;color:var(--muted)}
+.dcard .rw{display:flex;gap:8px;margin-top:9px}
+.dcard .rw span{flex:1;background:#fff;border:1.5px solid var(--rule);border-radius:10px;padding:6px 8px;font-weight:800;font-size:15px;text-align:center;font-variant-numeric:tabular-nums}
+.dcard .rw .xp{color:#2F6FED}.dcard .rw .ac{color:#9a6b00}
+.dcard .sl{margin-top:8px;font-size:13px;font-weight:600;color:var(--moss)}
+@keyframes dcin{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.dcard{animation:none}}
+.lvl{background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.lvl small{font-size:12px;opacity:.7;font-weight:600}
+.lvl b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.lvl .ln{color:var(--trail);font-weight:700;font-size:14px}
+.lvl .bar{height:8px;border-radius:5px;background:rgba(255,255,255,.18);margin:10px 0 5px;overflow:hidden}
+.lvl .bar i{display:block;height:100%;background:var(--trail)}
+.lvl .nx{display:flex;justify-content:space-between;font-size:12.5px;opacity:.8;font-variant-numeric:tabular-nums}
 #stampfx[hidden]{display:none}
 #stampfx .stamp{width:210px;background:rgba(242,245,241,.94);box-shadow:0 12px 40px rgba(10,18,40,.35);animation:thunk 2.6s ease forwards}
 #stampfx .stamp.img{width:250px;padding:16px 16px 12px;border-radius:20px;background:rgba(242,245,241,.94)}
@@ -264,6 +283,7 @@ img.coin{width:17px;height:17px;vertical-align:-4px;margin-right:5px}
 
   <div id="modal" class="modal" hidden><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
   <div id="stampfx" hidden></div>
+  <div id="discfx" hidden></div>
 </div>
 
 <footer id="dock">
@@ -308,6 +328,9 @@ var CFG = {
 var SPEEDS = { real: 2, fast: 200, turbo: 2000 };  // passos por segundo na caminhada automática
 var SCALES = [1, 2, 5, 10, 25];                    // multiplicador de teste do protótipo (no jogo final é sempre 1)
 /* Economia e transportes (valores de ESPEC-STEPYSSEY.md; afinar aqui) */
+/* Experiência (ESPEC 9.2): curva B, nível n pede 60·(n−1)² XP, máximo 100. Explorar vale mais do que só andar. */
+var XPV = { per1000: 10, city: 100, capital: 400, monument: 150, country: 1000, continent: 1000, silver: 300, gold: 1000, diamond: 3000, mDay: 25, mWeekKm: 100, mWeekDays: 60, k: 60, max: 100 };
+var TITLES = [[1, 'Turista', 'Tourist'], [5, 'Viajante', 'Traveller'], [10, 'Aventureiro', 'Adventurer'], [20, 'Explorador', 'Explorer'], [35, 'Globetrotter', 'Globetrotter'], [50, 'Mestre Explorador', 'Master Explorer'], [75, 'Embaixador Mundial', 'World Ambassador'], [100, 'Lenda do Atlas', 'Atlas Legend']];
 var ECON = { stepsPerCoin: 1000, travelMult: 2, city: 30, capital: 100, monument: 150, silver: 100, gold: 300, diamond: 1000, start: 20 };
 var PHASES = [[0, 400], [500000, 800], [5000000, 1400]]; // metros já andados a pé → passos por km
 var MEDAL = { silverM: 10000, goldM: 100000, smallNetM: 200000, smallSilverMin: 1000, smallGoldMin: 4000 };
@@ -419,7 +442,7 @@ pt: {
   errFailed:'Não foi possível calcular o percurso. Verifica a ligação à internet e tenta outra vez.',
   errKey:'Falta a chave da API GraphHopper. Podes escrevê-la nas definições.',
   arriveTitle:'Chegaste a {city}', arriveBody:'{km} km em {n} passos.', arriveNext:'Escolher novo destino', arriveStay:'Ficar por aqui',
-  toCountry:'Novo país no passaporte: <b>{name}</b>', toCity:'Cidade descoberta: <b>{name}</b> · +{n} AC', toCapital:'Capital descoberta: <b>{name}</b> · +{n} AC',
+  toCountry:'Novo país no passaporte: <b>{name}</b>', toCity:'Cidade descoberta: <b>{name}</b> · +{n} AC · +{x} XP', toLevel:'Subiste para o <b>nível {n}</b>', toTitle:'Nível {n}: novo título <b>{name}</b>', evLevel:'Nível {n} ({name})', dcMonument:'Novo monumento descoberto', dcCapital:'Capital descoberta', dcCity:'Cidade descoberta', dcSel:'Seleção nacional: {a} de {b}', lvHead:'Explorador Stepyssey', lvLevel:'Nível {n}', lvNext:'faltam {n} XP para o nível {l}', lvMax:'nível máximo', toCapital:'Capital descoberta: <b>{name}</b> · +{n} AC',
   toMonument:'Monumento descoberto: <b>{name}</b> · +{n} AC', toBank:'{n} passos guardados para a próxima viagem', toNoSave:'Este navegador não deixa gravar o progresso.',
   toCountries:'Sem dados de fronteiras: os países só são detetados à chegada.',
   passTitle:'Passaporte', passCount:'de 195 países', passLead:'Cada país onde entras fica com um selo e a medalha de bronze. A prata, o ouro e o diamante ganham-se a andar a pé. Toca num selo para ver o progresso.', entry:'Entrada',
@@ -429,7 +452,7 @@ pt: {
   nbDist:'a {km} km de ti', nbRead:'Ler na Wikipédia', nbNext:'Outro lugar', nbCredit:'Texto da Wikipédia (CC BY-SA 4.0). A foto tem o autor indicado no artigo.', nbNoPos:'Começa uma viagem para ver o que há pelo caminho.', hereLoading:'A carregar a descrição…',
   exploreTitle:'Explorar', profileTitle:'Perfil', diaryHead:'Diário de exploração', stSteps:'passos dados', stKm:'km percorridos', stCountries:'países', stTrips:'viagens concluídas',
   missTitle:'Missões', missWeek:'Semana de {d}', mDaySteps:'Anda {n} passos hoje', mWeekKmRow:'Anda {n} km esta semana', mWeekDaysRow:'Em {n} dias, anda {g} passos',
-  mDay:'passos de hoje', mWeekKm:'km da semana', mWeekDays:'dias da semana', toMission:'Missão cumprida: <b>{name}</b> · +{n} AC', missGot:'feita',
+  mDay:'passos de hoje', mWeekKm:'km da semana', mWeekDays:'dias da semana', toMission:'Missão cumprida: <b>{name}</b> · +{n} AC · +{x} XP', missGot:'feita',
   weekSteps:'Passos por dia', goalLbl:'objetivo {n}', daysTitle:'Dias', noDays:'Os teus dias aparecem aqui quando deres passos.', today:'Hoje',
   dKmWalk:'{n} km a pé', dKmRide:'{n} km em transporte', dCoins:'{n} AC', dPlaces:'{n} locais', dCountries:'{n} países novos', dNoEvents:'Sem descobertas neste dia.',
   stBest:'melhor dia (passos)', stAvg7:'média de passos, 7 dias', stStreak:'dias seguidos com objetivo', stDays:'dias com passos',
@@ -466,7 +489,7 @@ pt: {
   arriveRide:'De {mode}: {km} km em {time}. Moedas ganhas com passos durante a viagem: {n} AC.',
   kmSuffix:'km', dd:'{d} d {h} h', hh:'{h} h {m} min', mm:'{m} min',
   mBronze:'bronze', mSilver:'prata', mGold:'ouro', mDiamond:'diamante',
-  toMedal:'Medalha de {m}: <b>{name}</b> · +{n} AC', evMedal:'Medalha de {m}: {name}',
+  toMedal:'Medalha de {m}: <b>{name}</b> · +{n} AC · +{x} XP', evMedal:'Medalha de {m}: {name}',
   cWalked:'{a} km a pé neste país', cBronze:'Bronze: chegar ao país', cSilver:'Prata: {t} km a pé', cGold:'Ouro: {t} km a pé', cDiamond:'Diamante: bronze, prata, ouro e a seleção nacional', cpGeneral:'Geral', cpPlaces:'Locais', cpCapital:'Capital: {name}', cpExplored:'do país explorado', cpMedals:'Medalhas', cpNotYet:'Ainda não visitaste este país. Podes ver aqui o que há para descobrir.', cpLang:'Língua', cpLangs:'Línguas', cpCurrency:'Moeda', cpArea:'Área', cpSelection:'Seleção nacional', cpSelHint:'Descobre todos estes locais e junta bronze, prata e ouro para ganhar o diamante. Toca num local para o ver no mapa.', cpLoading:'A carregar a seleção…', cpOthers:'Outros locais descobertos', cpNoOthers:'Os outros locais que descobrires neste país aparecem aqui.', cSmall:'País pequeno: a prata e o ouro pedem menos km.',
   phaseHint:'Fase {p}: {n} passos por km a pé.', tutBtn:'Rever o tutorial', tutNext:'Seguinte', tutPrev:'Anterior', tutDone:'Começar', tutPage:'{a} de {b}',
   errNoLand:'Não há caminho a pé até lá: há mar pelo meio. Usa um barco ou um avião a partir de uma cidade com porto ou aeroporto.', seeTransport:'Ver transportes',
@@ -498,7 +521,7 @@ en: {
   errFailed:'The route could not be calculated. Check your internet connection and try again.',
   errKey:'The GraphHopper API key is missing. You can enter it in Settings.',
   arriveTitle:'You reached {city}', arriveBody:'{km} km in {n} steps.', arriveNext:'Choose a new destination', arriveStay:'Stay here',
-  toCountry:'New country in your passport: <b>{name}</b>', toCity:'City discovered: <b>{name}</b> · +{n} AC', toCapital:'Capital discovered: <b>{name}</b> · +{n} AC',
+  toCountry:'New country in your passport: <b>{name}</b>', toCity:'City discovered: <b>{name}</b> · +{n} AC · +{x} XP', toLevel:'You reached <b>level {n}</b>', toTitle:'Level {n}: new title <b>{name}</b>', evLevel:'Level {n} ({name})', dcMonument:'New monument discovered', dcCapital:'Capital discovered', dcCity:'City discovered', dcSel:'National selection: {a} of {b}', lvHead:'Stepyssey explorer', lvLevel:'Level {n}', lvNext:'{n} XP to level {l}', lvMax:'top level', toCapital:'Capital discovered: <b>{name}</b> · +{n} AC',
   toMonument:'Monument discovered: <b>{name}</b> · +{n} AC', toBank:'{n} steps saved for the next trip', toNoSave:'This browser does not allow saving progress.',
   toCountries:'No border data: countries are only detected on arrival.',
   passTitle:'Passport', passCount:'of 195 countries', passLead:'Every country you enter gets a stamp and the bronze medal. Silver, gold and diamond are earned on foot. Tap a stamp to see your progress.', entry:'Entry',
@@ -508,7 +531,7 @@ en: {
   nbDist:'{km} km from you', nbRead:'Read on Wikipedia', nbNext:'Another place', nbCredit:'Text from Wikipedia (CC BY-SA 4.0). The photo is credited in the article.', nbNoPos:'Start a trip to see what is along the road.', hereLoading:'Loading the description…',
   exploreTitle:'Explore', profileTitle:'Profile', diaryHead:'Exploration journal', stSteps:'steps taken', stKm:'km travelled', stCountries:'countries', stTrips:'trips completed',
   missTitle:'Missions', missWeek:'Week of {d}', mDaySteps:'Walk {n} steps today', mWeekKmRow:'Walk {n} km this week', mWeekDaysRow:'On {n} days, walk {g} steps',
-  mDay:'steps today', mWeekKm:'km this week', mWeekDays:'days this week', toMission:'Mission complete: <b>{name}</b> · +{n} AC', missGot:'done',
+  mDay:'steps today', mWeekKm:'km this week', mWeekDays:'days this week', toMission:'Mission complete: <b>{name}</b> · +{n} AC · +{x} XP', missGot:'done',
   weekSteps:'Steps per day', goalLbl:'goal {n}', daysTitle:'Days', noDays:'Your days show up here once you take steps.', today:'Today',
   dKmWalk:'{n} km on foot', dKmRide:'{n} km by transport', dCoins:'{n} AC', dPlaces:'{n} places', dCountries:'{n} new countries', dNoEvents:'No discoveries on this day.',
   stBest:'best day (steps)', stAvg7:'average steps, 7 days', stStreak:'days in a row with the goal', stDays:'days with steps',
@@ -545,7 +568,7 @@ en: {
   arriveRide:'By {mode}: {km} km in {time}. Coins earned from steps during the trip: {n} AC.',
   kmSuffix:'km', dd:'{d} d {h} h', hh:'{h} h {m} min', mm:'{m} min',
   mBronze:'bronze', mSilver:'silver', mGold:'gold', mDiamond:'diamond',
-  toMedal:'{m} medal: <b>{name}</b> · +{n} AC', evMedal:'{m} medal: {name}',
+  toMedal:'{m} medal: <b>{name}</b> · +{n} AC · +{x} XP', evMedal:'{m} medal: {name}',
   cWalked:'{a} km on foot in this country', cBronze:'Bronze: reach the country', cSilver:'Silver: {t} km on foot', cGold:'Gold: {t} km on foot', cDiamond:'Diamond: bronze, silver, gold and the national selection', cpGeneral:'Overview', cpPlaces:'Places', cpCapital:'Capital: {name}', cpExplored:'of the country explored', cpMedals:'Medals', cpNotYet:'You have not visited this country yet. See here what there is to discover.', cpLang:'Language', cpLangs:'Languages', cpCurrency:'Currency', cpArea:'Area', cpSelection:'National selection', cpSelHint:'Discover all of these places and hold bronze, silver and gold to earn the diamond. Tap a place to see it on the map.', cpLoading:'Loading the selection…', cpOthers:'Other places discovered', cpNoOthers:'Other places you discover in this country show up here.', cSmall:'Small country: silver and gold need fewer km.',
   phaseHint:'Phase {p}: {n} steps per km on foot.', tutBtn:'Review the tutorial', tutNext:'Next', tutPrev:'Back', tutDone:'Start', tutPage:'{a} of {b}',
   errNoLand:'There is no walking path there: there is sea in between. Use a boat or a plane from a city with a port or an airport.', seeTransport:'See transport',
@@ -662,7 +685,7 @@ var S, ROUTE = null, walkedFog = [], COUNTRIES = null, curFeat = null, storageOk
 function freshState() {
   var pt = (navigator.language || 'pt').toLowerCase().indexOf('pt') === 0;
   return { v: 2, lang: pt ? 'pt' : 'en', steps: 0, bank: 0, totalM: 0, rideM: 0,
-    coins: ECON.start, coinF: 0, cw: {}, medals: {}, travel: null, tut: false,
+    coins: ECON.start, coinF: 0, xp: 0, xpF: 0, conts: {}, cw: {}, medals: {}, travel: null, tut: false,
     settings: { stride: 0.75, scale: 1, autoSpeed: 'turbo', fog: true, engine: 'valhalla', ghKey: '', tmap: { plane: true, train: true, boat: true, bus: true } },
     pos: null, trip: null, countries: {}, cities: {}, monuments: {}, trails: [], trips: [], log: [], days: {}, miss: { c: {}, t: {} } };
 }
@@ -674,6 +697,7 @@ function loadState() {
       if (o && (o.v === 1 || o.v === 2)) {
         o.v = 2;
         var base = freshState(), k;
+        if (!('xp' in o)) { o.xp = retroXp(o); o.xpF = 0; } // jogos gravados antes dos níveis: XP pelo que já foi feito
         for (k in base) if (!(k in o)) o[k] = base[k];
         for (k in base.settings) if (!(k in o.settings)) o.settings[k] = base.settings[k];
         if (!o.miss.c) o.miss.c = {}; if (!o.miss.t) o.miss.t = {};
@@ -682,6 +706,14 @@ function loadState() {
     }
   } catch (e) { storageOk = false; }
   return freshState();
+}
+function retroXp(o) {
+  var x = Math.floor((o.steps || 0) * XPV.per1000 / 1000);
+  (o.log || []).forEach(function (e) {
+    if (e.k === 'city' || e.k === 'capital' || e.k === 'monument' || e.k === 'country') x += XPV[e.k];
+    else if (e.k === 'medal') { var m = String(e.id).split(':')[1]; x += m === 's' ? XPV.silver : m === 'g' ? XPV.gold : m === 'd' ? XPV.diamond : 0; }
+  });
+  return x;
 }
 var saveTimer = null;
 function saveNow() {
@@ -786,6 +818,16 @@ function stepsForDistance(distM) { // passos para andar distM a partir do que j�
 }
 /* Atlas Coins */
 function earn(n) { S.coins += n; dayRec().co += n; return n; }
+function xpFor(lv) { return XPV.k * (lv - 1) * (lv - 1); }
+function levelOf(xp) { return Math.max(1, Math.min(XPV.max, Math.floor(Math.sqrt(Math.max(0, xp) / XPV.k) + 1e-9) + 1)); }
+function titleOf(lv) { var r = TITLES[0]; for (var i = 0; i < TITLES.length; i++) if (lv >= TITLES[i][0]) r = TITLES[i]; return r[S.lang === 'en' ? 2 : 1]; }
+function gainXp(n) {
+  if (!(n > 0)) return 0;
+  var a = levelOf(S.xp); S.xp += n; var b = levelOf(S.xp);
+  if (b > a) { S.log.push({ t: Date.now(), k: 'level', id: b }); toast(t(titleOf(b) !== titleOf(a) ? 'toTitle' : 'toLevel', { n: b, name: esc(titleOf(b)) }), 'level'); }
+  return n;
+}
+function stepXp(n) { S.xpF = (S.xpF || 0) + n * XPV.per1000 / 1000; var w = Math.floor(S.xpF + 1e-9); if (w > 0) { S.xpF -= w; gainXp(w); } }
 function stepCoins(n, mult) { S.coinF += n * mult / ECON.stepsPerCoin; var w = Math.floor(S.coinF + 1e-9); if (w > 0) { S.coins += w; S.coinF -= w; dayRec().co += w; } return w; }
 
 /* Diário por dias e missões (ESPEC §9): S.days[AAAA-MM-DD] com a data local.
@@ -825,7 +867,8 @@ function missionState() {
 function claimMission(key, cond, rew, nameKey) {
   if (!cond || S.miss.c[key]) return;
   S.miss.c[key] = Date.now(); S.coins += rew;
-  toast(t('toMission', { name: esc(t(nameKey)), n: rew }));
+  var x = gainXp(XPV[nameKey] || 0);
+  toast(t('toMission', { name: esc(t(nameKey)), n: rew, x: x }));
 }
 function checkMissions() {
   var m = missionState();
@@ -839,7 +882,7 @@ function checkMissions() {
    ===================================================================== */
 function addSteps(n) {
   n = Math.max(0, Math.floor(n)); if (!n) return;
-  S.steps += n; dayRec().st += n; checkMissions();
+  S.steps += n; dayRec().st += n; stepXp(n); checkMissions();
   if (S.travel) { // a viajar de transporte: os passos não andam, dão moedas a dobrar
     var c = stepCoins(n, ECON.travelMult); S.travel.earned = (S.travel.earned || 0) + c; saveSoon(); requestRender(); return;
   }
@@ -911,7 +954,10 @@ function enterCountry(cc) {
   if (!S.countries[cc]) {
     S.countries[cc] = { at: Date.now() }; dayRec().cn.push(cc);
     S.log.push({ t: Date.now(), k: 'country', id: cc });
-    toast(t('toCountry', { name: esc(countryName(cc)) }));
+    var cx = XPV.country, ct = CINFO && CINFO[cc] && CINFO[cc][0];
+    if (ct && !S.conts[ct]) { var first = Object.keys(S.conts).length === 0; S.conts[ct] = Date.now(); if (!first) cx += XPV.continent; } // o continente de partida não conta como novo
+    if (Object.keys(S.countries).length === 1) cx = 0; // o país de partida também não
+    toast(t('toCountry', { name: esc(countryName(cc)) }) + (cx ? ' · +' + nf(gainXp(cx)) + ' XP' : ''));
     stampFx(cc); setBadge('passport', true); syncCountryLayer();
   }
 }
@@ -920,7 +966,10 @@ function discoverPoi(q) {
   store[q.id] = { at: Date.now() }; dayRec().pl++;
   S.log.push({ t: Date.now(), k: q.kind === 'city' ? (q.capital ? 'capital' : 'city') : 'monument', id: q.id });
   var n = earn(q.kind === 'city' ? (q.capital ? ECON.capital : ECON.city) : ECON.monument);
-  toast(t(q.kind === 'city' ? (q.capital ? 'toCapital' : 'toCity') : 'toMonument', { name: esc(placeName(q)), n: n }));
+  var x = gainXp(q.kind === 'city' ? (q.capital ? XPV.capital : XPV.city) : XPV.monument);
+  var list = q.cc ? selPlaces(q.cc) : null, inSel = !!(list && list.indexOf(q) >= 0);
+  if (q.kind === 'monument' || q.capital || inSel) discFx(q, n, x, inSel ? list : null);
+  else toast(t('toCity', { name: esc(placeName(q)), n: n, x: x }));
   setBadge('collections', true); syncPoiMarker(q); checkDiamond(q.cc);
 }
 /* Medalhas: bronze à chegada (selo), prata e ouro por km a pé no país, diamante com as três anteriores e a seleção nacional completa.
@@ -942,8 +991,9 @@ function awardMedal(cc, k) {
   var m = S.medals[cc] || (S.medals[cc] = {}); if (m[k]) return;
   m[k] = Date.now();
   var n = earn(k === 's' ? ECON.silver : k === 'g' ? ECON.gold : ECON.diamond);
+  var x = gainXp(k === 's' ? XPV.silver : k === 'g' ? XPV.gold : XPV.diamond);
   S.log.push({ t: Date.now(), k: 'medal', id: cc + ':' + k });
-  toast(t('toMedal', { m: medalWord(k), name: esc(countryName(cc)), n: n }));
+  toast(t('toMedal', { m: medalWord(k), name: esc(countryName(cc)), n: n, x: x }));
   setBadge('passport', true);
 }
 function checkMedals(cc) {
@@ -1862,6 +1912,22 @@ function openCountry(cc, tab) {
     closeModal(); showTab('map'); setFollow(false); if (mapReady) map.flyTo({ center: q.p, zoom: Math.max(q.mz || 10, 11.5), duration: 1200 });
   };
 }
+/* Cartão de descoberta: aparece por cima do mapa sem bloquear nada; tocar abre o lugar. */
+var discTimer = null, discQueue = [];
+function discFx(q, coins, xp, list) {
+  discQueue.push({ q: q, c: coins, x: xp, sel: list ? [selFound(list), list.length] : null });
+  if (discQueue.length > 4) discQueue.shift();
+  if (!discTimer) discNext();
+}
+function discNext() {
+  var fx = el('discfx'), d = discQueue.shift();
+  if (!fx || !d) { discTimer = null; if (fx) { fx.hidden = true; fx.innerHTML = ''; } return; }
+  var q = d.q, kind = t(q.kind === 'city' ? (q.capital ? 'dcCapital' : 'dcCity') : 'dcMonument');
+  fx.innerHTML = '<button type="button" class="dcard"><small>' + esc(kind) + '</small><b class="nm">' + esc(placeName(q)) + '</b>' + (q.cc ? '<span class="wh">' + esc(countryName(q.cc)) + '</span>' : '') +
+    '<span class="rw"><span class="ac">+' + nf(d.c) + ' AC</span><span class="xp">+' + nf(d.x) + ' XP</span></span>' + (d.sel ? '<span class="sl">' + esc(t('dcSel', { a: d.sel[0], b: d.sel[1] })) + '</span>' : '') + '</button>';
+  fx.hidden = false; fx.firstChild.onclick = function () { clearTimeout(discTimer); discTimer = null; discQueue = []; fx.hidden = true; fx.innerHTML = ''; openPoi(q); };
+  discTimer = setTimeout(discNext, discQueue.length ? 2200 : 4500);
+}
 var fxTimer = null;
 function stampFx(cc) {
   var fx = el('stampfx'); if (!fx) return;
@@ -1924,6 +1990,7 @@ function collectionsHtml() {
 function tripEnds(tr) { var a = tr.fromId && placeById(tr.fromId), b = tr.toId && placeById(tr.toId); return (a ? placeName(a) : (tr.fromName || t('here'))) + ' → ' + (b ? placeName(b) : (tr.toName || '?')) + (tr.mode ? ' (' + modeWord(tr.mode) + ')' : ''); }
 function eventText(e) {
   if (e.k === 'medal') { var mp = String(e.id).split(':'); return t('evMedal', { m: medalWord(mp[1]), name: countryName(mp[0]) }); }
+  if (e.k === 'level') return t('evLevel', { n: e.id, name: titleOf(e.id) });
   if (e.k === 'sea' || e.k === 'gap') return t(e.k === 'gap' ? 'evGap' : 'evSea');
   var name = e.k === 'country' ? countryName(e.id) : (function () { var q = POI_BY_ID[e.id]; return q ? placeName(q) : e.id; })();
   return t(e.k === 'country' ? 'evCountry' : e.k === 'capital' ? 'evCapital' : e.k === 'city' ? 'evCity' : 'evMonument', { name: name });
@@ -2003,7 +2070,10 @@ function daysHtml() {
 function exploreHtml() { return missionsHtml() + dayStatsTiles(); }
 function profileHtml() {
   var done = S.trips.filter(function (x) { return !x.partial; }).length;
-  var h = '<div class="stats"><div><b>' + nf(S.steps) + '</b><span>' + esc(t('stSteps')) + '</span></div><div><b>' + km(S.totalM) + '</b><span>' + esc(t('stKm')) + '</span></div>' +
+  var lv = levelOf(S.xp), a = xpFor(lv), b = lv < XPV.max ? xpFor(lv + 1) : a, fr = b > a ? (S.xp - a) / (b - a) : 1;
+  var h = '<div class="lvl"><small>' + esc(t('lvHead')) + '</small><b>' + esc(titleOf(lv)) + '</b><span class="ln">' + esc(t('lvLevel', { n: lv })) + '</span><div class="bar"><i style="width:' + Math.round(Math.max(0, Math.min(1, fr)) * 100) + '%"></i></div>' +
+    '<div class="nx"><span>' + nf(Math.floor(S.xp)) + ' XP</span><span>' + (lv < XPV.max ? esc(t('lvNext', { n: nf(Math.ceil(b - S.xp)), l: lv + 1 })) : esc(t('lvMax'))) + '</span></div></div>';
+  h += '<div class="stats"><div><b>' + nf(S.steps) + '</b><span>' + esc(t('stSteps')) + '</span></div><div><b>' + km(S.totalM) + '</b><span>' + esc(t('stKm')) + '</span></div>' +
     '<div><b>' + Object.keys(S.countries).length + '</b><span>' + esc(t('stCountries')) + '</span></div><div><b>' + done + '</b><span>' + esc(t('stTrips')) + '</span></div>' +
     '<div><b>' + nf(S.coins) + '</b><span>' + esc(t('stCoins')) + '</span></div><div><b>' + km(S.rideM) + '</b><span>' + esc(t('stRide')) + '</span></div></div>';
   h += '<div class="coll"><h3 style="margin-top:20px">' + esc(t('diaryHead')) + '</h3>' + daysHtml();
@@ -2411,7 +2481,7 @@ function boot() {
   loadStages();
   if (!S.tut) openTutorial(); else if (!S.pos) openPlanner();
 }
-window.__passos = { setSelecao: function (j) { SEL = j.s || j; }, setInfo: function (j) { CINFO = j.i || j; }, selPlaces: selPlaces, openCountry: openCountry, checkDiamond: checkDiamond, isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, openPoi: openPoi, showArrival: showArrival, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
+window.__passos = { enterCountry: enterCountry, xpv: XPV, levelOf: levelOf, xpFor: xpFor, titleOf: titleOf, gainXp: gainXp, retroXp: retroXp, setSelecao: function (j) { SEL = j.s || j; }, setInfo: function (j) { CINFO = j.i || j; }, selPlaces: selPlaces, openCountry: openCountry, checkDiamond: checkDiamond, isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, openPoi: openPoi, showArrival: showArrival, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
   geo: { hav: hav, decodePolyline: decodePolyline, buildRoute: buildRoute, locate: locate, sliceRoute: sliceRoute, decimate: decimate, geomContains: geomContains },
   iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, travelPoint: travelPoint, saveNow: saveNow, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
   net: function () { return buildNet(); }, playerMode: function () { return playerMode; }, tmarkers: function () { return Object.keys(TM.mk).length; }, titems: function () { return transportItems(); }, openStop: openStop, setAirports: function (a) { AIRPORTS = a; NET = null; }, setRail: function (j) { RAIL = j ? makeRail(j) : false; NET = null; }, setRailLines: function (j) { RAIL_LINES = j.paths; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };

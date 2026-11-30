@@ -311,7 +311,7 @@ Estado: o ponto 1 esta feito; os restantes aguardam, um de cada vez, quando o Lu
 
 1. **Menu inferior com 5 botoes** (Mapa, Passaporte, Explorar, Coleções, Perfil). FEITO. Explorar = missoes e estatisticas de objetivos; Perfil = totais, diario (dias, viagens, descobertas) e botao para Definicoes (a engrenagem do topo continua).
 2. **Pagina do pais e novo diamante**: FEITO (ver 9.1). diamante = medalhas anteriores + todos os locais de uma lista fixa curada por pais (5 a 15, alcancaveis a pe; cuidado com ilhas e paises pequenos). Novos locais no futuro nao retiram diamantes ja ganhos.
-3. **XP, niveis (1 a 100) e cartao de descoberta**: ponto central onde cada descoberta alimenta XP, conquistas, postais e medalhas. Niveis nao bloqueiam paises nem transportes. Valores de XP por balancear com simulacao.
+3. **XP, niveis (1 a 100) e cartao de descoberta**: FEITO (ver 9.2). ponto central onde cada descoberta alimenta XP, conquistas, postais e medalhas. Niveis nao bloqueiam paises nem transportes. Valores de XP por balancear com simulacao.
 4. **Album de bilhetes**: gerado a partir das viagens ja registadas (origem, destino, transporte, distancia, custo, data); um estilo por transporte; partilha como imagem.
 5. **Conquistas** (comecar com cerca de 40, crescer ate ~150): caminhada, exploracao, transportes, colecionismo.
 6. **Capas e identificacao do passaporte** (capas desbloqueaveis por AC ou conquistas).
@@ -327,3 +327,14 @@ Fora de ambito por agora: expedicoes e eventos temporarios. Antes da Play Store:
 - Pontos do mundo que coincidem com pontos escritos a mao (Lisboa, Torre de Belem...) sao resolvidos por `ALIAS` em `addWorld`.
 - **Ficha do pais**: `data/paises_info.json` (`{v, i:{CC:[continente, capital, area km2, [linguas ISO 639-3], [moedas ISO 4217]]}}`), tirada de mledoze/countries (ODbL). Nomes de linguas e moedas vem de `Intl.DisplayNames`. Sem populacao por agora.
 - **Pagina do pais** (`openCountry(cc, tab)`): cabecalho com bandeira, continente e capital; separador Geral (percentagem explorada, cidades, monumentos, quatro medalhas, lingua, moeda, area) e separador Locais (selecao nacional com os descobertos marcados e os nomes visiveis para planear; tocar leva ao local no mapa; outros locais descobertos). Abre tambem para paises por visitar (as casas vazias do passaporte sao botoes). O separador Colecao (postais, souvenirs) entra com os pontos 7 e 8.
+
+### 9.2 Experiencia, niveis e cartao de descoberta (ponto 3, feito em 2026-11-30)
+
+- **Escolhas do Luis**: curva B e opcao 2 (explorar vale mais do que so andar), depois de uma simulacao: 10 000 passos/dia dao cerca de 260 a 300 XP/dia; nivel 20 em 3 meses, 50 em ano e meio, 100 em 6 anos e meio.
+- **Curva** (`XPV`, `xpFor`, `levelOf`): nivel n pede 60 x (n-1)^2 XP; maximo 100 (588 060 XP).
+- **Ganhos**: 10 XP por 1 000 passos (fracao guardada em `S.xpF`); cidade 100; capital 400; monumento 150; pais novo 1 000 (o de partida nao conta); continente novo +1 000 (o de partida nao conta; `S.conts`); prata 300; ouro 1 000; diamante 3 000; missao do dia 25; km da semana 100; dias da semana 60.
+- **Titulos** (`TITLES`): Turista 1, Viajante 5, Aventureiro 10, Explorador 20, Globetrotter 35, Mestre Explorador 50, Embaixador Mundial 75, Lenda do Atlas 100.
+- Os niveis nao bloqueiam nada e nao dao Atlas Coins (a economia ja tem moedas a mais); recompensas de nivel (capas, titulos) ficam para o ponto 6.
+- Subir de nivel: aviso e entrada `level` no diario. Jogos gravados antes disto recebem XP retroativo (`retroXp`: passos + diario).
+- **Perfil**: cartao no topo com titulo, nivel, barra e XP em falta.
+- **Cartao de descoberta** (`discFx`, `#discfx`): para monumentos, capitais e locais da selecao nacional; mostra nome, pais, +AC, +XP e o progresso da selecao; nao bloqueia o mapa, some ao fim de 4,5 s (fila ate 4) e tocar abre o lugar. Cidades comuns continuam com aviso simples, agora com XP.
