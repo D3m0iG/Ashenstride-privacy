@@ -1,7 +1,8 @@
 {
- "gerado": "2026-11-30 10:23 UTC",
+ "gerado": "2026-11-30 11:09 UTC",
  "ultimo_grupo": [
-  "DE"
+  "GB",
+  "IE"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -208,14 +209,14 @@
   "TT"
  ],
  "nos": 35030,
- "etapas": 93334,
- "km_total": 4897518,
- "bytes_desenho": 58841096,
+ "etapas": 93364,
+ "km_total": 4898834,
+ "bytes_desenho": 58857954,
  "esta_corrida": {
-  "ok": 10,
-  "barco": 6
+  "barco": 25,
+  "ok": 30
  },
- "falhadas_total": 6157,
+ "falhadas_total": 6149,
  "componentes": [
   15451,
   4783,
@@ -223,7 +224,7 @@
   2933,
   1404,
   1048,
-  843,
+  844,
   310,
   295,
   266,
@@ -361,16 +362,16 @@
    "Yujing"
   ],
   [
-   "Vittoria",
-   "Villabate",
-   "Trapani",
-   "Termini Imerese"
-  ],
-  [
    "Portadown",
    "Omagh",
    "Newtownards",
    "Newtownabbey"
+  ],
+  [
+   "Vittoria",
+   "Villabate",
+   "Trapani",
+   "Termini Imerese"
   ],
   [
    "Welisara",
@@ -409,5 +410,5 @@
    "Vallensbæk"
   ]
  ],
- "segundos": 4
+ "segundos": 21
 }
