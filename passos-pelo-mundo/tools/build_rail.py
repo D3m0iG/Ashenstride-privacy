@@ -10,8 +10,8 @@ Dois passos:
 
   2. juntar   <pasta com os esqueletos> [saida.json]
      Junta os esqueletos (liga as pontas das linhas que atravessam fronteiras),
-     escolhe a estação de cada cidade grande (50 000 habitantes ou mais, ou
-     capital) e calcula as ligações directas entre estações vizinhas.
+     escolhe a estação de cada cidade (15 000 habitantes ou mais, capital ou
+     capital de distrito) e calcula as ligações directas entre estações vizinhas.
      Escreve data/trens.json:
        {"v":1, "stations":[[lon,lat,"nome"],...], "links":[[i,j,metros],...]}
 
@@ -39,6 +39,7 @@ LIGACAO_MAX_M = 700000    # uma ligação directa entre estações vizinhas não
 GEO_M = 200               # desenho das linhas: pontos pelo menos a 200 m uns dos outros (esqueleto)
 LINHA_M = 800             # desenho final de cada ligação: pontos pelo menos a 800 m uns dos outros (sobe sozinho se o ficheiro passar de LINHAS_MAX_MB)
 ZONA_M = 1500             # à volta de cada estação escolhida: chegar a esta zona é chegar à estação (linhas paralelas não contornam estações)
+HAB_MIN = 15000           # cidades com estação: 15 000 habitantes ou mais (antes 50 000), mais capitais e capitais de distrito
 POR_ESTACAO = 8           # cada estação fica ligada, no máximo, às 8 vizinhas mais próximas
 LINHAS_MAX_MB = 25        # o telemóvel descarrega este ficheiro todo ao comprar o primeiro bilhete
 
@@ -274,7 +275,7 @@ def juntar(pasta, saida=None):
 
     # cidades grandes → estação mais próxima do centro (até 6 km)
     cid = json.load(open(os.path.join(DATA, 'cidades.json'), encoding='utf-8'))
-    hubs = [c for c in cid if c[6] >= 50000 or c[7]]
+    hubs = [c for c in cid if c[6] >= HAB_MIN or c[7] or (len(c) > 8 and c[8])]   # todas as cidades do ficheiro (15 000 hab. ou mais), capitais e capitais de distrito
     est_pts = xyz([e[0] for e in estacoes], [e[1] for e in estacoes])
     earv = cKDTree(est_pts)
     hub_pts = xyz([c[4] for c in hubs], [c[5] for c in hubs])
