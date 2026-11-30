@@ -292,3 +292,8 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
 ## 8m. Travessias de barco curtas contam como etapa a pé
 
 - `build_stages.py` tem `FERRY_MAX_KM` (entrada `barco_max_km` do workflow, 0 por omissão): uma ligação que só existe com barco passa a ser etapa a pé se o barco tiver até esse valor (6 km sugeridos: rios e baías). Resolve casos como Dordrecht–Papendrecht, em que a falta da ligação obrigava a uma volta de 100 km por Gouda. As ligações com `barco` já falhadas são recalculadas quando `barco_max_km` > 0.
+
+## 8n. Monumentos por caixa de coordenadas
+
+- A pergunta por país não serve para territórios cujos lugares no Wikidata têm o país da metrópole (Guadalupe, Macau, Reunião…) nem funcionou para os Países Baixos. `build_monuments_extra.py caixa` (workflow `build-monuments-caixa.yml`) pesquisa por caixa à volta das cidades do país e só guarda o que fica mais perto de uma cidade desse país. Resultado: 21 385 monumentos; só a Ilha do Natal (CX) e as Terras Austrais (TF) ficam sem monumentos.
+- Depois de cada corrida de `build-stages.yml` refaz-se `data/paises.json` com `python3 tools/build_transport.py --so-paises` (km da rede a pé por país).
