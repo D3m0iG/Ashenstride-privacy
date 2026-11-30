@@ -189,6 +189,9 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
   76 ficaram sem porto (ex.: Los Angeles, Sassari, Port Sudan), muitas porque o porto fica a mais de 12 km.
 - 2.ª passagem (`build-ports-extra.yml`, `build_ports.py completar`): só essas 76 cidades, raio 35 km.
   Acrescenta ao `portos.json`; o que continuar sem porto fica no centro da cidade.
+- Resultado final: 740 portos no ficheiro; das 578 cidades de barco só 27 ficaram sem porto (sobretudo
+  portos de rio no Congo, Amazónia e Sibéria, mais Port Sudan, Pemba, Labasa, Bandar Lampung e Grytviken).
+  Los Angeles ficou com o terminal de Marina del Rey (~20 km do centro) e Sassari com o cais de Porto Torres.
 
 ## 8f. Onde se parte e onde se chega
 
