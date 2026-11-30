@@ -303,3 +303,19 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
 - Os 195 países têm um carimbo ilustrado em `data/selos/<CC>.webp` (360 px de largura, fundo transparente, uma cor de tinta por país). Foram gerados no ChatGPT em folhas de 10 (texto em inglês fixo: nome do país em maiúsculas e o monumento) e recortados com `cut.py` (componentes ligados + transparência por luminância). A lista `SELOS` no `index.html` diz quais usam imagem; os restantes caem no carimbo desenhado em CSS.
 - No passaporte e no efeito de carimbo o selo aparece com a data por baixo, os quatro pontos de medalha e um brilho à volta na cor da medalha mais alta (bronze, prata, ouro, diamante; classes `t-b/t-s/t-g/t-d` com `--halo`).
 - Peso total ~14 MB; as imagens só são pedidas para países já visitados (`loading="lazy"`). Antes da Play Store, mover para o armazenamento externo com o resto dos dados.
+
+
+## 9. Roteiro das ideias do ChatGPT (ordem acordada em 2026-11-30)
+
+Estado: o ponto 1 esta feito; os restantes aguardam, um de cada vez, quando o Luis disser.
+
+1. **Menu inferior com 5 botoes** (Mapa, Passaporte, Explorar, Coleções, Perfil). FEITO. Explorar = missoes e estatisticas de objetivos; Perfil = totais, diario (dias, viagens, descobertas) e botao para Definicoes (a engrenagem do topo continua).
+2. **Pagina do pais e novo diamante**: diamante = medalhas anteriores + todos os locais de uma lista fixa curada por pais (5 a 15, alcancaveis a pe; cuidado com ilhas e paises pequenos). Novos locais no futuro nao retiram diamantes ja ganhos.
+3. **XP, niveis (1 a 100) e cartao de descoberta**: ponto central onde cada descoberta alimenta XP, conquistas, postais e medalhas. Niveis nao bloqueiam paises nem transportes. Valores de XP por balancear com simulacao.
+4. **Album de bilhetes**: gerado a partir das viagens ja registadas (origem, destino, transporte, distancia, custo, data); um estilo por transporte; partilha como imagem.
+5. **Conquistas** (comecar com cerca de 40, crescer ate ~150): caminhada, exploracao, transportes, colecionismo.
+6. **Capas e identificacao do passaporte** (capas desbloqueaveis por AC ou conquistas).
+7. **Postais** (pelo menos um por pais; ilustracoes proprias, nunca fotos de terceiros).
+8. **Souvenirs e lojas** (sumidouro de Atlas Coins; arte propria; precos a balancear).
+
+Fora de ambito por agora: expedicoes e eventos temporarios. Antes da Play Store: mover dados pesados (selos, postais) para armazenamento externo e prever copia de seguranca do progresso.
