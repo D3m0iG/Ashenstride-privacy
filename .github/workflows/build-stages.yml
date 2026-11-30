@@ -12,6 +12,9 @@ on:
         description: 'Países (códigos) a calcular só pelo servidor de demonstração, sem construir o Valhalla (ex.: CN HK MO)'
         type: string
         default: ''
+      barco_max_km:
+        description: 'Aceitar como etapa a pé travessias de barco até X km (rio, baía) onde não há ponte para peões; 0 = não aceitar'
+        default: '0'
       fronteiras:
         description: 'Calcular no fim as ligações entre grupos (servidor de demonstração)'
         type: boolean
@@ -134,6 +137,7 @@ jobs:
           PAISES: ${{ matrix.paises }}
           MODO: local
           MAX_KM: ${{ inputs.max_km }}
+          FERRY_MAX_KM: ${{ inputs.barco_max_km }}
         run: python passos-pelo-mundo/tools/build_stages.py
       - name: Guardar no repositório
         if: steps.dec.outputs.run == '1'

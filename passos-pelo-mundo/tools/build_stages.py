@@ -28,6 +28,7 @@ TODOS = os.environ.get('TODOS', os.environ.get('PAISES', 'PT')).split()
 MAX_M = float(os.environ.get('MAX_KM', '150')) * 1000
 if MODO == 'demo': MAX_M = min(MAX_M, 240000.0)  # limite do servidor de demonstração
 TOL_M = float(os.environ.get('TOL_M', '15'))
+FERRY_MAX_M = float(os.environ.get('FERRY_MAX_KM', '0')) * 1000  # travessias de barco curtas (rio, baía) contam como etapa a pé
 os.makedirs(OUT, exist_ok=True)
 
 def hav(a, b):
@@ -106,9 +107,13 @@ def route(a, b):
         return None, 'erro'
     legs = j.get('trip', {}).get('legs') or []
     if not legs: return None, 'erro'
+    ferry_m = 0.0; tem_barco = False
     for m in legs[0].get('maneuvers', []):
         if m.get('type') in (28, 29) or m.get('travel_mode') == 'transit' or m.get('ferry'):
-            return None, 'barco'
+            tem_barco = True
+            if m.get('type') == 28: ferry_m += (m.get('length') or 0) * 1000.0
+    if tem_barco and (FERRY_MAX_M <= 0 or ferry_m <= 0 or ferry_m > FERRY_MAX_M):
+        return None, 'barco'
     return (decode(legs[0]['shape']), j['trip']['summary']['length'] * 1000.0), 'ok'
 
 def chunk_name(lon, lat): return 'c_%d_%d' % (math.floor(lon), math.floor(lat))
@@ -152,7 +157,7 @@ def main():
         if (ga, gb) in edges: continue
         if MODO == 'local':
             if nodes[p[0]][3] not in PAISES or nodes[p[1]][3] not in PAISES: continue
-            if key in failed and failed[key] in ('barco', 'desvio'): continue
+            if key in failed and (failed[key] == 'desvio' or (failed[key] == 'barco' and FERRY_MAX_M <= 0)): continue
         else:
             if nodes[p[0]][3] not in covered or nodes[p[1]][3] not in covered: continue
             if key in failed and failed[key] in ('barco', 'desvio'): continue
