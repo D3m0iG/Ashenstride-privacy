@@ -1,0 +1,57 @@
+name: Gerar monumentos extra
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: monumentos-extra
+jobs:
+  fatia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Procurar os monumentos desta fatia no Wikidata
+        continue-on-error: true
+        run: |
+          mkdir -p out
+          timeout 6600 python passos-pelo-mundo/tools/build_monuments_extra.py fatia ${{ matrix.i }} 8 out/fatia-${{ matrix.i }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: monumentos-${{ matrix.i }}
+          path: out/fatia-${{ matrix.i }}.json
+          if-no-files-found: ignore
+  juntar:
+    needs: fatia
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: monumentos-*
+          path: fatias
+          merge-multiple: true
+      - name: Juntar as fatias
+        run: python passos-pelo-mundo/tools/build_monuments_extra.py juntar fatias
+      - name: Guardar no repositório
+        run: |
+          ls -l passos-pelo-mundo/data/monumentos.json
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add passos-pelo-mundo/data/monumentos.json passos-pelo-mundo/data/monumentos_por_classe.json passos-pelo-mundo/data/estatisticas.json
+          git diff --cached --quiet || git commit -m "Monumentos: muitos mais por cidade e país para os sem país (Wikidata)"
+          git pull --rebase -q origin main
+          git push

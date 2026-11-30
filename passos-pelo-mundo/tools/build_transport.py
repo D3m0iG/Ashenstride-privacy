@@ -37,6 +37,15 @@ def paises():
     print('paises.json:', len(out), 'países')
 
 
+# Aeroportos que o OurAirports marca sem serviço regular mas que o jogo quer ter (fechados desde 2022: incluídos para o jogo ser jogável).
+EXTRAS = [['KBP', 30.8947, 50.345, 'L', 'Boryspil International Airport', 'UA'],
+          ['IEV', 30.445, 50.4017, 'M', 'Kyiv Zhuliany International Airport', 'UA'],
+          ['LWO', 23.9561, 49.8125, 'M', 'Lviv Danylo Halytskyi International Airport', 'UA'],
+          ['ODS', 30.6769, 46.4268, 'M', 'Odesa International Airport', 'UA'],
+          ['HRK', 36.29, 49.9248, 'M', 'Kharkiv International Airport', 'UA'],
+          ['DNK', 35.1006, 48.3572, 'M', 'Dnipro International Airport', 'UA']]
+
+
 def aeroportos():
     req = urllib.request.Request(CSV_URL, headers={'User-Agent': 'stepyssey-build'})
     txt = urllib.request.urlopen(req, timeout=120).read().decode('utf-8')
@@ -54,6 +63,8 @@ def aeroportos():
         cod = r.get('iata_code') or r.get('ident') or ''
         rows.append([cod, round(lon, 4), round(lat, 4), 'L' if tipo == 'large_airport' else 'M',
                      (r.get('name') or '')[:60], r.get('iso_country') or ''])
+    tem = {x[0] for x in rows}
+    rows += [e for e in EXTRAS if e[0] not in tem]
     rows.sort(key=lambda x: (x[3] != 'L', x[0]))
     with open(os.path.join(DATA, 'aeroportos.json'), 'w', encoding='utf-8') as f:
         json.dump(rows, f, ensure_ascii=False, separators=(',', ':'))
