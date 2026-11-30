@@ -106,11 +106,12 @@ jobs:
           for b in ${{ matrix.bbox }}; do
             cc=${b%%:*}; box=${b#*:}
             ok=0
-            for srv in https://overpass-api.de/api/interpreter https://overpass.kumi.systems/api/interpreter https://overpass.private.coffee/api/interpreter; do
-              for t in 1 2 3; do
-                if curl -sS --fail --max-time 900 --data-urlencode "data=[out:xml][timeout:800];(way[\"highway\"]($box););(._;>;);out;" -o vh/$cc.osm $srv && [ $(stat -c%s vh/$cc.osm) -gt 2000 ] && ! grep -q "<remark>" vh/$cc.osm; then ok=1; break 2; fi
-                sleep 20
-              done
+            for srv in https://overpass-api.de/api/interpreter https://overpass.kumi.systems/api/interpreter https://overpass.private.coffee/api/interpreter https://maps.mail.ru/osm/tools/overpass/api/interpreter; do
+              code=$(curl -sS -A "PassosPeloMundo-build/1.0 (github actions)" --max-time 300 --data-urlencode "data=[out:xml][timeout:250];(way[\"highway\"]($box););(._;>;);out;" -o vh/$cc.osm -w "%{http_code}" $srv || true)
+              sz=$(stat -c%s vh/$cc.osm 2>/dev/null || echo 0)
+              echo "$cc $srv -> http $code, $sz bytes"
+              if [ "$code" = "200" ] && [ "$sz" -gt 2000 ] && ! grep -q "<remark>" vh/$cc.osm; then ok=1; break; fi
+              sleep 5
             done
             if [ $ok = 1 ]; then osmium cat vh/$cc.osm -o vh/$cc.osm.pbf --overwrite && echo "$cc: $(du -h vh/$cc.osm.pbf | cut -f1)"; else echo "FALHOU Overpass para $cc"; fi
             rm -f vh/$cc.osm
