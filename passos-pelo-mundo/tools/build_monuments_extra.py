@@ -114,6 +114,62 @@ def fatia(i, n, saida):
     print('fatia pronta:', len(achados), 'monumentos')
 
 
+def consulta_caixa(sw, ne, classes, minsl, lim, unesco=False):
+    """Mesma pergunta, mas por caixa de coordenadas: serve para territórios cujos lugares no Wikidata
+    não têm o país certo (Guadalupe, Macau…) e para países em que a pergunta por país devolveu zero."""
+    caixa = ('SERVICE wikibase:box { ?item wdt:P625 ?coord . bd:serviceParam wikibase:cornerSouthWest "Point(%.4f %.4f)"^^geo:wktLiteral ; '
+             'wikibase:cornerNorthEast "Point(%.4f %.4f)"^^geo:wktLiteral } ') % (sw[0], sw[1], ne[0], ne[1])
+    if unesco:
+        corpo = caixa + '?item wdt:P1435 wd:Q9259 ; wikibase:sitelinks ?sl . BIND("UNESCO" AS ?cls)'
+    else:
+        corpo = caixa + 'VALUES ?cls { %s } ?item wdt:P31 ?cls ; wikibase:sitelinks ?sl .' % ' '.join('wd:' + c for c in classes)
+    return ('SELECT ?item ?coord ?sl ?cls ?lpt ?len WHERE { %s FILTER(?sl >= %d) '
+            'OPTIONAL{?item rdfs:label ?lpt FILTER(lang(?lpt)="pt")} OPTIONAL{?item rdfs:label ?len FILTER(lang(?len)="en")} } '
+            'ORDER BY DESC(?sl) LIMIT %d') % (corpo, minsl, lim)
+
+
+def caixa(saida, forcar=''):
+    """Países com cidades e sem nenhum monumento (mais os pedidos em 'forcar'), por caixa de coordenadas."""
+    cid = json.load(open(os.path.join(DATA, 'cidades.json'), encoding='utf-8'))
+    mons = json.load(open(os.path.join(DATA, 'monumentos.json'), encoding='utf-8'))
+    com = set(m[3] for m in mons)
+    por = defaultdict(list)
+    for c in cid: por[c[3]].append(c)
+    alvo = sorted(set(cc for cc in por if cc not in com) | set(x for x in forcar.split(',') if x))
+    grade = defaultdict(list)
+    for c in cid: grade[(int(c[4] // 1), int(c[5] // 1))].append(c)
+
+    def pais_perto(lon, lat, maxm=40000):
+        melhor, bd = None, maxm
+        gx, gy = int(lon // 1), int(lat // 1)
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for c in grade.get((gx + dx, gy + dy), ()):
+                    d = hav(lon, lat, c[4], c[5])
+                    if d < bd: bd, melhor = d, c[3]
+        return melhor
+    print('caixa: %d países: %s' % (len(alvo), ' '.join(alvo)), flush=True)
+    achados = {}
+    for cc in alvo:
+        cs = por[cc]; n = len(cs)
+        sw = (min(c[4] for c in cs) - 0.2, min(c[5] for c in cs) - 0.2); ne = (max(c[4] for c in cs) + 0.2, max(c[5] for c in cs) + 0.2)
+        minsl, lim = (4, 400) if n >= 100 else (2, 100)
+        tmp = {}
+        res = sparql(consulta_caixa(sw, ne, list(CLASSES), minsl, lim)); time.sleep(2)
+        if res is None:
+            for cls in CLASSES:
+                linhas(sparql(consulta_caixa(sw, ne, [cls], minsl, max(20, lim // 4))), cc, tmp); time.sleep(2)
+        else: linhas(res, cc, tmp)
+        linhas(sparql(consulta_caixa(sw, ne, [], 1, 100, unesco=True)), cc, tmp); time.sleep(2)
+        bons = 0
+        for q, m in tmp.items():   # só os que ficam mesmo neste país (a caixa apanha vizinhos)
+            if pais_perto(m[4], m[5]) == cc: achados[q] = m; bons += 1
+        print('  %s: caixa %d, ficam %d (cidades %d, sl>=%d)' % (cc, len(tmp), bons, n, minsl), flush=True)
+        with open(saida, 'w', encoding='utf-8') as f:
+            json.dump(list(achados.values()), f, ensure_ascii=False, separators=(',', ':'))
+    print('caixa pronta:', len(achados), 'monumentos')
+
+
 def hav(lon1, lat1, lon2, lat2):
     R = 6371008.8
     p1, p2 = math.radians(lat1), math.radians(lat2)
@@ -176,6 +232,7 @@ def juntar(pasta, saida=None):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if len(a) == 4 and a[0] == 'fatia': fatia(int(a[1]), int(a[2]), a[3])
+    elif a and a[0] == 'caixa' and len(a) in (2, 3): caixa(a[1], a[2] if len(a) == 3 else '')
     elif len(a) in (2, 3) and a[0] == 'juntar': juntar(a[1], a[2] if len(a) == 3 else None)
     else:
         print(__doc__); sys.exit(2)

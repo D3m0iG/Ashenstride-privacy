@@ -1,0 +1,33 @@
+name: Gerar monumentos por caixa (países sem monumentos)
+on:
+  workflow_dispatch:
+    inputs:
+      forcar:
+        description: 'Países a refazer por caixa, mesmo que já tenham monumentos (ex.: NL)'
+        default: 'NL'
+permissions:
+  contents: write
+concurrency: monumentos-caixa
+jobs:
+  caixa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Procurar por caixa de coordenadas
+        run: |
+          mkdir -p out
+          python passos-pelo-mundo/tools/build_monuments_extra.py caixa out/caixa.json "${{ inputs.forcar }}"
+      - name: Juntar
+        run: python passos-pelo-mundo/tools/build_monuments_extra.py juntar out
+      - name: Guardar no repositório
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add passos-pelo-mundo/data/monumentos.json passos-pelo-mundo/data/monumentos_por_classe.json passos-pelo-mundo/data/estatisticas.json
+          git diff --cached --quiet || git commit -m "Monumentos: territórios e Países Baixos por caixa de coordenadas (Wikidata)"
+          git pull --rebase -q origin main
+          git push
