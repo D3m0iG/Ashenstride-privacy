@@ -1,30 +1,12 @@
 {
- "gerado": "2026-11-30 20:39 UTC",
+ "gerado": "2026-11-30 20:52 UTC",
  "ultimo_grupo": [
-  "KZ",
-  "UZ",
-  "TM",
-  "KG",
-  "TJ",
-  "AF",
-  "MN",
   "PK",
   "BD",
   "NP",
   "LK",
   "BT",
-  "MV",
-  "IN",
-  "TH",
-  "VN",
-  "KH",
-  "LA",
-  "MM",
-  "MY",
-  "SG",
-  "BN",
-  "PH",
-  "TL"
+  "MV"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -231,18 +213,18 @@
   "TT"
  ],
  "nos": 35030,
- "etapas": 94248,
- "km_total": 4973064,
- "bytes_desenho": 59805539,
+ "etapas": 94305,
+ "km_total": 4977941,
+ "bytes_desenho": 59935387,
  "esta_corrida": {
-  "ok": 42,
-  "barco": 3,
-  "desvio": 1,
-  "erro": 666
+  "ok": 57,
+  "barco": 35,
+  "erro": 38,
+  "desvio": 10
  },
- "falhadas_total": 6168,
+ "falhadas_total": 6111,
  "componentes": [
-  15614,
+  15635,
   4783,
   3508,
   3010,
@@ -434,5 +416,5 @@
    "Tanjay"
   ]
  ],
- "segundos": 31
+ "segundos": 3
 }
