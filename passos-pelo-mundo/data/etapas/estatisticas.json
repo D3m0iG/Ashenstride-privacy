@@ -1,9 +1,7 @@
 {
- "gerado": "2026-11-30 21:57 UTC",
+ "gerado": "2026-11-30 22:36 UTC",
  "ultimo_grupo": [
-  "KR",
-  "KP",
-  "TW"
+  "JP"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -210,31 +208,31 @@
   "TT"
  ],
  "nos": 35030,
- "etapas": 94450,
- "km_total": 4992222,
- "bytes_desenho": 60154272,
+ "etapas": 94482,
+ "km_total": 4995972,
+ "bytes_desenho": 60199951,
  "esta_corrida": {
-  "barco": 11,
-  "erro": 9,
-  "ok": 1
+  "barco": 111,
+  "ok": 32,
+  "erro": 11
  },
- "falhadas_total": 5966,
+ "falhadas_total": 5934,
  "componentes": [
   15664,
   4783,
   3508,
   3010,
   1404,
-  1048,
+  1212,
   844,
   310,
   295,
   266,
   247,
   236,
-  164,
   139,
-  139
+  139,
+  105
  ],
  "grupos_isolados": [
   [
@@ -302,12 +300,6 @@
    "Wonosobo",
    "Wonosari",
    "Wonopringgo"
-  ],
-  [
-   "Yukuhashi",
-   "Yokkaichi",
-   "Honmachi",
-   "Yanagawa"
   ],
   [
    "Heunghae",
@@ -410,7 +402,13 @@
    "Ualog",
    "Tinongan",
    "Tanjay"
+  ],
+  [
+   "Yaxing",
+   "Yinggen",
+   "Xiuying",
+   "Xinzhou"
   ]
  ],
- "segundos": 34
+ "segundos": 36
 }
