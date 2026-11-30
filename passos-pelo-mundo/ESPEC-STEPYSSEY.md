@@ -307,12 +307,12 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
 
 ## 9. Roteiro das ideias do ChatGPT (ordem acordada em 2026-11-30)
 
-Estado: o ponto 1 esta feito; os restantes aguardam, um de cada vez, quando o Luis disser.
+Estado: os pontos 1 a 4 estao feitos; os restantes aguardam, um de cada vez, quando o Luis disser.
 
 1. **Menu inferior com 5 botoes** (Mapa, Passaporte, Explorar, Coleções, Perfil). FEITO. Explorar = missoes e estatisticas de objetivos; Perfil = totais, diario (dias, viagens, descobertas) e botao para Definicoes (a engrenagem do topo continua).
 2. **Pagina do pais e novo diamante**: FEITO (ver 9.1). diamante = medalhas anteriores + todos os locais de uma lista fixa curada por pais (5 a 15, alcancaveis a pe; cuidado com ilhas e paises pequenos). Novos locais no futuro nao retiram diamantes ja ganhos.
 3. **XP, niveis (1 a 100) e cartao de descoberta**: FEITO (ver 9.2). ponto central onde cada descoberta alimenta XP, conquistas, postais e medalhas. Niveis nao bloqueiam paises nem transportes. Valores de XP por balancear com simulacao.
-4. **Album de bilhetes**: gerado a partir das viagens ja registadas (origem, destino, transporte, distancia, custo, data); um estilo por transporte; partilha como imagem.
+4. **Album de bilhetes**: FEITO (ver 9.3). gerado a partir das viagens ja registadas (origem, destino, transporte, distancia, custo, data); um estilo por transporte; partilha como imagem.
 5. **Conquistas** (comecar com cerca de 40, crescer ate ~150): caminhada, exploracao, transportes, colecionismo.
 6. **Capas e identificacao do passaporte** (capas desbloqueaveis por AC ou conquistas).
 7. **Postais** (pelo menos um por pais; ilustracoes proprias, nunca fotos de terceiros).
@@ -338,3 +338,11 @@ Fora de ambito por agora: expedicoes e eventos temporarios. Antes da Play Store:
 - Subir de nivel: aviso e entrada `level` no diario. Jogos gravados antes disto recebem XP retroativo (`retroXp`: passos + diario).
 - **Perfil**: cartao no topo com titulo, nivel, barra e XP em falta.
 - **Cartao de descoberta** (`discFx`, `#discfx`): para monumentos, capitais e locais da selecao nacional; mostra nome, pais, +AC, +XP e o progresso da selecao; nao bloqueia o mapa, some ao fim de 4,5 s (fila ate 4) e tocar abre o lugar. Cidades comuns continuam com aviso simples, agora com XP.
+
+### 9.3 Album de bilhetes (ponto 4, feito em 2026-11-30)
+
+- Fica em Coleções, no separador **Bilhetes** (ao lado de **Locais**). Um bilhete por viagem de transporte completa (`S.trips` com `mode`: avião, comboio, barco, autocarro, carro). Viagens a pé não geram bilhete.
+- Arte: 5 imagens feitas no ChatGPT (`assets/bilhetes/plane|train|boat|bus|car.webp`, 960x640, ~60-85 KB cada). Sem texto desenhado; o jogo escreve por cima. Zonas de texto em `TK` (pixéis da imagem original 1536x1024): zona principal (De, Para, km, custo) e talão (transporte, km, data, N.º).
+- Mostra resumo (n.º de bilhetes, km, contagem por transporte) e os bilhetes do mais recente para o mais antigo; N.º = ordem da viagem (0001...).
+- **Partilhar**: `ticketCanvas` desenha o bilhete a 1536x1024 num canvas e `shareTicket` usa Web Share com ficheiro (telemóvel) ou descarrega PNG. O canvas só pode ser exportado com a imagem do mesmo domínio (GitHub Pages/app); em `file://` o browser bloqueia (mostra aviso). Os testes T39 correm por http local.
+- Os bilhetes não dão XP nem AC. Ideia futura: conquistas por n.º de bilhetes (ponto 5).

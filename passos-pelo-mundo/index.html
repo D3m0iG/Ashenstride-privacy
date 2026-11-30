@@ -152,6 +152,23 @@ button.slot{background:none;font-family:inherit;width:100%}
 .stamp .nm{font-size:10px;font-weight:700;overflow-wrap:anywhere}
 .stamp .dt{font-size:9.5px}
 
+
+.cseg{display:flex;gap:6px;margin:0 0 12px}
+.cseg button{flex:1;border:1px solid var(--line,#d9d3c4);background:transparent;border-radius:999px;padding:8px 10px;font-weight:700;font-size:14px;color:var(--ink)}
+.cseg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tkchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tkchips span{font-size:12.5px;border-radius:999px;padding:4px 9px;background:rgba(0,0,0,.06);font-variant-numeric:tabular-nums}
+.tkw{margin:0 0 16px}
+.tk{position:relative;container-type:inline-size;aspect-ratio:3/2;background-size:100% 100%;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(10,18,40,.18)}
+.tk .tw{position:absolute;display:flex;flex-direction:column;justify-content:flex-start;padding:1.5cqw 0 0 1.6cqw;box-sizing:border-box;overflow:hidden;color:var(--tkink)}
+.tk .tl{font-size:2.6cqw;letter-spacing:.04em;opacity:.7;line-height:1.1}
+.tk .tn{font-size:4.8cqw;font-weight:800;line-height:1.08;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:1.6cqw}
+.tk .tm{font-size:2.8cqw;font-weight:600;margin-top:.8cqw;font-variant-numeric:tabular-nums}
+.tk .ts{align-items:center;justify-content:center;text-align:center;gap:1.2cqw;padding:0}
+.tk .tk1{font-size:2.5cqw;font-weight:700;letter-spacing:.05em}
+.tk .tk2{font-size:2.5cqw}
+.tk .tk3{font-size:5.2cqw;font-weight:800;line-height:1}
+.tkw .btn{margin-top:6px;padding:7px 12px;font-size:13px}
 .coll h3{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:700;margin:18px 0 8px}
 .coll h3:first-child{margin-top:4px}
 .coll h3 span{font-size:13px;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
@@ -446,6 +463,7 @@ pt: {
   toMonument:'Monumento descoberto: <b>{name}</b> · +{n} AC', toBank:'{n} passos guardados para a próxima viagem', toNoSave:'Este navegador não deixa gravar o progresso.',
   toCountries:'Sem dados de fronteiras: os países só são detetados à chegada.',
   passTitle:'Passaporte', passCount:'de 195 países', passLead:'Cada país onde entras fica com um selo e a medalha de bronze. A prata, o ouro e o diamante ganham-se a andar a pé. Toca num selo para ver o progresso.', entry:'Entrada',
+  tkLead:'Um bilhete por cada viagem de avião, comboio, barco, autocarro ou carro que fizeres.', tkNone:'Ainda não tens bilhetes. Viaja de transporte e o primeiro aparece aqui.', tkShare:'Partilhar bilhete', tkFrom:'DE', tkTo:'PARA', tkNo:'N.º', tkShared:'Bilhete guardado', tkErr:'Não foi possível criar a imagem do bilhete.', collPlaces:'Locais', collTickets:'Bilhetes', tkTotal:'{n} bilhetes, {km} km',
   collTitle:'Coleções', cities:'Cidades', capitals:'Capitais', monuments:'Monumentos', locked:'Por descobrir',
   collLead:'Cidades, capitais e monumentos de todo o mundo. Ficam descobertos quando o caminho passa perto.', andMore:'e mais {n} países',
   nbTitle:'Pelo caminho', nbLoading:'A procurar lugares perto de ti…', nbNone:'Não encontrei artigos da Wikipédia perto de ti. Caminha mais um pouco e tenta outra vez.', nbOffline:'Sem ligação à internet. Este cartão precisa de internet para mostrar o que há por perto.',
@@ -525,6 +543,7 @@ en: {
   toMonument:'Monument discovered: <b>{name}</b> · +{n} AC', toBank:'{n} steps saved for the next trip', toNoSave:'This browser does not allow saving progress.',
   toCountries:'No border data: countries are only detected on arrival.',
   passTitle:'Passport', passCount:'of 195 countries', passLead:'Every country you enter gets a stamp and the bronze medal. Silver, gold and diamond are earned on foot. Tap a stamp to see your progress.', entry:'Entry',
+  tkLead:'One ticket for each plane, train, boat, bus or car trip you take.', tkNone:'No tickets yet. Travel by transport and the first one shows up here.', tkShare:'Share ticket', tkFrom:'FROM', tkTo:'TO', tkNo:'No.', tkShared:'Ticket saved', tkErr:'Could not create the ticket image.', collPlaces:'Places', collTickets:'Tickets', tkTotal:'{n} tickets, {km} km',
   collTitle:'Collections', cities:'Cities', capitals:'Capitals', monuments:'Monuments', locked:'Not discovered yet',
   collLead:'Cities, capitals and monuments from all over the world. They are discovered when your path passes nearby.', andMore:'and {n} more countries',
   nbTitle:'By the road', nbLoading:'Looking for places near you…', nbNone:'No Wikipedia articles found near you. Walk a bit further and try again.', nbOffline:'No internet connection. This card needs internet to show what is nearby.',
@@ -1952,7 +1971,7 @@ function renderSheet() {
   var body = el('sheetBody'), title = el('sheetTitle');
   body.className = 'sheet-body' + (openTab === 'passport' ? ' guilloche' : '');
   if (openTab === 'passport') { title.textContent = t('passTitle'); body.innerHTML = passportHtml(); var sb = body.querySelectorAll('.stampbtn, button.slot'); for (var si = 0; si < sb.length; si++) sb[si].onclick = function () { openCountry(this.getAttribute('data-cc')); }; }
-  else if (openTab === 'collections') { title.textContent = t('collTitle'); body.innerHTML = collectionsHtml(); }
+  else if (openTab === 'collections') { title.textContent = t('collTitle'); body.innerHTML = collectionsHtml(); var cvb = body.querySelectorAll('.cseg button'); for (var ci = 0; ci < cvb.length; ci++) cvb[ci].onclick = function () { collView = this.getAttribute('data-cv'); renderSheet(); }; var tsb = body.querySelectorAll('.tkshare'); for (var ti = 0; ti < tsb.length; ti++) tsb[ti].onclick = function () { shareTicket(+this.getAttribute('data-n')); }; }
   else if (openTab === 'explore') { title.textContent = t('exploreTitle'); body.innerHTML = exploreHtml(); }
   else if (openTab === 'profile') { title.textContent = t('profileTitle'); body.innerHTML = profileHtml(); el('btnOpenSet').onclick = function () { showTab('settings'); }; }
   else if (openTab === 'settings') { title.textContent = t('setTitle'); body.innerHTML = settingsHtml(); bindSettings(); }
@@ -1981,11 +2000,78 @@ function collSection(titleKey, list, store) {
   }
   return h + '</ul>';
 }
+
+/* ---- Álbum de bilhetes (viagens de transporte) ---- */
+var TK = { // janelas de texto como pixéis da imagem 1536x1024: m = zona principal, s = talão
+  plane: { ink: '#1d3557', m: [70, 310, 1125, 825], s: [1175, 205, 1475, 845] },
+  train: { ink: '#1f4d2b', m: [70, 315, 1125, 835], s: [1175, 200, 1470, 855] },
+  boat:  { ink: '#0b4f5c', m: [85, 335, 1095, 805], s: [1190, 270, 1475, 810] },
+  bus:   { ink: '#3a2a1a', m: [72, 340, 1100, 815], s: [1190, 255, 1470, 810] },
+  car:   { ink: '#1d3557', m: [75, 345, 1100, 805], s: [1185, 232, 1472, 815] }
+};
+var collView = 'places';
+function rideTrips() { return S.trips.filter(function (x) { return x.mode && TK[x.mode] && !x.partial; }); }
+function tkPlace(tr, a) { var id = a ? tr.fromId : tr.toId, nm = a ? tr.fromName : tr.toName, q = id && placeById(id); return q ? placeName(q) : (nm || (a ? t('here') : '?')); }
+function tkPct(w) { return 'left:' + (w[0] / 15.36).toFixed(2) + '%;top:' + (w[1] / 10.24).toFixed(2) + '%;width:' + ((w[2] - w[0]) / 15.36).toFixed(2) + '%;height:' + ((w[3] - w[1]) / 10.24).toFixed(2) + '%'; }
+function ticketHtml(tr, n) {
+  var c = TK[tr.mode], cost = tr.cost != null ? nf(tr.cost) + ' AC' : '';
+  return '<div class="tkw"><div class="tk" style="background-image:url(assets/bilhetes/' + tr.mode + '.webp);--tkink:' + c.ink + '">' +
+    '<div class="tw" style="' + tkPct(c.m) + '"><span class="tl">' + esc(t('tkFrom')) + '</span><span class="tn">' + esc(tkPlace(tr, true)) + '</span><span class="tl">' + esc(t('tkTo')) + '</span><span class="tn">' + esc(tkPlace(tr, false)) + '</span>' +
+    '<span class="tm">' + esc(km(tr.km * 1000)) + ' km' + (cost ? ' · ' + esc(cost) : '') + '</span></div>' +
+    '<div class="tw ts" style="' + tkPct(c.s) + '"><span class="tk1">' + esc(modeWord(tr.mode).toUpperCase()) + '</span><span class="tk3">' + esc(km(tr.km * 1000)) + '</span><span class="tk2">km</span><span class="tk2">' + esc(dateStr(tr.end)) + '</span><span class="tk2">' + esc(t('tkNo')) + ' ' + String(n).padStart(4, '0') + '</span></div></div>' +
+    '<button type="button" class="btn alt tkshare" data-n="' + n + '">' + esc(t('tkShare')) + '</button></div>';
+}
+function ticketsHtml() {
+  var rt = rideTrips(), h = '<p class="lead">' + esc(t('tkLead')) + '</p>';
+  if (!rt.length) return h + '<p class="note">' + esc(t('tkNone')) + '</p>';
+  var by = {}, tot = 0; rt.forEach(function (x) { by[x.mode] = (by[x.mode] || 0) + 1; tot += x.km; });
+  h += '<div class="tkchips"><span>' + esc(t('tkTotal', { n: rt.length, km: km(tot * 1000) })) + '</span>' + ['plane', 'train', 'boat', 'bus', 'car'].filter(function (m) { return by[m]; }).map(function (m) { return '<span>' + esc(modeWord(m)) + ' ' + by[m] + '</span>'; }).join('') + '</div>';
+  for (var i = rt.length - 1; i >= 0; i--) h += ticketHtml(rt[i], i + 1);
+  return h;
+}
+function wrapText(cx, txt, x, y, w, lh, maxLines) { // devolve a altura usada
+  var words = String(txt).split(' '), line = '', lines = [];
+  words.forEach(function (wd) { var tt = line ? line + ' ' + wd : wd; if (cx.measureText(tt).width > w && line) { lines.push(line); line = wd; } else line = tt; });
+  lines.push(line); if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, '') + '…'; }
+  lines.forEach(function (l, i) { cx.fillText(l, x, y + i * lh); }); return lines.length * lh;
+}
+function ticketCanvas(tr, n, cb) {
+  var im = new Image(), c = TK[tr.mode];
+  im.onload = function () {
+    var cv = document.createElement('canvas'); cv.width = 1536; cv.height = 1024; var cx = cv.getContext('2d');
+    cx.drawImage(im, 0, 0, 1536, 1024); cx.fillStyle = c.ink; cx.textBaseline = 'top';
+    var m = c.m, mw = m[2] - m[0], y = m[1] + 23, x = m[0] + 25;
+    cx.font = '600 40px system-ui,sans-serif'; cx.globalAlpha = .7; cx.fillText(t('tkFrom'), x, y); cx.globalAlpha = 1; y += 46;
+    cx.font = '800 74px system-ui,sans-serif'; y += wrapText(cx, tkPlace(tr, true), x, y, mw - 48, 80, 2) + 25;
+    cx.font = '600 40px system-ui,sans-serif'; cx.globalAlpha = .7; cx.fillText(t('tkTo'), x, y); cx.globalAlpha = 1; y += 46;
+    cx.font = '800 74px system-ui,sans-serif'; y += wrapText(cx, tkPlace(tr, false), x, y, mw - 48, 80, 2) + 25;
+    cx.font = '600 43px system-ui,sans-serif'; cx.fillText(km(tr.km * 1000) + ' km' + (tr.cost != null ? ' · ' + nf(tr.cost) + ' AC' : ''), x, y);
+    var s = c.s, sx = (s[0] + s[2]) / 2, sy = s[1] + 60; cx.textAlign = 'center';
+    cx.font = '700 38px system-ui,sans-serif'; cx.fillText(modeWord(tr.mode).toUpperCase(), sx, sy);
+    cx.font = '800 80px system-ui,sans-serif'; cx.fillText(km(tr.km * 1000), sx, sy + 70);
+    cx.font = '500 38px system-ui,sans-serif'; cx.fillText('km', sx, sy + 165); cx.fillText(dateStr(tr.end), sx, sy + 230); cx.fillText(t('tkNo') + ' ' + String(n).padStart(4, '0'), sx, sy + 290);
+    cb(cv);
+  };
+  im.src = 'assets/bilhetes/' + tr.mode + '.webp';
+}
+function shareTicket(n) {
+  var tr = rideTrips()[n - 1]; if (!tr) return;
+  ticketCanvas(tr, n, function (cv) {
+    try { cv.toBlob(function (b) {
+      if (!b) return;
+      var f; try { f = new File([b], 'bilhete-' + n + '.png', { type: 'image/png' }); } catch (e) { f = null; }
+      if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: t('appTitle') }).catch(function () {}); return; }
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'bilhete-' + n + '.png'; document.body.appendChild(a); a.click(); a.remove(); toast(esc(t('tkShared')), 'ticket');
+    }, 'image/png'); } catch (e) { toast(esc(t('tkErr')), 'ticket'); }
+  });
+}
 function collectionsHtml() {
   var cities = POIS.filter(function (q) { return q.kind === 'city' && !q.capital; });
   var caps = POIS.filter(function (q) { return q.kind === 'city' && q.capital; });
   var mons = POIS.filter(function (q) { return q.kind === 'monument'; });
-  return '<p class="lead">' + esc(t('collLead')) + '</p><div class="coll">' + collSection('cities', cities, S.cities) + collSection('capitals', caps, S.cities) + collSection('monuments', mons, S.monuments) + '</div>';
+  var seg = '<div class="cseg"><button type="button" data-cv="places" aria-pressed="' + (collView === 'places') + '">' + esc(t('collPlaces')) + '</button><button type="button" data-cv="tickets" aria-pressed="' + (collView === 'tickets') + '">' + esc(t('collTickets')) + '</button></div>';
+  if (collView === 'tickets') return seg + ticketsHtml();
+  return seg + '<p class="lead">' + esc(t('collLead')) + '</p><div class="coll">' + collSection('cities', cities, S.cities) + collSection('capitals', caps, S.cities) + collSection('monuments', mons, S.monuments) + '</div>';
 }
 function tripEnds(tr) { var a = tr.fromId && placeById(tr.fromId), b = tr.toId && placeById(tr.toId); return (a ? placeName(a) : (tr.fromName || t('here'))) + ' → ' + (b ? placeName(b) : (tr.toName || '?')) + (tr.mode ? ' (' + modeWord(tr.mode) + ')' : ''); }
 function eventText(e) {
@@ -2481,7 +2567,7 @@ function boot() {
   loadStages();
   if (!S.tut) openTutorial(); else if (!S.pos) openPlanner();
 }
-window.__passos = { enterCountry: enterCountry, xpv: XPV, levelOf: levelOf, xpFor: xpFor, titleOf: titleOf, gainXp: gainXp, retroXp: retroXp, setSelecao: function (j) { SEL = j.s || j; }, setInfo: function (j) { CINFO = j.i || j; }, selPlaces: selPlaces, openCountry: openCountry, checkDiamond: checkDiamond, isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, openPoi: openPoi, showArrival: showArrival, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
+window.__passos = { enterCountry: enterCountry, xpv: XPV, rideTrips: rideTrips, ticketsHtml: ticketsHtml, levelOf: levelOf, xpFor: xpFor, titleOf: titleOf, gainXp: gainXp, retroXp: retroXp, setSelecao: function (j) { SEL = j.s || j; }, setInfo: function (j) { CINFO = j.i || j; }, selPlaces: selPlaces, openCountry: openCountry, checkDiamond: checkDiamond, isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, openPoi: openPoi, showArrival: showArrival, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
   geo: { hav: hav, decodePolyline: decodePolyline, buildRoute: buildRoute, locate: locate, sliceRoute: sliceRoute, decimate: decimate, geomContains: geomContains },
   iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, travelPoint: travelPoint, saveNow: saveNow, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
   net: function () { return buildNet(); }, playerMode: function () { return playerMode; }, tmarkers: function () { return Object.keys(TM.mk).length; }, titems: function () { return transportItems(); }, openStop: openStop, setAirports: function (a) { AIRPORTS = a; NET = null; }, setRail: function (j) { RAIL = j ? makeRail(j) : false; NET = null; }, setRailLines: function (j) { RAIL_LINES = j.paths; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
