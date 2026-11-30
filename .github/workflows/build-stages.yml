@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       grupos:
-        description: 'Grupos a calcular, separados por vírgula (iberia,franca,...,leste-grecia,ilhas-atlanticas,africa-norte,africa-oeste,africa-centro-leste,africa-sul,asia-medio-oriente-a,asia-medio-oriente-b,asia-central,asia-sul-a,asia-india,asia-sudeste-a,asia-sudeste-b,asia-coreias-taiwan,asia-japao,asia-china-leste,asia-china-oeste,asia-indonesia,oceania-a,oceania-b,russia-oeste,russia-leste,extra-norte,us-nordeste-centro,us-sul,us-oeste,canada,mexico-caraibas,brasil,america-sul) ou "todos"'
+        description: 'Grupos a calcular, separados por vírgula (iberia,franca,...,leste-grecia,ilhas-atlanticas,africa-norte,africa-oeste,africa-centro-leste,africa-sul,asia-medio-oriente-a,asia-medio-oriente-b,asia-central,asia-sul-a,asia-india,asia-sudeste-a,asia-sudeste-b,asia-coreias-taiwan,asia-japao,asia-china-leste,asia-china-oeste,asia-indonesia,oceania-a,oceania-b,ilhas-pacifico-stp,caraibas-leste,russia-oeste,russia-leste,extra-norte,us-nordeste-centro,us-sul,us-oeste,canada,mexico-caraibas,brasil,america-sul) ou "todos"'
         default: 'todos'
       max_km:
         description: 'Distância máxima de cada etapa em km (150 por omissão; 300 para zonas esparsas como o Norte)'
@@ -20,7 +20,7 @@ permissions:
   contents: write
 concurrency: etapas
 env:
-  TODOS: "MA DZ TN LY EG MR SN GM GW GN SL LR CI GH TG BJ NG BF ML NE CV CM TD CF GA GQ CG CD AO SD SS ET ER DJ SO KE UG RW BI TZ ZM MW MZ ZW BW NA ZA LS SZ MG MU KM SC PT ES AD FR MC BE NL LU CH LI AT DE IT SI HR BA RS ME AL MK XK MT GB IE PL CZ SK HU RO BG DK SE NO FI EE LV LT UA BY MD GR CY TR GE AM AZ IL PS LB SY JO IQ IR SA AE QA BH KW OM YE KZ UZ TM KG TJ AF MN PK BD NP LK BT MV IN TH VN KH LA MM MY SG BN PH TL KR KP TW JP CN HK MO ID AU NZ PG FJ SB VU NC PF WS TO RU IS FO GL US CA MX GT BZ SV HN NI CR PA CU HT DO JM BS BR AR CL UY PY BO PE EC CO VE GY SR"
+  TODOS: "MA DZ TN LY EG MR SN GM GW GN SL LR CI GH TG BJ NG BF ML NE CV CM TD CF GA GQ CG CD AO SD SS ET ER DJ SO KE UG RW BI TZ ZM MW MZ ZW BW NA ZA LS SZ MG MU KM SC PT ES AD FR MC BE NL LU CH LI AT DE IT SI HR BA RS ME AL MK XK MT GB IE PL CZ SK HU RO BG DK SE NO FI EE LV LT UA BY MD GR CY TR GE AM AZ IL PS LB SY JO IQ IR SA AE QA BH KW OM YE KZ UZ TM KG TJ AF MN PK BD NP LK BT MV IN TH VN KH LA MM MY SG BN PH TL KR KP TW JP CN HK MO ID AU NZ PG FJ SB VU NC PF WS TO RU IS FO GL US CA MX GT BZ SV HN NI CR PA CU HT DO JM BS BR AR CL UY PY BO PE EC CO VE GY SR KI MH FM NR PW TV ST AG BB DM GD KN LC VC TT"
 jobs:
   grupo:
     runs-on: ubuntu-latest
@@ -68,6 +68,8 @@ jobs:
           - { nome: mexico-caraibas, paises: "MX GT BZ SV HN NI CR PA CU HT DO JM BS", regioes: "north-america/mexico central-america/belize central-america/guatemala central-america/el-salvador central-america/honduras central-america/nicaragua central-america/costa-rica central-america/panama central-america/cuba central-america/haiti-and-domrep central-america/jamaica central-america/bahamas" }
           - { nome: brasil, paises: "BR", regioes: "south-america/brazil" }
           - { nome: america-sul, paises: "AR CL UY PY BO PE EC CO VE GY SR", regioes: "south-america/argentina south-america/chile south-america/uruguay south-america/paraguay south-america/bolivia south-america/peru south-america/ecuador south-america/colombia south-america/venezuela south-america/guyana south-america/suriname" }
+          - { nome: ilhas-pacifico-stp, paises: "KI MH FM NR PW TV ST", regioes: "australia-oceania/kiribati australia-oceania/marshall-islands australia-oceania/micronesia australia-oceania/nauru australia-oceania/palau australia-oceania/tuvalu africa/sao-tome-and-principe" }
+          - { nome: caraibas-leste, paises: "AG BB DM GD KN LC VC TT", regioes: "", bbox: "AG:16.9,-62.4,17.8,-61.6 BB:13.0,-59.7,13.4,-59.4 DM:15.2,-61.5,15.7,-61.2 GD:11.9,-61.85,12.55,-61.4 KN:17.0,-62.9,17.5,-62.5 LC:13.7,-61.1,14.2,-60.85 VC:12.5,-61.5,13.4,-61.1 TT:10.0,-61.95,11.4,-60.45" }
     steps:
       - name: Decidir se este grupo corre
         id: dec
@@ -93,6 +95,24 @@ jobs:
           mkdir -p vh
           for r in ${{ matrix.regioes }}; do curl -fL --retry 6 --retry-delay 15 --retry-all-errors -sS -o vh/$(basename $r).osm.pbf https://download.geofabrik.de/$r-latest.osm.pbf || { echo "FALTA REGIAO: $r (nome errado no Geofabrik?)"; rm -f vh/$(basename $r).osm.pbf; curl -sS https://download.geofabrik.de/index-v1-nogeom.json | python3 -c "import json,sys; p='$(dirname $r | xargs basename)'; print('ids com pai', p, ':', [f['properties']['id'] for f in json.load(sys.stdin)['features'] if f['properties'].get('parent')==p])" || true; }; done
           ls -la vh; chmod -R 777 vh; df -h / | tail -1
+      - name: Descarregar ruas das ilhas sem extrato (Overpass)
+        if: steps.dec.outputs.run == '1' && matrix.bbox
+        run: |
+          sudo apt-get install -y -qq osmium-tool > /dev/null
+          mkdir -p vh
+          for b in ${{ matrix.bbox }}; do
+            cc=${b%%:*}; box=${b#*:}
+            ok=0
+            for srv in https://overpass-api.de/api/interpreter https://overpass.kumi.systems/api/interpreter https://overpass.private.coffee/api/interpreter; do
+              for t in 1 2 3; do
+                if curl -sS --fail --max-time 900 --data-urlencode "data=[out:xml][timeout:800];(way[\"highway\"]($box););(._;>;);out;" -o vh/$cc.osm $srv && [ $(stat -c%s vh/$cc.osm) -gt 2000 ] && ! grep -q "<remark>" vh/$cc.osm; then ok=1; break 2; fi
+                sleep 20
+              done
+            done
+            if [ $ok = 1 ]; then osmium cat vh/$cc.osm -o vh/$cc.osm.pbf --overwrite && echo "$cc: $(du -h vh/$cc.osm.pbf | cut -f1)"; else echo "FALHOU Overpass para $cc"; fi
+            rm -f vh/$cc.osm
+          done
+          ls -la vh; chmod -R 777 vh
       - name: Construir o grafo do Valhalla
         if: steps.dec.outputs.run == '1'
         run: |
