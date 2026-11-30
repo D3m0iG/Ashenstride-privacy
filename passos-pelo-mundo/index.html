@@ -1452,7 +1452,11 @@ function initMap() {
       attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false });
   } catch (e) { map = null; mapFail(); return; }
   try { map.touchZoomRotate.disableRotation(); map.keyboard.disableRotation(); } catch (e) {}
-  map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: ['<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">&copy; OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>', 'Percursos: Valhalla ou GraphHopper', 'Fronteiras: Natural Earth'] }), 'bottom-left');
+  var attrib = new maplibregl.AttributionControl({ compact: true, customAttribution: ['<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">&copy; OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>', 'Percursos: Valhalla ou GraphHopper', 'Fronteiras: Natural Earth'] });
+  map.addControl(attrib, 'bottom-left');
+  // Os créditos ficam fechados: só aparecem ao tocar no "i" (continuam acessíveis, como exigem as licenças).
+  function foldAttrib() { try { var c = attrib._container; if (!c) return; c.removeAttribute('open'); c.classList.remove('maplibregl-compact-show'); } catch (e) {} }
+  foldAttrib(); map.on('load', foldAttrib); map.on('resize', foldAttrib); if (map.once) map.once('idle', foldAttrib); setTimeout(foldAttrib, 800);
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
   var failTimer = setTimeout(function () { if (!mapReady) mapFail(); }, 15000);
   map.on('load', function () {
