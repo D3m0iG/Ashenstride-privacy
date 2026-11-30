@@ -137,6 +137,12 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .slot{aspect-ratio:1.18;border:1.5px dashed var(--rule);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:12px;line-height:1.2;color:var(--muted)}
 .stamp{--inkc:var(--stamp);aspect-ratio:1.18;border:2.5px solid var(--inkc);border-radius:12px;outline:1.5px solid var(--inkc);outline-offset:-7px;color:var(--inkc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:9px;text-align:center;transform:rotate(var(--rot,-4deg));font-family:var(--mono);text-transform:uppercase;line-height:1.15;background:rgba(255,255,255,.42)}
 .stamp .code{font-size:22px;font-weight:700;letter-spacing:.05em}
+.stamp.img{box-shadow:none;aspect-ratio:auto;border:0;outline:0;border-radius:0;padding:0;background:none;gap:4px;color:var(--muted)}
+.stamp.img img{display:block;width:100%;aspect-ratio:1.12;object-fit:contain;filter:drop-shadow(0 0 2px var(--halo,rgba(0,0,0,0))) drop-shadow(0 0 7px var(--halo,rgba(0,0,0,0)))}
+.stamp.img.t-b{--halo:rgba(184,115,51,.85)}.stamp.img.t-s{--halo:rgba(150,160,180,.95)}.stamp.img.t-g{--halo:rgba(240,180,20,.95)}.stamp.img.t-d{--halo:rgba(60,190,245,1)}
+.stamp.img .dt{font-family:var(--mono);font-size:9px;text-transform:none}
+.stamp.img .md{margin-top:0}
+
 .stamp .nm{font-size:10px;font-weight:700;overflow-wrap:anywhere}
 .stamp .dt{font-size:9.5px}
 
@@ -205,6 +211,7 @@ img.coin{width:17px;height:17px;vertical-align:-4px;margin-right:5px}
 #stampfx{position:absolute;z-index:11;inset:0;display:grid;place-items:center;pointer-events:none}
 #stampfx[hidden]{display:none}
 #stampfx .stamp{width:210px;background:rgba(242,245,241,.94);box-shadow:0 12px 40px rgba(10,18,40,.35);animation:thunk 2.6s ease forwards}
+#stampfx .stamp.img{width:250px;padding:16px 16px 12px;border-radius:20px;background:rgba(242,245,241,.94)}
 #stampfx .stamp .code{font-size:44px}
 #stampfx .stamp .nm{font-size:14px}
 #stampfx .stamp .dt{font-size:12px}
@@ -1769,10 +1776,12 @@ function toast(html, key) {
   d._t = setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); if (key) delete toastKeys[key]; }, 3200);
 }
 function setBadge(tab, on) { var b = el(tab === 'passport' ? 'badgePassport' : 'badgeCollections'); if (b) b.hidden = !on || openTab === tab; }
+var SELOS = 'AR AT BE CA CH CL CN CU DK GR ID IE IN KE KR MA MX NL NO NZ PE PL RU SE TH TR VN ZA GB'.split(' ');
 function stampHtml(cc, at) {
   var h = cc.charCodeAt(0) * 7 + cc.charCodeAt(1) * 13, m = S.medals[cc] || {};
   var md = '<span class="md"><i class="b on"></i><i class="s' + (m.s ? ' on' : '') + '"></i><i class="g' + (m.g ? ' on' : '') + '"></i><i class="d' + (m.d ? ' on' : '') + '"></i></span>';
   var tier = m.d ? 'd' : m.g ? 'g' : m.s ? 's' : 'b';
+  if (SELOS.indexOf(cc) >= 0) return '<div class="stamp img t-' + tier + '" style="--rot:' + ((h % 7) - 3) + 'deg"><img src="data/selos/' + cc + '.webp" alt="' + esc(countryName(cc)) + '" loading="lazy" decoding="async"><span class="dt">' + esc(dateStr(at)) + '</span>' + md + '</div>';
   return '<div class="stamp t-' + tier + '" style="--rot:' + ((h % 11) - 5) + 'deg"><span class="code">' + cc + '</span><span class="nm">' + esc(countryName(cc)) + '</span><span class="dt">' + esc(t('entry')) + ' ' + esc(dateStr(at)) + '</span>' + md + '</div>';
 }
 function openCountry(cc) {
