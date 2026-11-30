@@ -265,3 +265,8 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
 ## 8h. Filtros dos transportes no mapa
 
 - Botão na coluna lateral do mapa (por baixo do pino "Pelo caminho"): abre um painel com Aeroportos, Comboios, Portos e Autocarros. Fica com um ponto amarelo quando algum está escondido. Saiu das Definições.
+
+## 8i. Capitais de distrito (fase 1)
+
+- `tools/build_admin.py` (workflow `build-admin.yml`, manual) marca no `data/cidades.json` a capital de cada distrito, província ou região (GeoNames `PPLA`) com um 9.º campo `1`, e acrescenta as que têm menos de 15 000 habitantes. Resultado: 3 476 capitais de distrito em 216 países (Portugal: 18 distritos mais Funchal e Ponta Delgada; Lisboa já é capital do país). Depois de correr `build_places.py` é preciso correr este script outra vez.
+- No jogo: a capital de distrito aparece no mapa a partir do zoom 7,5 (antes, uma cidade de 35 000 habitantes só aparecia aos 9,5) e conta como ponto de autocarro (`isHub`), por isso todos os distritos têm pelo menos uma paragem. As estações de comboio de cada distrito ficam para a fase 2 (país a país).

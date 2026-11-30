@@ -699,7 +699,7 @@ function cityById(id) { for (var i = 0; i < CITIES.length; i++) if (CITIES[i].id
 var POI_BY_ID = {}, POI_GRID = {}, POI_SORTED = [], POI_TOTAL = {}, worldLoaded = false, PAISES = null;
 function mzOf(q) {
   if (q.hand) return q.capital ? 3 : 6;
-  if (q.kind === 'city') { if (q.capital) return 3; var p = q.w; return p >= 1e6 ? 4 : p >= 3e5 ? 6 : p >= 1e5 ? 8 : p >= 3e4 ? 9.5 : 11; }
+  if (q.kind === 'city') { if (q.capital) return 3; var p = q.w, z = p >= 1e6 ? 4 : p >= 3e5 ? 6 : p >= 1e5 ? 8 : p >= 3e4 ? 9.5 : 11; return q.adm ? Math.min(z, 7.5) : z; } // capitais de distrito aparecem mais cedo
   var sl = q.w / 1000; return sl >= 150 ? 5 : sl >= 80 ? 7 : sl >= 40 ? 9 : 10.5;
 }
 function indexPois() {
@@ -729,7 +729,7 @@ function addWorld(cities, mons) {
   var hand = POIS.filter(function (q) { return q.hand; }), add = [];
   function near(q, kind, maxM) { for (var i = 0; i < hand.length; i++) if (hand[i].kind === kind && hav(hand[i].p, q.p) < maxM) return true; return false; }
   (cities || []).forEach(function (r) {
-    var q = { id: 'g' + r[0], kind: 'city', capital: !!r[7], pt: r[1], en: r[2], cc: r[3], p: [r[4], r[5]], w: r[6] + (r[7] ? 1e9 : 0) };
+    var q = { id: 'g' + r[0], kind: 'city', capital: !!r[7], adm: !!r[8], pt: r[1], en: r[2], cc: r[3], p: [r[4], r[5]], w: r[6] + (r[7] ? 1e9 : 0) };
     if (!near(q, 'city', 8000)) add.push(q);
   });
   (mons || []).forEach(function (r) {
@@ -980,7 +980,7 @@ function startTrip(plan) {
 var RAIL = null; // null = a carregar, false = sem dados; {st:[[lon,lat,nome,hub]], adj:[[[j,m],...]], grid}, data/trens.json
 var AIRPORTS = null; // [[código, lon, lat, 'L'|'M', nome, país]], data/aeroportos.json
 var HAND_HUBS = { 'c-lisboa': 1, 'c-porto': 1, 'c-coimbra': 1, 'c-faro': 1, 'c-evora': 1, 'c-badajoz': 1, 'c-merida': 1, 'c-madrid': 1 };
-function isHub(q) { return q.kind === 'city' && (q.hand ? !!HAND_HUBS[q.id] : q.w >= NETC.hubPop); }
+function isHub(q) { return q.kind === 'city' && (q.hand ? !!HAND_HUBS[q.id] : (q.w >= NETC.hubPop || !!q.adm)); } // cidades grandes e capitais de distrito têm paragem de autocarro
 function buildNet() { // estações = cidades com 50 000 habitantes ou mais e capitais; aeroportos ligam-se à cidade mais próxima (até 40 km)
   if (NET) return NET;
   var hubs = [], byId = {}, grid = {};
@@ -2265,7 +2265,7 @@ function boot() {
   loadStages();
   if (!S.tut) openTutorial(); else if (!S.pos) openPlanner();
 }
-window.__passos = { placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
+window.__passos = { isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
   geo: { hav: hav, decodePolyline: decodePolyline, buildRoute: buildRoute, locate: locate, sliceRoute: sliceRoute, decimate: decimate, geomContains: geomContains },
   iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, travelPoint: travelPoint, saveNow: saveNow, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
   net: function () { return buildNet(); }, playerMode: function () { return playerMode; }, tmarkers: function () { return Object.keys(TM.mk).length; }, titems: function () { return transportItems(); }, openStop: openStop, setAirports: function (a) { AIRPORTS = a; NET = null; }, setRail: function (j) { RAIL = j ? makeRail(j) : false; NET = null; }, setRailLines: function (j) { RAIL_LINES = j.paths; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
