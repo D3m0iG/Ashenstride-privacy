@@ -1,15 +1,6 @@
 {
- "gerado": "2026-11-30 20:27 UTC",
+ "gerado": "2026-11-30 20:39 UTC",
  "ultimo_grupo": [
-  "IQ",
-  "IR",
-  "SA",
-  "AE",
-  "QA",
-  "BH",
-  "KW",
-  "OM",
-  "YE",
   "KZ",
   "UZ",
   "TM",
@@ -240,18 +231,18 @@
   "TT"
  ],
  "nos": 35030,
- "etapas": 94206,
- "km_total": 4968359,
- "bytes_desenho": 59734198,
+ "etapas": 94248,
+ "km_total": 4973064,
+ "bytes_desenho": 59805539,
  "esta_corrida": {
-  "ok": 44,
-  "desvio": 3,
-  "erro": 757,
-  "barco": 16
+  "ok": 42,
+  "barco": 3,
+  "desvio": 1,
+  "erro": 666
  },
- "falhadas_total": 6210,
+ "falhadas_total": 6168,
  "componentes": [
-  15604,
+  15614,
   4783,
   3508,
   3010,
@@ -443,5 +434,5 @@
    "Tanjay"
   ]
  ],
- "segundos": 6
+ "segundos": 31
 }
