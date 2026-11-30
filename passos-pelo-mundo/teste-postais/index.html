@@ -20,8 +20,8 @@ p.lead{margin:0 0 14px;color:#b9c3d8;font-size:14px;line-height:1.45;max-width:6
 .ph{position:absolute;object-fit:cover;background:#59627a}
 .fr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .tt{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.4cqw}
-.gr{font-family:"Segoe Script","Bradley Hand","Brush Script MT","Snell Roundhand",cursive;font-size:6.2cqw;line-height:1.1;font-weight:700}
-.pl{font-family:Georgia,"Times New Roman",serif;font-size:3.4cqw;opacity:.85}
+.gr{font-family:"Segoe Script","Bradley Hand","Brush Script MT","Snell Roundhand",cursive;font-size:5.2cqw;line-height:1.1;font-weight:700;white-space:nowrap}
+.pl{font-family:Georgia,"Times New Roman",serif;font-size:3cqw;opacity:.85;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .ch{position:absolute;font-style:normal;font-size:2.5cqw;font-weight:700;color:#fff;border-radius:99px;padding:.4cqw 2cqw;letter-spacing:.04em;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .back{transform:rotateY(180deg);background:#f4ecd8;color:#3b3224;padding:4cqw 4.5cqw;display:flex;gap:4cqw}
 .back .l{flex:1.25;font-family:Georgia,serif;font-size:3.1cqw;line-height:1.5;display:flex;flex-direction:column;gap:1cqw}
@@ -56,10 +56,11 @@ function card(c,i){
   var r=RAR[c.rar], f=FR[mode==='auto'?r[2]:mode], w=f.win, t=f.tt;
   var country=(rn&&rn.of(c.cc))||c.cc, pct=function(x){return (x*100).toFixed(2)+'%';};
   var pos=c.h>c.w*1.2?'50% 25%':'50% 45%';
+  var gl=('Greetings from '+country).length, gfs=gl>30?3.6:gl>25?4.2:gl>21?4.7:5.2;
   var front='<div class="face front"><img class="ph" loading="lazy" referrerpolicy="no-referrer" alt="'+esc(c.en)+'" src="'+esc(c.thumb)+'" style="left:'+pct(w[0])+';top:'+pct(w[1])+';width:'+pct(w[2])+';height:'+pct(w[3])+';object-position:'+pos+'">'+
     '<img class="fr" alt="" src="frames/'+(mode==='auto'?r[2]:mode)+'.webp">'+
-    '<div class="tt" style="left:'+pct(t[0])+';top:'+pct(t[1])+';width:'+pct(t[2])+';height:'+pct(t[3])+';color:'+f.ink+'"><span class="gr">Greetings from '+esc(country)+'</span><span class="pl">'+esc(c.en)+'</span></div>'+
-    '<i class="ch" style="background:'+r[1]+';left:'+pct(f.chip[0])+';top:'+pct(f.chip[1])+'">'+r[0]+'</i></div>';
+    '<div class="tt" style="left:'+pct(t[0])+';top:'+pct(t[1])+';width:'+pct(t[2])+';height:'+pct(t[3])+';color:'+f.ink+'"><span class="gr" style="font-size:'+gfs+'cqw">Greetings from '+esc(country)+'</span><span class="pl">'+esc(c.en)+'</span></div>'+
+    '<i class="ch" style="background:'+r[1]+';left:'+pct(w[0]+0.015)+';top:'+pct(w[1]+0.025)+'">'+r[0]+'</i></div>';
   var num=c.cc+'-'+('00'+(i+1)).slice(-3);
   var back='<div class="face back"><div class="l"><b>'+esc(c.en)+'</b><span>'+esc(country)+'</span><span>'+esc(CLS[c.cls]||c.cls)+' · '+r[0]+'</span><span class="dt">Postal nº '+num+' · exemplo de data 30 NOV 2026</span>'+
     '<span class="cr">Foto: '+esc(c.artist)+', '+esc(c.lic)+', via <a href="'+esc(c.page)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">Wikimedia Commons</a></span></div>'+
