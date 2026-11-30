@@ -1,21 +1,25 @@
 {
- "gerado": "2026-11-30 18:47 UTC",
+ "gerado": "2026-11-30 19:31 UTC",
  "ultimo_grupo": [
-  "SN",
-  "GM",
-  "GW",
-  "GN",
-  "SL",
-  "LR",
-  "CI",
-  "GH",
-  "TG",
-  "BJ",
-  "NG",
-  "BF",
-  "ML",
-  "NE",
-  "CV"
+  "CM",
+  "TD",
+  "CF",
+  "GA",
+  "GQ",
+  "CG",
+  "CD",
+  "AO",
+  "SD",
+  "SS",
+  "ET",
+  "ER",
+  "DJ",
+  "SO",
+  "KE",
+  "UG",
+  "RW",
+  "BI",
+  "TZ"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -222,21 +226,21 @@
   "TT"
  ],
  "nos": 35030,
- "etapas": 93718,
- "km_total": 4924646,
- "bytes_desenho": 59151824,
+ "etapas": 93897,
+ "km_total": 4943276,
+ "bytes_desenho": 59368440,
  "esta_corrida": {
-  "barco": 45,
-  "ok": 155,
-  "erro": 24,
-  "desvio": 14
+  "ok": 179,
+  "barco": 36,
+  "erro": 49,
+  "desvio": 15
  },
- "falhadas_total": 6051,
+ "falhadas_total": 6011,
  "componentes": [
   15484,
   4783,
   3508,
-  2952,
+  2999,
   1404,
   1048,
   844,
@@ -263,10 +267,10 @@
    "Viseu"
   ],
   [
+   "Huddur",
    "Wanlaweyn",
    "Tog Wajaale",
-   "Zeila",
-   "Ruqi"
+   "Zeila"
   ],
   [
    "Liangji",
@@ -425,5 +429,5 @@
    "Vallensbæk"
   ]
  ],
- "segundos": 33
+ "segundos": 127
 }
