@@ -238,7 +238,6 @@ img.coin{width:17px;height:17px;vertical-align:-4px;margin-right:5px}
   <div class="mapbtns">
     <button type="button" id="btnWorld"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></button>
     <button type="button" id="btnFollow" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
-    <button type="button" id="btnNearby"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></button>
     <div class="tmwrap"><button type="button" id="btnTm" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></svg></button><div id="tmPanel" hidden></div></div>
     <button type="button" id="btnFog" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1 .6-7.96A5.5 5.5 0 0 1 18.2 9 3.2 3.2 0 0 1 17.5 15z"/><path d="M5 19h10M9 22h10"/></svg></button>
   </div>
@@ -413,7 +412,7 @@ pt: {
   collTitle:'Coleções', cities:'Cidades', capitals:'Capitais', monuments:'Monumentos', locked:'Por descobrir',
   collLead:'Cidades, capitais e monumentos de todo o mundo. Ficam descobertos quando o caminho passa perto.', andMore:'e mais {n} países',
   nbTitle:'Pelo caminho', nbLoading:'A procurar lugares perto de ti…', nbNone:'Não encontrei artigos da Wikipédia perto de ti. Caminha mais um pouco e tenta outra vez.', nbOffline:'Sem ligação à internet. Este cartão precisa de internet para mostrar o que há por perto.',
-  nbDist:'a {km} km de ti', nbRead:'Ler na Wikipédia', nbNext:'Outro lugar', nbCredit:'Texto da Wikipédia (CC BY-SA 4.0). A foto tem o autor indicado no artigo.', nbNoPos:'Começa uma viagem para ver o que há pelo caminho.',
+  nbDist:'a {km} km de ti', nbRead:'Ler na Wikipédia', nbNext:'Outro lugar', nbCredit:'Texto da Wikipédia (CC BY-SA 4.0). A foto tem o autor indicado no artigo.', nbNoPos:'Começa uma viagem para ver o que há pelo caminho.', hereLoading:'A carregar a descrição…',
   diaryTitle:'Diário de exploração', stSteps:'passos dados', stKm:'km percorridos', stCountries:'países', stTrips:'viagens concluídas',
   missTitle:'Missões', missWeek:'Semana de {d}', mDaySteps:'Anda {n} passos hoje', mWeekKmRow:'Anda {n} km esta semana', mWeekDaysRow:'Em {n} dias, anda {g} passos',
   mDay:'passos de hoje', mWeekKm:'km da semana', mWeekDays:'dias da semana', toMission:'Missão cumprida: <b>{name}</b> · +{n} AC', missGot:'feita',
@@ -492,7 +491,7 @@ en: {
   collTitle:'Collections', cities:'Cities', capitals:'Capitals', monuments:'Monuments', locked:'Not discovered yet',
   collLead:'Cities, capitals and monuments from all over the world. They are discovered when your path passes nearby.', andMore:'and {n} more countries',
   nbTitle:'By the road', nbLoading:'Looking for places near you…', nbNone:'No Wikipedia articles found near you. Walk a bit further and try again.', nbOffline:'No internet connection. This card needs internet to show what is nearby.',
-  nbDist:'{km} km from you', nbRead:'Read on Wikipedia', nbNext:'Another place', nbCredit:'Text from Wikipedia (CC BY-SA 4.0). The photo is credited in the article.', nbNoPos:'Start a trip to see what is along the road.',
+  nbDist:'{km} km from you', nbRead:'Read on Wikipedia', nbNext:'Another place', nbCredit:'Text from Wikipedia (CC BY-SA 4.0). The photo is credited in the article.', nbNoPos:'Start a trip to see what is along the road.', hereLoading:'Loading the description…',
   diaryTitle:'Exploration journal', stSteps:'steps taken', stKm:'km travelled', stCountries:'countries', stTrips:'trips completed',
   missTitle:'Missions', missWeek:'Week of {d}', mDaySteps:'Walk {n} steps today', mWeekKmRow:'Walk {n} km this week', mWeekDaysRow:'On {n} days, walk {g} steps',
   mDay:'steps today', mWeekKm:'km this week', mWeekDays:'days this week', toMission:'Mission complete: <b>{name}</b> · +{n} AC', missGot:'done',
@@ -941,7 +940,7 @@ function arrive() {
   S.trips.push({ fromId: tr.fromId, toId: tr.toId, km: tr.totalM / 1000, steps: tr.stepsUsed, start: tr.startedAt, end: Date.now(), source: tr.source });
   S.pos.cityId = tr.toId; S.pos.pt = ROUTE.coords[ROUTE.coords.length - 1].slice(0, 2);
   if (dest && dest.cc !== S.pos.country) enterCountry(dest.cc); // rede de segurança se a fronteira não foi apanhada
-  var info = { city: dest ? placeName(dest) : '?', kmTxt: km(tr.totalM), steps: nf(tr.stepsUsed) };
+  var info = { city: dest ? placeName(dest) : '?', kmTxt: km(tr.totalM), steps: nf(tr.stepsUsed), q: dest };
   S.trip = null; ROUTE = null; walkedFog = []; saveRoute(); saveNow();
   syncTrails(); renderAll(true); showArrival(info);
 }
@@ -1723,7 +1722,6 @@ function renderStatic() {
   el('btnFollow').setAttribute('aria-label', t('aFollow')); el('btnFollow').title = t('aFollow');
   el('btnFog').setAttribute('aria-label', t('aFog')); el('btnFog').title = t('aFog');
   el('btnTm').setAttribute('aria-label', t('aTm')); el('btnTm').title = t('aTm'); tmRefresh();
-  el('btnNearby').setAttribute('aria-label', t('nbTitle')); el('btnNearby').title = t('nbTitle');
   el('btnFog').setAttribute('aria-pressed', S.settings.fog ? 'true' : 'false');
   el('sheetClose').setAttribute('aria-label', t('aClose'));
   renderAuto();
@@ -2051,12 +2049,13 @@ function openPoi(q) {
   var h = '<h2>' + esc(found ? placeName(q) : t('undiscovered')) + '</h2>';
   h += '<p class="note">' + esc(kind + (q.cc ? ' · ' + countryName(q.cc) : '')) + (d !== null && !hereAlready ? ' · ' + esc(t('straight', { km: km(d) })) : '') + '</p>';
   if (!found) h += '<p class="note">' + esc(t('poiHint')) + '</p>';
-  if (hereAlready) h += '<p class="note">' + esc(t('alreadyHere')) + '</p>';
+  if (hereAlready) h += '<p class="note">' + esc(t('alreadyHere')) + '</p>' + (found ? hereBox(q) : '');
   else h += '<button type="button" class="btn go" id="poiGo">' + esc(t('goThere')) + '</button>';
   h += '<button type="button" class="btn alt" id="poiClose">' + esc(t('close')) + '</button>';
   el('card').innerHTML = h; el('modal').hidden = false; plan = null;
   var go = el('poiGo'); if (go) go.onclick = function () { openPlanner(q.id); };
   el('poiClose').onclick = closeModal;
+  if (hereAlready && found) hereFill(q);
 }
 var TM_KINDS = ['plane', 'train', 'boat', 'bus'];
 function tmRefresh() { // o botão fica com um ponto quando algum transporte está escondido
@@ -2103,12 +2102,58 @@ function openStop(q) {
   var wk = el('stWalk'); if (wk) wk.onclick = function () { openPlanner(q._walk); };
   el('stClose').onclick = closeModal;
 }
+/* ---- Onde estás: descrição curta da Wikipédia para a cidade ou o monumento (a pedido; nada fica guardado no jogo) ---- */
+var HC = {};
+function hereBox(q) { return q && (q.kind === 'city' || q.kind === 'monument') ? '<div class="nb here" id="hereBox" data-id="' + esc(q.id) + '"></div>' : ''; }
+function wikiTitleMatch(title, names, loose) {
+  var n = normS(title).replace(/\s*\(.*\)\s*$/, '').split(',')[0].trim();
+  for (var i = 0; i < names.length; i++) {
+    var nm = names[i]; if (!nm) continue;
+    if (n === nm) return 2;
+    if (loose && nm.length >= 4 && n.length >= 4 && (n.indexOf(nm) >= 0 || nm.indexOf(n) >= 0)) return 1;
+  }
+  return 0;
+}
+function wikiTitleFor(q) { // artigo da Wikipédia deste lugar: perto das coordenadas e com o mesmo nome; senão, pesquisa pelo nome
+  var names = [normS(placeName(q)), normS(q.pt || ''), normS(q.en || '')], loose = q.kind === 'monument', host = wikiHost();
+  function best(arr) { var b = null, bs = 0; (arr || []).forEach(function (x) { var sc = wikiTitleMatch(x.title, names, loose); if (sc > bs) { bs = sc; b = x.title; } }); return b; }
+  var geo = host + '/w/api.php?action=query&list=geosearch&gscoord=' + q.p[1] + '%7C' + q.p[0] + '&gsradius=' + (q.kind === 'city' ? 10000 : 2000) + '&gslimit=40&format=json&origin=*';
+  return wikiGet(geo).then(function (j) {
+    var b = best(j && j.query && j.query.geosearch); if (b) return b;
+    var term = placeName(q) + (q.cc ? ' ' + countryName(q.cc) : '');
+    return wikiGet(host + '/w/api.php?action=query&list=search&srsearch=' + encodeURIComponent(term) + '&srlimit=5&format=json&origin=*').then(function (k) { return best(k && k.query && k.query.search); });
+  });
+}
+function hereFill(q) {
+  if (!q || (q.kind !== 'city' && q.kind !== 'monument')) return;
+  var key = S.lang + ':' + q.id;
+  function paint(d) {
+    var b = el('hereBox'); if (!b || b.getAttribute('data-id') !== q.id) return;
+    if (!d || !d.extract) { b.innerHTML = ''; return; }
+    var h = '';
+    if (d.thumbnail && d.thumbnail.source) h += '<img src="' + esc(d.thumbnail.source) + '" alt="" loading="lazy" referrerpolicy="no-referrer">';
+    if (d.description) h += '<p class="note" style="margin:2px 0">' + esc(d.description) + '</p>';
+    var ex = String(d.extract || ''); if (ex.length > 420) { ex = ex.slice(0, 420); ex = ex.slice(0, Math.max(ex.lastIndexOf(' '), 200)).replace(/[\s.,;:]+$/, '') + '…'; }
+    h += '<p class="txt">' + esc(ex) + '</p>';
+    var link = d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page;
+    if (link && /^https:\/\/[a-z]+\.wikipedia\.org\//.test(link)) h += '<a class="btn alt" id="hereRead" href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(t('nbRead')) + '</a>';
+    h += '<p class="note">' + esc(t('nbCredit')) + '</p>';
+    b.innerHTML = h;
+  }
+  if (HC[key] !== undefined) { paint(HC[key]); return; }
+  var b0 = el('hereBox'); if (b0) b0.innerHTML = '<p class="note">' + esc(t('hereLoading')) + '</p>';
+  wikiTitleFor(q).then(function (title) {
+    if (!title) { HC[key] = null; paint(null); return; }
+    return wikiGet(wikiHost() + '/api/rest_v1/page/summary/' + encodeURIComponent(title.replace(/ /g, '_'))).then(function (d) { HC[key] = d; paint(d); });
+  }).then(null, function () { var b = el('hereBox'); if (b && b.getAttribute('data-id') === q.id) b.innerHTML = ''; }); // sem internet: o cartão fica como estava
+}
 function showArrival(info) {
-  var h = '<h2>' + esc(t('arriveTitle', { city: info.city })) + '</h2><p class="note">' + esc(t('arriveBody', { km: info.kmTxt, n: info.steps })) + '</p>';
+  var h = '<h2>' + esc(t('arriveTitle', { city: info.city })) + '</h2><p class="note">' + esc(t('arriveBody', { km: info.kmTxt, n: info.steps })) + '</p>' + hereBox(info.q);
   h += '<button type="button" class="btn go" id="arNext">' + esc(t('arriveNext')) + '</button><button type="button" class="btn alt" id="arStay">' + esc(t('arriveStay')) + '</button>';
   el('card').innerHTML = h; el('modal').hidden = false;
   el('arNext').onclick = function () { openPlanner(); };
   el('arStay').onclick = closeModal;
+  hereFill(info.q);
 }
 
 /* ---- Transportes: janela de bilhetes ---- */
@@ -2215,12 +2260,14 @@ function renderTicket(head) {
   el('tpBuy').onclick = function () { var oo = tp.pick; closeModal(); buyTicket(oo); };
 }
 function showArrivalRide(tr) {
-  var h = '<h2>' + esc(t('arriveTitle', { city: tr.toName })) + '</h2><p class="note">' + esc(t('arriveRide', { mode: modeWord(tr.mode), km: nf(tr.km), time: fmtDur(tr.end - tr.start), n: nf(tr.earned || 0) })) + '</p>';
+  var rq = tr.toId ? placeById(tr.toId) : null; if (rq && rq.kind !== 'city' && rq.kind !== 'monument') rq = null;
+  var h = '<h2>' + esc(t('arriveTitle', { city: tr.toName })) + '</h2><p class="note">' + esc(t('arriveRide', { mode: modeWord(tr.mode), km: nf(tr.km), time: fmtDur(tr.end - tr.start), n: nf(tr.earned || 0) })) + '</p>' + hereBox(rq);
   h += '<button type="button" class="btn go" id="arNext">' + esc(t('arriveNext')) + '</button><button type="button" class="btn alt" id="arTrans">' + esc(t('tpTitle')) + '</button><button type="button" class="btn alt" id="arStay">' + esc(t('arriveStay')) + '</button>';
   el('card').innerHTML = h; el('modal').hidden = false; plan = null; tp = null;
   el('arNext').onclick = function () { openPlanner(); };
   el('arTrans').onclick = function () { openTransport('plane'); };
   el('arStay').onclick = closeModal;
+  hereFill(rq);
 }
 /* ---- Tutorial ---- */
 var TUT_N = 6;
@@ -2270,7 +2317,6 @@ function boot() {
   el('btnSettings').onclick = function () { showTab(openTab === 'settings' ? 'map' : 'settings'); };
   el('btnWorld').onclick = function () { setFollow(false); if (mapReady) map.flyTo({ center: [S.pos ? S.pos.pt[0] : 0, 25], zoom: 1.4, duration: 1200 }); };
   el('btnFollow').onclick = function () { setFollow(!follow); };
-  el('btnNearby').onclick = function () { openNearby(); };
   el('btnTm').onclick = function (ev) { ev.stopPropagation(); tmToggle(); };
   el('tmPanel').onclick = function (ev) { ev.stopPropagation(); };
   document.addEventListener('click', function () { tmToggle(false); });
@@ -2288,7 +2334,7 @@ function boot() {
   loadStages();
   if (!S.tut) openTutorial(); else if (!S.pos) openPlanner();
 }
-window.__passos = { isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
+window.__passos = { isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, openPoi: openPoi, showArrival: showArrival, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
   geo: { hav: hav, decodePolyline: decodePolyline, buildRoute: buildRoute, locate: locate, sliceRoute: sliceRoute, decimate: decimate, geomContains: geomContains },
   iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, travelPoint: travelPoint, saveNow: saveNow, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
   net: function () { return buildNet(); }, playerMode: function () { return playerMode; }, tmarkers: function () { return Object.keys(TM.mk).length; }, titems: function () { return transportItems(); }, openStop: openStop, setAirports: function (a) { AIRPORTS = a; NET = null; }, setRail: function (j) { RAIL = j ? makeRail(j) : false; NET = null; }, setRailLines: function (j) { RAIL_LINES = j.paths; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };

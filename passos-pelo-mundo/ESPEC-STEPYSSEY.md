@@ -283,3 +283,12 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
 - Mais monumentos tornam a medalha de diamante (descobrir tudo no país) mais difícil.
 - `data/aeroportos.json` passou a incluir os principais da Ucrânia (Kiev Boryspil e Zhuliany, Lviv, Odessa, Kharkiv, Dnipro), acrescentados em `EXTRAS` de `build_transport.py`. A Palestina continua sem aeroporto.
 - Rede a pé das 15 ilhas que faltavam (KI MH FM NR PW TV ST no Geofabrik; AG BB DM GD KN LC VC TT sem extrato, por isso vão ao Overpass por caixa geográfica, passo "Descarregar ruas das ilhas sem extrato" do `build-stages.yml`). Grupos novos: `ilhas-pacifico-stp` e `caraibas-leste`. Depois de correr, `python3 tools/build_transport.py --so-paises` atualiza `paises.json`.
+
+## 8l. Onde estás (descrição do lugar) e fim do "Pelo caminho" no mapa
+
+- O botão "Pelo caminho" saiu da coluna lateral do mapa (a função `openNearby` mantém-se para testes). No lugar dele, o cartão de chegada (a pé ou de transporte) e o cartão "Já estás aqui" de uma cidade ou monumento mostram a foto e uma descrição curta da Wikipédia desse lugar (`hereBox`/`hereFill`).
+- O artigo é escolhido por proximidade das coordenadas (10 km para cidades, 2 km para monumentos) e nome igual; se não houver, pesquisa pelo nome e país. Sem internet ou sem artigo, o cartão fica como antes. Nada fica guardado no jogo; só há pedidos quando o cartão abre.
+
+## 8m. Travessias de barco curtas contam como etapa a pé
+
+- `build_stages.py` tem `FERRY_MAX_KM` (entrada `barco_max_km` do workflow, 0 por omissão): uma ligação que só existe com barco passa a ser etapa a pé se o barco tiver até esse valor (6 km sugeridos: rios e baías). Resolve casos como Dordrecht–Papendrecht, em que a falta da ligação obrigava a uma volta de 100 km por Gouda. As ligações com `barco` já falhadas são recalculadas quando `barco_max_km` > 0.
