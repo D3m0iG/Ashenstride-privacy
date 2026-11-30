@@ -310,7 +310,7 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
 Estado: o ponto 1 esta feito; os restantes aguardam, um de cada vez, quando o Luis disser.
 
 1. **Menu inferior com 5 botoes** (Mapa, Passaporte, Explorar, Coleções, Perfil). FEITO. Explorar = missoes e estatisticas de objetivos; Perfil = totais, diario (dias, viagens, descobertas) e botao para Definicoes (a engrenagem do topo continua).
-2. **Pagina do pais e novo diamante**: diamante = medalhas anteriores + todos os locais de uma lista fixa curada por pais (5 a 15, alcancaveis a pe; cuidado com ilhas e paises pequenos). Novos locais no futuro nao retiram diamantes ja ganhos.
+2. **Pagina do pais e novo diamante**: FEITO (ver 9.1). diamante = medalhas anteriores + todos os locais de uma lista fixa curada por pais (5 a 15, alcancaveis a pe; cuidado com ilhas e paises pequenos). Novos locais no futuro nao retiram diamantes ja ganhos.
 3. **XP, niveis (1 a 100) e cartao de descoberta**: ponto central onde cada descoberta alimenta XP, conquistas, postais e medalhas. Niveis nao bloqueiam paises nem transportes. Valores de XP por balancear com simulacao.
 4. **Album de bilhetes**: gerado a partir das viagens ja registadas (origem, destino, transporte, distancia, custo, data); um estilo por transporte; partilha como imagem.
 5. **Conquistas** (comecar com cerca de 40, crescer ate ~150): caminhada, exploracao, transportes, colecionismo.
@@ -319,3 +319,11 @@ Estado: o ponto 1 esta feito; os restantes aguardam, um de cada vez, quando o Lu
 8. **Souvenirs e lojas** (sumidouro de Atlas Coins; arte propria; precos a balancear).
 
 Fora de ambito por agora: expedicoes e eventos temporarios. Antes da Play Store: mover dados pesados (selos, postais) para armazenamento externo e prever copia de seguranca do progresso.
+
+### 9.1 Pagina do pais e selecao nacional (ponto 2, feito em 2026-11-30)
+
+- **Diamante novo**: bronze + prata + ouro + todos os locais da selecao nacional do pais. Ja nao exige todos os pontos do pais. `checkDiamond` corre ao descobrir um local e ao ganhar prata/ouro.
+- **Selecao nacional**: `data/selecao.json` (`{v, s:{CC:[ids]}}`, ids `g<geonames>` e `w<wikidata>`), gerada por `tools/build_selecao.py`. 5 a 15 locais por pais (raiz do numero de pontos; menos se o pais tiver menos): capital sempre, metade cidades (as maiores, a mais de 25 km umas das outras, ligadas a rede a pe), metade monumentos (os mais conhecidos, a menos de 15 km de uma cidade ligada; 2 km para vulcoes, parques e cascatas; no maximo 1 estadio e 2 por cidade). O ficheiro fica congelado: correr o script sem `--refazer` nunca altera paises ja presentes. Antes do lancamento ainda se pode refazer (por exemplo quando as redes das ilhas chegarem).
+- Pontos do mundo que coincidem com pontos escritos a mao (Lisboa, Torre de Belem...) sao resolvidos por `ALIAS` em `addWorld`.
+- **Ficha do pais**: `data/paises_info.json` (`{v, i:{CC:[continente, capital, area km2, [linguas ISO 639-3], [moedas ISO 4217]]}}`), tirada de mledoze/countries (ODbL). Nomes de linguas e moedas vem de `Intl.DisplayNames`. Sem populacao por agora.
+- **Pagina do pais** (`openCountry(cc, tab)`): cabecalho com bandeira, continente e capital; separador Geral (percentagem explorada, cidades, monumentos, quatro medalhas, lingua, moeda, area) e separador Locais (selecao nacional com os descobertos marcados e os nomes visiveis para planear; tocar leva ao local no mapa; outros locais descobertos). Abre tambem para paises por visitar (as casas vazias do passaporte sao botoes). O separador Colecao (postais, souvenirs) entra com os pontos 7 e 8.

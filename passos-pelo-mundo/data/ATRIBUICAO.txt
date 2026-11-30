@@ -2,3 +2,5 @@ Cidades: GeoNames (https://www.geonames.org), licença CC BY 4.0.
 Monumentos: Wikidata (https://www.wikidata.org), CC0.
 
 Aeroportos: OurAirports (https://ourairports.com), dominio publico.
+
+Ficha dos paises (continente, capital, area, linguas, moedas): mledoze/countries, https://github.com/mledoze/countries, Open Database License (ODbL) 1.0.

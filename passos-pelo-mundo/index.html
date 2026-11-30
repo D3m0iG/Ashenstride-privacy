@@ -134,6 +134,12 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .passport-top .sub{font-size:14px;color:rgba(255,255,255,.82);margin-top:4px}
 .mrz{font-family:var(--mono);font-size:10px;font-size:calc(100cqw / 28.8);letter-spacing:.04em;color:rgba(255,255,255,.66);margin-top:12px;white-space:nowrap;overflow:hidden}
 .stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px 10px}
+.cseg{grid-template-columns:repeat(2,1fr)}
+.chead{display:flex;align-items:center;gap:12px}.chead .fl{font-size:38px;line-height:1}.chead h2{margin:0}.chead p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.cpct{font-size:30px;font-weight:800;color:var(--moss);letter-spacing:-.01em;margin:10px 0 0}.cpct small{font-size:13.5px;font-weight:500;color:var(--muted);margin-left:8px}
+.cinfo{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:14px 0 4px}.cinfo dt{color:var(--muted)}.cinfo dd{margin:0;font-weight:600}
+.items li.sel{align-items:center}.items li.sel button{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;display:flex;gap:9px;align-items:baseline}.items li.sel .ck{width:18px;flex:none;font-weight:800;color:var(--muted)}.items li.sel.got .ck{color:var(--moss)}
+button.slot{background:none;font-family:inherit;width:100%}
 .slot{aspect-ratio:1.18;border:1.5px dashed var(--rule);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:12px;line-height:1.2;color:var(--muted)}
 .stamp{--inkc:var(--stamp);aspect-ratio:1.18;border:2.5px solid var(--inkc);border-radius:12px;outline:1.5px solid var(--inkc);outline-offset:-7px;color:var(--inkc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:9px;text-align:center;transform:rotate(var(--rot,-4deg));font-family:var(--mono);text-transform:uppercase;line-height:1.15;background:rgba(255,255,255,.42)}
 .stamp .code{font-size:22px;font-weight:700;letter-spacing:.05em}
@@ -461,14 +467,14 @@ pt: {
   kmSuffix:'km', dd:'{d} d {h} h', hh:'{h} h {m} min', mm:'{m} min',
   mBronze:'bronze', mSilver:'prata', mGold:'ouro', mDiamond:'diamante',
   toMedal:'Medalha de {m}: <b>{name}</b> · +{n} AC', evMedal:'Medalha de {m}: {name}',
-  cWalked:'{a} km a pé neste país', cBronze:'Bronze: chegar ao país', cSilver:'Prata: {t} km a pé', cGold:'Ouro: {t} km a pé', cDiamond:'Diamante: {a} de {b} locais descobertos a pé', cSmall:'País pequeno: a prata e o ouro pedem menos km.',
+  cWalked:'{a} km a pé neste país', cBronze:'Bronze: chegar ao país', cSilver:'Prata: {t} km a pé', cGold:'Ouro: {t} km a pé', cDiamond:'Diamante: bronze, prata, ouro e a seleção nacional', cpGeneral:'Geral', cpPlaces:'Locais', cpCapital:'Capital: {name}', cpExplored:'do país explorado', cpMedals:'Medalhas', cpNotYet:'Ainda não visitaste este país. Podes ver aqui o que há para descobrir.', cpLang:'Língua', cpLangs:'Línguas', cpCurrency:'Moeda', cpArea:'Área', cpSelection:'Seleção nacional', cpSelHint:'Descobre todos estes locais e junta bronze, prata e ouro para ganhar o diamante. Toca num local para o ver no mapa.', cpLoading:'A carregar a seleção…', cpOthers:'Outros locais descobertos', cpNoOthers:'Os outros locais que descobrires neste país aparecem aqui.', cSmall:'País pequeno: a prata e o ouro pedem menos km.',
   phaseHint:'Fase {p}: {n} passos por km a pé.', tutBtn:'Rever o tutorial', tutNext:'Seguinte', tutPrev:'Anterior', tutDone:'Começar', tutPage:'{a} de {b}',
   errNoLand:'Não há caminho a pé até lá: há mar pelo meio. Usa um barco ou um avião a partir de uma cidade com porto ou aeroporto.', seeTransport:'Ver transportes',
   tut1t:'Caminha para explorar o mundo', tut1:'Cada passo real faz o teu viajante andar no mapa, sem GPS. Escolhe um destino e vai a pé: as cidades e os monumentos que encontrares ficam descobertos.',
   tut2t:'Os passos rendem cada vez menos km', tut2:'Os primeiros 500 km a pé custam 400 passos por km. Dos 500 aos 5 000 km custam 800. A partir dos 5 000 km custam 1 400. Os km feitos de transporte não contam para estes patamares.',
   tut3t:'Atlas Coins', tut3:'Ganhas 1 Atlas Coin por cada 1 000 passos, 30 por cidade nova, 100 por capital e 150 por monumento, e as descobertas só contam a andar a pé. As moedas não têm valor real: servem para comprar bilhetes.',
   tut4t:'Autocarros, comboios, carros, barcos e aviões', tut4:'Nas grandes cidades, portos e aeroportos podes comprar um bilhete. A viagem demora o tempo real que demoraria, mesmo com a app fechada. Se andares enquanto esperas, os passos dão moedas a dobrar. Para mudar de continente precisas de barco ou avião.',
-  tut5t:'Medalhas', tut5:'Bronze ao chegar a um país, por qualquer meio. Prata aos 10 km a pé nesse país, ouro aos 100 km, diamante quando descobrires todos os locais dele. Nos países pequenos a prata pede 10% e o ouro 50% da rede de caminhos.',
+  tut5t:'Medalhas', tut5:'Bronze ao chegar a um país, por qualquer meio. Prata aos 10 km a pé nesse país, ouro aos 100 km, diamante quando tiveres as três e descobrires a seleção nacional do país (5 a 15 locais, na página do país). Nos países pequenos a prata pede 10% e o ouro 50% da rede de caminhos.',
   tut6t:'Linhas retas', tut6:'Em zonas sem estradas, como desertos e montanhas, o caminho é uma linha reta a pé, que também gasta passos.'
 },
 en: {
@@ -540,14 +546,14 @@ en: {
   kmSuffix:'km', dd:'{d} d {h} h', hh:'{h} h {m} min', mm:'{m} min',
   mBronze:'bronze', mSilver:'silver', mGold:'gold', mDiamond:'diamond',
   toMedal:'{m} medal: <b>{name}</b> · +{n} AC', evMedal:'{m} medal: {name}',
-  cWalked:'{a} km on foot in this country', cBronze:'Bronze: reach the country', cSilver:'Silver: {t} km on foot', cGold:'Gold: {t} km on foot', cDiamond:'Diamond: {a} of {b} places discovered on foot', cSmall:'Small country: silver and gold need fewer km.',
+  cWalked:'{a} km on foot in this country', cBronze:'Bronze: reach the country', cSilver:'Silver: {t} km on foot', cGold:'Gold: {t} km on foot', cDiamond:'Diamond: bronze, silver, gold and the national selection', cpGeneral:'Overview', cpPlaces:'Places', cpCapital:'Capital: {name}', cpExplored:'of the country explored', cpMedals:'Medals', cpNotYet:'You have not visited this country yet. See here what there is to discover.', cpLang:'Language', cpLangs:'Languages', cpCurrency:'Currency', cpArea:'Area', cpSelection:'National selection', cpSelHint:'Discover all of these places and hold bronze, silver and gold to earn the diamond. Tap a place to see it on the map.', cpLoading:'Loading the selection…', cpOthers:'Other places discovered', cpNoOthers:'Other places you discover in this country show up here.', cSmall:'Small country: silver and gold need fewer km.',
   phaseHint:'Phase {p}: {n} steps per km on foot.', tutBtn:'Review the tutorial', tutNext:'Next', tutPrev:'Back', tutDone:'Start', tutPage:'{a} of {b}',
   errNoLand:'There is no walking path there: there is sea in between. Use a boat or a plane from a city with a port or an airport.', seeTransport:'See transport',
   tut1t:'Walk to explore the world', tut1:'Every real step moves your traveller on the map, without GPS. Pick a destination and walk: the cities and monuments you find are discovered.',
   tut2t:'Steps buy fewer and fewer km', tut2:'The first 500 km on foot cost 400 steps per km. From 500 to 5,000 km they cost 800. Beyond 5,000 km they cost 1,400. Km travelled by transport do not count towards these stages.',
   tut3t:'Atlas Coins', tut3:'You earn 1 Atlas Coin per 1,000 steps, 30 per new city, 100 per capital and 150 per monument, and discoveries only count on foot. Coins have no real value: they buy tickets.',
   tut4t:'Buses, trains, cars, boats and planes', tut4:'In big cities, ports and airports you can buy a ticket. The trip takes the real time it would take, even with the app closed. If you walk while waiting, your steps give double coins. To change continent you need a boat or a plane.',
-  tut5t:'Medals', tut5:'Bronze on reaching a country, by any means. Silver at 10 km on foot in that country, gold at 100 km, diamond when you have discovered all its places. In small countries silver needs 10% and gold 50% of the path network.',
+  tut5t:'Medals', tut5:'Bronze on reaching a country, by any means. Silver at 10 km on foot in that country, gold at 100 km, diamond when you hold all three and have discovered its national selection (5 to 15 places, listed on the country page). In small countries silver needs 10% and gold 50% of the path network.',
   tut6t:'Straight lines', tut6:'In areas without roads, like deserts and mountains, the path is a straight walking line that also costs steps.'
 }
 };
@@ -703,7 +709,7 @@ function km(m) { return new Intl.NumberFormat(locale(), { minimumFractionDigits:
 function dec(n, d) { return new Intl.NumberFormat(locale(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n); }
 function dateStr(ts) { try { return new Date(ts).toLocaleDateString(locale(), { day: '2-digit', month: 'short', year: 'numeric' }); } catch (e) { return ''; } }
 function cityById(id) { for (var i = 0; i < CITIES.length; i++) if (CITIES[i].id === id) return CITIES[i]; return null; }
-var POI_BY_ID = {}, POI_GRID = {}, POI_SORTED = [], POI_TOTAL = {}, worldLoaded = false, PAISES = null;
+var POI_BY_ID = {}, POI_GRID = {}, POI_SORTED = [], POI_TOTAL = {}, worldLoaded = false, PAISES = null, SEL = null, CINFO = null, ALIAS = {};
 function mzOf(q) {
   if (q.hand) return q.capital ? 3 : 6;
   if (q.kind === 'city') { if (q.capital) return 3; var p = q.w, z = p >= 1e6 ? 4 : p >= 3e5 ? 6 : p >= 1e5 ? 8 : p >= 3e4 ? 9.5 : 11; return q.adm ? Math.min(z, 7.5) : z; } // capitais de distrito aparecem mais cedo
@@ -734,7 +740,7 @@ function nearPois(p) {
 /* Junta as listas mundiais (formato compacto de data/*.json) aos pontos escritos à mão. */
 function addWorld(cities, mons) {
   var hand = POIS.filter(function (q) { return q.hand; }), add = [];
-  function near(q, kind, maxM) { for (var i = 0; i < hand.length; i++) if (hand[i].kind === kind && hav(hand[i].p, q.p) < maxM) return true; return false; }
+  function near(q, kind, maxM) { for (var i = 0; i < hand.length; i++) if (hand[i].kind === kind && hav(hand[i].p, q.p) < maxM) { ALIAS[q.id] = hand[i].id; return true; } return false; }
   (cities || []).forEach(function (r) {
     var q = { id: 'g' + r[0], kind: 'city', capital: !!r[7], adm: !!r[8], pt: r[1], en: r[2], cc: r[3], p: [r[4], r[5]], w: r[6] + (r[7] ? 1e9 : 0) };
     if (!near(q, 'city', 8000)) add.push(q);
@@ -750,6 +756,8 @@ function addWorld(cities, mons) {
 }
 function loadWorld() {
   fetch(CFG.dataBase + 'paises.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) PAISES = j; }, function () {});
+  fetch(CFG.dataBase + 'selecao.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.s) SEL = j.s; }, function () {});
+  fetch(CFG.dataBase + 'paises_info.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.i) CINFO = j.i; }, function () {});
   function get(n) { return fetch(CFG.dataBase + n).then(function (r) { if (!r.ok) throw new Error(n); return r.json(); }); }
   fetch(CFG.dataBase + 'trens.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     if (!j || !j.stations) { RAIL = false; return; }
@@ -915,7 +923,15 @@ function discoverPoi(q) {
   toast(t(q.kind === 'city' ? (q.capital ? 'toCapital' : 'toCity') : 'toMonument', { name: esc(placeName(q)), n: n }));
   setBadge('collections', true); syncPoiMarker(q); checkDiamond(q.cc);
 }
-/* Medalhas: bronze à chegada (selo), prata e ouro por km a pé no país, diamante com todos os locais */
+/* Medalhas: bronze à chegada (selo), prata e ouro por km a pé no país, diamante com as três anteriores e a seleção nacional completa.
+   A seleção (data/selecao.json) é uma lista fixa de 5 a 15 locais por país; locais novos no mapa não tiram um diamante já ganho. */
+function selPlaces(cc) { // locais da seleção nacional que existem no mapa (null se os dados ainda não chegaram)
+  if (!SEL || !worldLoaded) return null;
+  var out = [], seen = {}; (SEL[cc] || []).forEach(function (id) { var q = POI_BY_ID[id] || POI_BY_ID[ALIAS[id]]; if (q && !seen[q.id]) { seen[q.id] = 1; out.push(q); } });
+  return out;
+}
+function isFound(q) { return !!(q.kind === 'city' ? S.cities : S.monuments)[q.id]; }
+function selFound(list) { var n = 0; for (var i = 0; i < list.length; i++) if (isFound(list[i])) n++; return n; }
 function medalTargets(cc) {
   var rec = PAISES && PAISES[cc], net = rec ? rec[0] * 1000 : 0, small = PAISES ? (!rec || net < MEDAL.smallNetM) : false;
   if (!small) return { s: MEDAL.silverM, g: MEDAL.goldM, small: false, net: net };
@@ -935,11 +951,14 @@ function checkMedals(cc) {
   var w = S.cw[cc] || 0, tg = medalTargets(cc), m = S.medals[cc] || {};
   if (!m.s && w >= tg.s) awardMedal(cc, 's');
   if (!m.g && w >= tg.g) awardMedal(cc, 'g');
+  checkDiamond(cc);
 }
 function foundIn(cc) { var n = 0; [S.cities, S.monuments].forEach(function (st) { for (var id in st) { var q = POI_BY_ID[id]; if (q && q.cc === cc) n++; } }); return n; }
 function checkDiamond(cc) {
   if (!worldLoaded || !cc || A2.indexOf(cc) < 0 || (S.medals[cc] && S.medals[cc].d)) return;
-  var tot = POI_TOTAL[cc] || 0; if (tot && foundIn(cc) >= tot) awardMedal(cc, 'd');
+  var m = S.medals[cc] || {}, list = selPlaces(cc);
+  if (!S.countries[cc] || !m.s || !m.g || !list || !list.length) return;
+  if (selFound(list) >= list.length) awardMedal(cc, 'd');
 }
 function arrive() {
   var tr = S.trip, dest = placeById(tr.toId);
@@ -1785,16 +1804,63 @@ function stampHtml(cc, at) {
   if (SELOS.indexOf(cc) >= 0) return '<div class="stamp img t-' + tier + '" style="--rot:' + ((h % 7) - 3) + 'deg"><img src="data/selos/' + cc + '.webp" alt="' + esc(countryName(cc)) + '" loading="lazy" decoding="async"><span class="dt">' + esc(dateStr(at)) + '</span>' + md + '</div>';
   return '<div class="stamp t-' + tier + '" style="--rot:' + ((h % 11) - 5) + 'deg"><span class="code">' + cc + '</span><span class="nm">' + esc(countryName(cc)) + '</span><span class="dt">' + esc(t('entry')) + ' ' + esc(dateStr(at)) + '</span>' + md + '</div>';
 }
-function openCountry(cc) {
-  var tg = medalTargets(cc), w = S.cw[cc] || 0, m = S.medals[cc] || {}, tot = POI_TOTAL[cc] || 0, fnd = foundIn(cc);
+var CONT = { Europe: ['Europa', 'Europe'], Africa: ['África', 'Africa'], Asia: ['Ásia', 'Asia'], Americas: ['Américas', 'Americas'], Oceania: ['Oceânia', 'Oceania'], Antarctic: ['Antártida', 'Antarctica'] };
+function flagOf(cc) { return String.fromCodePoint(127397 + cc.charCodeAt(0), 127397 + cc.charCodeAt(1)); }
+function dispName(type, code) { try { var n = new Intl.DisplayNames([locale()], { type: type }).of(code); return n && n !== code ? n.charAt(0).toUpperCase() + n.slice(1) : code.toUpperCase(); } catch (e) { return code.toUpperCase(); } }
+function capitalOf(cc) { for (var i = 0; i < POI_SORTED.length; i++) { var q = POI_SORTED[i]; if (q.cc === cc && q.kind === 'city' && q.capital) return q; } return null; }
+function countryCounts(cc) { // locais do país no mapa e quantos já foram descobertos
+  var o = { c: 0, cf: 0, m: 0, mf: 0 };
+  for (var i = 0; i < POIS.length; i++) { var q = POIS[i]; if (q.cc !== cc) continue; if (q.kind === 'city') { o.c++; if (S.cities[q.id]) o.cf++; } else { o.m++; if (S.monuments[q.id]) o.mf++; } }
+  return o;
+}
+var countryTab = 'geral';
+function openCountry(cc, tab) {
+  countryTab = tab || 'geral';
+  var tg = medalTargets(cc), w = S.cw[cc] || 0, m = S.medals[cc] || {}, been = !!S.countries[cc], n = countryCounts(cc), list = selPlaces(cc), sf = list ? selFound(list) : 0;
+  var info = CINFO && CINFO[cc], cap = capitalOf(cc), en = S.lang === 'en';
   function row(done, label, val, frac) { return '<div class="mrow' + (done ? ' done' : '') + '"><div class="lb"><span>' + esc(label) + '</span><span>' + esc(val) + '</span></div><div class="bar"><i style="width:' + Math.round(Math.max(0, Math.min(1, frac)) * 100) + '%"></i></div></div>'; }
-  var h = '<h2>' + esc(countryName(cc)) + '</h2><p class="note">' + esc(t('cWalked', { a: km(w) })) + (tg.small ? ' · ' + esc(t('cSmall')) : '') + '</p>';
-  h += row(true, t('cBronze'), dateStr(S.countries[cc] ? S.countries[cc].at : Date.now()), 1);
-  h += row(!!m.s, t('cSilver', { t: km(tg.s) }), m.s ? dateStr(m.s) : km(w) + ' / ' + km(tg.s), w / tg.s);
-  h += row(!!m.g, t('cGold', { t: km(tg.g) }), m.g ? dateStr(m.g) : km(w) + ' / ' + km(tg.g), w / tg.g);
-  h += row(!!m.d, t('cDiamond', { a: nf(fnd), b: nf(tot) }), m.d ? dateStr(m.d) : nf(fnd) + ' / ' + nf(tot), tot ? fnd / tot : 0);
+  var sub = []; if (info && CONT[info[0]]) sub.push(CONT[info[0]][en ? 1 : 0]); if (cap || (info && info[1])) sub.push(t('cpCapital', { name: cap ? placeName(cap) : info[1] }));
+  var h = '<div class="chead"><span class="fl" aria-hidden="true">' + flagOf(cc) + '</span><div><h2>' + esc(countryName(cc)) + '</h2><p>' + esc(sub.join(' · ')) + '</p></div></div>';
+  h += '<div class="seg cseg" role="tablist"><button type="button" role="tab" data-ct="geral" aria-selected="' + (countryTab === 'geral') + '">' + esc(t('cpGeneral')) + '</button><button type="button" role="tab" data-ct="locais" aria-selected="' + (countryTab === 'locais') + '">' + esc(t('cpPlaces')) + '</button></div>';
+  if (countryTab === 'geral') {
+    var tot = n.c + n.m, fnd = n.cf + n.mf;
+    if (!been) h += '<p class="note">' + esc(t('cpNotYet')) + '</p>';
+    h += '<p class="cpct">' + (tot ? Math.floor(fnd / tot * 100) : 0) + '%<small>' + esc(t('cpExplored')) + '</small></p>';
+    h += row(n.c > 0 && n.cf >= n.c, t('cities'), nf(n.cf) + ' / ' + nf(n.c), n.c ? n.cf / n.c : 0);
+    h += row(n.m > 0 && n.mf >= n.m, t('monuments'), nf(n.mf) + ' / ' + nf(n.m), n.m ? n.mf / n.m : 0);
+    h += '<div class="coll"><h3>' + esc(t('cpMedals')) + '<span>' + esc(t('cWalked', { a: km(w) })) + '</span></h3></div>';
+    if (tg.small) h += '<p class="note">' + esc(t('cSmall')) + '</p>';
+    h += row(been, t('cBronze'), been ? dateStr(S.countries[cc].at) : '0 / 1', been ? 1 : 0);
+    h += row(!!m.s, t('cSilver', { t: km(tg.s) }), m.s ? dateStr(m.s) : km(w) + ' / ' + km(tg.s), w / tg.s);
+    h += row(!!m.g, t('cGold', { t: km(tg.g) }), m.g ? dateStr(m.g) : km(w) + ' / ' + km(tg.g), w / tg.g);
+    h += row(!!m.d, t('cDiamond'), m.d ? dateStr(m.d) : (list ? nf(sf) + ' / ' + nf(list.length) : '…'), list && list.length ? sf / list.length : 0);
+    if (info) {
+      h += '<dl class="cinfo">';
+      if (info[3] && info[3].length) h += '<dt>' + esc(t(info[3].length > 1 ? 'cpLangs' : 'cpLang')) + '</dt><dd>' + esc(info[3].map(function (c) { return dispName('language', c); }).join(', ')) + '</dd>';
+      if (info[4] && info[4].length) h += '<dt>' + esc(t('cpCurrency')) + '</dt><dd>' + esc(info[4].map(function (c) { return dispName('currency', c); }).join(', ')) + '</dd>';
+      if (info[2]) h += '<dt>' + esc(t('cpArea')) + '</dt><dd>' + esc(nf(info[2])) + ' km²</dd>';
+      h += '</dl>';
+    }
+  } else {
+    h += '<div class="coll"><h3>' + esc(t('cpSelection')) + '<span>' + (list ? nf(sf) + ' / ' + nf(list.length) : '') + '</span></h3>';
+    h += '<p class="note">' + esc(t('cpSelHint')) + '</p>';
+    if (!list) h += '<p class="note">' + esc(t('cpLoading')) + '</p>';
+    else { h += '<ul class="items">'; list.forEach(function (q) { var got = isFound(q);
+      h += '<li class="sel' + (got ? ' got' : '') + '"><button type="button" data-poi="' + esc(q.id) + '"><span class="ck">' + (got ? '✓' : '○') + '</span><span>' + esc(placeName(q)) + '</span></button><span class="meta">' + esc(q.kind === 'city' ? (q.capital ? t('kCapital') : t('kCity')) : t('kMonument')) + '</span></li>'; }); h += '</ul>'; }
+    var others = []; [S.cities, S.monuments].forEach(function (st) { for (var id in st) { var q = POI_BY_ID[id]; if (q && q.cc === cc && !(list && list.indexOf(q) >= 0)) others.push({ q: q, at: st[id].at }); } });
+    others.sort(function (a, b) { return b.at - a.at; });
+    h += '<h3>' + esc(t('cpOthers')) + '<span>' + nf(others.length) + '</span></h3>';
+    if (!others.length) h += '<p class="note">' + esc(t('cpNoOthers')) + '</p>';
+    else { h += '<ul class="items">'; others.slice(0, 40).forEach(function (o) { h += '<li><span>' + esc(placeName(o.q)) + '</span><time>' + esc(dateStr(o.at)) + '</time></li>'; }); h += '</ul>'; }
+    h += '</div>';
+  }
   h += '<button type="button" class="btn alt" id="cClose">' + esc(t('close')) + '</button>';
-  plan = null; tp = null; el('card').innerHTML = h; el('modal').hidden = false; el('cClose').onclick = closeModal;
+  plan = null; tp = null; el('card').innerHTML = h; el('modal').hidden = false; el('cClose').onclick = closeModal; el('card').scrollTop = 0;
+  var tb = el('card').querySelectorAll('[data-ct]'); for (var i = 0; i < tb.length; i++) tb[i].onclick = function () { openCountry(cc, this.getAttribute('data-ct')); };
+  var pb = el('card').querySelectorAll('[data-poi]'); for (var j = 0; j < pb.length; j++) pb[j].onclick = function () {
+    var q = POI_BY_ID[this.getAttribute('data-poi')]; if (!q) return;
+    closeModal(); showTab('map'); setFollow(false); if (mapReady) map.flyTo({ center: q.p, zoom: Math.max(q.mz || 10, 11.5), duration: 1200 });
+  };
 }
 var fxTimer = null;
 function stampFx(cc) {
@@ -1819,7 +1885,7 @@ function showTab(tab) {
 function renderSheet() {
   var body = el('sheetBody'), title = el('sheetTitle');
   body.className = 'sheet-body' + (openTab === 'passport' ? ' guilloche' : '');
-  if (openTab === 'passport') { title.textContent = t('passTitle'); body.innerHTML = passportHtml(); var sb = body.querySelectorAll('.stampbtn'); for (var si = 0; si < sb.length; si++) sb[si].onclick = function () { openCountry(this.getAttribute('data-cc')); }; }
+  if (openTab === 'passport') { title.textContent = t('passTitle'); body.innerHTML = passportHtml(); var sb = body.querySelectorAll('.stampbtn, button.slot'); for (var si = 0; si < sb.length; si++) sb[si].onclick = function () { openCountry(this.getAttribute('data-cc')); }; }
   else if (openTab === 'collections') { title.textContent = t('collTitle'); body.innerHTML = collectionsHtml(); }
   else if (openTab === 'explore') { title.textContent = t('exploreTitle'); body.innerHTML = exploreHtml(); }
   else if (openTab === 'profile') { title.textContent = t('profileTitle'); body.innerHTML = profileHtml(); el('btnOpenSet').onclick = function () { showTab('settings'); }; }
@@ -1832,7 +1898,7 @@ function passportHtml() {
   var h = '<div class="passport-top"><div class="big">' + found.length + '</div><div class="sub">' + esc(t('passCount')) + '</div><div class="mrz">' + esc(mrz) + '</div></div>';
   h += '<p class="lead">' + esc(t('passLead')) + '</p><div class="stamps">';
   found.forEach(function (cc) { h += '<button type="button" class="stampbtn" data-cc="' + cc + '">' + stampHtml(cc, S.countries[cc].at) + '</button>'; });
-  rest.forEach(function (cc) { h += '<div class="slot">' + esc(countryName(cc)) + '</div>'; });
+  rest.forEach(function (cc) { h += '<button type="button" class="slot" data-cc="' + cc + '">' + esc(countryName(cc)) + '</button>'; });
   return h + '</div>';
 }
 function collSection(titleKey, list, store) {
@@ -2345,7 +2411,7 @@ function boot() {
   loadStages();
   if (!S.tut) openTutorial(); else if (!S.pos) openPlanner();
 }
-window.__passos = { isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, openPoi: openPoi, showArrival: showArrival, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
+window.__passos = { setSelecao: function (j) { SEL = j.s || j; }, setInfo: function (j) { CINFO = j.i || j; }, selPlaces: selPlaces, openCountry: openCountry, checkDiamond: checkDiamond, isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, openPoi: openPoi, showArrival: showArrival, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
   geo: { hav: hav, decodePolyline: decodePolyline, buildRoute: buildRoute, locate: locate, sliceRoute: sliceRoute, decimate: decimate, geomContains: geomContains },
   iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, travelPoint: travelPoint, saveNow: saveNow, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
   net: function () { return buildNet(); }, playerMode: function () { return playerMode; }, tmarkers: function () { return Object.keys(TM.mk).length; }, titems: function () { return transportItems(); }, openStop: openStop, setAirports: function (a) { AIRPORTS = a; NET = null; }, setRail: function (j) { RAIL = j ? makeRail(j) : false; NET = null; }, setRailLines: function (j) { RAIL_LINES = j.paths; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
