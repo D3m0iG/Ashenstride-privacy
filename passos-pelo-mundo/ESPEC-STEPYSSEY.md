@@ -195,6 +195,7 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
 
 ## 8f. Onde se parte e onde se chega
 
+- Só se embarca de avião ou comboio no próprio aeroporto ou estação (até 6 km). Longe deles, a janela mostra o mais perto e o botão "Ir a pé até lá" leva a pé ao aeroporto/estação (lugar virtual `stop:...`). Ex.: do Mónaco ao aeroporto de Nice, 19 km.
 - Avião: parte do aeroporto e chega ao aeroporto (não ao centro da cidade). Cada cidade usa o seu
   aeroporto principal: o grande (L) e, entre iguais, o mais perto do centro. A distância e o preço
   contam de aeroporto a aeroporto.
@@ -260,3 +261,7 @@ em tempo real, as medalhas, e as rectas a pé nas zonas sem estrada.
 ## 8g. Cor do selo do passaporte
 
 - O selo de cada país toma a cor da medalha mais alta: bronze (castanho acobreado), prata (cinzento prateado), ouro (dourado) e diamante (azul-gelo), com fundo e brilho da mesma cor. As quatro bolinhas de medalha por baixo mantêm-se. Antes a cor era aleatória por país.
+
+## 8h. Filtros dos transportes no mapa
+
+- Botão na coluna lateral do mapa (por baixo do pino "Pelo caminho"): abre um painel com Aeroportos, Comboios, Portos e Autocarros. Fica com um ponto amarelo quando algum está escondido. Saiu das Definições.
