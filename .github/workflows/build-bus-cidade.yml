@@ -18,10 +18,15 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: mkdir -p out && python passos-pelo-mundo/tools/bus_cidade.py out/g${{ matrix.g }}.json ${{ matrix.g }} 8
+      - run: |
+          mkdir -p out
+          python passos-pelo-mundo/tools/bus_cidade.py out/g${{ matrix.g }}.json ${{ matrix.g }} 8
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: bus-cidade-${{ matrix.g }}, path: out/, retention-days: 3 }
+        with:
+          name: bus-cidade-${{ matrix.g }}
+          path: out/
+          retention-days: 3
   juntar:
     needs: grupo
     if: always()
