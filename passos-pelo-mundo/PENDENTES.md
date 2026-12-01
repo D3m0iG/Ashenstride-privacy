@@ -37,3 +37,11 @@ Os originais do ChatGPT estão em Downloads/stepyssey-arte no PC do Luis (capas 
 - Autocarros reais: workflow "Gerar estações de autocarros" disparado; falta integrar `data/autocarros.json` no jogo (buildNet/hubPt/optsBus/transportItems) + testes.
 - Guardado para mais tarde (NÃO esquecer): expedições (desenhar com cuidado; Sonnet high/Fable) e eventos temporários (só depois da Play Store).
 - Postais sem foto: resolvido com 12 ilustrações por continente (cidade/monumento). Ideia futura: mais variantes por continente.
+
+## Expedições (decidido 2026-12-01, a fazer)
+- Menu próprio dentro do separador Explorar. Uma activa de cada vez; se o jogador sair a meio, ao voltar recomeça do zero (obriga a terminar). Os passos contam também para o descobrimento normal.
+- Cadeias encadeadas: a parte 1 de cada cadeia está aberta; a parte 2 pede a parte 1; a partir da parte 3 pede também ter concluído a parte 1 de outra cadeia.
+- Tamanhos: fáceis (30-50 km), médias (~100 km), difíceis (até 150 km). **Criar várias expedições no futuro nestes 3 níveis** (Francês partido em partes, Via Francigena, Trilho Inca, etc.).
+- Cada expedição: carimbos por etapa, postais exclusivos ao longo do percurso, 1 postal lendário de conclusão, XP, título e souvenir próprio.
+- Primeiras duas: Caminho Português (Tui → Santiago, ~118 km; souvenir concha de vieira) e Lisboa → Fátima (~125-130 km; souvenir vela de peregrino; título "Peregrino de Fátima").
+- Pendente depois: mais expedições; eventos temporários (só depois da Play Store).

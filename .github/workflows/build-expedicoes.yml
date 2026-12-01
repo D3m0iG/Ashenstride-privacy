@@ -1,0 +1,26 @@
+name: Gerar expedições
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: expedicoes
+jobs:
+  expedicoes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Percursos, pontos de interesse e fotos
+        run: python passos-pelo-mundo/tools/build_expedicoes.py
+      - name: Guardar no repositório
+        run: |
+          ls -l passos-pelo-mundo/data/expedicoes.json
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add passos-pelo-mundo/data/expedicoes.json
+          git diff --cached --quiet || git commit -m "Expedições: percursos, pontos e fotos (OpenStreetMap, Wikidata, Commons)"
+          git pull --rebase -q origin main
+          git push
