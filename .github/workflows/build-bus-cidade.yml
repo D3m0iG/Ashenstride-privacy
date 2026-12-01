@@ -1,0 +1,41 @@
+name: Gerar estações de autocarros (2.ª passagem, capitais e cidades grandes)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: autocarros-cidade
+jobs:
+  grupo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        g: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: mkdir -p out && python passos-pelo-mundo/tools/bus_cidade.py out/g${{ matrix.g }}.json ${{ matrix.g }} 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: bus-cidade-${{ matrix.g }}, path: out/, retention-days: 3 }
+  juntar:
+    needs: grupo
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'bus-cidade-*', path: partes }
+      - run: python passos-pelo-mundo/tools/bus_cidade.py --juntar partes
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add passos-pelo-mundo/data/autocarros.json
+          git diff --cached --quiet || git commit -m "Autocarros: 2.ª passagem (capitais e cidades com mais de 200 000 habitantes)"
+          git pull --rebase -q origin main
+          git push
