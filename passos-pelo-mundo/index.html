@@ -322,6 +322,21 @@ img.coin{width:17px;height:17px;vertical-align:-4px;margin-right:5px}
 .lvl .ln{color:var(--trail);font-weight:700;font-size:14px}
 .lvl .bar{height:8px;border-radius:5px;background:rgba(255,255,255,.18);margin:10px 0 5px;overflow:hidden}
 .lvl .bar i{display:block;height:100%;background:var(--trail)}
+.lvl .top{display:flex;justify-content:space-between;align-items:center}.lvl .gear{border:0;background:none;color:#fff;font-size:20px;opacity:.8;padding:0 2px}
+.lvl .who{display:flex;gap:14px;align-items:center;margin:8px 0 6px}.lvl .av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--ink-2);border:3px solid var(--trail);display:grid;place-items:center;font-size:28px;font-weight:800;overflow:hidden}.lvl .av img{width:100%;height:100%;object-fit:cover}
+.lvl .tt{display:block;color:var(--trail);font-weight:700;font-size:14px}.lvl .meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;opacity:.8;margin-bottom:2px}
+.lvl .pfedit{width:100%;margin-top:12px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:10px;padding:10px;font-weight:700;font-size:14px}
+.pfpass{display:flex;gap:14px;align-items:center;width:100%;border:1.5px solid var(--rule);background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;text-align:left;color:var(--ink)}
+.pfpass>i{flex:none;width:64px;aspect-ratio:2/3;border-radius:4px 7px 7px 4px;background:#22335c center/cover;box-shadow:1px 2px 6px rgba(0,0,0,.35)}.pfpass>div{flex:1;min-width:0}
+.pfpass h3{margin:0 0 2px;font-size:15px}.pfpass b{font-size:26px;font-weight:800}.pfpass b small{font-size:13px;font-weight:600;color:var(--muted)}
+.pfpass .bar{height:6px;border-radius:3px;background:rgba(0,0,0,.1);overflow:hidden;margin:4px 0 6px}.pfpass .bar i{display:block;height:100%;background:var(--trail)}.pfpass .md{display:block;font-size:13px}.pfpass .go{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--route)}
+.pfach{border:1.5px solid var(--rule);background:#fff;border-radius:14px;padding:6px 12px 12px;margin-bottom:10px}
+.achhead{display:flex;align-items:baseline;gap:10px;width:100%;border:0;background:none;padding:8px 0;color:var(--ink);text-align:left}.achhead b{font-size:16px}.achhead span{flex:1;font-size:13px;color:var(--muted)}.achhead em{font-style:normal;font-size:20px;color:var(--muted)}
+.favs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fv{text-align:center;font-size:12px;line-height:1.2}.fv .bd{width:62px;height:62px;margin:0 auto 4px;border-radius:50%;padding:3px;background:var(--tc,#b9b3a4)}.fv .bd img{display:block;width:100%;height:100%;border-radius:50%;background:#f4ead2}
+.fv .t0{--tc:#b8763a}.fv .t1{--tc:#a9b1ba}.fv .t2{--tc:#d9a520}.fv .t3{--tc:#3aa6a0}.fv .t4{--tc:#6b4fd8}.fv .t5{--tc:#c2274b}
+.pfmenu{margin-top:12px;border-top:1px solid var(--rule)}.pfmenu button{display:flex;justify-content:space-between;width:100%;border:0;border-bottom:1px solid var(--rule);background:none;padding:14px 2px;font-size:16px;font-weight:700;color:var(--ink);text-align:left}.pfmenu em{font-style:normal;color:var(--muted)}
+.favbtn{flex:none;border:0;background:none;font-size:24px;color:#c9c3b4;padding:4px 6px}.favbtn.on{color:#d9a520}
+.ttl{list-style:none;margin:0;padding:0}.ttl li{display:flex;align-items:center;gap:10px;padding:13px 4px;border-bottom:1px solid var(--rule)}.ttl b{flex:1;font-size:16px}.ttl span{font-size:13px;color:var(--muted)}.ttl em{font-style:normal;min-width:48px;text-align:right;font-size:13px;font-weight:700}.ttl .cur{background:rgba(242,183,5,.16);border-radius:10px}.ttl .off b,.ttl .off span{opacity:.5}
 .lvl .nx{display:flex;justify-content:space-between;font-size:12.5px;opacity:.8;font-variant-numeric:tabular-nums}
 #stampfx[hidden]{display:none}
 #stampfx .stamp{width:210px;background:rgba(242,245,241,.94);box-shadow:0 12px 40px rgba(10,18,40,.35);animation:thunk 2.6s ease forwards}
@@ -544,6 +559,7 @@ pt: {
   aGold:'Ouro nacional', aGoldD:'Ganha {n} medalhas de ouro', aGold1:'Ganha uma medalha de ouro', aDiamond:'Diamante', aDiamondD:'Ganha {n} medalhas de diamante', aDiamond1:'Ganha uma medalha de diamante',
   aTickets:'Colecionador de bilhetes', aTicketsD:'Junta {n} bilhetes', aModes:'Todos os transportes', aModesD:'Viaja de avião, comboio, barco, autocarro e carro', aRide:'Milhas no bolso', aRideD:'Percorre {n} km de transporte',
   aLevel:'Subir na carreira', aLevelD:'Chega ao nível {n}', aMissions:'Missão cumprida', aMissionsD:'Completa {n} missões',
+  pfClub:'Stepyssey · Clube de exploradores', pfEdit:'Personalizar viajante', pfSince:'Explorador desde {d}', pfPass:'O meu passaporte', pfOpenPass:'Abrir passaporte', pfOf:'de 195 países', pfAchAll:'Ver todas', pfNoFav:'Ainda não tens conquistas. Anda um pouco e elas aparecem aqui.', pfFavHint:'Toca na estrela de uma conquista feita para a mostrar no perfil (até 4).', pfStats:'Estatísticas', pfDiary:'Diário de exploração', pfDetail:'Estatísticas detalhadas', pfTitles:'Títulos de explorador', pfBack:'‹ Perfil', pfSettings:'Definições', pfCollect:'Coleção', pfCities:'cidades', pfMons:'monumentos', pfPost:'postais', pfSouv:'souvenirs', pfMedals:'medalhas', pfLvl:'Nível {n}', pfYou:'Tu estás aqui', pfTitleNow:'Atual',
   pidHead:'PASSAPORTE STEPYSSEY', pidNoName:'Explorador sem nome', pidEdit:'Personalizar', pidTitle:'Personalizar passaporte', pidName:'Nome no passaporte', pidNamePh:'O teu nome de explorador', pidCovers:'Capa', pidSince:'desde {d}', pidWord:'PASSAPORTE', pidSave:'Guardar',
   cvNavy:'Clássica', cvBurgundy:'Caminhante', cvGreen:'Trilhos', cvBlack:'Noturna', cvSand:'Expedição', cvEu:'Europa', cvAf:'África', cvAs:'Ásia', cvNa:'América do Norte', cvSa:'América do Sul', cvOc:'Oceânia', cvLock:'{a} de {b} países',
   collPostcards:'Postais', pcLead:'Ganhas um postal quando descobres um lugar com fotografia. As fotos são da Wikimedia Commons, com o autor no verso.', pcNone:'Ainda não tens postais. Descobre capitais, monumentos e locais da seleção nacional.', pcLoading:'A carregar os postais…', pcTotal:'{n} postais', pcTotal1:'1 postal', pcGreet:'{name}, com saudações', pcNew:'postal novo', toPostcard:'Postal novo: <b>{name}</b>', pcPhoto:'Foto: {a}, {l}, via', pcFound:'Descoberto a {d}', pcNo:'Postal n.º {n}',
@@ -638,6 +654,7 @@ en: {
   aGold:'National gold', aGoldD:'Earn {n} gold medals', aGold1:'Earn a gold medal', aDiamond:'Diamond', aDiamondD:'Earn {n} diamond medals', aDiamond1:'Earn a diamond medal',
   aTickets:'Ticket collector', aTicketsD:'Collect {n} tickets', aModes:'Every transport', aModesD:'Travel by plane, train, boat, bus and car', aRide:'Miles in the bag', aRideD:'Travel {n} km by transport',
   aLevel:'Climbing the ranks', aLevelD:'Reach level {n}', aMissions:'Mission accomplished', aMissionsD:'Complete {n} missions',
+  pfClub:'Stepyssey · Explorer club', pfEdit:'Edit traveller', pfSince:'Explorer since {d}', pfPass:'My passport', pfOpenPass:'Open passport', pfOf:'of 195 countries', pfAchAll:'See all', pfNoFav:'You have no achievements yet. Walk a little and they will show up here.', pfFavHint:'Tap the star on a finished achievement to show it on your profile (up to 4).', pfStats:'Statistics', pfDiary:'Exploration journal', pfDetail:'Detailed statistics', pfTitles:'Explorer titles', pfBack:'‹ Profile', pfSettings:'Settings', pfCollect:'Collection', pfCities:'cities', pfMons:'monuments', pfPost:'postcards', pfSouv:'souvenirs', pfMedals:'medals', pfLvl:'Level {n}', pfYou:'You are here', pfTitleNow:'Current',
   pidHead:'STEPYSSEY PASSPORT', pidNoName:'Unnamed explorer', pidEdit:'Customise', pidTitle:'Customise passport', pidName:'Name on the passport', pidNamePh:'Your explorer name', pidCovers:'Cover', pidSince:'since {d}', pidWord:'PASSPORT', pidSave:'Save',
   cvNavy:'Classic', cvBurgundy:'Walker', cvGreen:'Trails', cvBlack:'Night', cvSand:'Expedition', cvEu:'Europe', cvAf:'Africa', cvAs:'Asia', cvNa:'North America', cvSa:'South America', cvOc:'Oceania', cvLock:'{a} of {b} countries',
   collPostcards:'Postcards', pcLead:'You earn a postcard when you discover a place that has a photo. Photos come from Wikimedia Commons, credited on the back.', pcNone:'No postcards yet. Discover capitals, monuments and national selection places.', pcLoading:'Loading postcards…', pcTotal:'{n} postcards', pcTotal1:'1 postcard', pcGreet:'Greetings from {name}', pcNew:'new postcard', toPostcard:'New postcard: <b>{name}</b>', pcPhoto:'Photo: {a}, {l}, via', pcFound:'Discovered on {d}', pcNo:'Postcard no. {n}',
@@ -804,7 +821,7 @@ var S, ROUTE = null, walkedFog = [], COUNTRIES = null, curFeat = null, storageOk
 function freshState() {
   var pt = (navigator.language || 'pt').toLowerCase().indexOf('pt') === 0;
   return { v: 2, lang: pt ? 'pt' : 'en', steps: 0, bank: 0, totalM: 0, rideM: 0,
-    coins: ECON.start, coinF: 0, xp: 0, xpF: 0, pc: {}, sv: {}, ach: {}, covers: {}, cover: 'navy', name: '', conts: {}, cw: {}, medals: {}, travel: null, tut: false,
+    coins: ECON.start, coinF: 0, xp: 0, xpF: 0, pc: {}, sv: {}, ach: {}, fav: [], covers: {}, cover: 'navy', name: '', conts: {}, cw: {}, medals: {}, travel: null, tut: false,
     settings: { stride: 0.75, scale: 1, autoSpeed: 'turbo', fog: true, engine: 'valhalla', ghKey: '', tmap: { plane: true, train: true, boat: true, bus: true } },
     pos: null, trip: null, countries: {}, cities: {}, monuments: {}, trails: [], trips: [], log: [], days: {}, miss: { c: {}, t: {} } };
 }
@@ -2060,11 +2077,11 @@ function stampFx(cc) {
 }
 
 /* ---- Folhas: passaporte, coleções, diário, definições ---- */
-var openTab = 'map', resetArmed = false;
+var openTab = 'map', resetArmed = false, SUBS = ['ach', 'diary', 'stats', 'titles', 'settings'];
 function showTab(tab) {
   openTab = tab; resetArmed = false;
   var btns = document.querySelectorAll('.tabs button');
-  for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-selected', btns[i].getAttribute('data-tab') === tab ? 'true' : 'false');
+  for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-selected', btns[i].getAttribute('data-tab') === (SUBS.indexOf(tab) >= 0 ? 'profile' : tab) ? 'true' : 'false');
   var sh = el('sheet');
   if (tab === 'map') { sh.classList.remove('open'); sh.setAttribute('aria-hidden', 'true'); return; }
   if (tab === 'passport') el('badgePassport').hidden = true;
@@ -2078,8 +2095,9 @@ function renderSheet() {
   if (openTab === 'passport') { title.textContent = t('passTitle'); body.innerHTML = passportHtml(); var sb = body.querySelectorAll('.stampbtn, button.slot'); for (var si = 0; si < sb.length; si++) sb[si].onclick = function () { openCountry(this.getAttribute('data-cc')); }; el('btnCover').onclick = el('btnPid').onclick = openPassportEdit; }
   else if (openTab === 'collections') { title.textContent = t('collTitle'); body.innerHTML = collectionsHtml(); var cvb = body.querySelectorAll('.cseg button'); for (var ci = 0; ci < cvb.length; ci++) cvb[ci].onclick = function () { collView = this.getAttribute('data-cv'); renderSheet(); }; var tsb = body.querySelectorAll('.tkshare'); for (var ti = 0; ti < tsb.length; ti++) tsb[ti].onclick = function () { shareTicket(+this.getAttribute('data-n')); }; bindShop(body); var pcb = body.querySelectorAll('[data-pc]'); for (var pi = 0; pi < pcb.length; pi++) pcb[pi].onclick = function () { openPostcard(this.getAttribute('data-pc')); }; }
   else if (openTab === 'explore') { title.textContent = t('exploreTitle'); body.innerHTML = exploreHtml(); bindShop(body); }
-  else if (openTab === 'profile') { title.textContent = t('profileTitle'); body.innerHTML = profileHtml(); el('btnOpenSet').onclick = function () { showTab('settings'); }; el('btnAch').onclick = function () { showTab('ach'); }; }
-  else if (openTab === 'ach') { title.textContent = t('achTitle'); body.innerHTML = achHtml(); el('achBack').onclick = function () { showTab('profile'); }; }
+  else if (openTab === 'profile') { title.textContent = t('profileTitle'); body.innerHTML = profileHtml(); el('btnOpenSet').onclick = el('btnGear').onclick = function () { showTab('settings'); }; el('btnAch').onclick = function () { showTab('ach'); }; el('btnEdit').onclick = openPassportEdit; el('btnPass').onclick = function () { showTab('passport'); }; el('btnDiary').onclick = function () { showTab('diary'); }; el('btnStats').onclick = function () { showTab('stats'); }; el('btnTitles').onclick = function () { showTab('titles'); }; }
+  else if (openTab === 'ach') { title.textContent = t('achTitle'); body.innerHTML = achHtml(); el('achBack').onclick = function () { showTab('profile'); }; var fb = body.querySelectorAll('.favbtn'); for (var fi = 0; fi < fb.length; fi++) fb[fi].onclick = function () { var y = body.scrollTop || el('sheetBody').scrollTop; toggleFav(this.getAttribute('data-fav')); renderSheet(); el('sheetBody').scrollTop = y; }; }
+  else if (openTab === 'diary' || openTab === 'stats' || openTab === 'titles') { title.textContent = t(openTab === 'diary' ? 'pfDiary' : openTab === 'stats' ? 'pfDetail' : 'pfTitles'); body.innerHTML = openTab === 'diary' ? diaryHtml() : openTab === 'stats' ? detailHtml() : titlesHtml(); el('subBack').onclick = function () { showTab('profile'); }; }
   else if (openTab === 'settings') { title.textContent = t('setTitle'); body.innerHTML = settingsHtml(); bindSettings(); }
 }
 function passportHtml() {
@@ -2242,7 +2260,7 @@ function achHtml() {
       var done = !!(S.ach && S.ach[a.id]), r = achReward(a), v = m[a.fam], isC = /^C[A-Z]{2}$/.test(a.fam), cur = isC ? m['f' + a.fam.slice(1)] : v, goal = isC ? m['n' + a.fam.slice(1)] : a.goal;
       var prog = (!done && cur != null && goal) ? '<div class="bar"><i style="width:' + Math.round(Math.max(0, Math.min(1, cur / goal)) * 100) + '%"></i></div>' : '';
       h += '<div class="ach ' + (done ? 'done' : 'lock') + '"><div class="bd t' + a.tier + '"><img loading="lazy" alt="" src="' + achIcon(a.icon) + '"></div><div class="tx"><b>' + esc(achName(a)) + '</b><span>' + esc(achDesc(a, m)) + (!done && cur != null && goal ? ' (' + nf(Math.floor(cur)) + ' / ' + nf(goal) + ')' : '') + '</span>' + prog + '</div>' +
-        '<div class="rw">' + (done ? esc(t('achDone')) + '<br>' + esc(dateStr(S.ach[a.id])) : '+' + nf(r.c) + ' AC' + (r.x ? '<br>+' + nf(r.x) + ' XP' : '') + (r.cover ? '<br>' + esc(t('achCover')) : '')) + '</div></div>';
+        (done ? '<button type="button" class="favbtn' + ((S.fav || []).indexOf(a.id) >= 0 ? ' on' : '') + '" data-fav="' + a.id + '" aria-label="' + esc(t('pfFavHint')) + '" aria-pressed="' + ((S.fav || []).indexOf(a.id) >= 0) + '">★</button>' : '') + '<div class="rw">' + (done ? esc(t('achDone')) + '<br>' + esc(dateStr(S.ach[a.id])) : '+' + nf(r.c) + ' AC' + (r.x ? '<br>+' + nf(r.x) + ' XP' : '') + (r.cover ? '<br>' + esc(t('achCover')) : '')) + '</div></div>';
     });
   });
   return h;
@@ -2539,16 +2557,44 @@ function daysHtml() {
   return h;
 }
 function exploreHtml() { return shopHtml() + missionsHtml() + dayStatsTiles(); }
+function favAch() { // até 4 conquistas: as escolhidas, completadas com as mais recentes
+  var out = [], fav = (S.fav || []).filter(function (id) { return S.ach && S.ach[id]; });
+  fav.forEach(function (id) { var a = ACH.filter(function (x) { return x.id === id; })[0]; if (a && out.length < 4) out.push(a); });
+  if (out.length < 4) ACH.filter(function (a) { return S.ach && S.ach[a.id] && out.indexOf(a) < 0; }).sort(function (x, y) { return S.ach[y.id] - S.ach[x.id]; }).slice(0, 4 - out.length).forEach(function (a) { out.push(a); });
+  return out;
+}
+function toggleFav(id) {
+  if (!S.ach || !S.ach[id]) return false;
+  if (!S.fav) S.fav = [];
+  var i = S.fav.indexOf(id);
+  if (i >= 0) S.fav.splice(i, 1); else { S.fav.push(id); if (S.fav.length > 4) S.fav.shift(); }
+  saveSoon(); return true;
+}
+function medalTotals() { var r = { b: Object.keys(S.countries).length, s: 0, g: 0, d: 0 }; for (var cc in S.medals) { var m = S.medals[cc]; if (m.s) r.s++; if (m.g) r.g++; if (m.d) r.d++; } return r; }
 function profileHtml() {
-  var done = S.trips.filter(function (x) { return !x.partial; }).length;
-  var lv = levelOf(S.xp), a = xpFor(lv), b = lv < XPV.max ? xpFor(lv + 1) : a, fr = b > a ? (S.xp - a) / (b - a) : 1;
-  var h = '<div class="lvl"><small>' + esc(t('lvHead')) + '</small><b>' + esc(titleOf(lv)) + '</b><span class="ln">' + esc(t('lvLevel', { n: lv })) + '</span><div class="bar"><i style="width:' + Math.round(Math.max(0, Math.min(1, fr)) * 100) + '%"></i></div>' +
-    '<div class="nx"><span>' + nf(Math.floor(S.xp)) + ' XP</span><span>' + (lv < XPV.max ? esc(t('lvNext', { n: nf(Math.ceil(b - S.xp)), l: lv + 1 })) : esc(t('lvMax'))) + '</span></div></div>';
-  h += '<button type="button" class="achbtn" id="btnAch"><img alt="" src="' + achIcon('gold') + '"><div><b>' + esc(t('achTitle')) + '</b><span>' + esc(t('achCount', { a: achCount(), b: ACH.length })) + '</span><div class="bar"><i style="width:' + Math.round(achCount() / ACH.length * 100) + '%"></i></div></div></button>';
+  var done = S.trips.filter(function (x) { return !x.partial; }).length, found = Object.keys(S.countries).sort(function (a, b) { return S.countries[a].at - S.countries[b].at; });
+  var lv = levelOf(S.xp), a = xpFor(lv), b = lv < XPV.max ? xpFor(lv + 1) : a, fr = b > a ? (S.xp - a) / (b - a) : 1, mt = medalTotals();
+  var h = '<div class="lvl"><div class="top"><small>' + esc(t('pfClub')) + '</small><button type="button" class="gear" id="btnGear" aria-label="' + esc(t('setTitle')) + '">⚙</button></div>' +
+    '<div class="who"><div class="av" aria-hidden="true">' + esc((S.name || '').charAt(0).toUpperCase() || '🧭') + '</div><div><b>' + esc(S.name || t('pidNoName')) + '</b><span class="tt">' + esc(titleOf(lv)) + '</span><span class="ln">' + esc(t('lvLevel', { n: lv })) + '</span></div></div>' +
+    '<div class="meta">' + (found.length ? '<span>' + esc(t('pfSince', { d: dateStr(S.countries[found[0]].at) })) + '</span>' : '') + (S.pos ? '<span>📍 ' + esc(posLabel()) + '</span>' : '') + '</div>' +
+    '<div class="bar"><i style="width:' + Math.round(Math.max(0, Math.min(1, fr)) * 100) + '%"></i></div>' +
+    '<div class="nx"><span>' + nf(Math.floor(S.xp)) + ' XP</span><span>' + (lv < XPV.max ? esc(t('lvNext', { n: nf(Math.ceil(b - S.xp)), l: lv + 1 })) : esc(t('lvMax'))) + '</span></div>' +
+    '<button type="button" class="pfedit" id="btnEdit">' + esc(t('pfEdit')) + '</button></div>';
+  h += '<button type="button" class="pfpass" id="btnPass"><i style="background-image:url(' + coverUrl(coverNow()) + ')"></i><div><h3>' + esc(t('pfPass')) + '</h3><b>' + found.length + ' <small>' + esc(t('pfOf')) + '</small></b>' +
+    '<div class="bar"><i style="width:' + Math.round(found.length / 195 * 100) + '%"></i></div><span class="md">🥉 ' + mt.b + ' · 🥈 ' + mt.s + ' · 🥇 ' + mt.g + ' · 💎 ' + mt.d + '</span><span class="go">' + esc(t('pfOpenPass')) + ' ›</span></div></button>';
+  var fv = favAch();
+  h += '<div class="pfach"><button type="button" class="achhead" id="btnAch"><b>' + esc(t('achTitle')) + '</b><span>' + esc(t('achCount', { a: achCount(), b: ACH.length })) + '</span><em>›</em></button>';
+  h += fv.length ? '<div class="favs">' + fv.map(function (a) { return '<div class="fv"><div class="bd t' + a.tier + '"><img alt="" src="' + achIcon(a.icon) + '"></div><span>' + esc(achName(a)) + '</span></div>'; }).join('') + '</div>' : '<p class="note">' + esc(t('pfNoFav')) + '</p>';
+  h += '</div>';
   h += '<div class="stats"><div><b>' + nf(S.steps) + '</b><span>' + esc(t('stSteps')) + '</span></div><div><b>' + km(S.totalM) + '</b><span>' + esc(t('stKm')) + '</span></div>' +
-    '<div><b>' + Object.keys(S.countries).length + '</b><span>' + esc(t('stCountries')) + '</span></div><div><b>' + done + '</b><span>' + esc(t('stTrips')) + '</span></div>' +
-    '<div><b>' + nf(S.coins) + '</b><span>' + esc(t('stCoins')) + '</span></div><div><b>' + km(S.rideM) + '</b><span>' + esc(t('stRide')) + '</span></div></div>';
-  h += '<div class="coll"><h3 style="margin-top:20px">' + esc(t('diaryHead')) + '</h3>' + daysHtml();
+    '<div><b>' + nf(S.coins) + '</b><span>' + esc(t('stCoins')) + '</span></div><div><b>' + done + '</b><span>' + esc(t('stTrips')) + '</span></div>' +
+    '<div><b>' + km(S.rideM) + '</b><span>' + esc(t('stRide')) + '</span></div><div><b>' + found.length + '</b><span>' + esc(t('stCountries')) + '</span></div></div>';
+  h += '<div class="pfmenu">' + [['btnDiary', 'pfDiary'], ['btnStats', 'pfDetail'], ['btnTitles', 'pfTitles'], ['btnOpenSet', 'pfSettings']].map(function (x) { return '<button type="button" id="' + x[0] + '"><span>' + esc(t(x[1])) + '</span><em>›</em></button>'; }).join('') + '</div>';
+  return h;
+}
+function subBack() { return '<button type="button" class="backrow" id="subBack">' + esc(t('pfBack')) + '</button>'; }
+function diaryHtml() {
+  var h = subBack() + '<div class="coll">' + daysHtml();
   h += '<h3>' + esc(t('trips')) + '</h3>';
   if (!S.trips.length) h += '<p class="note">' + esc(t('noTrips')) + '</p>';
   else { h += '<ul class="items">'; S.trips.slice().reverse().forEach(function (x) {
@@ -2556,7 +2602,21 @@ function profileHtml() {
   h += '<h3>' + esc(t('events')) + '</h3>';
   if (!S.log.length) h += '<p class="note">' + esc(t('noEvents')) + '</p>';
   else { h += '<ul class="items">'; S.log.slice().reverse().slice(0, 60).forEach(function (e) { h += '<li><span>' + esc(eventText(e)) + '</span><time>' + esc(dateStr(e.t)) + '</time></li>'; }); h += '</ul>'; }
-  return h + '<button type="button" class="btn alt" id="btnOpenSet">' + esc(t('setTitle')) + '</button></div>';
+  return h + '</div>';
+}
+function detailHtml() {
+  var mt = medalTotals(), np = pcList().length, ns = Object.keys(S.sv || {}).length;
+  function tile(n, l) { return '<div><b>' + nf(n) + '</b><span>' + esc(l) + '</span></div>'; }
+  return subBack() + '<div class="coll"><h3>' + esc(t('pfStats')) + '</h3></div>' + dayStatsTiles() + '<div class="coll"><h3>' + esc(t('pfCollect')) + '</h3></div><div class="stats">' +
+    tile(Object.keys(S.cities).length, t('pfCities')) + tile(Object.keys(S.monuments).length, t('pfMons')) + tile(np, t('pfPost')) + tile(ns, t('pfSouv')) + tile(mt.b + mt.s + mt.g + mt.d, t('pfMedals')) + tile(achCount(), t('achTitle')) + '</div>';
+}
+function titlesHtml() {
+  var lv = levelOf(S.xp), h = subBack() + '<ul class="ttl">';
+  TITLES.forEach(function (x, i) {
+    var nx = TITLES[i + 1], cur = lv >= x[0] && (!nx || lv < nx[0]), on = lv >= x[0];
+    h += '<li class="' + (cur ? 'cur' : on ? 'on' : 'off') + '"><b>' + esc(x[S.lang === 'en' ? 2 : 1]) + '</b><span>' + esc(t('pfLvl', { n: x[0] })) + '</span><em>' + (cur ? esc(t('pfTitleNow')) : on ? '✓' : '🔒') + '</em></li>';
+  });
+  return h + '</ul>';
 }
 function settingsHtml() {
   var s = S.settings, h = '';
@@ -2953,7 +3013,7 @@ function boot() {
   loadStages();
   if (!S.tut) openTutorial(); else if (!S.pos) openPlanner();
 }
-window.__passos = { souv: SOUV, svPrice: svPrice, buySouvenir: buySouvenir, svHere: svHere, setPostais: function (j) { POSTAIS = j.p || j; return syncPostcards(); }, pcList: pcList, openPostcard: openPostcard, covers: COVERS, coverOwned: coverOwned, coverNow: coverNow, setCover: setCover, setExplorerName: setExplorerName, openPassportEdit: openPassportEdit, checkAch: checkAch, ach: ACH, achMetrics: achMetrics, achReward: achReward, contStats: contStats, enterCountry: enterCountry, xpv: XPV, rideTrips: rideTrips, ticketsHtml: ticketsHtml, levelOf: levelOf, xpFor: xpFor, titleOf: titleOf, gainXp: gainXp, retroXp: retroXp, setSelecao: function (j) { SEL = j.s || j; }, setInfo: function (j) { CINFO = j.i || j; }, selPlaces: selPlaces, openCountry: openCountry, checkDiamond: checkDiamond, isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, openPoi: openPoi, showArrival: showArrival, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
+window.__passos = { favAch: favAch, toggleFav: toggleFav, medalTotals: medalTotals, souv: SOUV, svPrice: svPrice, buySouvenir: buySouvenir, svHere: svHere, setPostais: function (j) { POSTAIS = j.p || j; return syncPostcards(); }, pcList: pcList, openPostcard: openPostcard, covers: COVERS, coverOwned: coverOwned, coverNow: coverNow, setCover: setCover, setExplorerName: setExplorerName, openPassportEdit: openPassportEdit, checkAch: checkAch, ach: ACH, achMetrics: achMetrics, achReward: achReward, contStats: contStats, enterCountry: enterCountry, xpv: XPV, rideTrips: rideTrips, ticketsHtml: ticketsHtml, levelOf: levelOf, xpFor: xpFor, titleOf: titleOf, gainXp: gainXp, retroXp: retroXp, setSelecao: function (j) { SEL = j.s || j; }, setInfo: function (j) { CINFO = j.i || j; }, selPlaces: selPlaces, openCountry: openCountry, checkDiamond: checkDiamond, isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, openPoi: openPoi, showArrival: showArrival, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
   geo: { hav: hav, decodePolyline: decodePolyline, buildRoute: buildRoute, locate: locate, sliceRoute: sliceRoute, decimate: decimate, geomContains: geomContains },
   iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, travelPoint: travelPoint, saveNow: saveNow, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
   net: function () { return buildNet(); }, playerMode: function () { return playerMode; }, tmarkers: function () { return Object.keys(TM.mk).length; }, titems: function () { return transportItems(); }, openStop: openStop, setAirports: function (a) { AIRPORTS = a; NET = null; }, setRail: function (j) { RAIL = j ? makeRail(j) : false; NET = null; }, setRailLines: function (j) { RAIL_LINES = j.paths; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
