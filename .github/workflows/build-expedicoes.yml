@@ -17,10 +17,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { g: r01, ids: "pescadores-2 tmb-1 tmb-2" }
-          - { g: r02, ids: "gr20 jordan otter" }
-          - { g: r03, ids: "kilimanjaro grand-canyon chilkoot" }
-          - { g: r04, ids: "torres-paine santiago-valpo overland" }
+          - { g: s01, ids: "tmb-2 kilimanjaro hadrian-2" }
+          - { g: s02, ids: "wicklow congo-nile" }
+          - { g: s03, ids: "kokoda at-smokies" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }

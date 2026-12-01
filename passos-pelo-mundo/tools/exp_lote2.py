@@ -50,7 +50,7 @@ LOTE2 = [
   ['chocalho', 'Chocalho alpino', 'Alpine cowbell'], ['courmayeur', 'mont blanc', 'monte bianco'], (35, 85),
   [('Les Houches', 6.8000, 45.8910), ('Les Contamines', 6.7270, 45.8230), ('Les Chapieux', 6.7363, 45.7003, True), ('Col de la Seigne', 6.8080, 45.7610, True), ('Courmayeur', 6.9690, 45.7960, True)]),
  ('tmb-2', 'Tour do Mont Blanc 2: de Courmayeur a Champex', 'Tour du Mont Blanc 2: Courmayeur to Champex', 'tmb', 2, ['IT', 'CH'], ['Caminhante dos Três Países', 'Three Countries Walker'],
-  ['edelweiss', 'Edelweiss', 'Edelweiss'], ['champex', 'lac', 'fouly'], (30, 75),
+  ['edelweiss', 'Edelweiss', 'Edelweiss'], ['champex', 'lac', 'fouly'], (20, 75),
   [('Courmayeur', 6.9690, 45.7960), ('La Fouly', 7.0900, 46.0290, True), ('Champex-Lac', 7.1160, 46.0260)]),
  ('tmb-3', 'Tour do Mont Blanc 3: de Champex a Chamonix', 'Tour du Mont Blanc 3: Champex to Chamonix', 'tmb', 3, ['CH', 'FR'], ['Senhor do Mont Blanc', 'Master of Mont Blanc'],
   ['canivete', 'Canivete suíço', 'Swiss army knife'], ['chamonix', 'mont blanc', 'aiguille'], (30, 75),

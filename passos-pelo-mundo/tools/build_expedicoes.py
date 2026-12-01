@@ -87,6 +87,7 @@ FIM_MANUAL = {
     'niagara-toronto': ('Sunset Toronto Skyline Panorama Crop from Snake Island.jpg', 'Horizonte de Toronto e Torre CN', 'Toronto skyline and CN Tower'),
     'sf-santa-cruz': ('Santa Cruz Beach Boardwalk 2018.jpg', 'Santa Cruz Beach Boardwalk', 'Santa Cruz Beach Boardwalk'),
     'congo-nile': ('Kibuye Rwanda good view.jpg', 'Vista de Kibuye e do Lago Kivu', 'Kibuye and Lake Kivu'),
+    'kilimanjaro': ('Kibo Mawenzi.jpg', 'Kibo e Mawenzi, os picos do Kilimanjaro', 'Kibo and Mawenzi, the peaks of Kilimanjaro'),
     'kokoda': ('Kokoda airstrip 2008.jpg', 'Pista de aterragem de Kokoda', 'Kokoda airstrip'),
     'at-smokies': ('Newfound Gap, Great Smoky Mountains National Park, Swain County, NC.jpg', 'Newfound Gap', 'Newfound Gap'),
 }
