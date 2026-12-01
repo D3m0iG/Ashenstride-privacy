@@ -79,7 +79,7 @@ WL_TOWN = {'Q515', 'Q3957', 'Q486972', 'Q2074737', 'Q13217644', 'Q15284', 'Q1549
 
 # postais finais escolhidos à mão (revistos na Commons: licença livre e autor): id -> (ficheiro, nome PT, nome EN)
 # fotos que não servem de postal (mapas, esquemas, etc.), revistas à mão
-FOTO_MA = {'NyamishabaGenocideMemorial02.jpg', 'BP Castlesteads (Camboglanna).png', 'Statue of Ganesha at Victoria\'s Way.jpg', 'Vue arrière du mémorial de Kibuyé.png', 'Exterior of Genocide Memorial Church with Never Again Display in Foreground - Karongi-Kibuye - Western Rwanda.jpg'}
+FOTO_MA = {'Corse-photosat.jpg', 'NyamishabaGenocideMemorial02.jpg', 'BP Castlesteads (Camboglanna).png', 'Statue of Ganesha at Victoria\'s Way.jpg', 'Vue arrière du mémorial de Kibuyé.png', 'Exterior of Genocide Memorial Church with Never Again Display in Foreground - Karongi-Kibuye - Western Rwanda.jpg'}
 FIM_MANUAL = {
     'edimburgo-stirling': ('Stirling Castle 2017.jpg', 'Castelo de Stirling', 'Stirling Castle'),
     'frances-1': ('Pamplona 2022 - west facade front.jpg', 'Catedral de Pamplona', 'Pamplona Cathedral'),
@@ -88,6 +88,9 @@ FIM_MANUAL = {
     'sf-santa-cruz': ('Santa Cruz Beach Boardwalk 2018.jpg', 'Santa Cruz Beach Boardwalk', 'Santa Cruz Beach Boardwalk'),
     'congo-nile': ('Kibuye Rwanda good view.jpg', 'Vista de Kibuye e do Lago Kivu', 'Kibuye and Lake Kivu'),
     'kilimanjaro': ('Kibo Mawenzi.jpg', 'Kibo e Mawenzi, os picos do Kilimanjaro', 'Kibo and Mawenzi, the peaks of Kilimanjaro'),
+    'chilkoot': ('Chilkoot Trail Church in Bennett.jpg', 'Igreja do Chilkoot Trail em Bennett', 'Chilkoot Trail church in Bennett'),
+    'torres-paine': ('View of Grey Glacier in Torres del Paine National Park, Chilean Patagonia.jpg', 'Glaciar Grey', 'Grey Glacier'),
+    'overland': ('Parque Nacional Lago St Clair-Tasmania-Australia01.JPG', 'Lago St Clair', 'Lake St Clair'),
     'kokoda': ('Kokoda airstrip 2008.jpg', 'Pista de aterragem de Kokoda', 'Kokoda airstrip'),
     'at-smokies': ('Newfound Gap, Great Smoky Mountains National Park, Swain County, NC.jpg', 'Newfound Gap', 'Newfound Gap'),
 }

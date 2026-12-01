@@ -17,7 +17,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { g: u01, ids: "ebc" }
+          - { g: v01, ids: "chilkoot torres-paine" }
+          - { g: v02, ids: "overland gr20" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
