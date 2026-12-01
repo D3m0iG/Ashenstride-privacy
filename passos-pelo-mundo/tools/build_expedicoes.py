@@ -78,12 +78,17 @@ WL_TOWN = {'Q515', 'Q3957', 'Q486972', 'Q2074737', 'Q13217644', 'Q15284', 'Q1549
 
 
 # postais finais escolhidos à mão (revistos na Commons: licença livre e autor): id -> (ficheiro, nome PT, nome EN)
+# fotos que não servem de postal (mapas, esquemas, etc.), revistas à mão
+FOTO_MA = {'BP Castlesteads (Camboglanna).png', 'Statue of Ganesha at Victoria\'s Way.jpg', 'Vue arrière du mémorial de Kibuyé.png', 'Exterior of Genocide Memorial Church with Never Again Display in Foreground - Karongi-Kibuye - Western Rwanda.jpg'}
 FIM_MANUAL = {
     'edimburgo-stirling': ('Stirling Castle 2017.jpg', 'Castelo de Stirling', 'Stirling Castle'),
     'frances-1': ('Pamplona 2022 - west facade front.jpg', 'Catedral de Pamplona', 'Pamplona Cathedral'),
     'frances-2': ('Logroño - Calle del Laurel 04.jpg', 'Calle del Laurel, Logroño', 'Calle del Laurel, Logroño'),
     'niagara-toronto': ('Sunset Toronto Skyline Panorama Crop from Snake Island.jpg', 'Horizonte de Toronto e Torre CN', 'Toronto skyline and CN Tower'),
     'sf-santa-cruz': ('Santa Cruz Beach Boardwalk 2018.jpg', 'Santa Cruz Beach Boardwalk', 'Santa Cruz Beach Boardwalk'),
+    'congo-nile': ('Kibuye Rwanda good view.jpg', 'Vista de Kibuye e do Lago Kivu', 'Kibuye and Lake Kivu'),
+    'kokoda': ('Kokoda airstrip 2008.jpg', 'Pista de aterragem de Kokoda', 'Kokoda airstrip'),
+    'at-smokies': ('Newfound Gap, Great Smoky Mountains National Park, Swain County, NC.jpg', 'Newfound Gap', 'Newfound Gap'),
 }
 
 
@@ -228,6 +233,7 @@ def gera(E):
         def foto(it, nivel=0):
             for niv in (nivel, 1):
                 for f in it['f']:
+                    if f.replace('_', ' ') in FOTO_MA: continue
                     x = info.get(f) or info.get(f.replace(' ', '_'))
                     if aceita(x, niv): return f, x
             return None, None
