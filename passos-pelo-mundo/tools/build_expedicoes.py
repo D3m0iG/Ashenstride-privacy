@@ -7,7 +7,7 @@ edições da Wikipédia; a foto, o autor e a licença vêm da Commons (só CC0, 
 Saída: {"v":1,"e":[ {id, pt, en, cadeia, parte, nivel, km, rota:[[lon,lat],...], etapas:[...], fim:{...}} ]}
 Só usa a biblioteca padrão do Python. Precisa de internet.
 """
-import json, math, os, sys, time, urllib.parse, urllib.request
+import json, math, os, re, sys, time, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_postais import pedir, sparql, ficheiro, commons_info, aceita, DATA  # noqa
 
@@ -136,7 +136,7 @@ def main():
         lista = []
         for it in cand.values():
             d, dist = projeta(rota, cum, it['p'])
-            if dist <= 600 and (it['pt'] or it['en']): it['d'] = d; it['dist'] = dist; lista.append(it)
+            if dist <= 600 and (it['pt'] or it['en']) and not re.search(r'esta[cç][aã]o|estaci[oó]n|railway station|train station|bus station', (it['pt'] + ' ' + it['en']).lower()): it['d'] = d; it['dist'] = dist; lista.append(it)
         info = {}
         commons_info([f for it in lista for f in it['f']], info, E['id'])
         def foto(it, nivel=0):

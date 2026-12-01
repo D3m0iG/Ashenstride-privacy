@@ -1113,7 +1113,7 @@ function enterCountry(cc) {
   if (A2.indexOf(cc) < 0) return;
   var wasCc = S.pos.country;
   S.pos.country = cc; curFeat = featFor(cc);
-  if (wasCc !== cc) { var shp = SOUV.filter(function (v) { return v[1] === cc && !svOwned(v[0]); }); if (shp.length === 1) toast(t('toShop', { name: esc(svName(shp[0])), n: nf(svPrice(shp[0])) }), 'shop'); else if (shp.length) toast(t('toShop2', { name: shp.map(function (v) { return esc(svName(v)); }).join(', ') }), 'shop'); }
+  if (wasCc !== cc) { var shp = SOUV.filter(function (v) { return v[1] === cc && !v[5] && !svOwned(v[0]); }); if (shp.length === 1) toast(t('toShop', { name: esc(svName(shp[0])), n: nf(svPrice(shp[0])) }), 'shop'); else if (shp.length) toast(t('toShop2', { name: shp.map(function (v) { return esc(svName(v)); }).join(', ') }), 'shop'); }
   if (!S.countries[cc]) {
     S.countries[cc] = { at: Date.now() }; dayRec().cn.push(cc);
     S.log.push({ t: Date.now(), k: 'country', id: cc });
