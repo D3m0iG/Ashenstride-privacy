@@ -75,6 +75,16 @@ WL_POI = {'Q16970', 'Q1370598', 'Q317557', 'Q108325', 'Q2977', 'Q163687', 'Q4461
 WL_TOWN = {'Q515', 'Q3957', 'Q486972', 'Q2074737', 'Q13217644', 'Q15284', 'Q1549591'}
 
 
+# postais finais escolhidos à mão (revistos na Commons: licença livre e autor): id -> (ficheiro, nome PT, nome EN)
+FIM_MANUAL = {
+    'edimburgo-stirling': ('Stirling Castle 2017.jpg', 'Castelo de Stirling', 'Stirling Castle'),
+    'frances-1': ('Pamplona 2022 - west facade front.jpg', 'Catedral de Pamplona', 'Pamplona Cathedral'),
+    'frances-2': ('Logroño - Calle del Laurel 04.jpg', 'Calle del Laurel, Logroño', 'Calle del Laurel, Logroño'),
+    'niagara-toronto': ('Sunset Toronto Skyline Panorama Crop from Snake Island.jpg', 'Horizonte de Toronto e Torre CN', 'Toronto skyline and CN Tower'),
+    'sf-santa-cruz': ('Santa Cruz Beach Boardwalk 2018.jpg', 'Santa Cruz Beach Boardwalk', 'Santa Cruz Beach Boardwalk'),
+}
+
+
 def tipo(it):
     if it['her'] or (it['ty'] & WL_POI): return 'poi'
     if it['ty'] & WL_TOWN: return 'town'
@@ -277,6 +287,14 @@ def gera(E):
                                'file': [f, art, x[0].replace('Public domain', 'PD'), 1 if x[3] > x[2] * 1.1 else 0]}
                         break
                 if fin: break
+        if E['id'] in FIM_MANUAL:
+            f, npt, nen = FIM_MANUAL[E['id']]
+            info = {}; commons_info([f], info, 'manual')
+            x = info.get(f) or info.get(f.replace(' ', '_'))
+            if aceita(x, 1):
+                fin = {'q': 'C:' + f, 'pt': npt, 'en': nen, 'dp': '', 'de': '', 'd': round(tot),
+                       'file': [f, (x[1] or 'Wikimedia Commons')[:77], x[0].replace('Public domain', 'PD'), 1 if x[3] > x[2] * 1.1 else 0]}
+            else: print('  ATENCAO: foto manual recusada', f, x, flush=True)
         if fin and any(e['pc'] and e['pc']['q'] == fin['q'] for e in etapas):
             for e in etapas:
                 if e['pc'] and e['pc']['q'] == fin['q']: e['pc'] = None
