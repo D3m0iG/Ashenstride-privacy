@@ -393,3 +393,9 @@ Fora de ambito por agora: expedicoes e eventos temporarios. Antes da Play Store:
 - Diario, estatisticas detalhadas e titulos sao subpaginas (separador Perfil continua marcado). Estado novo: `S.fav` (ate 4 ids).
 - Avatares (24, `assets/avatares/`, 256 px): a01-a12 de oferta; b01-b06 por nivel (10, 20, 35, 50, 75, 100); b07-b12 por continente completo (Europa, Africa, Asia, America do Norte, America do Sul, Oceania, o mesmo que as capas). Escolhem-se em Personalizar viajante; `S.avatar`. Sem avatar escolhido, o cartao mostra a inicial do nome.
 - Por fazer: avatar na primeira pagina do passaporte, titulos a escolha, esconder botoes de teste (+100 passos, multiplicador) na versao final.
+
+## 9.10 Conquistas, capas e partilha de postais (2026-12-01)
+- 144 conquistas em 35 famílias (até 6 metas cada), 6 categorias; 12 ícones novos.
+- 17 capas; 6 novas desbloqueadas por conquistas (Avião/Comboio/Barco III, Épicos III, Ouro III, Diamante III).
+- Postais: botão "Partilhar postal" gera imagem com faixa de atribuição (miniatura da API da Commons, CORS).
+- Autocarros reais: workflow `build-bus.yml` + `tools/build_bus.py` -> `data/autocarros.json` (estação OSM mais próxima, até 5 km).
