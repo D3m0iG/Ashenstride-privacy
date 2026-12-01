@@ -1,7 +1,8 @@
 {
- "gerado": "2026-12-01 06:32 UTC",
+ "gerado": "2026-12-01 07:18 UTC",
  "ultimo_grupo": [
-  "ID"
+  "AU",
+  "NZ"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -208,12 +209,12 @@
   "TT"
  ],
  "nos": 35030,
- "etapas": 94671,
- "km_total": 5028291,
- "bytes_desenho": 60673720,
+ "etapas": 94672,
+ "km_total": 5028523,
+ "bytes_desenho": 60676517,
  "esta_corrida": {
-  "barco": 60,
-  "ok": 16
+  "barco": 10,
+  "ok": 1
  },
  "falhadas_total": 5755,
  "componentes": [
@@ -409,5 +410,5 @@
    "Shek O"
   ]
  ],
- "segundos": 6
+ "segundos": 3
 }
