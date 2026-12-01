@@ -7,48 +7,22 @@ concurrency: autocarros-op
 jobs:
   grupo:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
     strategy:
-      max-parallel: 6
+      max-parallel: 5
       fail-fast: false
       matrix:
-        include:
-          - { nome: g01, paises: "CN" }
-          - { nome: g02, paises: "IN" }
-          - { nome: g03, paises: "US" }
-          - { nome: g04, paises: "BR" }
-          - { nome: g05, paises: "JP" }
-          - { nome: g06, paises: "RU" }
-          - { nome: g07, paises: "PH IL KZ CZ PA KN IE AD ER" }
-          - { nome: g08, paises: "ID AU ZM MH MV NA LS BH FJ" }
-          - { nome: g09, paises: "GB CU MD NP MN DK SK CY FO" }
-          - { nome: g10, paises: "DE NL AF CH HR BJ PS DJ LU" }
-          - { nome: g11, paises: "MX IQ UG SN AM ZW GE SC BZ" }
-          - { nome: g12, paises: "PK AZ GT BS FI UY CG QA GD TV" }
-          - { nome: g13, paises: "SI ET TW MG ML RS NE XK MW VC" }
-          - { nome: g14, paises: "VN MK CI HN NO SV GA DM SR KI" }
-          - { nome: g15, paises: "TR MM UZ BE TD BF LB RW NR VU" }
-          - { nome: g16, paises: "ES KE SA SG BY OM MU WS SL FM" }
-          - { nome: g17, paises: "IR AO GR PT NZ BT LA GM TM MC" }
-          - { nome: g18, paises: "NG MA TZ SE ME HT BO BB AG GL" }
-          - { nome: g19, paises: "UA CD MT LV BG CF MR LC BA SZ" }
-          - { nome: g20, paises: "TH BD CL DO AT CV LR GW CR TO" }
-          - { nome: g21, paises: "CA KR RO AE LK EE PW GY GQ BN" }
-          - { nome: g22, paises: "EG PL TN CM KH GN BI KW IS NC" }
-          - { nome: g23, paises: "FR CO KP SD SO JO JM LI KG KM" }
-          - { nome: g24, paises: "IT DZ HU LY PY PG TT LT SB MO" }
-          - { nome: g25, paises: "MY AR GH SY MZ NI AL SS TG PF" }
-          - { nome: g26, paises: "ZA VE PE HK EC YE BW TL TJ ST" }
+        g: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - name: Pedir as estações de autocarros ao Overpass (OpenStreetMap)
-        run: python passos-pelo-mundo/tools/bus_overpass.py gj/${{ matrix.nome }}.geojson ${{ matrix.paises }}
+        run: python passos-pelo-mundo/tools/bus_overpass.py gj/g${{ matrix.g }}.geojson ${{ matrix.g }} 30
       - uses: actions/upload-artifact@v4
         with:
-          name: bus-${{ matrix.nome }}
-          path: gj/${{ matrix.nome }}.geojson
+          name: bus-g${{ matrix.g }}
+          path: gj/g${{ matrix.g }}.geojson
           retention-days: 3
 
   juntar:
