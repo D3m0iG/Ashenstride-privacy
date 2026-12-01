@@ -1,19 +1,7 @@
 {
- "gerado": "2026-12-01 18:41 UTC",
+ "gerado": "2026-12-01 20:05 UTC",
  "ultimo_grupo": [
-  "MX",
-  "GT",
-  "BZ",
-  "SV",
-  "HN",
-  "NI",
-  "CR",
-  "PA",
-  "CU",
-  "HT",
-  "DO",
-  "JM",
-  "BS"
+  "BR"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -220,20 +208,20 @@
   "TT"
  ],
  "nos": 35030,
- "etapas": 94895,
- "km_total": 5045547,
- "bytes_desenho": 60928301,
+ "etapas": 95015,
+ "km_total": 5055352,
+ "bytes_desenho": 61017639,
  "esta_corrida": {
+  "barco": 103,
   "ok": 120,
-  "barco": 49,
-  "erro": 63,
-  "desvio": 3
+  "erro": 67,
+  "desvio": 2
  },
- "falhadas_total": 5824,
+ "falhadas_total": 5704,
  "componentes": [
   17118,
   4799,
-  3508,
+  3523,
   3010,
   1212,
   844,
@@ -423,5 +411,5 @@
    "Shek O"
   ]
  ],
- "segundos": 4
+ "segundos": 7
 }
