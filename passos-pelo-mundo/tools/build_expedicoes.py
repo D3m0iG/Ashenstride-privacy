@@ -262,6 +262,21 @@ def gera(E):
             pref = [it for it in perto if any(k in nome(it).lower() for k in E['pref'])]
             fin = pref[0] if pref else (perto[0] if perto else None)
             if fin: break
+        if not fin:   # sem pontos do Wikidata: procura na Commons uma foto do destino
+            termo = E['pref'][0] if E['pref'] else E['pts'][-1][0]
+            r = pedir('https://commons.wikimedia.org/w/api.php', data=urllib.parse.urlencode({
+                'action': 'query', 'format': 'json', 'list': 'search', 'srsearch': termo, 'srnamespace': 6, 'srlimit': 30}).encode())
+            nomes = [x['title'][5:] for x in (r or {}).get('query', {}).get('search', []) if re.search(r'\.jpe?g$', x['title'], re.I)]
+            info = {}; commons_info(nomes, info, 'final')
+            for nv in (0, 1):
+                for f in nomes:
+                    x = info.get(f) or info.get(f.replace(' ', '_'))
+                    if aceita(x, nv):
+                        art = (x[1] or 'Wikimedia Commons')[:77]
+                        fin = {'q': 'C:' + f, 'pt': E['pts'][-1][0], 'en': E['pts'][-1][0], 'dp': '', 'de': '', 'd': round(tot),
+                               'file': [f, art, x[0].replace('Public domain', 'PD'), 1 if x[3] > x[2] * 1.1 else 0]}
+                        break
+                if fin: break
         if fin and any(e['pc'] and e['pc']['q'] == fin['q'] for e in etapas):
             for e in etapas:
                 if e['pc'] and e['pc']['q'] == fin['q']: e['pc'] = None
