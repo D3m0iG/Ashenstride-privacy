@@ -79,7 +79,7 @@ WL_TOWN = {'Q515', 'Q3957', 'Q486972', 'Q2074737', 'Q13217644', 'Q15284', 'Q1549
 
 # postais finais escolhidos à mão (revistos na Commons: licença livre e autor): id -> (ficheiro, nome PT, nome EN)
 # fotos que não servem de postal (mapas, esquemas, etc.), revistas à mão
-FOTO_MA = {'BP Castlesteads (Camboglanna).png', 'Statue of Ganesha at Victoria\'s Way.jpg', 'Vue arrière du mémorial de Kibuyé.png', 'Exterior of Genocide Memorial Church with Never Again Display in Foreground - Karongi-Kibuye - Western Rwanda.jpg'}
+FOTO_MA = {'NyamishabaGenocideMemorial02.jpg', 'BP Castlesteads (Camboglanna).png', 'Statue of Ganesha at Victoria\'s Way.jpg', 'Vue arrière du mémorial de Kibuyé.png', 'Exterior of Genocide Memorial Church with Never Again Display in Foreground - Karongi-Kibuye - Western Rwanda.jpg'}
 FIM_MANUAL = {
     'edimburgo-stirling': ('Stirling Castle 2017.jpg', 'Castelo de Stirling', 'Stirling Castle'),
     'frances-1': ('Pamplona 2022 - west facade front.jpg', 'Catedral de Pamplona', 'Pamplona Cathedral'),

@@ -17,9 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { g: s01, ids: "tmb-2 kilimanjaro hadrian-2" }
-          - { g: s02, ids: "wicklow congo-nile" }
-          - { g: s03, ids: "kokoda at-smokies" }
+          - { g: t01, ids: "congo-nile" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
