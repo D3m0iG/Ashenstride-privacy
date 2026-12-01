@@ -34,7 +34,7 @@ Os originais do ChatGPT estão em Downloads/stepyssey-arte no PC do Luis (capas 
 
 ## Estado 2026-12-01 (tarde)
 - Postais: 5417 de 6424 candidatos (226 sem foto aceite; restantes sem foto na Wikidata). Rever licenças dos lendários antes da Play Store.
-- Autocarros reais: código no jogo feito e testado (T49); falta só gerar `data/autocarros.json` (workflow "Gerar estações de autocarros (Overpass)") e confirmar.
+- Autocarros reais: integrados (T49). `data/autocarros.json` cobre ~3300 das 14 000 cidades com paragem (OSM de 8 grupos de países + Wikidata); as restantes usam o centro da cidade. Para cobrir mais: repetir quando o Overpass público estiver livre (`build-bus-op.yml`) ou com a Geofabrik em ficheiros mais pequenos (sub-regiões da China, Índia, EUA, Brasil, Rússia, Japão, França, Alemanha).
 - Guardado para mais tarde (NÃO esquecer): expedições (desenhar com cuidado; Sonnet high/Fable) e eventos temporários (só depois da Play Store).
 - Postais sem foto: resolvido com 12 ilustrações por continente (cidade/monumento). Ideia futura: mais variantes por continente.
 
