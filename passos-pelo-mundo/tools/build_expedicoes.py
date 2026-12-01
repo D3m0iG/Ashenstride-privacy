@@ -67,6 +67,8 @@ EXPS = [
       ['bumerangue', 'Bumerangue pintado', 'Painted boomerang'], ['three sisters', 'katoomba', 'blue mountains'], (80, 130),
       [('Sydney', 151.2093, -33.8688), ('Parramatta', 151.0011, -33.8150), ('Penrith', 150.6940, -33.7510), ('Springwood', 150.5640, -33.6980), ('Katoomba', 150.3119, -33.7125)]),
 ]
+from exp_lote2 import LOTE2  # noqa: E402
+EXPS += [X(*t) for t in LOTE2]
 
 # tipos (instância de) que servem de ponto de interesse; localidades que servem de postal de etapa
 WL_POI = {'Q16970', 'Q1370598', 'Q317557', 'Q108325', 'Q2977', 'Q163687', 'Q44613', 'Q160742', 'Q23413', 'Q57831', 'Q12518', 'Q12280', 'Q537127',
@@ -316,9 +318,15 @@ def main():
         return
     if a and a[0] == '--juntar':   # junta as partes de uma pasta pela ordem de EXPS
         pasta = a[1]; res = []
+        try: antigas = json.load(open(os.path.join(DATA, 'expedicoes.json'), encoding='utf-8'))['e']
+        except Exception: antigas = []
         for E in EXPS:
             f = os.path.join(pasta, E['id'] + '.json')
-            if not os.path.exists(f): print('FALTA', E['id']); continue
+            if not os.path.exists(f):
+                ant = [x for x in antigas if x['id'] == E['id']]
+                if ant: res.append(ant[0])
+                else: print('FALTA', E['id'])
+                continue
             r = json.load(open(f, encoding='utf-8'))
             if r.get('erro'): print('SEM', E['id'], r['erro']); continue
             res.append(r)

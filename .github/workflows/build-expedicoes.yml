@@ -1,29 +1,55 @@
 name: Gerar expedições
 on:
   workflow_dispatch:
+    inputs:
+      so_novas:
+        description: "true = só as expedições do lote 2 (as outras ficam como estão)"
+        default: "true"
 permissions:
   contents: write
 concurrency: expedicoes
 jobs:
   exp:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 100
     strategy:
-      max-parallel: 3
+      max-parallel: 4
       fail-fast: false
       matrix:
-        id: [santiago-pt, fatima, frances-1, frances-2, edimburgo-stirling, nakasendo, kumano, cabo-boa-esperanca, marraquexe-imlil, sf-santa-cruz, niagara-toronto, machu-picchu, great-ocean-walk, sydney-katoomba]
+        include:
+          - { g: g01, ids: "pescadores-1 tmb-3 congo-nile" }
+          - { g: g02, ids: "pescadores-2 francigena-toscana at-georgia" }
+          - { g: g03, ids: "frances-3 francigena-roma at-smokies" }
+          - { g: g04, ids: "frances-4 norte-irun-bilbao jmt" }
+          - { g: g05, ids: "frances-5 gr20 grand-canyon" }
+          - { g: g06, ids: "sarria-santiago gr221 west-coast" }
+          - { g: g07, ids: "ingles c2c-1 chilkoot" }
+          - { g: g08, ids: "fisterra c2c-2 torres-paine" }
+          - { g: g09, ids: "porto-tui swcp-landsend valle-sagrado" }
+          - { g: g10, ids: "serra-estrela wicklow santiago-valpo" }
+          - { g: g11, ids: "whw-1 lycian overland" }
+          - { g: g12, ids: "whw-2 hakone kokoda" }
+          - { g: g13, ids: "whw-3 ebc cape-to-cape" }
+          - { g: g14, ids: "hadrian-1 jordan queen-charlotte" }
+          - { g: g15, ids: "hadrian-2 shimanami abel-tasman" }
+          - { g: g16, ids: "tmb-1 otter milford" }
+          - { g: g17, ids: "tmb-2 kilimanjaro laugavegur" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - name: Percurso, pontos de interesse e fotos
-        run: python passos-pelo-mundo/tools/build_expedicoes.py --so ${{ matrix.id }} parte/${{ matrix.id }}.json
+        run: |
+          mkdir -p parte
+          for id in ${{ matrix.ids }}; do
+            python passos-pelo-mundo/tools/build_expedicoes.py --so $id parte/$id.json || echo "FALHOU $id"
+          done
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: exp-${{ matrix.id }}
-          path: parte/${{ matrix.id }}.json
+          name: exp-${{ matrix.g }}
+          path: parte/*.json
           retention-days: 3
   juntar:
     needs: exp
@@ -48,6 +74,6 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
           git add passos-pelo-mundo/data/expedicoes.json
-          git diff --cached --quiet || git commit -m "Expedições: percursos, pontos e fotos (OpenStreetMap, Wikidata, Commons)"
+          git diff --cached --quiet || git commit -m "Expedições: lote 2 (percursos, pontos e fotos)"
           git pull --rebase -q origin main
           git push
