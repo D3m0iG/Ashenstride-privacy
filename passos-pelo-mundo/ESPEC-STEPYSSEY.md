@@ -398,7 +398,8 @@ Fora de ambito por agora: expedicoes e eventos temporarios. Antes da Play Store:
 - 144 conquistas em 35 famílias (até 6 metas cada), 6 categorias; 12 ícones novos.
 - 17 capas; 6 novas desbloqueadas por conquistas (Avião/Comboio/Barco III, Épicos III, Ouro III, Diamante III).
 - Postais: botão "Partilhar postal" gera imagem com faixa de atribuição (miniatura da API da Commons, CORS).
-- Autocarros reais: workflow `build-bus.yml` + `tools/build_bus.py` -> `data/autocarros.json` (estação OSM mais próxima, até 5 km).
+- Autocarros reais: `data/autocarros.json` = `{"v":1,"s":{idDaCidade:[lon,lat,nome]}}` (estação de autocarros OSM, `amenity=bus_station`, a mais próxima do centro, até 5 km), gerado por `tools/build_bus.py`. Os pedidos ao OSM correm no workflow `build-bus-op.yml` (`tools/bus_overpass.py`: Overpass por quadrículas de 3 graus onde há cidades com paragem); o `build-bus.yml` (Geofabrik) ficou como alternativa, mas é muito lento nos países grandes.
+- No jogo (`BUSST`): com estação conhecida, o autocarro embarca e chega à estação (como o comboio): `hubPt(h,'bus')`, `hubDist` e marcador do mapa usam a estação e o nome dela; longe da estação indica "ir a pé até ao terminal". Sem estação (ou fora da rede de estradas) mantém o centro da cidade. O carro continua a sair do centro.
 
 ## 9.11 Postais ilustrados (lugares sem foto)
 - `pcE(id)`: devolve a entrada da Commons ou, sem foto, `['@c|m-<continente>', 'Stepyssey', 'Ilustração', 0]` (raridade comum). 12 ilustrações em `assets/postais/ilu/` (c = cidade, m = monumento/natureza; eu, af, as, na, sa, oc), feitas no ChatGPT (cenas genéricas, sem monumentos reais).

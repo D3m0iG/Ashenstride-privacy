@@ -34,7 +34,7 @@ Os originais do ChatGPT estão em Downloads/stepyssey-arte no PC do Luis (capas 
 
 ## Estado 2026-12-01 (tarde)
 - Postais: 5417 de 6424 candidatos (226 sem foto aceite; restantes sem foto na Wikidata). Rever licenças dos lendários antes da Play Store.
-- Autocarros reais: workflow "Gerar estações de autocarros" disparado; falta integrar `data/autocarros.json` no jogo (buildNet/hubPt/optsBus/transportItems) + testes.
+- Autocarros reais: código no jogo feito e testado (T49); falta só gerar `data/autocarros.json` (workflow "Gerar estações de autocarros (Overpass)") e confirmar.
 - Guardado para mais tarde (NÃO esquecer): expedições (desenhar com cuidado; Sonnet high/Fable) e eventos temporários (só depois da Play Store).
 - Postais sem foto: resolvido com 12 ilustrações por continente (cidade/monumento). Ideia futura: mais variantes por continente.
 
