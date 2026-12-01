@@ -26,7 +26,7 @@ Os originais do ChatGPT estão em Downloads/stepyssey-arte no PC do Luis (capas 
 7. Antes da Play Store: dados pesados para o Cloudflare R2; cópia de segurança do progresso; app Android com Health Connect; nome na Play Console; ícone quadrado.
 8. Fora do roteiro: expedições temáticas, eventos temporários, paragens de autocarro reais.
 
-- Perfil novo feito (cartao do viajante, passaporte, 4 conquistas favoritas, diario e estatisticas em subpaginas, titulos). Avatares feitos (24). Falta: avatar na pagina do passaporte, titulos a escolha, esconder botoes de teste na versao final.
+- Perfil novo feito (cartao do viajante, passaporte, 4 conquistas favoritas, diario e estatisticas em subpaginas, titulos). Avatares feitos (24). Feito (2026-12-01): avatar na pagina do passaporte, titulos a escolha e +10 titulos de feitos. Falta: esconder botoes de teste (+100 passos, escala) na versao final.
 
 ## Guardado para mais tarde (pedido do Luis em 2026-12-01: nao esquecer)
 - **Expedicoes**: viagens longas com objetivo (ex.: atravessar um continente a pe em 30 dias) e recompensa final. Desenhar com calma antes de fazer (regras, estado, testes). Recomendado Sonnet high ou Fable para o desenho.
@@ -35,7 +35,7 @@ Os originais do ChatGPT estão em Downloads/stepyssey-arte no PC do Luis (capas 
 ## Estado 2026-12-01 (tarde)
 - Postais: 5417 de 6424 candidatos (226 sem foto aceite; restantes sem foto na Wikidata). Rever licenças dos lendários antes da Play Store.
 - Autocarros reais (ideia guardada para mais tarde, por decisão do Luis: para já fica assim): 2.ª passagem só para capitais e cidades com mais de 200 000 habitantes, com pedidos pequenos por cidade, para garantir a estação real nas cidades grandes de todos os países (125 de 245 territórios ainda não têm nenhuma).
-- Autocarros reais: integrados (T49). `data/autocarros.json` cobre ~3300 das 14 000 cidades com paragem (OSM de 8 grupos de países + Wikidata); as restantes usam o centro da cidade. Para cobrir mais: repetir quando o Overpass público estiver livre (`build-bus-op.yml`) ou com a Geofabrik em ficheiros mais pequenos (sub-regiões da China, Índia, EUA, Brasil, Rússia, Japão, França, Alemanha).
+- Autocarros reais: integrados (T49). `data/autocarros.json` cobre ~3300 das 14 000 cidades com paragem (OSM de 8 grupos de países + Wikidata); as restantes usam o centro da cidade. 2.ª passagem (2026-12-01): workflow `build-bus-cidade.yml` pede ao Overpass, cidade a cidade (raio de 5 km, 5 cidades por pedido), as capitais e cidades com mais de 200 000 habitantes que ainda não têm estação. Para cobrir mais: repetir quando o Overpass público estiver livre (`build-bus-op.yml`) ou com a Geofabrik em ficheiros mais pequenos (sub-regiões da China, Índia, EUA, Brasil, Rússia, Japão, França, Alemanha).
 - Guardado para mais tarde (NÃO esquecer): expedições (desenhar com cuidado; Sonnet high/Fable) e eventos temporários (só depois da Play Store).
 - Postais sem foto: resolvido com 12 ilustrações por continente (cidade/monumento). Ideia futura: mais variantes por continente.
 
@@ -46,7 +46,7 @@ Os originais do ChatGPT estão em Downloads/stepyssey-arte no PC do Luis (capas 
 - Cada expedição: carimbos por etapa, postais exclusivos ao longo do percurso, 1 postal lendário de conclusão, XP, título e souvenir próprio.
 - Primeiras duas: Caminho Português (Tui → Santiago, ~118 km; souvenir concha de vieira) e Lisboa → Fátima (~125-130 km; souvenir vela de peregrino; título "Peregrino de Fátima").
 - Pendente depois: mais expedições; eventos temporários (só depois da Play Store).
-- Expedições: feito o lote de 14 (ver ESPEC 9.12), sobretudo médias/difíceis; faltam fáceis (30-50 km) e mais lotes, de preferência cortando ~50 trilhos famosos em troços. Rever à mão as fotos escolhidas (e as licenças do postal lendário) antes da Play Store.
+- Expedições: feitos os lotes 1 e 2 (65 no total, ver ESPEC 9.12), com souvenir de prémio cada. Fotos e licenças do lote 2 revistas à mão; falta rever à mão as do lote 1 (Kumano, Marraquexe, Imlil, América do Sul) antes da Play Store.
 
 ## Amigos e envio de postais (decidido 2026-12-01: só depois da Play Store)
 - Ideia: amigos na app e oferecer postais. Precisa de servidor (contas, amigos, caixa de entrada), RGPD, denunciar/bloquear (exigido pela Play Store) e proteção contra batota.
