@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-01 13:14 UTC",
+ "gerado": "2026-12-01 15:24 UTC",
  "ultimo_grupo": [
   "US"
  ],
@@ -208,15 +208,15 @@
   "TT"
  ],
  "nos": 35030,
- "etapas": 94759,
- "km_total": 5035103,
- "bytes_desenho": 60766376,
+ "etapas": 94761,
+ "km_total": 5035263,
+ "bytes_desenho": 60767096,
  "esta_corrida": {
-  "erro": 49,
-  "barco": 18,
-  "ok": 10
+  "erro": 58,
+  "ok": 2,
+  "barco": 7
  },
- "falhadas_total": 5753,
+ "falhadas_total": 5751,
  "componentes": [
   17118,
   4784,
@@ -410,5 +410,5 @@
    "Shek O"
   ]
  ],
- "segundos": 13
+ "segundos": 4
 }
