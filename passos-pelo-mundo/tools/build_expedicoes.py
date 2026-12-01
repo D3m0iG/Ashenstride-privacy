@@ -15,20 +15,33 @@ OSRM = 'https://routing.openstreetmap.de/routed-foot/route/v1/foot/'
 
 EXPS = [
     {'id': 'santiago-pt', 'pt': 'Caminho Português: de Tui a Santiago', 'en': 'Portuguese Way: Tui to Santiago',
-     'cadeia': 'santiago', 'parte': 1, 'nivel': 2, 'cc': ['ES'], 'xp': 4000, 'ac': 1500,
+     'cadeia': 'santiago', 'parte': 1, 'nivel': 2, 'cc': ['ES'], 'pref': ['catedral', 'cathedral'], 'xp': 4000, 'ac': 1500,
      'titulo': ['Peregrino de Santiago', 'Pilgrim of Santiago'],
      'souv': ['concha', 'Concha de vieira do peregrino', "Pilgrim's scallop shell"],
      'pts': [('Tui', -8.6446, 42.0463), ('O Porriño', -8.6197, 42.1613), ('Redondela', -8.6104, 42.2842),
              ('Pontevedra', -8.6446, 42.4310), ('Caldas de Reis', -8.6370, 42.6033), ('Padrón', -8.6592, 42.7370),
              ('Santiago de Compostela', -8.5449, 42.8806)]},
     {'id': 'fatima', 'pt': 'Caminho de Fátima: de Lisboa ao Santuário', 'en': 'Fátima Way: Lisbon to the Sanctuary',
-     'cadeia': 'fatima', 'parte': 1, 'nivel': 3, 'cc': ['PT'], 'xp': 8000, 'ac': 3000,
+     'cadeia': 'fatima', 'parte': 1, 'nivel': 3, 'cc': ['PT'], 'pref': ['santuário', 'sanctuary', 'basílica', 'basilica'], 'xp': 8000, 'ac': 3000,
      'titulo': ['Peregrino de Fátima', 'Pilgrim of Fátima'],
      'souv': ['vela', 'Vela de peregrino', "Pilgrim's candle"],
      'pts': [('Lisboa', -9.1330, 38.7101), ('Alverca do Ribatejo', -9.0393, 38.8939), ('Vila Franca de Xira', -8.9899, 38.9553),
              ('Azambuja', -8.8689, 39.0678), ('Santarém', -8.6866, 39.2369), ('Alcanena', -8.6667, 39.4608),
              ('Fátima', -8.6733, 39.6313)]},
 ]
+
+
+# tipos (instância de) que servem de ponto de interesse; localidades que servem de postal de etapa
+WL_POI = {'Q16970', 'Q1370598', 'Q317557', 'Q108325', 'Q2977', 'Q163687', 'Q44613', 'Q160742', 'Q23413', 'Q57831', 'Q12518', 'Q12280', 'Q537127',
+          'Q33506', 'Q16560', 'Q22698', 'Q34038', 'Q39715', 'Q483453', 'Q4989906', 'Q5003624', 'Q697295', 'Q839954', 'Q570116', 'Q2065736',
+          'Q1763828', 'Q3947', 'Q1021290', 'Q41176'}
+WL_TOWN = {'Q515', 'Q3957', 'Q486972', 'Q2074737', 'Q13217644', 'Q15284', 'Q1549591'}
+
+
+def tipo(it):
+    if it['her'] or (it['ty'] & WL_POI): return 'poi'
+    if it['ty'] & WL_TOWN: return 'town'
+    return ''
 
 
 def hav(a, b):
@@ -85,14 +98,16 @@ def candidatos_perto(rota, raio_km=3.5, passo_km=5.0):
     while True:
         while j < len(cum) - 1 and cum[j] < alvo: j += 1
         c = rota[min(j, len(rota) - 1)]
-        q = ('SELECT ?i ?loc ?n ?im ?lp ?le ?dp ?de WHERE { SERVICE wikibase:around { ?i wdt:P625 ?loc . bd:serviceParam wikibase:center "Point(%.5f %.5f)"^^geo:wktLiteral . '
+        q = ('SELECT ?i ?loc ?n ?im ?lp ?le ?dp ?de ?her ?ty WHERE { SERVICE wikibase:around { ?i wdt:P625 ?loc . bd:serviceParam wikibase:center "Point(%.5f %.5f)"^^geo:wktLiteral . '
              'bd:serviceParam wikibase:radius "%.1f" } ?i wdt:P18 ?im ; wikibase:sitelinks ?n . FILTER(?n >= 2) '
              'OPTIONAL { ?i rdfs:label ?lp FILTER(lang(?lp)="pt") } OPTIONAL { ?i rdfs:label ?le FILTER(lang(?le)="en") } '
-             'OPTIONAL { ?i schema:description ?dp FILTER(lang(?dp)="pt") } OPTIONAL { ?i schema:description ?de FILTER(lang(?de)="en") } }') % (c[0], c[1], raio_km)
+             'OPTIONAL { ?i schema:description ?dp FILTER(lang(?dp)="pt") } OPTIONAL { ?i schema:description ?de FILTER(lang(?de)="en") } OPTIONAL { ?i wdt:P1435 ?her } OPTIONAL { ?i wdt:P31 ?ty } }') % (c[0], c[1], raio_km)
         for b in sparql(q):
             qid = b['i']['value'].rsplit('/', 1)[-1]
             loc = b['loc']['value'].replace('Point(', '').replace(')', '').split()
-            it = out.setdefault(qid, {'q': qid, 'p': (float(loc[0]), float(loc[1])), 'n': int(b['n']['value']), 'f': [], 'pt': '', 'en': '', 'dp': '', 'de': ''})
+            it = out.setdefault(qid, {'q': qid, 'p': (float(loc[0]), float(loc[1])), 'n': int(b['n']['value']), 'f': [], 'pt': '', 'en': '', 'dp': '', 'de': '', 'her': False, 'ty': set()})
+            if 'her' in b: it['her'] = True
+            if 'ty' in b: it['ty'].add(b['ty']['value'].rsplit('/', 1)[-1])
             f = ficheiro(b['im']['value'])
             if f not in it['f']: it['f'].append(f)
             for k, kk in (('lp', 'pt'), ('le', 'en'), ('dp', 'dp'), ('de', 'de')):
@@ -121,7 +136,7 @@ def main():
         lista = []
         for it in cand.values():
             d, dist = projeta(rota, cum, it['p'])
-            if dist <= 600: it['d'] = d; it['dist'] = dist; lista.append(it)
+            if dist <= 600 and (it['pt'] or it['en']) and tipo(it): it['d'] = d; it['dist'] = dist; lista.append(it)
         info = {}
         commons_info([f for it in lista for f in it['f']], info, E['id'])
         def foto(it, nivel=0):
@@ -150,13 +165,14 @@ def main():
         ini = 0.0
         for i in range(1, len(E['pts'])):
             fim = fins[i]
-            dentro = sorted([it for it in ok if ini <= it['d'] < fim and it['q'] not in usados and (i < len(E['pts']) - 1 or it['d'] < fim - 1500)], key=lambda t: -t['n'])
+            ultima = i == len(E['pts']) - 1
+            dentro = sorted([it for it in ok if ini <= it['d'] < fim + 1200 and it['q'] not in usados and (not ultima or it['d'] < tot - 2500)], key=lambda t: -t['n'])
             pc = dentro[0] if dentro else None
             if pc: usados.add(pc['q'])
             pois = []
             for it in dentro[1:]:
                 if len(pois) >= 3: break
-                if it['q'] in usados: continue
+                if it['q'] in usados or tipo(it) != 'poi': continue
                 if all(abs(it['d'] - p['d']) >= 2500 for p in pois) and (not pc or abs(it['d'] - pc['d']) >= 1500):
                     pois.append(it); usados.add(it['q'])
             pois.sort(key=lambda t: t['d'])
@@ -166,7 +182,8 @@ def main():
             ini = fim
         # postal lendário de conclusão: a melhor foto junto ao destino
         perto = sorted([it for it in ok if it['d'] > tot - 2500], key=lambda t: -t['n'])
-        fin = perto[0] if perto else None
+        pref = [it for it in perto if any(k in nome(it).lower() for k in E['pref'])]
+        fin = pref[0] if pref else (perto[0] if perto else None)
         if fin and any(e['pc'] and e['pc']['q'] == fin['q'] for e in etapas):
             for e in etapas:
                 if e['pc'] and e['pc']['q'] == fin['q']: e['pc'] = None
