@@ -1,0 +1,37 @@
+name: Gerar estações de autocarros (Wikidata + OSM já obtido)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency: autocarros-wd
+jobs:
+  tudo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install numpy scipy
+      - name: Estações do OpenStreetMap já obtidas (Geofabrik, execução anterior)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p gj
+          gh run download 46597806285 -p 'bus-*' -D gj_old || true
+          find gj_old -name '*.geojson' -exec cp {} gj/ \; || true
+          ls -la gj
+      - name: Estações do Wikidata
+        run: python passos-pelo-mundo/tools/bus_wikidata.py gj/wikidata.geojson
+      - name: Escolher a estação de cada cidade
+        run: python passos-pelo-mundo/tools/build_bus.py gj
+      - name: Guardar no repositório
+        run: |
+          ls -l passos-pelo-mundo/data/autocarros.json
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add passos-pelo-mundo/data/autocarros.json
+          git diff --cached --quiet || git commit -m "Autocarros: estações reais (OpenStreetMap + Wikidata)"
+          git pull --rebase -q origin main
+          git push
