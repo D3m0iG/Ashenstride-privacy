@@ -35,10 +35,9 @@ EXPS = [
     X('frances-2', 'Caminho Francês 2: de Pamplona a Logroño', 'French Way 2: Pamplona to Logroño', 'frances', 2, ['ES'], ['Peregrino de Navarra', 'Pilgrim of Navarre'],
       ['credencial', 'Credencial do peregrino', "Pilgrim's passport"], ['logroño', 'redonda', 'catedral', 'cathedral'], (75, 110),
       [('Pamplona', -1.6432, 42.8125), ('Puente la Reina', -1.8147, 42.6715), ('Estella', -1.9764, 42.6717), ('Los Arcos', -2.1900, 42.5700), ('Logroño', -2.4450, 42.4650)]),
-    X('whw', 'West Highland Way: de Drymen a Fort William', 'West Highland Way: Drymen to Fort William', 'whw', 1, ['GB'], ['Caminhante das Highlands', 'Highland Walker'],
-      ['cardo', 'Cardo escocês', 'Scottish thistle'], ['ben nevis', 'fort william'], (110, 150),
-      [('Drymen', -4.4520, 56.0620), ('Rowardennan', -4.6320, 56.1500), ('Inverarnan', -4.7100, 56.3150), ('Tyndrum', -4.7120, 56.4330), ('Kingshouse', -4.8280, 56.6530),
-       ('Kinlochleven', -4.9610, 56.7120), ('Fort William', -5.1130, 56.8190)]),
+    X('edimburgo-stirling', 'De Edimburgo a Stirling', 'Edinburgh to Stirling', 'escocia', 1, ['GB'], ['Caminhante da Escócia', 'Scottish Walker'],
+      ['cardo', 'Cardo escocês', 'Scottish thistle'], ['stirling castle', 'castelo de stirling', 'wallace'], (60, 100),
+      [('Edimburgo', -3.1883, 55.9533), ('Linlithgow', -3.6020, 55.9770), ('Falkirk', -3.7830, 55.9990), ('Stirling', -3.9369, 56.1165)]),
     X('nakasendo', 'Nakasendo: de Magome a Narai', 'Nakasendo: Magome to Narai', 'nakasendo', 1, ['JP'], ['Viajante do Nakasendo', 'Nakasendo Traveller'],
       ['chochin', 'Lanterna chochin', 'Chochin lantern'], ['narai', 'juku'], (50, 100),
       [('Magome', 137.5646, 35.5256), ('Tsumago', 137.5906, 35.5740), ('Nojiri', 137.6420, 35.7590), ('Kiso-Fukushima', 137.6940, 35.8430), ('Narai', 137.8160, 35.9990)]),
@@ -55,7 +54,7 @@ EXPS = [
       ['cablecar', 'Cable car de São Francisco', 'San Francisco cable car'], ['santa cruz', 'boardwalk', 'wharf'], (100, 150),
       [('São Francisco', -122.4194, 37.7749), ('Pacifica', -122.4869, 37.6138), ('Half Moon Bay', -122.4286, 37.4636), ('Pescadero', -122.3830, 37.2550), ('Santa Cruz', -122.0308, 36.9741)]),
     X('niagara-toronto', 'Waterfront Trail: de Niagara-on-the-Lake a Toronto', 'Waterfront Trail: Niagara-on-the-Lake to Toronto', 'ontario', 1, ['CA'], ['Viajante dos Grandes Lagos', 'Great Lakes Traveller'],
-      ['acer', 'Garrafa de xarope de ácer', 'Maple syrup bottle'], ['cn tower', 'toronto'], (100, 150),
+      ['acer', 'Garrafa de xarope de ácer', 'Maple syrup bottle'], ['cn tower', 'torre cn'], (100, 150),
       [('Niagara-on-the-Lake', -79.0711, 43.2550), ('St. Catharines', -79.2469, 43.1594), ('Grimsby', -79.5650, 43.2000), ('Hamilton', -79.8711, 43.2557), ('Burlington', -79.7990, 43.3255),
        ('Oakville', -79.6877, 43.4675), ('Toronto', -79.3832, 43.6532)]),
     X('machu-picchu', 'Cusco a Machu Picchu', 'Cusco to Machu Picchu', 'andes', 1, ['PE'], ['Viajante Inca', 'Inca Traveller'],
@@ -177,7 +176,6 @@ def gera(E):
     res = []
     for E in [E]:
         print('==', E['id'], flush=True)
-        E['pts'] = geocoda(E['pts'], E['cc'])
         bruta = rota_a_pe(E['pts'])
         rota = reamostra(bruta, 150.0); cum = acumula(rota); tot = cum[-1]
         print('  rota: %d pontos, %.1f km' % (len(rota), tot / 1000), flush=True)
