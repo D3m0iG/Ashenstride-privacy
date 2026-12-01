@@ -11,11 +11,17 @@
 Nenhuma. O Chrome esteve sempre disponível; não foi preciso usar imagens feitas em código.
 Os originais do ChatGPT estão em Downloads/stepyssey-arte no PC do Luis (capas e folhas de souvenirs) e em Downloads (folhas de emblemas e bilhetes).
 
+## Feito a 2026-12-01
+- Postais em pé com 5 molduras verticais (4616 postais, 613 em pé).
+- Souvenirs: 60 (mais 30), com escalão de 2000 AC.
+- Decidido pelo Luis: seleção nacional e selos ficam como estão.
+
 ## Para o Luis decidir ou rever
-1. Postais em pé: 1393 lugares ficaram sem postal porque a foto principal é vertical (ex.: Torre Eiffel). Opções: moldura vertical nova, ou escolher outra foto deitada para os mais famosos.
-2. Partilhar postal como imagem (como os bilhetes): por fazer.
-3. Preços dos souvenirs (250/500/1000 AC) e recompensas das conquistas: afinados por estimativa; rever depois de jogar uns dias.
-4. Capas: só existem as 5 de oferta e as 6 de continente. Mais capas (compradas com AC, por nível) ficam para depois.
-5. Souvenirs: 1 por país em 30 países. Crescer a lista quando quiseres.
-6. Verificação legal das licenças das fotos antes da Play Store (CC BY-SA obriga a atribuição, que já está no verso).
-7. Pendentes antigos: nomes dos locais por descobrir na seleção nacional; fundo dos selos pela cor da medalha; seleção dos países insulares; dados pesados para o Cloudflare R2; cópia de segurança do progresso.
+1. Partilhar postal como imagem (como os bilhetes): por fazer.
+2. Preços dos souvenirs (250 a 2000 AC) e recompensas das conquistas: afinados por estimativa; rever depois de jogar uns dias.
+3. Mais capas (compradas com AC, por nível) e mais conquistas (53 hoje, objetivo ~150).
+4. Verificação legal das licenças das fotos antes da Play Store. Atenção: a licença vem do campo automático da Commons e pode estar errada em casos pontuais (ex.: a foto da Torre Eiffel aparece como PD); convém rever os postais lendários à mão.
+5. Cerca de 800 lugares continuam sem postal por a foto ser pequena (menos de 900 px) ou demasiado estreita.
+6. Redes a pé das ilhas (pipeline do GitHub ainda a correr): depois atualizar transportes, seleção dos países insulares e bateria.
+7. Antes da Play Store: dados pesados para o Cloudflare R2; cópia de segurança do progresso; app Android com Health Connect; nome na Play Console; ícone quadrado.
+8. Fora do roteiro: expedições temáticas, eventos temporários, paragens de autocarro reais.

@@ -379,3 +379,9 @@ Fora de ambito por agora: expedicoes e eventos temporarios. Antes da Play Store:
 - Preços (`SV_PRICE`): 250 (países fáceis de alcançar a partir da Europa), 500, 1000 (destinos distantes). Total da coleção: 17 250 AC, fora os bilhetes para lá chegar.
 - Conta que justifica os preços: um jogador de 10 000 passos/dia ganha cerca de 10 AC dos passos, ~11 AC/dia de missões e, pelas descobertas (cidade 30, capital 100, monumento 150), cerca de 250 AC/dia na fase rápida (25 km/dia) e 80 a 120 AC/dia nas fases seguintes. Um souvenir comum custa 1 a 3 dias de jogo, um raro 4 a 12; os bilhetes de avião continuam a ser a maior despesa. A rever com dados reais de jogo.
 - Loja: cartão "Loja de souvenirs" no topo de Explorar e de Coleções > Souvenirs quando o país atual tem um souvenir por comprar; aviso ao entrar no país. Prateleira em Coleções > Souvenirs (comprados primeiro, depois o do país atual).
+
+### 9.8 Acrescentos de 2026-12-01
+
+- **Postais em pé**: as fotos verticais passam a dar postal, com 5 molduras verticais 2:3 do ChatGPT (`assets/postais/*-v.webp`, zonas em `PC_FRV`). `postais.json` leva um 5.º valor `1` nas fotos em pé. Regra de tamanho: 900 px ou mais no lado maior e 600 no menor. Total: 4616 postais (613 em pé), 404 KB.
+- **Souvenirs**: 60 (mais 30 países), com um 4.º escalão de preço de 2000 AC para os destinos mais remotos (Madagáscar, Mongólia, Papua-Nova Guiné). Coleção completa: 42 000 AC. Conquista "Mala cheia" ganha o escalão IV (60 souvenirs); total de conquistas: 53.
+- Decisões do Luis: a lista da seleção nacional continua a mostrar os nomes por descobrir; os selos ficam com o brilho (sem fundo colorido).

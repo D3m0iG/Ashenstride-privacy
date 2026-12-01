@@ -192,6 +192,10 @@ button.slot{background:none;font-family:inherit;width:100%}
 .pcgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
 .pcgrid button{border:0;background:none;padding:0}
 .pc{position:relative;container-type:inline-size;aspect-ratio:3/2;border-radius:2.2cqw;overflow:hidden;box-shadow:0 2px 8px rgba(10,18,40,.25);background:#3a4258;text-align:left}
+.pc.up{aspect-ratio:2/3;border-radius:3.3cqw}.pc.up .pl{font-size:4.2cqw}.pc.up .ch{font-size:3.6cqw}
+.pcgrid{align-items:center}
+.card .pc.up{max-width:76%;margin:0 auto}
+.pc.up .tt{gap:0}
 .pc .ph{position:absolute;object-fit:cover;background:#59627a}
 .pc .fr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .pc .tt{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.4cqw}
@@ -2184,7 +2188,7 @@ var ACH_F = [ // família, categoria, ícone, metas (o nome e a descrição vêm
   ['Conts', 'acExplore', 'compass', [6]], ['CEU', 'acExplore', 'c-eu', [1]], ['CAF', 'acExplore', 'c-af', [1]], ['CAS', 'acExplore', 'c-as', [1]], ['CNA', 'acExplore', 'c-na', [1]], ['CSA', 'acExplore', 'c-sa', [1]], ['COC', 'acExplore', 'c-oc', [1]],
   ['Gold', 'acMedals', 'gold', [1, 10]], ['Diamond', 'acMedals', 'diamond', [1, 5]],
   ['Tickets', 'acRide', 'tickets', [5, 25, 100]], ['Modes', 'acRide', 'modes', [5]], ['Ride', 'acRide', 'orbit', [1000, 10000, 40075]],
-  ['Postcards', 'acCollect', 'postcard', [10, 50, 200]], ['Souvenirs', 'acCollect', 'shop', [5, 15, 30]],
+  ['Postcards', 'acCollect', 'postcard', [10, 50, 200]], ['Souvenirs', 'acCollect', 'shop', [5, 15, 30, 60]],
   ['Level', 'acCareer', 'star', [10, 50]], ['Missions', 'acCareer', 'check', [10, 50]]
 ];
 var ACH = []; ACH_F.forEach(function (f) { f[3].forEach(function (goal, i) { ACH.push({ id: f[0] + ':' + i, fam: f[0], cat: f[1], icon: f[2], goal: goal, tier: f[3].length === 1 ? 2 : i, i: i }); }); });
@@ -2286,6 +2290,13 @@ var PC_FR = { // moldura por raridade: janela da foto e zona do título, em fra�
   selo: { win: [0.0449, 0.0801, 0.7891, 0.6191], tt: [0.06, 0.785, 0.88, 0.15], ink: '#16424a' },
   deco: { win: [0.0391, 0.1406, 0.9212, 0.5508], tt: [0.06, 0.7, 0.88, 0.22], ink: '#f1d58a' }
 };
+var PC_FRV = { // molduras em pé (2:3), para fotos verticais
+  polaroid: { win: [0.0292, 0.0569, 0.9416, 0.6981], tt: [0.06, 0.775, 0.88, 0.19], ink: '#2b2b2b' },
+  aereo: { win: [0.0409, 0.0341, 0.9191, 0.7124], tt: [0.07, 0.765, 0.7, 0.16], ink: '#1d3557' },
+  vintage: { win: [0.0653, 0.0471, 0.8703, 0.7169], tt: [0.15, 0.772, 0.7, 0.115], ink: '#4a3516' },
+  selo: { win: [0.0487, 0.0387, 0.9035, 0.6636], tt: [0.05, 0.835, 0.9, 0.11], ink: '#16424a' },
+  deco: { win: [0.08, 0.0908, 0.8381, 0.6707], tt: [0.12, 0.775, 0.76, 0.15], ink: '#f1d58a' }
+};
 var PC_RAR = [['polaroid', '#7b828f'], ['aereo', '#2f9a62'], ['vintage', '#2f6fe0'], ['selo', '#8a55d6'], ['deco', '#d99a0b']];
 function pcUrl(file, w) { return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file.replace(/ /g, '_')) + '?width=' + w; }
 function pcPage(file) { return 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file.replace(/ /g, '_')); }
@@ -2297,11 +2308,11 @@ function syncPostcards() { // quem já tinha descoberto o lugar recebe o postal,
 }
 function pcList() { var out = []; if (S.pc && POSTAIS) for (var id in S.pc) if (POSTAIS[id] && POI_BY_ID[id]) out.push(id); return out.sort(function (a, b) { return S.pc[b] - S.pc[a]; }); }
 function pcFront(id, w) {
-  var p = POSTAIS[id], q = POI_BY_ID[id], r = PC_RAR[p[3]] || PC_RAR[0], f = PC_FR[r[0]], wn = f.win, tt = f.tt;
+  var p = POSTAIS[id], q = POI_BY_ID[id], r = PC_RAR[p[3]] || PC_RAR[0], up = !!p[4], f = (up ? PC_FRV : PC_FR)[r[0]], wn = f.win, tt = f.tt, k = up ? 1.5 : 1;
   function pct(x) { return (x * 100).toFixed(2) + '%'; }
-  var g = t('pcGreet', { name: q.cc ? countryName(q.cc) : placeName(q) }), gfs = g.length > 30 ? 3.6 : g.length > 25 ? 4.2 : g.length > 21 ? 4.7 : 5.2;
-  return '<div class="pc"><img class="ph" loading="lazy" referrerpolicy="no-referrer" alt="' + esc(placeName(q)) + '" src="' + esc(pcUrl(p[0], w)) + '" style="left:' + pct(wn[0]) + ';top:' + pct(wn[1]) + ';width:' + pct(wn[2]) + ';height:' + pct(wn[3]) + '">' +
-    '<img class="fr" alt="" src="assets/postais/' + r[0] + '.webp">' +
+  var g = t('pcGreet', { name: q.cc ? countryName(q.cc) : placeName(q) }), gfs = (g.length > 30 ? 3.6 : g.length > 25 ? 4.2 : g.length > 21 ? 4.7 : 5.2) * (up ? 1.25 : 1);
+  return '<div class="pc' + (up ? ' up' : '') + '"><img class="ph" loading="lazy" referrerpolicy="no-referrer" alt="' + esc(placeName(q)) + '" src="' + esc(pcUrl(p[0], w)) + '" style="left:' + pct(wn[0]) + ';top:' + pct(wn[1]) + ';width:' + pct(wn[2]) + ';height:' + pct(wn[3]) + '">' +
+    '<img class="fr" alt="" src="assets/postais/' + r[0] + (up ? '-v' : '') + '.webp">' +
     '<div class="tt" style="left:' + pct(tt[0]) + ';top:' + pct(tt[1]) + ';width:' + pct(tt[2]) + ';height:' + pct(tt[3]) + ';color:' + f.ink + '"><span class="gr" style="font-size:' + gfs + 'cqw">' + esc(g) + '</span><span class="pl">' + esc(placeName(q)) + '</span></div>' +
     '<i class="ch" style="background:' + r[1] + ';left:' + pct(wn[0] + 0.015) + ';top:' + pct(wn[1] + 0.025) + '">' + esc(t('rar' + p[3])) + '</i></div>';
 }
@@ -2325,7 +2336,7 @@ function openPostcard(id) {
 }
 
 /* ---- Souvenirs: um objeto por país, à venda só nesse país ---- */
-var SV_PRICE = [250, 500, 1000]; // comum, especial, raro
+var SV_PRICE = [250, 500, 1000, 2000]; // comum, especial, raro, exótico
 var SOUV = [ // id, país, nome pt, nome en, escalão de preço
   ['galo', 'PT', 'Galo de Barcelos', 'Barcelos rooster', 0], ['eiffel', 'FR', 'Torre Eiffel em miniatura', 'Miniature Eiffel Tower', 1], ['mascara', 'IT', 'Máscara veneziana', 'Venetian mask', 1],
   ['socas', 'NL', 'Socas de madeira', 'Wooden clogs', 0], ['autocarro', 'GB', 'Autocarro de dois andares', 'Double-decker bus', 0], ['matriosca', 'RU', 'Matriosca', 'Matryoshka doll', 1],
@@ -2336,7 +2347,17 @@ var SOUV = [ // id, país, nome pt, nome en, escalão de preço
   ['chapeu', 'VN', 'Chapéu cónico', 'Conical hat', 1], ['globo', 'US', 'Globo de neve', 'Snow globe', 1], ['maracas', 'MX', 'Maracas', 'Maracas', 1],
   ['acer', 'CA', 'Xarope de ácer', 'Maple syrup', 1], ['carro', 'CU', 'Carro clássico em miniatura', 'Miniature classic car', 2], ['pandeiro', 'BR', 'Pandeiro', 'Pandeiro', 1],
   ['lama', 'PE', 'Lama de peluche', 'Plush llama', 2], ['mate', 'AR', 'Cuia de mate', 'Mate gourd', 1], ['moai', 'CL', 'Moai', 'Moai statue', 2],
-  ['bumerangue', 'AU', 'Bumerangue', 'Boomerang', 2], ['kiwi', 'NZ', 'Kiwi de peluche', 'Plush kiwi', 2], ['conchas', 'FJ', 'Colar de conchas', 'Shell necklace', 2]
+  ['bumerangue', 'AU', 'Bumerangue', 'Boomerang', 2], ['kiwi', 'NZ', 'Kiwi de peluche', 'Plush kiwi', 2], ['conchas', 'FJ', 'Colar de conchas', 'Shell necklace', 2],
+  ['cuco', 'DE', 'Relógio de cuco', 'Cuckoo clock', 1], ['chocalho', 'CH', 'Chocalho suíço', 'Swiss cowbell', 1], ['caixamusica', 'AT', 'Caixa de música', 'Music box', 1],
+  ['bombons', 'BE', 'Caixa de bombons', 'Box of chocolates', 0], ['harpa', 'IE', 'Harpa celta', 'Celtic harp', 1], ['dala', 'SE', 'Cavalo de Dala', 'Dala horse', 1],
+  ['drakkar', 'NO', 'Barco viking', 'Viking longship', 1], ['rena', 'FI', 'Rena de peluche', 'Plush reindeer', 1], ['caneca', 'PL', 'Caneca de cerâmica pintada', 'Painted pottery mug', 0],
+  ['marioneta', 'CZ', 'Marioneta de madeira', 'Wooden marionette', 0], ['paprica', 'HU', 'Réstia de páprica', 'Paprika string', 0], ['licitar', 'HR', 'Coração licitar', 'Licitar heart', 0],
+  ['papagaio', 'IS', 'Papagaio-do-mar de peluche', 'Plush puffin', 2], ['jebena', 'ET', 'Cafeteira jebena', 'Jebena coffee pot', 2], ['ebano', 'TZ', 'Máscara de ébano', 'Ebony mask', 2],
+  ['tambor', 'NG', 'Tambor falante', 'Talking drum', 2], ['baunilha', 'MG', 'Vagens de baunilha', 'Vanilla pods', 3], ['prato', 'TN', 'Prato de cerâmica', 'Ceramic plate', 0],
+  ['abano', 'KR', 'Leque tradicional', 'Traditional fan', 2], ['tuktuk', 'TH', 'Tuk-tuk em miniatura', 'Miniature tuk-tuk', 1], ['wayang', 'ID', 'Marioneta wayang', 'Wayang puppet', 2],
+  ['taca', 'NP', 'Taça tibetana', 'Singing bowl', 2], ['iurta', 'MN', 'Iurta em miniatura', 'Miniature yurt', 3], ['doppa', 'UZ', 'Barrete bordado', 'Embroidered skullcap', 2],
+  ['jeepney', 'PH', 'Jeepney em miniatura', 'Miniature jeepney', 2], ['cha', 'LK', 'Lata de chá do Ceilão', 'Tin of Ceylon tea', 2], ['vueltiao', 'CO', 'Chapéu vueltiao', 'Vueltiao hat', 2],
+  ['carreta', 'CR', 'Carreta pintada', 'Painted oxcart', 2], ['panama', 'EC', 'Chapéu panamá', 'Panama hat', 2], ['kundu', 'PG', 'Tambor kundu', 'Kundu drum', 3]
 ];
 function svName(v) { return v[S.lang === 'en' ? 3 : 2]; }
 function svPrice(v) { return SV_PRICE[v[4]]; }
