@@ -548,7 +548,7 @@ pt: {
   cvNavy:'Clássica', cvBurgundy:'Caminhante', cvGreen:'Trilhos', cvBlack:'Noturna', cvSand:'Expedição', cvEu:'Europa', cvAf:'África', cvAs:'Ásia', cvNa:'América do Norte', cvSa:'América do Sul', cvOc:'Oceânia', cvLock:'{a} de {b} países',
   collPostcards:'Postais', pcLead:'Ganhas um postal quando descobres um lugar com fotografia. As fotos são da Wikimedia Commons, com o autor no verso.', pcNone:'Ainda não tens postais. Descobre capitais, monumentos e locais da seleção nacional.', pcLoading:'A carregar os postais…', pcTotal:'{n} postais', pcTotal1:'1 postal', pcGreet:'{name}, com saudações', pcNew:'postal novo', toPostcard:'Postal novo: <b>{name}</b>', pcPhoto:'Foto: {a}, {l}, via', pcFound:'Descoberto a {d}', pcNo:'Postal n.º {n}',
   rar0:'Comum', rar1:'Incomum', rar2:'Raro', rar3:'Épico', rar4:'Lendário',
-  collSouv:'Souvenirs', svLead:'Cada souvenir só se vende no seu país. Viaja até lá e compra-o com Atlas Coins.', svTotal:'{a} de {b} souvenirs', svIn:'Vende-se em: {name}', svBuy:'Comprar por {n} AC', svShort:'Faltam {n} AC', svOwned:'Comprado a {d}', svShop:'LOJA DE SOUVENIRS', svHere:'À venda aqui, em {name}', toSouv:'Compraste: <b>{name}</b> · −{n} AC', toShop:'Loja de souvenirs: <b>{name}</b> à venda por {n} AC', evSouv:'Souvenir comprado: {name}',
+  collSouv:'Souvenirs', svLead:'Cada país tem o seu souvenir (os mais visitados têm dois). Só se vende lá: viaja até ao país e compra-o com Atlas Coins.', svTotal:'{a} de {b} souvenirs', svIn:'Vende-se em: {name}', svBuy:'Comprar por {n} AC', svShort:'Faltam {n} AC', svOwned:'Comprado a {d}', svShop:'LOJA DE SOUVENIRS', svHere:'À venda aqui, em {name}', toSouv:'Compraste: <b>{name}</b> · −{n} AC', toShop:'Loja de souvenirs: <b>{name}</b> à venda por {n} AC', toShop2:'Loja de souvenirs: <b>{name}</b> à venda', evSouv:'Souvenir comprado: {name}',
   acCollect:'Coleção', aPostcards:'Carteiro', aPostcardsD:'Junta {n} postais', aSouvenirs:'Mala cheia', aSouvenirsD:'Compra {n} souvenirs',
   collTitle:'Coleções', cities:'Cidades', capitals:'Capitais', monuments:'Monumentos', locked:'Por descobrir',
   collLead:'Cidades, capitais e monumentos de todo o mundo. Ficam descobertos quando o caminho passa perto.', andMore:'e mais {n} países',
@@ -642,7 +642,7 @@ en: {
   cvNavy:'Classic', cvBurgundy:'Walker', cvGreen:'Trails', cvBlack:'Night', cvSand:'Expedition', cvEu:'Europe', cvAf:'Africa', cvAs:'Asia', cvNa:'North America', cvSa:'South America', cvOc:'Oceania', cvLock:'{a} of {b} countries',
   collPostcards:'Postcards', pcLead:'You earn a postcard when you discover a place that has a photo. Photos come from Wikimedia Commons, credited on the back.', pcNone:'No postcards yet. Discover capitals, monuments and national selection places.', pcLoading:'Loading postcards…', pcTotal:'{n} postcards', pcTotal1:'1 postcard', pcGreet:'Greetings from {name}', pcNew:'new postcard', toPostcard:'New postcard: <b>{name}</b>', pcPhoto:'Photo: {a}, {l}, via', pcFound:'Discovered on {d}', pcNo:'Postcard no. {n}',
   rar0:'Common', rar1:'Uncommon', rar2:'Rare', rar3:'Epic', rar4:'Legendary',
-  collSouv:'Souvenirs', svLead:'Each souvenir is only sold in its own country. Travel there and buy it with Atlas Coins.', svTotal:'{a} of {b} souvenirs', svIn:'Sold in: {name}', svBuy:'Buy for {n} AC', svShort:'{n} AC short', svOwned:'Bought on {d}', svShop:'SOUVENIR SHOP', svHere:'On sale here, in {name}', toSouv:'You bought: <b>{name}</b> · −{n} AC', toShop:'Souvenir shop: <b>{name}</b> on sale for {n} AC', evSouv:'Souvenir bought: {name}',
+  collSouv:'Souvenirs', svLead:'Every country has its own souvenir (the most visited have two). It is only sold there: travel to the country and buy it with Atlas Coins.', svTotal:'{a} of {b} souvenirs', svIn:'Sold in: {name}', svBuy:'Buy for {n} AC', svShort:'{n} AC short', svOwned:'Bought on {d}', svShop:'SOUVENIR SHOP', svHere:'On sale here, in {name}', toSouv:'You bought: <b>{name}</b> · −{n} AC', toShop:'Souvenir shop: <b>{name}</b> on sale for {n} AC', toShop2:'Souvenir shop: <b>{name}</b> on sale', evSouv:'Souvenir bought: {name}',
   acCollect:'Collection', aPostcards:'Mail carrier', aPostcardsD:'Collect {n} postcards', aSouvenirs:'Full suitcase', aSouvenirsD:'Buy {n} souvenirs',
   collTitle:'Collections', cities:'Cities', capitals:'Capitals', monuments:'Monuments', locked:'Not discovered yet',
   collLead:'Cities, capitals and monuments from all over the world. They are discovered when your path passes nearby.', andMore:'and {n} more countries',
@@ -1073,7 +1073,7 @@ function enterCountry(cc) {
   if (A2.indexOf(cc) < 0) return;
   var wasCc = S.pos.country;
   S.pos.country = cc; curFeat = featFor(cc);
-  if (wasCc !== cc) SOUV.forEach(function (v) { if (v[1] === cc && !svOwned(v[0])) toast(t('toShop', { name: esc(svName(v)), n: nf(svPrice(v)) }), 'shop'); });
+  if (wasCc !== cc) { var shp = SOUV.filter(function (v) { return v[1] === cc && !svOwned(v[0]); }); if (shp.length === 1) toast(t('toShop', { name: esc(svName(shp[0])), n: nf(svPrice(shp[0])) }), 'shop'); else if (shp.length) toast(t('toShop2', { name: shp.map(function (v) { return esc(svName(v)); }).join(', ') }), 'shop'); }
   if (!S.countries[cc]) {
     S.countries[cc] = { at: Date.now() }; dayRec().cn.push(cc);
     S.log.push({ t: Date.now(), k: 'country', id: cc });
@@ -2188,7 +2188,7 @@ var ACH_F = [ // família, categoria, ícone, metas (o nome e a descrição vêm
   ['Conts', 'acExplore', 'compass', [6]], ['CEU', 'acExplore', 'c-eu', [1]], ['CAF', 'acExplore', 'c-af', [1]], ['CAS', 'acExplore', 'c-as', [1]], ['CNA', 'acExplore', 'c-na', [1]], ['CSA', 'acExplore', 'c-sa', [1]], ['COC', 'acExplore', 'c-oc', [1]],
   ['Gold', 'acMedals', 'gold', [1, 10]], ['Diamond', 'acMedals', 'diamond', [1, 5]],
   ['Tickets', 'acRide', 'tickets', [5, 25, 100]], ['Modes', 'acRide', 'modes', [5]], ['Ride', 'acRide', 'orbit', [1000, 10000, 40075]],
-  ['Postcards', 'acCollect', 'postcard', [10, 50, 200]], ['Souvenirs', 'acCollect', 'shop', [5, 15, 30, 60]],
+  ['Postcards', 'acCollect', 'postcard', [10, 50, 200]], ['Souvenirs', 'acCollect', 'shop', [5, 15, 30, 60, 120, 225]],
   ['Level', 'acCareer', 'star', [10, 50]], ['Missions', 'acCareer', 'check', [10, 50]]
 ];
 var ACH = []; ACH_F.forEach(function (f) { f[3].forEach(function (goal, i) { ACH.push({ id: f[0] + ':' + i, fam: f[0], cat: f[1], icon: f[2], goal: goal, tier: f[3].length === 1 ? 2 : i, i: i }); }); });
@@ -2357,7 +2357,62 @@ var SOUV = [ // id, país, nome pt, nome en, escalão de preço
   ['abano', 'KR', 'Leque tradicional', 'Traditional fan', 2], ['tuktuk', 'TH', 'Tuk-tuk em miniatura', 'Miniature tuk-tuk', 1], ['wayang', 'ID', 'Marioneta wayang', 'Wayang puppet', 2],
   ['taca', 'NP', 'Taça tibetana', 'Singing bowl', 2], ['iurta', 'MN', 'Iurta em miniatura', 'Miniature yurt', 3], ['doppa', 'UZ', 'Barrete bordado', 'Embroidered skullcap', 2],
   ['jeepney', 'PH', 'Jeepney em miniatura', 'Miniature jeepney', 2], ['cha', 'LK', 'Lata de chá do Ceilão', 'Tin of Ceylon tea', 2], ['vueltiao', 'CO', 'Chapéu vueltiao', 'Vueltiao hat', 2],
-  ['carreta', 'CR', 'Carreta pintada', 'Painted oxcart', 2], ['panama', 'EC', 'Chapéu panamá', 'Panama hat', 2], ['kundu', 'PG', 'Tambor kundu', 'Kundu drum', 3]
+  ['carreta', 'CR', 'Carreta pintada', 'Painted oxcart', 2], ['panama', 'EC', 'Chapéu panamá', 'Panama hat', 2], ['kundu', 'PG', 'Tambor kundu', 'Kundu drum', 3],
+  ['qeleshe', 'AL', 'Barrete qeleshe', 'Qeleshe cap', 1], ['esquis', 'AD', 'Esquis de madeira', 'Wooden skis', 1], ['roma', 'AM', 'Romã de cerâmica', 'Ceramic pomegranate', 1],
+  ['armudu', 'AZ', 'Copo de chá armudu', 'Armudu tea glass', 1], ['palha', 'BY', 'Boneca de palha', 'Straw doll', 1], ['dzezva', 'BA', 'Cafeteira de cobre', 'Copper coffee pot', 1],
+  ['rosas', 'BG', 'Frasco de óleo de rosas', 'Rose oil vial', 1], ['renda', 'CY', 'Renda de Lefkara', 'Lefkara lace', 1], ['soldadinho', 'DK', 'Soldadinho de madeira', 'Wooden toy soldier', 0],
+  ['luvas', 'EE', 'Luvas de lã', 'Knitted mittens', 1], ['kantsi', 'GE', 'Chifre kantsi', 'Kantsi horn', 1], ['cinto', 'LV', 'Cinto tecido', 'Woven belt', 1],
+  ['castelo', 'LI', 'Castelo em miniatura', 'Miniature castle', 1], ['ambar', 'LT', 'Pendente de âmbar', 'Amber pendant', 1], ['apito', 'LU', 'Apito de cerâmica', 'Ceramic bird whistle', 0],
+  ['cruz', 'MT', 'Cruz de Malta em filigrana', 'Filigree Maltese cross', 1], ['vinho', 'MD', 'Garrafa de vinho em vime', 'Wicker wine bottle', 1], ['roleta', 'MC', 'Roleta em miniatura', 'Miniature roulette', 2],
+  ['gusle', 'ME', 'Gusle', 'Gusle', 1], ['perolas', 'MK', 'Colar de pérolas de Ohrid', 'Ohrid pearl necklace', 1], ['ovo', 'RO', 'Ovo pintado', 'Painted egg', 1],
+  ['torre', 'SM', 'Torre de cerâmica', 'Ceramic tower', 1], ['opanci', 'RS', 'Sapatos opanci', 'Opanci shoes', 1], ['fujara', 'SK', 'Flauta fujara', 'Fujara flute', 1],
+  ['mel', 'SI', 'Frasco de mel', 'Honey jar', 0], ['vinok', 'UA', 'Coroa de flores', 'Flower crown', 1], ['guarda', 'VA', 'Guarda em miniatura', 'Miniature guard', 1],
+  ['lapis', 'AF', 'Taça de lápis-lazúli', 'Lapis lazuli bowl', 2], ['perola', 'BH', 'Pérola na ostra', 'Pearl in oyster', 2], ['riquexo', 'BD', 'Riquexó em miniatura', 'Miniature rickshaw', 2],
+  ['bandeiras', 'BT', 'Bandeiras de oração', 'Prayer flags', 3], ['palafita', 'BN', 'Casa de palafita', 'Stilt house', 2], ['templo', 'KH', 'Torre de templo', 'Temple tower', 2],
+  ['tamaras', 'IQ', 'Cesto de tâmaras', 'Basket of dates', 2], ['tapete', 'IR', 'Tapete persa', 'Persian rug', 2], ['hamsa', 'IL', 'Hamsa', 'Hamsa', 1],
+  ['areia', 'JO', 'Garrafa de areia', 'Sand art bottle', 1], ['dombra', 'KZ', 'Dombra', 'Dombra', 2], ['dhow', 'KW', 'Barco dhow', 'Dhow boat', 2],
+  ['kalpak', 'KG', 'Chapéu kalpak', 'Kalpak hat', 2], ['arroz', 'LA', 'Cesto de arroz', 'Rice basket', 2], ['cedro', 'LB', 'Cedro esculpido', 'Carved cedar', 1],
+  ['wau', 'MY', 'Papagaio wau', 'Wau kite', 2], ['laca', 'MV', 'Vaso lacado', 'Lacquered vase', 3], ['tigela', 'MM', 'Tigela dourada', 'Gilded bowl', 2],
+  ['celadon', 'KP', 'Vaso celadon', 'Celadon vase', 3], ['incenso', 'OM', 'Queimador de incenso', 'Incense burner', 2], ['camiao', 'PK', 'Camião pintado', 'Painted truck', 2],
+  ['almofada', 'PS', 'Almofada bordada', 'Embroidered cushion', 2], ['falcao', 'QA', 'Falcão', 'Falcon', 2], ['palmeira', 'SA', 'Palmeira dourada', 'Golden palm', 2],
+  ['orquidea', 'SG', 'Orquídea dourada', 'Golden orchid', 2], ['caixa', 'SY', 'Caixa de mosaico', 'Mosaic box', 2], ['bule', 'TJ', 'Bule pintado', 'Painted teapot', 2],
+  ['tais', 'TL', 'Tecido tais', 'Tais cloth', 3], ['cavalo', 'TM', 'Cavalo akhal-teke', 'Akhal-Teke horse', 2], ['casatorre', 'YE', 'Casa-torre', 'Tower house', 3],
+  ['jarro', 'DZ', 'Jarro berbere', 'Berber jug', 1], ['pensador', 'AO', 'Pensador', 'Thinker statue', 2], ['leopardo', 'BJ', 'Leopardo de bronze', 'Bronze leopard', 2],
+  ['cesto', 'BW', 'Cesto tecido', 'Woven basket', 2], ['cabaca', 'BF', 'Cabaça decorada', 'Decorated calabash', 2], ['karyenda', 'BI', 'Tambor real', 'Royal drum', 2],
+  ['cavaquinho', 'CV', 'Cavaquinho', 'Cavaquinho', 2], ['banco', 'CM', 'Banco esculpido', 'Carved stool', 2], ['elefantee', 'CF', 'Elefante de ébano', 'Ebony elephant', 2],
+  ['camelo', 'TD', 'Camelo de couro', 'Leather camel', 2], ['ylang', 'KM', 'Perfume de ylang-ylang', 'Ylang-ylang perfume', 3], ['likembe', 'CG', 'Likembe', 'Likembe', 2],
+  ['kuba', 'CD', 'Tecido kuba', 'Kuba cloth', 2], ['cacau', 'CI', 'Fruto do cacau', 'Cocoa pod', 2], ['abanico', 'DJ', 'Leque de palma', 'Palm fan', 2],
+  ['pente', 'GQ', 'Pente esculpido', 'Carved comb', 2], ['mesob', 'ER', 'Cesto mesob', 'Mesob basket', 2], ['vela', 'SZ', 'Vela colorida', 'Patterned candle', 2],
+  ['pedra', 'GA', 'Cabeça de pedra', 'Stone head', 2], ['kora', 'GM', 'Kora', 'Kora', 2], ['balafon', 'GN', 'Balafom', 'Balafon', 2],
+  ['panu', 'GW', 'Pano tecido', 'Woven cloth', 2], ['mokorotlo', 'LS', 'Chapéu mokorotlo', 'Mokorotlo hat', 2], ['tigelap', 'LR', 'Taça de madeira', 'Wooden bowl', 2],
+  ['rosadeserto', 'LY', 'Rosa do deserto', 'Desert rose', 1], ['cadeira', 'MW', 'Cadeira esculpida', 'Carved chair', 2], ['bogolan', 'ML', 'Tecido bogolan', 'Bogolan cloth', 2],
+  ['kiffa', 'MR', 'Colar de contas', 'Bead necklace', 2], ['dodo', 'MU', 'Dodó', 'Dodo', 3], ['capulana', 'MZ', 'Capulana', 'Capulana cloth', 2],
+  ['avestruz', 'NA', 'Ovo de avestruz', 'Ostrich egg', 2], ['agadez', 'NE', 'Cruz de Agadez', 'Agadez cross', 2], ['agaseke', 'RW', 'Cesto agaseke', 'Agaseke basket', 2],
+  ['cafe', 'ST', 'Saca de café', 'Coffee sack', 3], ['piroga', 'SN', 'Piroga pintada', 'Painted pirogue', 2], ['cocodemer', 'SC', 'Coco-do-mar', 'Coco de mer', 3],
+  ['gara', 'SL', 'Tecido gara', 'Gara cloth', 2], ['barkin', 'SO', 'Apoio de cabeça', 'Wooden headrest', 2], ['pote', 'SS', 'Pote de barro', 'Clay pot', 2],
+  ['tabag', 'SD', 'Tampa de palma', 'Palm food cover', 2], ['gemeos', 'TG', 'Bonecos gémeos', 'Twin dolls', 2], ['gorila', 'UG', 'Gorila de peluche', 'Plush gorilla', 2],
+  ['cobre', 'ZM', 'Pulseiras de cobre', 'Copper bangles', 2], ['passaro', 'ZW', 'Pássaro de pedra', 'Stone bird', 2], ['veleiro', 'AG', 'Veleiro em miniatura', 'Miniature sailboat', 2],
+  ['buzio', 'BS', 'Búzio', 'Conch shell', 2], ['peixevoador', 'BB', 'Peixe-voador', 'Flying fish', 2], ['tucano', 'BZ', 'Tucano de madeira', 'Wooden toucan', 2],
+  ['chullo', 'BO', 'Gorro chullo', 'Chullo hat', 2], ['sisserou', 'DM', 'Papagaio esculpido', 'Carved parrot', 2], ['lime', 'DO', 'Boneca sem rosto', 'Faceless doll', 2],
+  ['anil', 'SV', 'Lenço de anil', 'Indigo scarf', 2], ['nozmoscada', 'GD', 'Cesto de especiarias', 'Spice basket', 2], ['quitapenas', 'GT', 'Bonecas quitapenas', 'Worry dolls', 2],
+  ['jaguar', 'GY', 'Jaguar esculpido', 'Carved jaguar', 2], ['solferro', 'HT', 'Sol de ferro', 'Iron sun', 2], ['lenca', 'HN', 'Cerâmica lenca', 'Lenca pottery', 2],
+  ['picante', 'JM', 'Molho picante', 'Hot pepper sauce', 2], ['hamaca', 'NI', 'Rede de dormir', 'Hammock', 2], ['mola', 'PA', 'Mola', 'Mola textile', 2],
+  ['nanduti', 'PY', 'Renda ñandutí', 'Ñandutí lace', 2], ['batik', 'KN', 'Batik', 'Batik cloth', 2], ['cestopalha', 'LC', 'Cesto de palha', 'Straw bag', 2],
+  ['areianegra', 'VC', 'Areia vulcânica', 'Volcanic sand', 2], ['remo', 'SR', 'Remo esculpido', 'Carved paddle', 2], ['steelpan', 'TT', 'Steelpan', 'Steelpan', 2],
+  ['ametista', 'UY', 'Geode de ametista', 'Amethyst geode', 2], ['diabo', 'VE', 'Máscara de diabo', 'Devil mask', 2], ['tacacoco', 'KI', 'Taça de coco', 'Coconut cup', 3],
+  ['cartamar', 'MH', 'Carta de varas', 'Stick chart', 3], ['rai', 'FM', 'Pedra-moeda', 'Stone money', 3], ['fragata', 'NR', 'Fragata esculpida', 'Carved frigatebird', 3],
+  ['storyboard', 'PW', 'Painel esculpido', 'Carved storyboard', 3], ['tanoa', 'WS', 'Taça de kava', 'Kava bowl', 3], ['tigelaconcha', 'SB', 'Taça com madrepérola', 'Shell-inlaid bowl', 3],
+  ['tapa', 'TO', 'Tecido tapa', 'Tapa cloth', 3], ['lequepandano', 'TV', 'Leque de pandano', 'Pandanus fan', 3], ['tamtam', 'VU', 'Tambor tamtam', 'Slit drum', 3],
+  ['azulejo', 'PT', 'Azulejo', 'Azulejo tile', 1], ['castanholas', 'ES', 'Castanholas', 'Castanets', 1], ['boina', 'FR', 'Boina', 'Beret', 1],
+  ['murano', 'IT', 'Cavalo de Murano', 'Murano glass horse', 2], ['chaleira', 'GB', 'Bule de chá', 'Teapot', 1], ['canecacerveja', 'DE', 'Caneca de cerveja', 'Beer stein', 2],
+  ['moinho', 'NL', 'Moinho em miniatura', 'Miniature windmill', 1], ['komboloi', 'GR', 'Komboloi', 'Komboloi', 2], ['cowboy', 'US', 'Chapéu de cowboy', 'Cowboy hat', 2],
+  ['daruma', 'JP', 'Daruma', 'Daruma doll', 3], ['panda', 'CN', 'Panda de peluche', 'Plush panda', 2], ['masala', 'IN', 'Caixa de especiarias', 'Spice box', 2],
+  ['berimbau', 'BR', 'Berimbau', 'Berimbau', 2], ['sombrero', 'MX', 'Sombrero', 'Sombrero', 2], ['farao', 'EG', 'Busto de faraó', 'Pharaoh bust', 3],
+  ['candeeiro', 'TR', 'Candeeiro de mosaico', 'Mosaic lamp', 1], ['coala', 'AU', 'Coala de peluche', 'Plush koala', 3], ['inukshuk', 'CA', 'Inukshuk', 'Inukshuk', 2],
+  ['samovar', 'RU', 'Samovar', 'Samovar', 2], ['casaespiritos', 'TH', 'Casa dos espíritos', 'Spirit house', 2], ['babuchas', 'MA', 'Babuchas', 'Babouche slippers', 1],
+  ['vuvuzela', 'ZA', 'Vuvuzela', 'Vuvuzela', 2], ['bandoneon', 'AR', 'Bandoneón', 'Bandoneon', 2], ['zampona', 'PE', 'Zampoña', 'Pan flute', 3],
+  ['fondue', 'CH', 'Panela de fondue', 'Fondue pot', 2], ['tirol', 'AT', 'Chapéu tirolês', 'Tyrolean hat', 2], ['saxofone', 'BE', 'Saxofone em miniatura', 'Miniature saxophone', 1],
+  ['claddagh', 'IE', 'Anel de Claddagh', 'Claddagh ring', 2], ['julbock', 'SE', 'Cabra de palha', 'Straw goat', 2], ['hanbok', 'KR', 'Boneca hanbok', 'Hanbok doll', 3]
 ];
 function svName(v) { return v[S.lang === 'en' ? 3 : 2]; }
 function svPrice(v) { return SV_PRICE[v[4]]; }

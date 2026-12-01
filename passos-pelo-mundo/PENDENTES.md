@@ -13,7 +13,7 @@ Os originais do ChatGPT estão em Downloads/stepyssey-arte no PC do Luis (capas 
 
 ## Feito a 2026-12-01
 - Postais em pé com 5 molduras verticais (4616 postais, 613 em pé).
-- Souvenirs: 60 (mais 30), com escalão de 2000 AC.
+- Souvenirs: 225 (um ou dois por país, os 195 países cobertos), com escalão de 2000 AC.
 - Decidido pelo Luis: seleção nacional e selos ficam como estão.
 
 ## Para o Luis decidir ou rever
