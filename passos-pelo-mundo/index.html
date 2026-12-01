@@ -956,6 +956,7 @@ function loadWorld() {
     if (!j || !j.stations) { RAIL = false; return; }
     RAIL = makeRail(j); NET = null; if (mapReady) syncVisible();
   }, function () { RAIL = false; });
+  fetch(CFG.dataBase + 'autocarros.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.s) { BUSST = j.s; NET = null; if (mapReady) syncVisible(); } }, function () {});
   fetch(CFG.dataBase + 'aeroportos.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { AIRPORTS = j; NET = null; if (mapReady) syncVisible(); } }, function () {});
   Promise.all([get('cidades.json'), get('monumentos.json')]).then(function (d) { addWorld(d[0], d[1]); }, function () { /* sem dados mundiais: ficam os pontos de exemplo */ });
 }
@@ -1218,6 +1219,7 @@ function startTrip(plan) {
    tempo real: guarda-se a hora de chegada, por isso funciona com a app fechada.
    ===================================================================== */
 var RAIL = null; // null = a carregar, false = sem dados; {st:[[lon,lat,nome,hub]], adj:[[[j,m],...]], grid}, data/trens.json
+var BUSST = null; // {idDaCidade: [lon, lat, nome]}, data/autocarros.json: a estação de autocarros real
 var AIRPORTS = null; // [[código, lon, lat, 'L'|'M', nome, país]], data/aeroportos.json
 var HAND_HUBS = { 'c-lisboa': 1, 'c-porto': 1, 'c-coimbra': 1, 'c-faro': 1, 'c-evora': 1, 'c-badajoz': 1, 'c-merida': 1, 'c-madrid': 1 };
 function isHub(q) { return q.kind === 'city' && (q.hand ? !!HAND_HUBS[q.id] : (q.w >= NETC.hubPop || !!q.adm)); } // cidades grandes e capitais de distrito têm paragem de autocarro
@@ -1259,7 +1261,12 @@ function buildNet() { // estações = cidades com 50 000 habitantes ou mais e ca
       var cur = RAIL.st[bi][3]; if (!cur || q.w > cur.q.w) RAIL.st[bi][3] = h;
     });
   }
-  if (STG) hubs.forEach(function (h) { if (h.railOnly) return; var n = nearestNode(h.p); if (n && n.d <= NETC.snapM) h.node = n.i; });
+  if (BUSST) hubs.forEach(function (h) { var b = BUSST[h.id]; if (b && !h.railOnly) { h.bus = [b[0], b[1]]; h.busName = b[2] || ''; } });
+  if (STG) hubs.forEach(function (h) {
+    if (h.railOnly) return;
+    var n = h.bus ? nearestNode(h.bus) : null; if (!n || n.d > NETC.snapM) { h.bus = null; n = nearestNode(h.p); } // estação fora da rede de estradas: fica o centro da cidade
+    if (n && n.d <= NETC.snapM) h.node = n.i;
+  });
   if (AIRPORTS) AIRPORTS.forEach(function (a) {
     var h = airportHub([a[1], a[2]]); if (!h) return;
     if (!h.air) h.air = { L: false, names: [] };
@@ -1286,9 +1293,10 @@ function airportHub(p) { // aeroporto → a maior cidade (estação) num raio de
 function hubPt(h, mode) { // onde se apanha e se sai: aeroporto, estação ou o centro da cidade (autocarros e carros)
   if (mode === 'plane' && h.air && h.air.pt) return h.air.pt;
   if (mode === 'train' && RAIL && h.rail >= 0 && RAIL.st[h.rail]) return [RAIL.st[h.rail][0], RAIL.st[h.rail][1]];
+  if (mode === 'bus' && h.bus) return h.bus;
   return h.p;
 }
-function hubDist(h, p, mode) { return (mode === 'plane' || mode === 'train') ? hav(p, hubPt(h, mode)) : hav(p, h.p); } // avião e comboio: só se embarca no aeroporto ou na estação (não a partir do centro da cidade)
+function hubDist(h, p, mode) { return (mode === 'plane' || mode === 'train' || mode === 'bus') ? hav(p, hubPt(h, mode)) : hav(p, h.p); } // avião, comboio e autocarro: só se embarca no aeroporto ou na estação (autocarro sem estação conhecida: o centro da cidade)
 function nearestHub(p, maxM, pred, mode) {
   var net = buildNet(), best = null, bd = maxM, i;
   if (maxM > 150000) { // procura larga: percorre todas
@@ -1342,7 +1350,7 @@ function optsBus(origin, mode) {
   var dist = reach(origin.node, NETC.busMaxM);
   net.hubs.forEach(function (h) {
     if (h === origin || h.node < 0 || h.node === origin.node) return;
-    var d = dist[h.node]; if (d <= NETC.busMaxM) { var ob = mkOpt(mode || 'bus', hubPlace(origin), hubPlace(h), d); ob.nodes = [origin.node, h.node]; out.push(ob); }
+    var d = dist[h.node]; if (d <= NETC.busMaxM) { var ob = mkOpt(mode || 'bus', hubPlace(origin, mode === 'car' ? null : 'bus'), hubPlace(h, mode === 'car' ? null : 'bus'), d); ob.nodes = [origin.node, h.node]; out.push(ob); }
   });
   return out;
 }
@@ -1451,7 +1459,8 @@ function transportOptions(mode) {
       if (mode === 'plane' || mode === 'train') { // ir a pé até ao aeroporto / à estação
         var sp = hubPt(nh, mode), sn = mode === 'plane' ? (nh.air && nh.air.pn) : (RAIL && RAIL.st[nh.rail] && RAIL.st[nh.rail][2]);
         r.near = { id: stopId(mode, sp, sn || hubName(nh), (mode === 'plane' && nh.air && nh.air.pc) || nh.cc), name: sn || hubName(nh), km: nh._d / 1000 };
-      } else r.near = { id: nh.id, name: hubName(nh), km: nh._d / 1000 };
+      } else if (mode === 'bus' && nh.bus) r.near = { id: stopId('bus', nh.bus, nh.busName || hubName(nh), nh.cc), name: nh.busName || hubName(nh), km: nh._d / 1000 }; // ir a pé até à estação de autocarros
+      else r.near = { id: nh.id, name: hubName(nh), km: nh._d / 1000 };
     }
   }
   return r;
@@ -1807,7 +1816,7 @@ function syncVisible() {
 var TM = { sig: '', items: [], mk: {} };
 var COIN = '<img class="coin" src="assets/coin.png" alt="">';
 function transportItems() { // lista de pontos; refaz-se quando chegam dados novos
-  var sig = [!!AIRPORTS, RAIL ? RAIL.st.length : 0, STG ? STG.nodes.length : 0, POIS.length].join(',');
+  var sig = [!!AIRPORTS, !!BUSST, RAIL ? RAIL.st.length : 0, STG ? STG.nodes.length : 0, POIS.length].join(',');
   if (TM.sig === sig) return TM.items;
   var out = [], seen = {};
   if (AIRPORTS) AIRPORTS.forEach(function (a, i) { out.push({ k: 'plane', id: 'a' + i, p: [a[1], a[2]], name: a[4], cc: a[5], mz: a[3] === 'L' ? 6.5 : 8.5 }); });
@@ -1815,7 +1824,7 @@ function transportItems() { // lista de pontos; refaz-se quando chegam dados nov
   if (STG) STG.seaLinks.forEach(function (l) {
     [[l.pa, l.na, l.ca], [l.pb, l.nb, l.cb]].forEach(function (x) { var key = Math.round(x[0][0] * 50) + ',' + Math.round(x[0][1] * 50); if (seen[key]) return; seen[key] = 1; out.push({ k: 'boat', id: 'p' + out.length, p: x[0], c: x[2], name: x[1], mz: 8 }); });
   });
-  if (STG && worldLoaded) buildNet().hubs.forEach(function (h) { if (h.node >= 0) out.push({ k: 'bus', id: 'b' + h.id, p: h.p, hub: h, mz: 11.5 }); });
+  if (STG && worldLoaded) buildNet().hubs.forEach(function (h) { if (h.node >= 0) out.push({ k: 'bus', id: 'b' + h.id, p: h.bus || h.p, name: h.busName || '', hub: h, mz: 11.5 }); });
   TM.sig = sig; TM.items = out;
   return out;
 }
@@ -2974,7 +2983,7 @@ function tmToggle(open) {
   });
   pn.hidden = false; b.setAttribute('aria-expanded', 'true');
 }
-function stopName(q) { return q.hub ? hubName(q.hub) : q.name; }
+function stopName(q) { return q.hub ? (q.name || hubName(q.hub)) : q.name; }
 function stopHub(q) { // cidade ligada a este ponto (para ir a pé até lá)
   if (q.k === 'bus') return q.hub;
   if (q.k === 'plane') return airportHub(q.p);
@@ -2991,7 +3000,7 @@ function openStop(q) {
   else {
     var dd = (q.k === 'boat' || q.k === 'plane' || q.k === 'train' || !hub) ? d : (here ? hubDist(hub, here, q.k) : null);
     if (dd !== null) h += '<p class="note">' + esc(t('stopFar', { km: km(dd) })) + '</p>';
-    var walkTo = (q.k === 'plane' || q.k === 'train') ? stopPlace(stopId(q.k, q.p, q.name || stopName(q), cc)) : (hub || (q.k === 'boat' ? resolvePlace(q.name, q.c || q.p) : null));
+    var walkTo = (q.k === 'plane' || q.k === 'train' || (q.k === 'bus' && hub && hub.bus)) ? stopPlace(stopId(q.k, q.p, q.name || stopName(q), cc)) : (hub || (q.k === 'boat' ? resolvePlace(q.name, q.c || q.p) : null));
     if (walkTo && walkTo.id) h += '<button type="button" class="btn go" id="stWalk">' + esc(t('stopWalk', { name: walkTo.q ? hubName(walkTo) : walkTo.name })) + '</button>';
     q._walk = walkTo && walkTo.id;
   }
@@ -3236,7 +3245,7 @@ function boot() {
 window.__passos = { setExp: function (j) { EXPS = j.e || j; expRegister(); }, expStart: expStart, expAbandon: expAbandon, expAdd: expAdd, expLock: expLock, expById: expById, expIsDone: expDone, expOpenDetail: expOpenDetail, pcE: pcE, shareBlob: shareBlob, postcardCanvas: postcardCanvas, achForCover: achForCover, avatars: AVATARS, avOwned: avOwned, avNow: avNow, setAvatar: setAvatar, favAch: favAch, toggleFav: toggleFav, medalTotals: medalTotals, souv: SOUV, svPrice: svPrice, buySouvenir: buySouvenir, svHere: svHere, setPostais: function (j) { POSTAIS = j.p || j; return syncPostcards(); }, pcList: pcList, openPostcard: openPostcard, covers: COVERS, coverOwned: coverOwned, coverNow: coverNow, setCover: setCover, setExplorerName: setExplorerName, openPassportEdit: openPassportEdit, checkAch: checkAch, ach: ACH, achMetrics: achMetrics, achReward: achReward, contStats: contStats, enterCountry: enterCountry, xpv: XPV, rideTrips: rideTrips, ticketsHtml: ticketsHtml, levelOf: levelOf, xpFor: xpFor, titleOf: titleOf, gainXp: gainXp, retroXp: retroXp, setSelecao: function (j) { SEL = j.s || j; }, setInfo: function (j) { CINFO = j.i || j; }, selPlaces: selPlaces, openCountry: openCountry, checkDiamond: checkDiamond, isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, openPoi: openPoi, showArrival: showArrival, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
   geo: { hav: hav, decodePolyline: decodePolyline, buildRoute: buildRoute, locate: locate, sliceRoute: sliceRoute, decimate: decimate, geomContains: geomContains },
   iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, travelPoint: travelPoint, saveNow: saveNow, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
-  net: function () { return buildNet(); }, playerMode: function () { return playerMode; }, tmarkers: function () { return Object.keys(TM.mk).length; }, titems: function () { return transportItems(); }, openStop: openStop, setAirports: function (a) { AIRPORTS = a; NET = null; }, setRail: function (j) { RAIL = j ? makeRail(j) : false; NET = null; }, setRailLines: function (j) { RAIL_LINES = j.paths; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
+  net: function () { return buildNet(); }, playerMode: function () { return playerMode; }, tmarkers: function () { return Object.keys(TM.mk).length; }, titems: function () { return transportItems(); }, openStop: openStop, setAirports: function (a) { AIRPORTS = a; NET = null; }, setBusSt: function (j) { BUSST = j ? j.s : null; NET = null; }, setRail: function (j) { RAIL = j ? makeRail(j) : false; NET = null; }, setRailLines: function (j) { RAIL_LINES = j.paths; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
