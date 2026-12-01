@@ -17,23 +17,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { g: g01, ids: "pescadores-1 tmb-3 congo-nile" }
-          - { g: g02, ids: "pescadores-2 francigena-toscana at-georgia" }
-          - { g: g03, ids: "frances-3 francigena-roma at-smokies" }
-          - { g: g04, ids: "frances-4 norte-irun-bilbao jmt" }
-          - { g: g05, ids: "frances-5 gr20 grand-canyon" }
-          - { g: g06, ids: "sarria-santiago gr221 west-coast" }
-          - { g: g07, ids: "ingles c2c-1 chilkoot" }
-          - { g: g08, ids: "fisterra c2c-2 torres-paine" }
-          - { g: g09, ids: "porto-tui swcp-landsend valle-sagrado" }
-          - { g: g10, ids: "serra-estrela wicklow santiago-valpo" }
-          - { g: g11, ids: "whw-1 lycian overland" }
-          - { g: g12, ids: "whw-2 hakone kokoda" }
-          - { g: g13, ids: "whw-3 ebc cape-to-cape" }
-          - { g: g14, ids: "hadrian-1 jordan queen-charlotte" }
-          - { g: g15, ids: "hadrian-2 shimanami abel-tasman" }
-          - { g: g16, ids: "tmb-1 otter milford" }
-          - { g: g17, ids: "tmb-2 kilimanjaro laugavegur" }
+          - { g: r01, ids: "pescadores-2 tmb-1 tmb-2" }
+          - { g: r02, ids: "gr20 jordan otter" }
+          - { g: r03, ids: "kilimanjaro grand-canyon chilkoot" }
+          - { g: r04, ids: "torres-paine santiago-valpo overland" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
