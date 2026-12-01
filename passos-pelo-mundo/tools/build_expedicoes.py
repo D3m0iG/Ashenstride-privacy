@@ -50,16 +50,16 @@ EXPS = [
     X('marraquexe-imlil', 'De Marraquexe a Imlil, aos pés do Atlas', 'Marrakech to Imlil, at the foot of the Atlas', 'atlas', 1, ['MA'], ['Caminhante do Atlas', 'Atlas Walker'],
       ['cha', 'Bule de chá de menta', 'Mint tea pot'], ['imlil', 'toubkal'], (45, 100),
       [('Marraquexe', -7.9811, 31.6295), ('Tahanaout', -7.9560, 31.3590), ('Asni', -7.9990, 31.2480), ('Imlil', -7.9190, 31.1380)]),
-    X('sf-santa-cruz', 'São Francisco a Santa Cruz pela costa', 'San Francisco to Santa Cruz along the coast', 'california', 1, ['US'], ['Viajante da Costa Oeste', 'West Coast Traveller'],
-      ['cablecar', 'Cable car de São Francisco', 'San Francisco cable car'], ['santa cruz', 'boardwalk', 'wharf'], (100, 150),
-      [('São Francisco', -122.4194, 37.7749), ('Pacifica', -122.4869, 37.6138), ('Half Moon Bay', -122.4286, 37.4636), ('Pescadero', -122.3830, 37.2550), ('Santa Cruz', -122.0308, 36.9741)]),
+    X('sf-santa-cruz', 'Costa da Califórnia: de Pacifica a Santa Cruz', 'California coast: Pacifica to Santa Cruz', 'california', 1, ['US'], ['Viajante da Costa Oeste', 'West Coast Traveller'],
+      ['cablecar', 'Cable car de São Francisco', 'San Francisco cable car'], ['santa cruz', 'boardwalk', 'wharf'], (85, 150),
+      [('Pacifica', -122.4869, 37.6138), ('Half Moon Bay', -122.4286, 37.4636), ('Pescadero', -122.3830, 37.2550), ('Santa Cruz', -122.0308, 36.9741)]),
     X('niagara-toronto', 'Waterfront Trail: de Niagara-on-the-Lake a Toronto', 'Waterfront Trail: Niagara-on-the-Lake to Toronto', 'ontario', 1, ['CA'], ['Viajante dos Grandes Lagos', 'Great Lakes Traveller'],
       ['acer', 'Garrafa de xarope de ácer', 'Maple syrup bottle'], ['cn tower', 'torre cn'], (100, 150),
       [('Niagara-on-the-Lake', -79.0711, 43.2550), ('St. Catharines', -79.2469, 43.1594), ('Grimsby', -79.5650, 43.2000), ('Hamilton', -79.8711, 43.2557), ('Burlington', -79.7990, 43.3255),
        ('Oakville', -79.6877, 43.4675), ('Toronto', -79.3832, 43.6532)]),
     X('machu-picchu', 'Cusco a Machu Picchu', 'Cusco to Machu Picchu', 'andes', 1, ['PE'], ['Viajante Inca', 'Inca Traveller'],
       ['chakana', 'Chakana de pedra', 'Stone chakana'], ['machu'], (90, 150),
-      [('Cusco', -71.9675, -13.5320), ('Chinchero', -72.0480, -13.3920), ('Urubamba', -72.1170, -13.3050), ('Ollantaytambo', -72.2630, -13.2580), ('Aguas Calientes', -72.5250, -13.1550), ('Machu Picchu', -72.5450, -13.1631)]),
+      [('Cusco', -71.9675, -13.5320), ('Chinchero', -72.0480, -13.3920), ('Urubamba', -72.1170, -13.3050), ('Ollantaytambo', -72.2630, -13.2580), ('Aguas Calientes', -72.5250, -13.1550, True), ('Machu Picchu', -72.5450, -13.1631, True)]),
     X('great-ocean-walk', 'Great Ocean Walk: de Apollo Bay a Port Campbell', 'Great Ocean Walk: Apollo Bay to Port Campbell', 'oceano', 1, ['AU'], ['Caminhante do Grande Oceano', 'Great Ocean Walker'],
       ['farol', 'Farol do Cabo Otway', 'Cape Otway lighthouse'], ['apóstolos', 'apostles', 'port campbell'], (70, 120),
       [('Apollo Bay', 143.6700, -38.7570), ('Cape Otway', 143.5120, -38.8560), ('Princetown', 143.1680, -38.6870), ('Doze Apóstolos', 143.1040, -38.6640), ('Port Campbell', 142.9940, -38.6190)]),
@@ -140,10 +140,26 @@ def geocoda(pts, cc):
 
 
 def rota_a_pe(pts):
-    coords = ';'.join('%.5f,%.5f' % (x[1], x[2]) for x in pts)
-    r = pedir(OSRM + coords + '?overview=full&geometries=geojson&steps=false')
-    if not r or r.get('code') != 'Ok': sys.exit('sem rota: %s' % (r and r.get('code')))
-    return [tuple(c) for c in r['routes'][0]['geometry']['coordinates']]
+    """Encaminha a pé entre localidades consecutivas. Um ponto com 4.º valor True liga-se ao anterior em linha reta
+    (para troços sem caminho no mapa, como a via-férrea de Machu Picchu)."""
+    out = []; grupo = [pts[0]]
+    def encaminha(g):
+        coords = ';'.join('%.5f,%.5f' % (x[1], x[2]) for x in g)
+        r = pedir(OSRM + coords + '?overview=full&geometries=geojson&steps=false')
+        if not r or r.get('code') != 'Ok': sys.exit('sem rota: %s' % (r and r.get('code')))
+        return [tuple(c) for c in r['routes'][0]['geometry']['coordinates']]
+    for x in pts[1:]:
+        if len(x) > 3 and x[3]:
+            if len(grupo) > 1: out += encaminha(grupo)
+            elif not out: out.append((grupo[0][1], grupo[0][2]))
+            a = (grupo[-1][1], grupo[-1][2]); b = (x[1], x[2])
+            n = max(2, int(hav(a, b) // 200))
+            out += [(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n) for k in range(1, n + 1)]
+            grupo = [x]
+        else:
+            grupo.append(x)
+    if len(grupo) > 1: out += encaminha(grupo)
+    return out
 
 
 def candidatos_perto(rota, raio_km=3.5, passo_km=5.0):

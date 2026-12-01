@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
-      max-parallel: 6
+      max-parallel: 3
       fail-fast: false
       matrix:
         id: [santiago-pt, fatima, frances-1, frances-2, edimburgo-stirling, nakasendo, kumano, cabo-boa-esperanca, marraquexe-imlil, sf-santa-cruz, niagara-toronto, machu-picchu, great-ocean-walk, sydney-katoomba]
