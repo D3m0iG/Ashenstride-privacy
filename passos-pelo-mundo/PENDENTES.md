@@ -31,3 +31,8 @@ Os originais do ChatGPT estão em Downloads/stepyssey-arte no PC do Luis (capas 
 ## Guardado para mais tarde (pedido do Luis em 2026-12-01: nao esquecer)
 - **Expedicoes**: viagens longas com objetivo (ex.: atravessar um continente a pe em 30 dias) e recompensa final. Desenhar com calma antes de fazer (regras, estado, testes). Recomendado Sonnet high ou Fable para o desenho.
 - **Eventos temporarios**: eventos com datas, missoes e souvenir exclusivo (ex.: semana dos mercados de Natal). Precisa de maneira de ativar eventos sem nova versao; so depois da Play Store.
+
+## Estado 2026-12-01 (tarde)
+- Postais: 5417 de 6424 candidatos (226 sem foto aceite; restantes sem foto na Wikidata). Rever licenças dos lendários antes da Play Store.
+- Autocarros reais: workflow "Gerar estações de autocarros" disparado; falta integrar `data/autocarros.json` no jogo (buildNet/hubPt/optsBus/transportItems) + testes.
+- Guardado para mais tarde (NÃO esquecer): expedições (desenhar com cuidado; Sonnet high/Fable) e eventos temporários (só depois da Play Store).
