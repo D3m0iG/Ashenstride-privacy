@@ -45,4 +45,4 @@ Os originais do ChatGPT estão em Downloads/stepyssey-arte no PC do Luis (capas 
 - Cada expedição: carimbos por etapa, postais exclusivos ao longo do percurso, 1 postal lendário de conclusão, XP, título e souvenir próprio.
 - Primeiras duas: Caminho Português (Tui → Santiago, ~118 km; souvenir concha de vieira) e Lisboa → Fátima (~125-130 km; souvenir vela de peregrino; título "Peregrino de Fátima").
 - Pendente depois: mais expedições; eventos temporários (só depois da Play Store).
-- Expedições: feitas as duas primeiras (ver ESPEC 9.12). Falta criar mais, em fácil/médias/difíceis. Rever à mão as fotos escolhidas (e as licenças do postal lendário) antes da Play Store.
+- Expedições: feito o lote de 14 (ver ESPEC 9.12), sobretudo médias/difíceis; faltam fáceis (30-50 km) e mais lotes, de preferência cortando ~50 trilhos famosos em troços. Rever à mão as fotos escolhidas (e as licenças do postal lendário) antes da Play Store.
