@@ -13,23 +13,61 @@ from build_postais import pedir, sparql, ficheiro, commons_info, aceita, DATA  #
 
 OSRM = 'https://routing.openstreetmap.de/routed-foot/route/v1/foot/'
 
-EXPS = [
-    {'id': 'santiago-pt', 'pt': 'Caminho Português: de Tui a Santiago', 'en': 'Portuguese Way: Tui to Santiago',
-     'cadeia': 'santiago', 'parte': 1, 'nivel': 2, 'cc': ['ES'], 'pref': ['catedral', 'cathedral'], 'xp': 4000, 'ac': 1500,
-     'titulo': ['Peregrino de Santiago', 'Pilgrim of Santiago'],
-     'souv': ['concha', 'Concha de vieira do peregrino', "Pilgrim's scallop shell"],
-     'pts': [('Tui', -8.6446, 42.0463), ('O Porriño', -8.6197, 42.1613), ('Redondela', -8.6104, 42.2842),
-             ('Pontevedra', -8.6446, 42.4310), ('Caldas de Reis', -8.6370, 42.6033), ('Padrón', -8.6592, 42.7370),
-             ('Santiago de Compostela', -8.5449, 42.8806)]},
-    {'id': 'fatima', 'pt': 'Caminho de Fátima: de Lisboa ao Santuário', 'en': 'Fátima Way: Lisbon to the Sanctuary',
-     'cadeia': 'fatima', 'parte': 1, 'nivel': 3, 'cc': ['PT'], 'pref': ['santuário', 'sanctuary', 'basílica', 'basilica'], 'xp': 8000, 'ac': 3000,
-     'titulo': ['Peregrino de Fátima', 'Pilgrim of Fátima'],
-     'souv': ['vela', 'Vela de peregrino', "Pilgrim's candle"],
-     'pts': [('Lisboa', -9.1330, 38.7101), ('Alverca do Ribatejo', -9.0393, 38.8939), ('Vila Franca de Xira', -8.9899, 38.9553),
-             ('Azambuja', -8.8689, 39.0678), ('Santarém', -8.6866, 39.2369), ('Alcanena', -8.6667, 39.4608),
-             ('Fátima', -8.6733, 39.6313)]},
-]
+def X(id, pt, en, cadeia, parte, cc, tit, souv, pref, kmr, pts):
+    return {'id': id, 'pt': pt, 'en': en, 'cadeia': cadeia, 'parte': parte, 'cc': cc, 'titulo': tit, 'souv': souv, 'pref': pref, 'kmr': kmr, 'pts': pts}
 
+
+# nível pelo tamanho: 1 fácil (< 60 km), 2 média (até 120 km), 3 difícil (mais); recompensas por nível
+RECOMP = {1: (1500, 500), 2: (4000, 1500), 3: (8000, 3000)}
+
+EXPS = [
+    X('santiago-pt', 'Caminho Português: de Tui a Santiago', 'Portuguese Way: Tui to Santiago', 'santiago', 1, ['ES'], ['Peregrino de Santiago', 'Pilgrim of Santiago'],
+      ['concha', 'Concha de vieira do peregrino', "Pilgrim's scallop shell"], ['catedral', 'cathedral'], (95, 125),
+      [('Tui', -8.6446, 42.0463), ('O Porriño', -8.6197, 42.1613), ('Redondela', -8.6104, 42.2842), ('Pontevedra', -8.6446, 42.4310),
+       ('Caldas de Reis', -8.6370, 42.6033), ('Padrón', -8.6592, 42.7370), ('Santiago de Compostela', -8.5449, 42.8806)]),
+    X('fatima', 'Caminho de Fátima: de Lisboa ao Santuário', 'Fátima Way: Lisbon to the Sanctuary', 'fatima', 1, ['PT'], ['Peregrino de Fátima', 'Pilgrim of Fátima'],
+      ['vela', 'Vela de peregrino', "Pilgrim's candle"], ['santuário', 'sanctuary', 'basílica', 'basilica'], (120, 150),
+      [('Lisboa', -9.1330, 38.7101), ('Alverca do Ribatejo', -9.0393, 38.8939), ('Vila Franca de Xira', -8.9899, 38.9553), ('Azambuja', -8.8689, 39.0678),
+       ('Santarém', -8.6866, 39.2369), ('Alcanena', -8.6667, 39.4608), ('Fátima', -8.6733, 39.6313)]),
+    X('frances-1', 'Caminho Francês 1: de St-Jean a Pamplona', 'French Way 1: St-Jean to Pamplona', 'frances', 1, ['FR', 'ES'], ['Peregrino dos Pirenéus', 'Pilgrim of the Pyrenees'],
+      ['cabaca', 'Cabaça do peregrino', "Pilgrim's gourd"], ['pamplona', 'catedral', 'cathedral'], (55, 85),
+      [('Saint-Jean-Pied-de-Port', -1.2370, 43.1633), ('Roncesvalles', -1.3195, 43.0092), ('Zubiri', -1.5036, 42.9306), ('Larrasoaña', -1.5330, 42.9010), ('Pamplona', -1.6432, 42.8125)]),
+    X('frances-2', 'Caminho Francês 2: de Pamplona a Logroño', 'French Way 2: Pamplona to Logroño', 'frances', 2, ['ES'], ['Peregrino de Navarra', 'Pilgrim of Navarre'],
+      ['credencial', 'Credencial do peregrino', "Pilgrim's passport"], ['logroño', 'redonda', 'catedral', 'cathedral'], (75, 110),
+      [('Pamplona', -1.6432, 42.8125), ('Puente la Reina', -1.8147, 42.6715), ('Estella', -1.9764, 42.6717), ('Los Arcos', -2.1900, 42.5700), ('Logroño', -2.4450, 42.4650)]),
+    X('whw', 'West Highland Way: de Drymen a Fort William', 'West Highland Way: Drymen to Fort William', 'whw', 1, ['GB'], ['Caminhante das Highlands', 'Highland Walker'],
+      ['cardo', 'Cardo escocês', 'Scottish thistle'], ['ben nevis', 'fort william'], (110, 150),
+      [('Drymen', -4.4520, 56.0620), ('Rowardennan', -4.6320, 56.1500), ('Inverarnan', -4.7100, 56.3150), ('Tyndrum', -4.7120, 56.4330), ('Kingshouse', -4.8280, 56.6530),
+       ('Kinlochleven', -4.9610, 56.7120), ('Fort William', -5.1130, 56.8190)]),
+    X('nakasendo', 'Nakasendo: de Magome a Narai', 'Nakasendo: Magome to Narai', 'nakasendo', 1, ['JP'], ['Viajante do Nakasendo', 'Nakasendo Traveller'],
+      ['chochin', 'Lanterna chochin', 'Chochin lantern'], ['narai', 'juku'], (50, 100),
+      [('Magome', 137.5646, 35.5256), ('Tsumago', 137.5906, 35.5740), ('Nojiri', 137.6420, 35.7590), ('Kiso-Fukushima', 137.6940, 35.8430), ('Narai', 137.8160, 35.9990)]),
+    X('kumano', 'Kumano Kodo: de Takijiri a Nachi', 'Kumano Kodo: Takijiri to Nachi', 'kumano', 1, ['JP'], ['Peregrino de Kumano', 'Kumano Pilgrim'],
+      ['yatagarasu', 'Corvo de três patas', 'Three-legged crow'], ['nachi', 'taisha', 'waterfall'], (60, 130),
+      [('Takijiri-oji', 135.4545, 33.7745), ('Chikatsuyu', 135.5600, 33.7690), ('Hongu Taisha', 135.7740, 33.8400), ('Hayatama Taisha', 135.9860, 33.7270), ('Nachi Taisha', 135.8920, 33.6690)]),
+    X('cabo-boa-esperanca', 'Cidade do Cabo ao Cabo da Boa Esperança', 'Cape Town to the Cape of Good Hope', 'cabo', 1, ['ZA'], ['Explorador do Cabo', 'Cape Explorer'],
+      ['pinguim', 'Pinguim-africano', 'African penguin'], ['cabo', 'cape point', 'cape of good hope'], (55, 120),
+      [('Cidade do Cabo', 18.4241, -33.9249), ('Camps Bay', 18.3770, -33.9500), ('Hout Bay', 18.3500, -34.0370), ('Noordhoek', 18.3790, -34.1050), ('Simon\'s Town', 18.4330, -34.1900), ('Cape Point', 18.4960, -34.3570)]),
+    X('marraquexe-imlil', 'De Marraquexe a Imlil, aos pés do Atlas', 'Marrakech to Imlil, at the foot of the Atlas', 'atlas', 1, ['MA'], ['Caminhante do Atlas', 'Atlas Walker'],
+      ['cha', 'Bule de chá de menta', 'Mint tea pot'], ['imlil', 'toubkal'], (45, 100),
+      [('Marraquexe', -7.9811, 31.6295), ('Tahanaout', -7.9560, 31.3590), ('Asni', -7.9990, 31.2480), ('Imlil', -7.9190, 31.1380)]),
+    X('sf-santa-cruz', 'São Francisco a Santa Cruz pela costa', 'San Francisco to Santa Cruz along the coast', 'california', 1, ['US'], ['Viajante da Costa Oeste', 'West Coast Traveller'],
+      ['cablecar', 'Cable car de São Francisco', 'San Francisco cable car'], ['santa cruz', 'boardwalk', 'wharf'], (100, 150),
+      [('São Francisco', -122.4194, 37.7749), ('Pacifica', -122.4869, 37.6138), ('Half Moon Bay', -122.4286, 37.4636), ('Pescadero', -122.3830, 37.2550), ('Santa Cruz', -122.0308, 36.9741)]),
+    X('niagara-toronto', 'Waterfront Trail: de Niagara-on-the-Lake a Toronto', 'Waterfront Trail: Niagara-on-the-Lake to Toronto', 'ontario', 1, ['CA'], ['Viajante dos Grandes Lagos', 'Great Lakes Traveller'],
+      ['acer', 'Garrafa de xarope de ácer', 'Maple syrup bottle'], ['cn tower', 'toronto'], (100, 150),
+      [('Niagara-on-the-Lake', -79.0711, 43.2550), ('St. Catharines', -79.2469, 43.1594), ('Grimsby', -79.5650, 43.2000), ('Hamilton', -79.8711, 43.2557), ('Burlington', -79.7990, 43.3255),
+       ('Oakville', -79.6877, 43.4675), ('Toronto', -79.3832, 43.6532)]),
+    X('machu-picchu', 'Cusco a Machu Picchu', 'Cusco to Machu Picchu', 'andes', 1, ['PE'], ['Viajante Inca', 'Inca Traveller'],
+      ['chakana', 'Chakana de pedra', 'Stone chakana'], ['machu'], (90, 150),
+      [('Cusco', -71.9675, -13.5320), ('Chinchero', -72.0480, -13.3920), ('Urubamba', -72.1170, -13.3050), ('Ollantaytambo', -72.2630, -13.2580), ('Aguas Calientes', -72.5250, -13.1550), ('Machu Picchu', -72.5450, -13.1631)]),
+    X('great-ocean-walk', 'Great Ocean Walk: de Apollo Bay a Port Campbell', 'Great Ocean Walk: Apollo Bay to Port Campbell', 'oceano', 1, ['AU'], ['Caminhante do Grande Oceano', 'Great Ocean Walker'],
+      ['farol', 'Farol do Cabo Otway', 'Cape Otway lighthouse'], ['apóstolos', 'apostles', 'port campbell'], (70, 120),
+      [('Apollo Bay', 143.6700, -38.7570), ('Cape Otway', 143.5120, -38.8560), ('Princetown', 143.1680, -38.6870), ('Doze Apóstolos', 143.1040, -38.6640), ('Port Campbell', 142.9940, -38.6190)]),
+    X('sydney-katoomba', 'De Sydney a Katoomba, nas Blue Mountains', 'Sydney to Katoomba, in the Blue Mountains', 'bluemountains', 1, ['AU'], ['Explorador das Blue Mountains', 'Blue Mountains Explorer'],
+      ['bumerangue', 'Bumerangue pintado', 'Painted boomerang'], ['three sisters', 'katoomba', 'blue mountains'], (80, 130),
+      [('Sydney', 151.2093, -33.8688), ('Parramatta', 151.0011, -33.8150), ('Penrith', 150.6940, -33.7510), ('Springwood', 150.5640, -33.6980), ('Katoomba', 150.3119, -33.7125)]),
+]
 
 # tipos (instância de) que servem de ponto de interesse; localidades que servem de postal de etapa
 WL_POI = {'Q16970', 'Q1370598', 'Q317557', 'Q108325', 'Q2977', 'Q163687', 'Q44613', 'Q160742', 'Q23413', 'Q57831', 'Q12518', 'Q12280', 'Q537127',
@@ -85,6 +123,23 @@ def projeta(rota, cum, p):
     return best[1], best[0]
 
 
+def geocoda(pts, cc):
+    """Afina cada localidade com o Nominatim (só se o resultado ficar a menos de 25 km da posição indicada)."""
+    out = []
+    for nome, lon, lat in pts:
+        q = urllib.parse.urlencode({'q': nome, 'format': 'json', 'limit': 1, 'countrycodes': ','.join(c.lower() for c in cc)})
+        r = pedir('https://nominatim.openstreetmap.org/search?' + q, tries=2)
+        novo = (nome, lon, lat)
+        if r:
+            try:
+                p = (float(r[0]['lon']), float(r[0]['lat']))
+                if hav(p, (lon, lat)) < 25000: novo = (nome, p[0], p[1])
+                else: print('   geocoding fora do esperado para', nome, p, flush=True)
+            except Exception: pass
+        out.append(novo); time.sleep(1.2)
+    return out
+
+
 def rota_a_pe(pts):
     coords = ';'.join('%.5f,%.5f' % (x[1], x[2]) for x in pts)
     r = pedir(OSRM + coords + '?overview=full&geometries=geojson&steps=false')
@@ -118,14 +173,19 @@ def candidatos_perto(rota, raio_km=3.5, passo_km=5.0):
     return out
 
 
-def main():
-    saida = sys.argv[1] if len(sys.argv) > 1 else os.path.join(DATA, 'expedicoes.json')
+def gera(E):
     res = []
-    for E in EXPS:
+    for E in [E]:
         print('==', E['id'], flush=True)
+        E['pts'] = geocoda(E['pts'], E['cc'])
         bruta = rota_a_pe(E['pts'])
         rota = reamostra(bruta, 150.0); cum = acumula(rota); tot = cum[-1]
         print('  rota: %d pontos, %.1f km' % (len(rota), tot / 1000), flush=True)
+        if not (E['kmr'][0] <= tot / 1000 <= E['kmr'][1]):
+            print('  ERRO: %.1f km fora do esperado %s' % (tot / 1000, E['kmr']), flush=True)
+            return {'id': E['id'], 'erro': '%.1f km fora de %s' % (tot / 1000, E['kmr'])}
+        nivel = 1 if tot < 60000 else 2 if tot <= 120000 else 3
+        E['nivel'] = nivel; E['xp'], E['ac'] = RECOMP[nivel]
         # etapas: entre localidades consecutivas
         fins = [projeta(rota, cum, (x[1], x[2]))[0] for x in E['pts']]
         fins[-1] = tot
@@ -193,8 +253,29 @@ def main():
                     'xp': E['xp'], 'ac': E['ac'], 'titulo': E['titulo'], 'souv': E['souv'], 'km': round(tot / 1000, 1),
                     'rota': [[round(p[0], 5), round(p[1], 5)] for p in rota], 'etapas': etapas,
                     'fim': fmt(fin, {'r': 4}) if fin else None})
-    json.dump({'v': 1, 'e': res}, open(saida, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print('expedicoes.json: %d KB' % (os.path.getsize(saida) // 1024))
+    return res[0]
+
+
+def main():
+    a = sys.argv[1:]
+    if a and a[0] == '--so':       # uma expedição: --so ID FICHEIRO
+        E = [x for x in EXPS if x['id'] == a[1]][0]
+        r = gera(E)
+        os.makedirs(os.path.dirname(os.path.abspath(a[2])), exist_ok=True)
+        json.dump(r, open(a[2], 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        return
+    if a and a[0] == '--juntar':   # junta as partes de uma pasta pela ordem de EXPS
+        pasta = a[1]; res = []
+        for E in EXPS:
+            f = os.path.join(pasta, E['id'] + '.json')
+            if not os.path.exists(f): print('FALTA', E['id']); continue
+            r = json.load(open(f, encoding='utf-8'))
+            if r.get('erro'): print('SEM', E['id'], r['erro']); continue
+            res.append(r)
+        saida = os.path.join(DATA, 'expedicoes.json')
+        json.dump({'v': 1, 'e': res}, open(saida, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print('expedicoes.json: %d expedições, %d KB' % (len(res), os.path.getsize(saida) // 1024)); return
+    print('uso: --so ID FICHEIRO | --juntar PASTA'); sys.exit(1)
 
 
 if __name__ == '__main__':
