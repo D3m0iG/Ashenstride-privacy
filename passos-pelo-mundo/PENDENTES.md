@@ -27,3 +27,7 @@ Os originais do ChatGPT estão em Downloads/stepyssey-arte no PC do Luis (capas 
 8. Fora do roteiro: expedições temáticas, eventos temporários, paragens de autocarro reais.
 
 - Perfil novo feito (cartao do viajante, passaporte, 4 conquistas favoritas, diario e estatisticas em subpaginas, titulos). Avatares feitos (24). Falta: avatar na pagina do passaporte, titulos a escolha, esconder botoes de teste na versao final.
+
+## Guardado para mais tarde (pedido do Luis em 2026-12-01: nao esquecer)
+- **Expedicoes**: viagens longas com objetivo (ex.: atravessar um continente a pe em 30 dias) e recompensa final. Desenhar com calma antes de fazer (regras, estado, testes). Recomendado Sonnet high ou Fable para o desenho.
+- **Eventos temporarios**: eventos com datas, missoes e souvenir exclusivo (ex.: semana dos mercados de Natal). Precisa de maneira de ativar eventos sem nova versao; so depois da Play Store.
