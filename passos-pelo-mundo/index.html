@@ -222,7 +222,7 @@ button.slot{background:none;font-family:inherit;width:100%}
 .exp .chip{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;flex:none}
 .expmap{width:100%;height:auto;background:#f6efdc;border-radius:12px;margin:6px 0}
 .stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 12px}.st1{text-align:center;font-size:11px;color:var(--muted)}
-.stamp{width:100%;max-width:90px}.stamp.off{opacity:.25;filter:grayscale(1)}
+.xst{width:100%;max-width:90px}.xst.off{opacity:.25;filter:grayscale(1)}
 .poigal{display:grid;gap:10px;margin:6px 0 12px}.poi{border:1px solid rgba(0,0,0,.1);border-radius:12px;overflow:hidden;background:#fffdf6;font-size:12.5px;display:flex;flex-direction:column}
 .poi img{width:100%;aspect-ratio:3/2;object-fit:cover}.poi b,.poi span,.poi i{padding:0 10px}.poi b{padding-top:8px}.poi span{color:var(--muted);padding-bottom:4px}.poi i{font-size:10.5px;color:#7a6f58;padding-bottom:8px}
 .poi.off{opacity:.55;padding:10px}.poi .q{font-size:30px;text-align:center;color:#b9aa88}
@@ -2665,7 +2665,7 @@ function expRegister() { // junta os postais exclusivos às fotos e aos lugares 
 }
 function expTotalM(e) { var r = e.rota, d = 0, i; for (i = 1; i < r.length; i++) d += expHav(r[i - 1], r[i]); return d; }
 function expHav(a, b) { var R = 6371000, p = Math.PI / 180, la1 = a[1] * p, la2 = b[1] * p, dl = (b[0] - a[0]) * p, dp = la2 - la1, h = Math.sin(dp / 2) * Math.sin(dp / 2) + Math.cos(la1) * Math.cos(la2) * Math.sin(dl / 2) * Math.sin(dl / 2); return 2 * R * Math.asin(Math.sqrt(h)); }
-function expLen(e) { return e.km * 1000; }
+function expLen(e) { return e.etapas[e.etapas.length - 1].fim; }
 function expPrev(e) { if (!EXPS) return null; for (var i = 0; i < EXPS.length; i++) if (EXPS[i].cadeia === e.cadeia && EXPS[i].parte === e.parte - 1) return EXPS[i]; return null; }
 function expDone(id) { return !!(S.expDone && S.expDone[id]); }
 function expOtherFirst(e) { if (!EXPS) return false; for (var i = 0; i < EXPS.length; i++) if (EXPS[i].cadeia !== e.cadeia && EXPS[i].parte === 1 && expDone(EXPS[i].id)) return true; return false; }
@@ -2690,8 +2690,8 @@ function expAdd(n) { // chamado por addSteps: os passos a pé avançam a expedi�
   if (to >= expLen(e) - 1e-6) expFinish(e);
 }
 function expStageDone(e, i) {
-  var s = e.etapas[i], id = expPcId(e, i), got = false;
-  if (s.pc && POSTAIS && POSTAIS[id]) { if (!S.pc) S.pc = {}; if (!S.pc[id]) { S.pc[id] = Date.now(); got = true; } }
+  var s = e.etapas[i], id = expPcId(e, i);
+  if (s.pc && POSTAIS && POSTAIS[id]) { if (!S.pc) S.pc = {}; if (!S.pc[id]) S.pc[id] = Date.now(); }
   toast(t('toExpStage', { name: esc(placeName(s)) }), 'exps');
   S.log.push({ t: Date.now(), k: 'expstage', id: e.id + ':' + i });
 }
@@ -2706,7 +2706,7 @@ function expFinish(e) {
 }
 function expStamp(label, ink, done, k) { // carimbo desenhado: anel duplo, nome do sítio, concha
   var w = String(label).split(' → ').pop(), fs = w.length > 14 ? 11 : w.length > 10 ? 13 : 15, rot = [-8, 6, -4, 9, -11, 5, -6][k % 7];
-  return '<svg class="stamp' + (done ? '' : ' off') + '" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(' + rot + ' 50 50)" fill="none" stroke="' + ink + '" stroke-width="3"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="39" stroke-width="1.5"/></g>' +
+  return '<svg class="xst' + (done ? '' : ' off') + '" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(' + rot + ' 50 50)" fill="none" stroke="' + ink + '" stroke-width="3"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="39" stroke-width="1.5"/></g>' +
     '<g transform="rotate(' + rot + ' 50 50)" fill="' + ink + '" font-family="Georgia,serif" text-anchor="middle"><text x="50" y="40" font-size="14">✦</text><text x="50" y="58" font-size="' + fs + '" font-weight="700" textLength="' + Math.min(70, w.length * fs * 0.55) + '" lengthAdjust="spacingAndGlyphs">' + esc(w) + '</text><text x="50" y="76" font-size="9">✓</text></g></svg>';
 }
 function expMap(e, m) { // percurso em miniatura com a posição
@@ -3229,7 +3229,7 @@ function boot() {
   loadStages();
   if (!S.tut) openTutorial(); else if (!S.pos) openPlanner();
 }
-window.__passos = { pcE: pcE, shareBlob: shareBlob, postcardCanvas: postcardCanvas, achForCover: achForCover, avatars: AVATARS, avOwned: avOwned, avNow: avNow, setAvatar: setAvatar, favAch: favAch, toggleFav: toggleFav, medalTotals: medalTotals, souv: SOUV, svPrice: svPrice, buySouvenir: buySouvenir, svHere: svHere, setPostais: function (j) { POSTAIS = j.p || j; return syncPostcards(); }, pcList: pcList, openPostcard: openPostcard, covers: COVERS, coverOwned: coverOwned, coverNow: coverNow, setCover: setCover, setExplorerName: setExplorerName, openPassportEdit: openPassportEdit, checkAch: checkAch, ach: ACH, achMetrics: achMetrics, achReward: achReward, contStats: contStats, enterCountry: enterCountry, xpv: XPV, rideTrips: rideTrips, ticketsHtml: ticketsHtml, levelOf: levelOf, xpFor: xpFor, titleOf: titleOf, gainXp: gainXp, retroXp: retroXp, setSelecao: function (j) { SEL = j.s || j; }, setInfo: function (j) { CINFO = j.i || j; }, selPlaces: selPlaces, openCountry: openCountry, checkDiamond: checkDiamond, isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, openPoi: openPoi, showArrival: showArrival, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
+window.__passos = { setExp: function (j) { EXPS = j.e || j; expRegister(); }, expStart: expStart, expAbandon: expAbandon, expAdd: expAdd, expLock: expLock, expById: expById, expIsDone: expDone, expOpenDetail: expOpenDetail, pcE: pcE, shareBlob: shareBlob, postcardCanvas: postcardCanvas, achForCover: achForCover, avatars: AVATARS, avOwned: avOwned, avNow: avNow, setAvatar: setAvatar, favAch: favAch, toggleFav: toggleFav, medalTotals: medalTotals, souv: SOUV, svPrice: svPrice, buySouvenir: buySouvenir, svHere: svHere, setPostais: function (j) { POSTAIS = j.p || j; return syncPostcards(); }, pcList: pcList, openPostcard: openPostcard, covers: COVERS, coverOwned: coverOwned, coverNow: coverNow, setCover: setCover, setExplorerName: setExplorerName, openPassportEdit: openPassportEdit, checkAch: checkAch, ach: ACH, achMetrics: achMetrics, achReward: achReward, contStats: contStats, enterCountry: enterCountry, xpv: XPV, rideTrips: rideTrips, ticketsHtml: ticketsHtml, levelOf: levelOf, xpFor: xpFor, titleOf: titleOf, gainXp: gainXp, retroXp: retroXp, setSelecao: function (j) { SEL = j.s || j; }, setInfo: function (j) { CINFO = j.i || j; }, selPlaces: selPlaces, openCountry: openCountry, checkDiamond: checkDiamond, isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, openPoi: openPoi, showArrival: showArrival, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
   geo: { hav: hav, decodePolyline: decodePolyline, buildRoute: buildRoute, locate: locate, sliceRoute: sliceRoute, decimate: decimate, geomContains: geomContains },
   iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, travelPoint: travelPoint, saveNow: saveNow, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
   net: function () { return buildNet(); }, playerMode: function () { return playerMode; }, tmarkers: function () { return Object.keys(TM.mk).length; }, titems: function () { return transportItems(); }, openStop: openStop, setAirports: function (a) { AIRPORTS = a; NET = null; }, setRail: function (j) { RAIL = j ? makeRail(j) : false; NET = null; }, setRailLines: function (j) { RAIL_LINES = j.paths; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };

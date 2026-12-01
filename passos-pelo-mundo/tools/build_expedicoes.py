@@ -136,7 +136,7 @@ def main():
         lista = []
         for it in cand.values():
             d, dist = projeta(rota, cum, it['p'])
-            if dist <= 600 and (it['pt'] or it['en']) and tipo(it): it['d'] = d; it['dist'] = dist; lista.append(it)
+            if dist <= 600 and (it['pt'] or it['en']): it['d'] = d; it['dist'] = dist; lista.append(it)
         info = {}
         commons_info([f for it in lista for f in it['f']], info, E['id'])
         def foto(it, nivel=0):
@@ -166,14 +166,15 @@ def main():
         for i in range(1, len(E['pts'])):
             fim = fins[i]
             ultima = i == len(E['pts']) - 1
-            dentro = sorted([it for it in ok if ini <= it['d'] < fim + 1200 and it['q'] not in usados and (not ultima or it['d'] < tot - 2500)], key=lambda t: -t['n'])
+            ordT = {'poi': 0, 'town': 1, '': 2}
+            dentro = sorted([it for it in ok if ini <= it['d'] < fim + 1200 and it['q'] not in usados and (not ultima or it['d'] < tot - 1500)], key=lambda t: (ordT[tipo(t)], -t['n']))
             pc = dentro[0] if dentro else None
             if pc: usados.add(pc['q'])
             pois = []
             for it in dentro[1:]:
-                if len(pois) >= 3: break
-                if it['q'] in usados or tipo(it) != 'poi': continue
-                if all(abs(it['d'] - p['d']) >= 2500 for p in pois) and (not pc or abs(it['d'] - pc['d']) >= 1500):
+                if len(pois) >= 4: break
+                if it['q'] in usados: continue
+                if all(abs(it['d'] - p['d']) >= 1800 for p in pois) and (not pc or abs(it['d'] - pc['d']) >= 1200):
                     pois.append(it); usados.add(it['q'])
             pois.sort(key=lambda t: t['d'])
             etapas.append({'pt': '%s → %s' % (E['pts'][i - 1][0], E['pts'][i][0]), 'en': '%s → %s' % (E['pts'][i - 1][0], E['pts'][i][0]),
