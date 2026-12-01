@@ -399,3 +399,8 @@ Fora de ambito por agora: expedicoes e eventos temporarios. Antes da Play Store:
 - 17 capas; 6 novas desbloqueadas por conquistas (Avião/Comboio/Barco III, Épicos III, Ouro III, Diamante III).
 - Postais: botão "Partilhar postal" gera imagem com faixa de atribuição (miniatura da API da Commons, CORS).
 - Autocarros reais: workflow `build-bus.yml` + `tools/build_bus.py` -> `data/autocarros.json` (estação OSM mais próxima, até 5 km).
+
+## 9.11 Postais ilustrados (lugares sem foto)
+- `pcE(id)`: devolve a entrada da Commons ou, sem foto, `['@c|m-<continente>', 'Stepyssey', 'Ilustração', 0]` (raridade comum). 12 ilustrações em `assets/postais/ilu/` (c = cidade, m = monumento/natureza; eu, af, as, na, sa, oc), feitas no ChatGPT (cenas genéricas, sem monumentos reais).
+- Verso e partilha mostram "Ilustração: Stepyssey" (sem ligação à Commons).
+- Possível melhoria futura: mais variantes por continente para haver menos repetição.
