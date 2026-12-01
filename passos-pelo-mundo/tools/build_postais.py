@@ -4,11 +4,11 @@
 Candidatos: todos os locais das seleções nacionais, todas as capitais, as 5 maiores cidades de cada
 país, os monumentos UNESCO e os 20 monumentos mais famosos de cada país.
 Para cada um procura a imagem principal no Wikidata (P18) e, na Commons, o autor, a licença e o
-tamanho. Só ficam fotos deitadas (largura >= 1,1 x altura), com pelo menos 900 px de largura e
-licença CC0, domínio público, CC BY ou CC BY-SA (nunca NC nem ND).
+tamanho. Ficam fotos com pelo menos 900 px no lado maior (as em pé levam a marca 1 no fim e usam a
+moldura vertical) e licença CC0, domínio público, CC BY ou CC BY-SA (nunca NC nem ND).
 O jogo guarda apenas o nome do ficheiro, o autor e a licença; a imagem é pedida à Commons na hora.
 
-Saída: {"v":1,"p":{id: [ficheiro, autor, licença, raridade 0-4]}}   (id = "g<geonames>" ou "w<QID>")
+Saída: {"v":1,"p":{id: [ficheiro, autor, licença, raridade 0-4, 1 se em pé]}}   (id = "g<geonames>" ou "w<QID>")
 Raridade pelo nº de edições da Wikipédia: 4 lendário (3% do topo), 3 épico (9%), 2 raro (20%),
 1 incomum (30%), 0 comum.
 Só usa a biblioteca padrão do Python. Precisa de internet.
@@ -105,9 +105,10 @@ def main():
         lic, art, wd, ht, mime = x
         if mime not in ('image/jpeg', 'image/png'): fora['formato'] += 1; continue
         if not LIC_OK.match(lic) or re.search(r'nc|nd', lic, re.I): fora['licença'] += 1; continue
-        if wd < 900 or wd < ht * 1.1: fora['em pé ou pequena'] += 1; continue
+        emp = ht > wd * 1.1  # foto em pé: vai para a moldura vertical
+        if max(wd, ht) < 900 or min(wd, ht) < 600 or ht > wd * 2.2 or wd > ht * 2.6: fora['pequena ou demasiado estreita'] += 1; continue
         if not art or len(art) > 80: art = art[:77].rstrip() + '…' if art else 'Wikimedia Commons'
-        fica[k] = [f, art, lic.replace('Public domain', 'PD'), peso.get(k, 0)]
+        fica[k] = [f, art, lic.replace('Public domain', 'PD'), peso.get(k, 0)] + ([1] if emp else [])
     ordem = sorted(fica, key=lambda k: -fica[k][3]); n = len(ordem)
     for pos, k in enumerate(ordem):
         fr = pos / max(1, n)
