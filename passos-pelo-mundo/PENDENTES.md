@@ -26,4 +26,4 @@ Os originais do ChatGPT estão em Downloads/stepyssey-arte no PC do Luis (capas 
 7. Antes da Play Store: dados pesados para o Cloudflare R2; cópia de segurança do progresso; app Android com Health Connect; nome na Play Console; ícone quadrado.
 8. Fora do roteiro: expedições temáticas, eventos temporários, paragens de autocarro reais.
 
-- Perfil novo feito (cartao do viajante, passaporte, 4 conquistas favoritas, diario e estatisticas em subpaginas, titulos). Falta: avatares (peder ao ChatGPT, 12 gratuitos + 12 por conquistas), titulos a escolha, esconder botoes de teste na versao final.
+- Perfil novo feito (cartao do viajante, passaporte, 4 conquistas favoritas, diario e estatisticas em subpaginas, titulos). Avatares feitos (24). Falta: avatar na pagina do passaporte, titulos a escolha, esconder botoes de teste na versao final.
