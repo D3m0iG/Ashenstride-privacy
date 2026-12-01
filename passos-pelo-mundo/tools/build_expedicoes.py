@@ -257,8 +257,8 @@ def gera(E):
             ini = fim
         # postal lendário de conclusão: a melhor foto junto ao destino
         fin = None
-        for jan in (2500, 4000, 8000):
-            perto = sorted([it for it in ok if it['d'] > tot - jan], key=lambda t: -t['n'])
+        for jan in (2500, 4000, 8000, 15000):
+            perto = sorted([it for it in ok if it['d'] > tot - jan], key=lambda t: (0 if tipo(t) else 1, -t['n']))
             pref = [it for it in perto if any(k in nome(it).lower() for k in E['pref'])]
             fin = pref[0] if pref else (perto[0] if perto else None)
             if fin: break
