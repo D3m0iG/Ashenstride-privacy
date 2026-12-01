@@ -90,7 +90,7 @@ LOTE2 = [
   [('Odawara', 139.1550, 35.2560), ('Hakone-machi', 139.0240, 35.1980), ('Mishima', 138.9190, 35.1180)]),
  ('ebc', 'Base do Evereste: de Lukla ao Acampamento Base', 'Everest Base Camp: Lukla to Base Camp', 'ebc', 1, ['NP'], ['Trekker do Evereste', 'Everest Trekker'],
   ['oracao', 'Bandeiras de oração', 'Prayer flags'], ['everest', 'base camp', 'khumbu', 'gorak'], (40, 100),
-  [('Lukla', 86.7310, 27.6870), ('Namche Bazaar', 86.7140, 27.8040), ('Tengboche', 86.7640, 27.8360), ('Dingboche', 86.8330, 27.8920), ('Lobuche', 86.8110, 27.9480), ('Gorak Shep', 86.8290, 27.9830), ('Acampamento Base do Evereste', 86.8590, 28.0030)]),
+  [('Lukla', 86.7310, 27.6870), ('Namche Bazaar', 86.7140, 27.8040), ('Tengboche', 86.7640, 27.8360), ('Dingboche', 86.8330, 27.8920), ('Lobuche', 86.8110, 27.9480), ('Gorak Shep', 86.8290, 27.9830, True), ('Acampamento Base do Evereste', 86.8590, 28.0030, True)]),
  ('jordan', 'Trilho da Jordânia: de Dana a Petra', 'Jordan Trail: Dana to Petra', 'jordan', 1, ['JO'], ['Beduíno de Petra', 'Bedouin of Petra'],
   ['areiapetra', 'Garrafa de areia de Petra', 'Petra sand bottle'], ['petra', 'treasury', 'khazneh'], (45, 155),
   [('Dana', 35.6130, 30.6830), ('Shobak', 35.5340, 30.5310), ('Petra', 35.4430, 30.3290)]),

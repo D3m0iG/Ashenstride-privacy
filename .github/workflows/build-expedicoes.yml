@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { g: t01, ids: "congo-nile" }
+          - { g: u01, ids: "ebc" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
