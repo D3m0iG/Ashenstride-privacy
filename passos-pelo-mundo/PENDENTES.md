@@ -47,3 +47,8 @@ Os originais do ChatGPT estão em Downloads/stepyssey-arte no PC do Luis (capas 
 - Primeiras duas: Caminho Português (Tui → Santiago, ~118 km; souvenir concha de vieira) e Lisboa → Fátima (~125-130 km; souvenir vela de peregrino; título "Peregrino de Fátima").
 - Pendente depois: mais expedições; eventos temporários (só depois da Play Store).
 - Expedições: feito o lote de 14 (ver ESPEC 9.12), sobretudo médias/difíceis; faltam fáceis (30-50 km) e mais lotes, de preferência cortando ~50 trilhos famosos em troços. Rever à mão as fotos escolhidas (e as licenças do postal lendário) antes da Play Store.
+
+## Amigos e envio de postais (decidido 2026-12-01: só depois da Play Store)
+- Ideia: amigos na app e oferecer postais. Precisa de servidor (contas, amigos, caixa de entrada), RGPD, denunciar/bloquear (exigido pela Play Store) e proteção contra batota.
+- Opções ponderadas: A) sem servidor (ligação ou código para oferecer um postal, códigos de amigo); B) servidor leve (contas anónimas, caixa de entrada; ex. Cloudflare); C) só depois da Play Store.
+- Escolhido: C, tudo fica para depois da Play Store. Quando chegar a altura, recomendado fazer a A como primeiro passo e deixar a caixa de entrada preparada para a B, e desenhar a segurança/privacidade do servidor com cuidado (Fable pode compensar).
