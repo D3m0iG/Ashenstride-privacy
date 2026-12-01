@@ -1,9 +1,7 @@
 {
- "gerado": "2026-12-01 05:00 UTC",
+ "gerado": "2026-12-01 06:32 UTC",
  "ultimo_grupo": [
-  "CN",
-  "HK",
-  "MO"
+  "ID"
  ],
  "modo": "local",
  "paises_no_grafo": [
@@ -210,16 +208,14 @@
   "TT"
  ],
  "nos": 35030,
- "etapas": 94655,
- "km_total": 5026465,
- "bytes_desenho": 60650261,
+ "etapas": 94671,
+ "km_total": 5028291,
+ "bytes_desenho": 60673720,
  "esta_corrida": {
-  "ok": 173,
-  "erro": 491,
-  "barco": 4,
-  "desvio": 9
+  "barco": 60,
+  "ok": 16
  },
- "falhadas_total": 5768,
+ "falhadas_total": 5755,
  "componentes": [
   17117,
   4783,
@@ -227,11 +223,11 @@
   3010,
   1212,
   844,
+  312,
   310,
   297,
   266,
   247,
-  236,
   139,
   139,
   105,
@@ -269,6 +265,12 @@
    "Yate"
   ],
   [
+   "Tongging",
+   "Teluk Nibung",
+   "Tebingtinggi",
+   "Tarutung"
+  ],
+  [
    "Zaragoza",
    "Vinzons",
    "Villasis",
@@ -291,12 +293,6 @@
    "Skellefteå",
    "Piteå",
    "Luleå"
-  ],
-  [
-   "Yogyakarta",
-   "Wonosobo",
-   "Wonosari",
-   "Wonopringgo"
   ],
   [
    "Heunghae",
@@ -327,12 +323,6 @@
    "Villa Consuelo",
    "Villa Bisonó",
    "Villa Altagracia"
-  ],
-  [
-   "Tongging",
-   "Teluk Nibung",
-   "Tebingtinggi",
-   "Tarutung"
   ],
   [
    "Yio Chu Kang",
@@ -411,7 +401,13 @@
    "Yinggen",
    "Xiuying",
    "Xinzhou"
+  ],
+  [
+   "Wan Chai",
+   "Wah Fu",
+   "Tin Wan",
+   "Shek O"
   ]
  ],
- "segundos": 34
+ "segundos": 6
 }
