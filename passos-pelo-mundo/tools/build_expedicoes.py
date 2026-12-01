@@ -30,13 +30,13 @@ EXPS = [
       [('Lisboa', -9.1330, 38.7101), ('Alverca do Ribatejo', -9.0393, 38.8939), ('Vila Franca de Xira', -8.9899, 38.9553), ('Azambuja', -8.8689, 39.0678),
        ('Santarém', -8.6866, 39.2369), ('Alcanena', -8.6667, 39.4608), ('Fátima', -8.6733, 39.6313)]),
     X('frances-1', 'Caminho Francês 1: de St-Jean a Pamplona', 'French Way 1: St-Jean to Pamplona', 'frances', 1, ['FR', 'ES'], ['Peregrino dos Pirenéus', 'Pilgrim of the Pyrenees'],
-      ['cabaca', 'Cabaça do peregrino', "Pilgrim's gourd"], ['pamplona', 'catedral', 'cathedral'], (55, 85),
+      ['cabaca', 'Cabaça do peregrino', "Pilgrim's gourd"], ['catedral', 'cathedral', 'plaza del castillo'], (55, 85),
       [('Saint-Jean-Pied-de-Port', -1.2370, 43.1633), ('Roncesvalles', -1.3195, 43.0092), ('Zubiri', -1.5036, 42.9306), ('Larrasoaña', -1.5330, 42.9010), ('Pamplona', -1.6432, 42.8125)]),
     X('frances-2', 'Caminho Francês 2: de Pamplona a Logroño', 'French Way 2: Pamplona to Logroño', 'frances', 2, ['ES'], ['Peregrino de Navarra', 'Pilgrim of Navarre'],
       ['credencial', 'Credencial do peregrino', "Pilgrim's passport"], ['logroño', 'redonda', 'catedral', 'cathedral'], (75, 110),
       [('Pamplona', -1.6432, 42.8125), ('Puente la Reina', -1.8147, 42.6715), ('Estella', -1.9764, 42.6717), ('Los Arcos', -2.1900, 42.5700), ('Logroño', -2.4450, 42.4650)]),
     X('edimburgo-stirling', 'De Edimburgo a Stirling', 'Edinburgh to Stirling', 'escocia', 1, ['GB'], ['Caminhante da Escócia', 'Scottish Walker'],
-      ['cardo', 'Cardo escocês', 'Scottish thistle'], ['stirling castle', 'castelo de stirling', 'wallace'], (60, 100),
+      ['cardo', 'Cardo escocês', 'Scottish thistle'], ['stirling castle', 'castelo de stirling', 'wallace'], (50, 100),
       [('Edimburgo', -3.1883, 55.9533), ('Linlithgow', -3.6020, 55.9770), ('Falkirk', -3.7830, 55.9990), ('Stirling', -3.9369, 56.1165)]),
     X('nakasendo', 'Nakasendo: de Magome a Narai', 'Nakasendo: Magome to Narai', 'nakasendo', 1, ['JP'], ['Viajante do Nakasendo', 'Nakasendo Traveller'],
       ['chochin', 'Lanterna chochin', 'Chochin lantern'], ['narai', 'juku'], (50, 100),
@@ -56,7 +56,7 @@ EXPS = [
     X('niagara-toronto', 'Waterfront Trail: de Niagara-on-the-Lake a Toronto', 'Waterfront Trail: Niagara-on-the-Lake to Toronto', 'ontario', 1, ['CA'], ['Viajante dos Grandes Lagos', 'Great Lakes Traveller'],
       ['acer', 'Garrafa de xarope de ácer', 'Maple syrup bottle'], ['cn tower', 'torre cn'], (100, 150),
       [('Niagara-on-the-Lake', -79.0711, 43.2550), ('St. Catharines', -79.2469, 43.1594), ('Grimsby', -79.5650, 43.2000), ('Hamilton', -79.8711, 43.2557), ('Burlington', -79.7990, 43.3255),
-       ('Oakville', -79.6877, 43.4675), ('Toronto', -79.3832, 43.6532)]),
+       ('Oakville', -79.6877, 43.4675), ('Torre CN, Toronto', -79.3871, 43.6426)]),
     X('machu-picchu', 'Cusco a Machu Picchu', 'Cusco to Machu Picchu', 'andes', 1, ['PE'], ['Viajante Inca', 'Inca Traveller'],
       ['chakana', 'Chakana de pedra', 'Stone chakana'], ['machu'], (90, 150),
       [('Cusco', -71.9675, -13.5320), ('Chinchero', -72.0480, -13.3920), ('Urubamba', -72.1170, -13.3050), ('Ollantaytambo', -72.2630, -13.2580), ('Aguas Calientes', -72.5250, -13.1550, True), ('Machu Picchu', -72.5450, -13.1631, True)]),
@@ -256,9 +256,12 @@ def gera(E):
             print('  etapa %d %s: %.1f km, postal=%s, %d pontos' % (i, etapas[-1]['pt'], (fim - ini) / 1000, pc and nome(pc), len(pois)), flush=True)
             ini = fim
         # postal lendário de conclusão: a melhor foto junto ao destino
-        perto = sorted([it for it in ok if it['d'] > tot - 2500], key=lambda t: -t['n'])
-        pref = [it for it in perto if any(k in nome(it).lower() for k in E['pref'])]
-        fin = pref[0] if pref else (perto[0] if perto else None)
+        fin = None
+        for jan in (2500, 4000, 8000):
+            perto = sorted([it for it in ok if it['d'] > tot - jan], key=lambda t: -t['n'])
+            pref = [it for it in perto if any(k in nome(it).lower() for k in E['pref'])]
+            fin = pref[0] if pref else (perto[0] if perto else None)
+            if fin: break
         if fin and any(e['pc'] and e['pc']['q'] == fin['q'] for e in etapas):
             for e in etapas:
                 if e['pc'] and e['pc']['q'] == fin['q']: e['pc'] = None
