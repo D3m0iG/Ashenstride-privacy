@@ -404,3 +404,12 @@ Fora de ambito por agora: expedicoes e eventos temporarios. Antes da Play Store:
 - `pcE(id)`: devolve a entrada da Commons ou, sem foto, `['@c|m-<continente>', 'Stepyssey', 'Ilustração', 0]` (raridade comum). 12 ilustrações em `assets/postais/ilu/` (c = cidade, m = monumento/natureza; eu, af, as, na, sa, oc), feitas no ChatGPT (cenas genéricas, sem monumentos reais).
 - Verso e partilha mostram "Ilustração: Stepyssey" (sem ligação à Commons).
 - Possível melhoria futura: mais variantes por continente para haver menos repetição.
+
+## 9.12 Expedições
+- Menu: secção "Expedições" no separador Explorar (cartões; toque abre o detalhe com mapa, carimbos, pontos de interesse e postais). Código: bloco EXPEDIÇÕES em index.html (`expStart`, `expAdd`, `expFinish`, `expLock`, `expOpenDetail`).
+- Regras: uma expedição ativa de cada vez; sair a meio (abandonar ou começar outra, com confirmação) faz recomeçar do zero. Só contam passos a pé (não os de transporte); metros = passos x passada x escala. Os passos contam também para o descobrimento normal.
+- Cadeias (`cadeia`, `parte`): a parte 1 está aberta; a parte 2 pede a 1; a parte 3 em diante pede a anterior e ter concluído a parte 1 de outra cadeia.
+- Níveis: 1 fácil (30 a 50 km), 2 média (~100 km), 3 difícil (até 150 km).
+- Recompensas: carimbo por etapa (SVG desenhado), postal exclusivo por etapa (ids `x:<exp>:<n>`), postal lendário de conclusão (`x:<exp>:f`), XP, AC, título (lista em Perfil > Títulos), souvenir próprio (`exp-concha`, `exp-vela`; não se vendem na loja).
+- Dados: `data/expedicoes.json`, gerado por `tools/build_expedicoes.py` (workflow "Gerar expedições"): percurso a pé via OSRM/OpenStreetMap por localidades-chave; postais e pontos do Wikidata com foto da Commons (licença livre) até 600 m do percurso. Para criar uma expedição nova, juntar uma entrada a `EXPS` no script e correr o workflow.
+- Primeiras duas: Caminho Português (Tui a Santiago, ~107 km, média) e Lisboa a Fátima (~134 km, difícil).
