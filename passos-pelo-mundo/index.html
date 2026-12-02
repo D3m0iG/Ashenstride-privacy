@@ -299,6 +299,9 @@ button.slot{background:none;font-family:inherit;width:100%}
 .sv.lock img{filter:grayscale(1);opacity:.35}
 .sv.here{border-color:#c9962b;box-shadow:0 0 0 2px rgba(201,150,43,.35)}
 .sv .pr{color:#8a6410;font-weight:700}
+.sv .btn{margin-top:4px;padding:7px 4px;font-size:12px;min-height:0;width:100%}
+.shopbal{display:flex;justify-content:space-between;align-items:baseline;background:#fff8e3;border:1px solid #c9962b;border-radius:14px;padding:12px 14px;margin:0 0 6px}.shopbal span{color:var(--muted);font-size:13px}.shopbal b{font-size:20px;font-variant-numeric:tabular-nums}
+.shopcv .cvi{text-align:center;font-size:12.5px;display:flex;flex-direction:column;gap:5px;min-width:0}.shopcv .cvi.use i{outline:3px solid #c9962b;outline-offset:2px}.covers.shopcv button.btn{display:block;width:100%;border-radius:12px;padding:8px 4px;font-size:12.5px;font-weight:700;background:var(--ink);color:#fff;margin-top:0;line-height:1.25}.covers.shopcv button.btn.alt{background:none;color:var(--ink);border:1.5px solid var(--rule)}.covers.shopcv button.btn:disabled{opacity:.55}
 .shop{display:flex;gap:12px;align-items:center;border:1px solid #c9962b;background:#fff8e3;border-radius:14px;padding:10px 12px;margin:0 0 14px}
 .shop img{width:72px;height:72px;object-fit:contain;flex:none}
 .shop div{flex:1;min-width:0}.shop small{display:block;font-size:11.5px;letter-spacing:.05em;color:#8a6410;font-weight:700}
@@ -484,10 +487,10 @@ img.coin{width:17px;height:17px;vertical-align:-4px;margin-right:5px}
   </div>
   <nav class="tabs" role="tablist">
     <button type="button" role="tab" data-tab="map" aria-selected="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span data-t="tabMap"></span></button>
-    <button type="button" role="tab" data-tab="passport" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg><span data-t="tabPassport"></span><i class="badge" id="badgePassport" hidden></i></button>
     <button type="button" role="tab" data-tab="explore" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-t="tabExplore"></span></button>
     <button type="button" role="tab" data-tab="collections" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L3.4 9.3l6-.7z"/></svg><span data-t="tabCollections"></span><i class="badge" id="badgeCollections" hidden></i></button>
-    <button type="button" role="tab" data-tab="profile" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span data-t="tabProfile"></span></button>
+    <button type="button" role="tab" data-tab="profile" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span data-t="tabProfile"></span><i class="badge" id="badgePassport" hidden></i></button>
+    <button type="button" role="tab" data-tab="shop" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-t="tabShop"></span></button>
   </nav>
 </footer>
 
@@ -611,7 +614,8 @@ for (var _i = 0; _i < ISO.length; _i += 5) { A2.push(ISO.substr(_i, 2)); N3_TO_A
    ===================================================================== */
 var T = {
 pt: {
-  appTitle:'Stepyssey', steps:'passos', tabMap:'Mapa', tabPassport:'Passaporte', tabCollections:'Coleções', tabExplore:'Explorar', tabProfile:'Perfil',
+  appTitle:'Stepyssey', steps:'passos', tabShop:'Loja', shopTitle:'Loja', shopBal:'Os teus Atlas Coins', shopOf:'Loja de {name}', shopOfLead:'Cada país vende os seus souvenirs. Só os podes comprar quando estás lá.', shopNoCountry:'Quando estiveres num país, vês aqui o que ele vende.', shopNothing:'Já compraste tudo o que este país vende.', shopSpec:'Souvenirs de viagem', shopSpecLead:'Compram-se em qualquer lado.', shopCovers:'Capas de passaporte', shopCoversLead:'Compra uma capa nova e usa-a no teu passaporte.', shopHave:'Já tens', shopUse:'Usar', shopInUse:'Em uso', toCover:'Compraste a capa {name} por {n} AC', cvLockShop:'Loja: {n} AC', cvRuby:'Rubi', cvEmerald:'Esmeralda', cvViolet:'Violeta', cvLagoon:'Lagoa', cvSunset:'Pôr do sol', cvIvory:'Marfim', cvRose:'Cerejeira', cvGraphite:'Grafite',
+  tabMap:'Mapa', tabPassport:'Passaporte', tabCollections:'Coleções', tabExplore:'Explorar', tabProfile:'Perfil',
   kCity:'Cidade', kCapital:'Capital', kMonument:'Monumento', undiscovered:'Por descobrir', straight:'{km} km em linha reta', poiHint:'O nome revela-se quando lá chegares ou passares perto.', alreadyHere:'Já estás aqui.', goThere:'Ir até lá', close:'Fechar',
   toSea:'Travessia marítima concluída', evSea:'Travessia marítima', toGap:'Ligação virtual concluída', evGap:'Ligação virtual', gapNote:'Esta viagem inclui {n} ligação(ões) virtual(is) (zona sem estradas, deserto ou mar): apareces do outro lado, sem gastar passos.', seaNote:'Esta viagem inclui {n} travessia(s) marítima(s): chegas ao porto e apareces do outro lado, sem gastar passos.',
   walk:'Caminhar', stop:'Parar', autoSub:'automático', here:'Posição atual',
@@ -653,7 +657,7 @@ pt: {
   cvNavy:'Clássica', cvBurgundy:'Caminhante', cvGreen:'Trilhos', cvBlack:'Noturna', cvSand:'Expedição', cvAviator:'Aviador', cvRails:'Maquinista', cvSeas:'Sete mares', cvPostal:'Correio aéreo', cvGold:'Ouro', cvDiamond:'Diamante', cvLockAch:'Conquista: {name}', cvEu:'Europa', cvAf:'África', cvAs:'Ásia', cvNa:'América do Norte', cvSa:'América do Sul', cvOc:'Oceânia', cvLock:'{a} de {b} países',
   expBarStage:'etapa {a}/{b}', expBarNext:'Próxima paragem: {name} · {km} km', expBarLoc:'Ver no mapa', expFxTitle:'Etapa concluída!', expFxPc:'Postal desbloqueado', expSeePc2:'Ver o postal', expFxOk:'Continuar', expFiltAll:'Todas', expFiltAvail:'Só disponíveis', expSearch:'Procurar expedição…', expViewList:'Lista', expViewMap:'Mapa', expViewPass:'Passaporte', expNoMatch:'Nenhuma expedição com estes filtros.', expRewShort:'{xp} XP · {ac} AC', expLgOpen:'Disponível', expLgDone:'Concluída', expLgGroup:'Grupo (toca para aproximar)', expLgLock:'Bloqueada', expPassConts:'Emblemas de continente', expPassTitle:'Expedições concluídas: {a} de {b}', expPassEmpty:'Ainda não concluíste nenhuma expedição. Cada uma que terminares ganha aqui o seu carimbo.', expPassOn:'Concluída a {d} · {km} km', expContDone:'Continente completo!', expContRew:'Completaste todas as expedições de {c}. Ganhaste {xp} XP, {ac} AC e o título «{t}».', expContTitles:'Títulos de continente', expContHint:'Completa todas as expedições de {c}', expTitle:'Expedições', expLead:'Percursos reais a pé, com etapas, carimbos e postais exclusivos.', expLoading:'A carregar as expedições…', expLvl1:'Fácil', expLvl2:'Média', expLvl3:'Difícil', expKm:'{n} km', expStagesN:'{n} etapas', expDoneOn:'concluída a {d}', expActive:'em curso', expProg:'{a} de {b} km', expLockPrev:'Conclui primeiro: {name}', expLockOther:'Conclui também a primeira parte de outra cadeia de expedições', expStart:'Começar expedição', expAbandon:'Abandonar expedição', expAbandonAsk:'Se saíres agora, perdes o progresso desta expedição e, quando voltares, começas do zero. Continuar?', expSwitchAsk:'Já tens uma expedição ativa ({name}). Se começares outra, perdes o progresso dessa e, se voltares a ela, começas do zero. Continuar?', expConfirm:'Sim, continuar', expStages:'Etapas e carimbos', expPois:'Pontos de interesse', expPoiLocked:'Por descobrir', expLgPoiOn:'Descoberto', expLgPoiOff:'Por descobrir', expLgMe:'Tu', expPinHint:'Toca num pino para ver o ponto de interesse.', expPostcards:'Postais exclusivos: {a} de {b}', expRewTxt:'Recompensas: {xp} XP, {ac} AC, o título «{t}», o souvenir «{s}» e um postal lendário.', expRewDone:'Ganhaste {xp} XP, {ac} AC e o título «{t}».', expFinTitle:'Expedição concluída', expSeePc:'Ver o postal lendário', expTitlesH:'Títulos de expedição', kExp:'Expedição', toExpStage:'Etapa concluída: <b>{name}</b>. Carimbo e postal novos', toExpPoi:'Ponto de interesse: <b>{name}</b>', toExpDone:'Expedição concluída: <b>{name}</b>!', collPostcards:'Postais', pcLead:'Ganhas um postal quando descobres um lugar. As fotos são da Wikimedia Commons, com o autor no verso; os lugares sem foto têm uma ilustração do jogo.', pcNone:'Ainda não tens postais. Descobre capitais, monumentos e locais da seleção nacional.', pcLoading:'A carregar os postais…', pcTotal:'{n} postais', pcTotal1:'1 postal', pcGreet:'{name}, com saudações', pcNew:'postal novo', toPostcard:'Postal novo: <b>{name}</b>', pcShare:'Partilhar postal', pcIlu:'Ilustração: Stepyssey', pcMaking:'A criar a imagem do postal…', pcShared:'Postal guardado como imagem', pcErr:'Não foi possível criar a imagem do postal. Tenta de novo com internet.', pcPhoto:'Foto: {a}, {l}, via', pcFound:'Descoberto a {d}', pcNo:'Postal n.º {n}',
   rar0:'Comum', rar1:'Incomum', rar2:'Raro', rar3:'Épico', rar4:'Lendário',
-  collSouv:'Souvenirs', svLead:'Cada país tem o seu souvenir (os mais visitados têm dois). Só se vende lá: viaja até ao país e compra-o com Atlas Coins.', svTotal:'{a} de {b} souvenirs', svIn:'Vende-se em: {name}', svBuy:'Comprar por {n} AC', svShort:'Faltam {n} AC', svOwned:'Comprado a {d}', svShop:'LOJA DE SOUVENIRS', svHere:'À venda aqui, em {name}', toSouv:'Compraste: <b>{name}</b> · −{n} AC', toShop:'Loja de souvenirs: <b>{name}</b> à venda por {n} AC', toShop2:'Loja de souvenirs: <b>{name}</b> à venda', evSouv:'Souvenir comprado: {name}',
+  collSouv:'Souvenirs', svLead:'Cada país tem o seu souvenir (os mais visitados têm dois). Compra-os na Loja quando estiveres no país, com Atlas Coins.', svTotal:'{a} de {b} souvenirs', svIn:'Vende-se em: {name}', svBuy:'Comprar por {n} AC', svShort:'Faltam {n} AC', svOwned:'Comprado a {d}', svShop:'LOJA DE SOUVENIRS', svHere:'À venda aqui, em {name}', toSouv:'Compraste: <b>{name}</b> · −{n} AC', toShop:'Loja de souvenirs: <b>{name}</b> à venda por {n} AC', toShop2:'Loja de souvenirs: <b>{name}</b> à venda', evSouv:'Souvenir comprado: {name}',
   acCollect:'Coleção', aPostcards:'Carteiro', aPostcardsD:'Junta {n} postais', aSouvenirs:'Mala cheia', aSouvenirsD:'Compra {n} souvenirs',
   collTitle:'Coleções', cities:'Cidades', capitals:'Capitais', monuments:'Monumentos', locked:'Por descobrir',
   collLead:'Cidades, capitais e monumentos de todo o mundo. Ficam descobertos quando o caminho passa perto.', andMore:'e mais {n} países',
@@ -710,7 +714,8 @@ pt: {
   tut6t:'Linhas retas', tut6:'Em zonas sem estradas, como desertos e montanhas, o caminho é uma linha reta a pé, que também gasta passos.'
 },
 en: {
-  appTitle:'Stepyssey', steps:'steps', tabMap:'Map', tabPassport:'Passport', tabCollections:'Collections', tabExplore:'Explore', tabProfile:'Profile',
+  appTitle:'Stepyssey', steps:'steps', tabShop:'Shop', shopTitle:'Shop', shopBal:'Your Atlas Coins', shopOf:'{name} shop', shopOfLead:'Every country sells its own souvenirs. You can only buy them while you are there.', shopNoCountry:'When you are in a country, you will see here what it sells.', shopNothing:'You have bought everything this country sells.', shopSpec:'Travel souvenirs', shopSpecLead:'Sold everywhere.', shopCovers:'Passport covers', shopCoversLead:'Buy a new cover and use it on your passport.', shopHave:'Owned', shopUse:'Use', shopInUse:'In use', toCover:'You bought the {name} cover for {n} AC', cvLockShop:'Shop: {n} AC', cvRuby:'Ruby', cvEmerald:'Emerald', cvViolet:'Violet', cvLagoon:'Lagoon', cvSunset:'Sunset', cvIvory:'Ivory', cvRose:'Blossom', cvGraphite:'Graphite',
+  tabMap:'Map', tabPassport:'Passport', tabCollections:'Collections', tabExplore:'Explore', tabProfile:'Profile',
   kCity:'City', kCapital:'Capital', kMonument:'Monument', undiscovered:'Undiscovered', straight:'{km} km as the crow flies', poiHint:'The name is revealed when you arrive or pass nearby.', alreadyHere:'You are already here.', goThere:'Go there', close:'Close',
   toSea:'Sea crossing completed', evSea:'Sea crossing', toGap:'Virtual link completed', evGap:'Virtual link', gapNote:'This trip includes {n} virtual link(s) (roadless area, desert or sea): you appear on the other side, without spending steps.', seaNote:'This trip includes {n} sea crossing(s): you reach the port and appear on the other side, without spending steps.',
   walk:'Walk', stop:'Stop', autoSub:'automatic', here:'Current position',
@@ -752,7 +757,7 @@ en: {
   cvNavy:'Classic', cvBurgundy:'Walker', cvGreen:'Trails', cvBlack:'Night', cvSand:'Expedition', cvAviator:'Aviator', cvRails:'Engineer', cvSeas:'Seven seas', cvPostal:'Airmail', cvGold:'Gold', cvDiamond:'Diamond', cvLockAch:'Achievement: {name}', cvEu:'Europe', cvAf:'Africa', cvAs:'Asia', cvNa:'North America', cvSa:'South America', cvOc:'Oceania', cvLock:'{a} of {b} countries',
   expBarStage:'stage {a}/{b}', expBarNext:'Next stop: {name} · {km} km', expBarLoc:'Show on map', expFxTitle:'Stage complete!', expFxPc:'Postcard unlocked', expSeePc2:'See the postcard', expFxOk:'Continue', expFiltAll:'All', expFiltAvail:'Available only', expSearch:'Search expedition…', expViewList:'List', expViewMap:'Map', expViewPass:'Passport', expNoMatch:'No expeditions match these filters.', expRewShort:'{xp} XP · {ac} AC', expLgOpen:'Available', expLgDone:'Completed', expLgGroup:'Group (tap to zoom in)', expLgLock:'Locked', expPassConts:'Continent emblems', expPassTitle:'Expeditions completed: {a} of {b}', expPassEmpty:'You have not completed any expedition yet. Each one you finish gets its stamp here.', expPassOn:'Completed on {d} · {km} km', expContDone:'Continent complete!', expContRew:'You completed every expedition in {c}. You earned {xp} XP, {ac} AC and the title "{t}".', expContTitles:'Continent titles', expContHint:'Complete every expedition in {c}', expTitle:'Expeditions', expLead:'Real walking routes with stages, stamps and exclusive postcards.', expLoading:'Loading expeditions…', expLvl1:'Easy', expLvl2:'Medium', expLvl3:'Hard', expKm:'{n} km', expStagesN:'{n} stages', expDoneOn:'completed on {d}', expActive:'in progress', expProg:'{a} of {b} km', expLockPrev:'Finish first: {name}', expLockOther:'Also finish the first part of another expedition chain', expStart:'Start expedition', expAbandon:'Abandon expedition', expAbandonAsk:'If you leave now you lose this expedition\'s progress and start from zero when you come back. Continue?', expSwitchAsk:'You already have an active expedition ({name}). If you start another you lose that one\'s progress and start from zero if you return to it. Continue?', expConfirm:'Yes, continue', expStages:'Stages and stamps', expPois:'Points of interest', expPoiLocked:'To discover', expLgPoiOn:'Discovered', expLgPoiOff:'To discover', expLgMe:'You', expPinHint:'Tap a pin to see the point of interest.', expPostcards:'Exclusive postcards: {a} of {b}', expRewTxt:'Rewards: {xp} XP, {ac} AC, the title "{t}", the souvenir "{s}" and a legendary postcard.', expRewDone:'You earned {xp} XP, {ac} AC and the title "{t}".', expFinTitle:'Expedition complete', expSeePc:'See the legendary postcard', expTitlesH:'Expedition titles', kExp:'Expedition', toExpStage:'Stage complete: <b>{name}</b>. New stamp and postcard', toExpPoi:'Point of interest: <b>{name}</b>', toExpDone:'Expedition complete: <b>{name}</b>!', collPostcards:'Postcards', pcLead:'You earn a postcard when you discover a place. Photos come from Wikimedia Commons, credited on the back; places without a photo get an in-game illustration.', pcNone:'No postcards yet. Discover capitals, monuments and national selection places.', pcLoading:'Loading postcards…', pcTotal:'{n} postcards', pcTotal1:'1 postcard', pcGreet:'Greetings from {name}', pcNew:'new postcard', toPostcard:'New postcard: <b>{name}</b>', pcShare:'Share postcard', pcIlu:'Illustration: Stepyssey', pcMaking:'Making the postcard image…', pcShared:'Postcard saved as an image', pcErr:'Could not make the postcard image. Try again with internet.', pcPhoto:'Photo: {a}, {l}, via', pcFound:'Discovered on {d}', pcNo:'Postcard no. {n}',
   rar0:'Common', rar1:'Uncommon', rar2:'Rare', rar3:'Epic', rar4:'Legendary',
-  collSouv:'Souvenirs', svLead:'Every country has its own souvenir (the most visited have two). It is only sold there: travel to the country and buy it with Atlas Coins.', svTotal:'{a} of {b} souvenirs', svIn:'Sold in: {name}', svBuy:'Buy for {n} AC', svShort:'{n} AC short', svOwned:'Bought on {d}', svShop:'SOUVENIR SHOP', svHere:'On sale here, in {name}', toSouv:'You bought: <b>{name}</b> · −{n} AC', toShop:'Souvenir shop: <b>{name}</b> on sale for {n} AC', toShop2:'Souvenir shop: <b>{name}</b> on sale', evSouv:'Souvenir bought: {name}',
+  collSouv:'Souvenirs', svLead:'Every country has its own souvenir (the most visited have two). Buy them in the Shop while you are in the country, with Atlas Coins.', svTotal:'{a} of {b} souvenirs', svIn:'Sold in: {name}', svBuy:'Buy for {n} AC', svShort:'{n} AC short', svOwned:'Bought on {d}', svShop:'SOUVENIR SHOP', svHere:'On sale here, in {name}', toSouv:'You bought: <b>{name}</b> · −{n} AC', toShop:'Souvenir shop: <b>{name}</b> on sale for {n} AC', toShop2:'Souvenir shop: <b>{name}</b> on sale', evSouv:'Souvenir bought: {name}',
   acCollect:'Collection', aPostcards:'Mail carrier', aPostcardsD:'Collect {n} postcards', aSouvenirs:'Full suitcase', aSouvenirsD:'Buy {n} souvenirs',
   collTitle:'Collections', cities:'Cities', capitals:'Capitals', monuments:'Monuments', locked:'Not discovered yet',
   collLead:'Cities, capitals and monuments from all over the world. They are discovered when your path passes nearby.', andMore:'and {n} more countries',
@@ -2215,7 +2220,7 @@ function stampFx(cc) {
 }
 
 /* ---- Folhas: passaporte, coleções, diário, definições ---- */
-var openTab = 'map', resetArmed = false, SUBS = ['ach', 'diary', 'stats', 'titles', 'desk', 'miss', 'settings'];
+var openTab = 'map', resetArmed = false, SUBS = ['passport', 'ach', 'diary', 'stats', 'titles', 'desk', 'miss', 'settings'];
 function showTab(tab) {
   openTab = tab; resetArmed = false;
   var btns = document.querySelectorAll('.tabs button');
@@ -2230,9 +2235,10 @@ function showTab(tab) {
 function renderSheet() {
   var body = el('sheetBody'), title = el('sheetTitle');
   body.className = 'sheet-body' + (openTab === 'passport' ? ' guilloche' : '');
-  if (openTab === 'passport') { title.textContent = t('passTitle'); body.innerHTML = passportHtml(); bindAcc(body); var sb = body.querySelectorAll('.stampbtn, button.slot'); for (var si = 0; si < sb.length; si++) sb[si].onclick = function () { openCountry(this.getAttribute('data-cc')); }; el('btnCover').onclick = el('btnPid').onclick = openPassportEdit; }
+  if (openTab === 'passport') { title.textContent = t('passTitle'); body.innerHTML = subBack() + passportHtml(); el('subBack').onclick = function () { showTab('profile'); }; bindAcc(body); var sb = body.querySelectorAll('.stampbtn, button.slot'); for (var si = 0; si < sb.length; si++) sb[si].onclick = function () { openCountry(this.getAttribute('data-cc')); }; el('btnCover').onclick = el('btnPid').onclick = openPassportEdit; }
   else if (openTab === 'collections') { title.textContent = t('collTitle'); body.innerHTML = collectionsHtml(); var cvb = body.querySelectorAll('.cseg button'); for (var ci = 0; ci < cvb.length; ci++) cvb[ci].onclick = function () { collView = this.getAttribute('data-cv'); renderSheet(); }; var tsb = body.querySelectorAll('.tkshare'); for (var ti = 0; ti < tsb.length; ti++) tsb[ti].onclick = function () { shareTicket(+this.getAttribute('data-n')); }; bindShop(body); bindAcc(body); bindSvFilters(body); var prb = body.querySelectorAll('[data-pcr]'); for (var pri = 0; pri < prb.length; pri++) prb[pri].onclick = function () { var r = +this.getAttribute('data-pcr'), y = body.scrollTop; PC_UI.r = (PC_UI.r === r) ? -1 : r; delete ACC.pc; delete ACC.pcc; renderSheet(); body.scrollTop = y; }; var pcb = body.querySelectorAll('[data-pc]'); for (var pi = 0; pi < pcb.length; pi++) pcb[pi].onclick = function () { openPostcard(this.getAttribute('data-pc')); }; }
-  else if (openTab === 'explore') { title.textContent = t('exploreTitle'); body.innerHTML = exploreHtml(); bindShop(body); bindExp(body); }
+  else if (openTab === 'explore') { title.textContent = t('exploreTitle'); body.innerHTML = exploreHtml(); bindExp(body); }
+  else if (openTab === 'shop') { title.textContent = t('shopTitle'); body.innerHTML = shopTabHtml(); bindShop(body); }
   else if (openTab === 'profile') { title.textContent = t('profileTitle'); body.innerHTML = profileHtml(); el('btnOpenSet').onclick = el('btnGear').onclick = function () { showTab('settings'); }; el('btnAch').onclick = function () { showTab('ach'); }; el('btnEdit').onclick = openPassportEdit; el('btnPass').onclick = function () { showTab('passport'); }; el('btnMiss').onclick = function () { showTab('miss'); }; el('btnDiary').onclick = function () { showTab('diary'); }; el('btnStats').onclick = function () { showTab('stats'); }; el('btnTitles').onclick = function () { showTab('titles'); }; el('btnDesk').onclick = function () { showTab('desk'); }; }
   else if (openTab === 'miss') { title.textContent = t('pfMiss'); body.innerHTML = subBack() + '<div class="coll">' + missionsHtml() + dayStatsTiles() + '</div>'; el('subBack').onclick = function () { showTab('profile'); }; }
   else if (openTab === 'desk') { title.textContent = t('pfDesk'); body.innerHTML = deskHtml(); bindDesk(body); }
@@ -2429,7 +2435,7 @@ function achMetrics() {
     Silver: 0, Epic: null, Legend: null, Plane: 0, Train: 0, Boat: 0, Bus: 0, Car: 0, Best: 0, Streak: 0, Played: 0, Covers: 5 };
   var ck = Object.keys(S.days).filter(function (d) { return S.days[d].st > 0; }).sort(), run = 0, prev = null;
   ck.forEach(function (d) { var st = S.days[d].st; m.Played++; if (st > m.Best) m.Best = st; if (st >= MISS.dayGoal) { run = (prev && addDays(prev, 1) === d) ? run + 1 : 1; prev = d; if (run > m.Streak) m.Streak = run; } else { run = 0; prev = null; } });
-  COVERS.forEach(function (id, i) { if (i >= 5 && S.covers && S.covers[id]) m.Covers++; });
+  COVERS.forEach(function (id, i) { if (i >= 5 && !COVER_PRICE[id] && S.covers && S.covers[id]) m.Covers++; });
   if (POSTAIS) { m.Epic = 0; m.Legend = 0; for (var pid in S.pc) { var pp = POSTAIS[pid]; if (pp && pp[3] >= 3) m.Epic++; if (pp && pp[3] === 4) m.Legend++; } }
   for (var k in S.miss.c) { m.Missions++; if (k.charAt(0) === 'd') m.Days++; }
   for (var cc in S.medals) { if (S.medals[cc].s) m.Silver++; if (S.medals[cc].g) m.Gold++; if (S.medals[cc].d) m.Diamond++; }
@@ -2501,7 +2507,8 @@ function avUrl(id) { return 'assets/avatares/' + id + '.webp'; }
 function setAvatar(id) { if (!avOwned(id)) return false; S.avatar = id; saveSoon(); return true; }
 /* ---- Capas e identificação do passaporte ---- */
 var ACH_COVER = { 'Plane:2': 'aviator', 'Train:2': 'rails', 'Boat:2': 'seas', 'Epic:2': 'postal', 'Gold:2': 'gold', 'Diamond:2': 'diamond' }; // capas que se ganham com estas conquistas
-var COVERS = ['navy', 'burgundy', 'green', 'black', 'sand', 'eu', 'af', 'as', 'na', 'sa', 'oc', 'aviator', 'rails', 'seas', 'postal', 'gold', 'diamond']; // as 5 primeiras são de oferta; as outras ganham-se ao completar o continente
+var COVER_PRICE = { ruby: 1000, emerald: 1000, violet: 1000, lagoon: 1500, sunset: 1500, ivory: 2000, rose: 2000, graphite: 3500 }; // capas à venda na Loja (não contam para a conquista das capas)
+var COVERS = ['navy', 'burgundy', 'green', 'black', 'sand', 'eu', 'af', 'as', 'na', 'sa', 'oc', 'aviator', 'rails', 'seas', 'postal', 'gold', 'diamond', 'ruby', 'emerald', 'violet', 'lagoon', 'sunset', 'ivory', 'rose', 'graphite']; // as 5 primeiras são de oferta; as outras ganham-se ao completar o continente
 function achForCover(id) { for (var k in ACH_COVER) if (ACH_COVER[k] === id) return ACH.filter(function (a) { return a.id === k; })[0] || null; return null; }
 function coverFree(id) { return COVERS.indexOf(id) >= 0 && COVERS.indexOf(id) < 5; }
 function coverOwned(id) { return coverFree(id) || !!(S.covers && S.covers[id]); }
@@ -2527,7 +2534,7 @@ function openPassportEdit() {
       return '<button type="button" data-av="' + d[0] + '" class="' + (own ? '' : 'lock') + '" aria-pressed="' + (d[0] === avSel) + '"' + (own ? '' : ' aria-disabled="true"') + '><img alt="" loading="lazy" src="' + avUrl(d[0]) + '">' + (own ? '' : '<small>' + esc(why) + '</small>') + '</button>'; }).join('') +
     '</div><div class="coll"><h3>' + esc(t('pidCovers')) + '</h3></div><div class="covers">';
   COVERS.forEach(function (id) {
-    var own = coverOwned(id), k = id.toUpperCase(), ac = achForCover(id), sub = own ? '' : '<br>' + esc(ac ? t('cvLockAch', { name: achName(ac) }) : cs && cs[k] ? t('cvLock', { a: cs[k].f, b: cs[k].n }) : t('locked'));
+    var own = coverOwned(id), k = id.toUpperCase(), ac = achForCover(id), sub = own ? '' : '<br>' + esc(COVER_PRICE[id] ? t('cvLockShop', { n: nf(COVER_PRICE[id]) }) : ac ? t('cvLockAch', { name: achName(ac) }) : cs && cs[k] ? t('cvLock', { a: cs[k].f, b: cs[k].n }) : t('locked'));
     h += '<button type="button" data-cv="' + id + '" class="' + (own ? '' : 'lock') + '" aria-pressed="' + (id === sel) + '"' + (own ? '' : ' aria-disabled="true"') + '><i style="background-image:url(' + coverUrl(id) + ')"></i>' + esc(coverName(id)) + sub + '</button>';
   });
   h += '</div><button type="button" class="btn" id="pidSave">' + esc(t('pidSave')) + '</button>';
@@ -2645,6 +2652,8 @@ function openPostcard(id) {
 /* ---- Souvenirs: um objeto por país, à venda só nesse país ---- */
 var SV_PRICE = [250, 500, 1000, 2000]; // comum, especial, raro, exótico
 var SOUV = [ // id, país, nome pt, nome en, escalão de preço
+  ['bussola', '', 'Bússola de latão', 'Brass compass', 1, 0, 1], ['chapeuexp', '', 'Chapéu de explorador', 'Explorer hat', 1, 0, 1], ['lampiao', '', 'Lampião de viagem', 'Travel lantern', 1, 0, 1], ['mapavelho', '', 'Mapa do tesouro', 'Treasure map', 2, 0, 1],
+  ['maquina', '', 'Câmara vintage', 'Vintage camera', 2, 0, 1], ['mochila', '', 'Mochila de viajante', 'Traveller backpack', 2, 0, 1], ['globoterra', '', 'Globo terrestre', 'Desk globe', 3, 0, 1], ['sinonavio', '', 'Sino de navio', 'Ship bell', 3, 0, 1],
   ['pastel', 'PT', 'Pastel de nata', 'Custard tart (pastel de nata)', 0], ['eiffel', 'FR', 'Torre Eiffel em miniatura', 'Miniature Eiffel Tower', 1], ['mascara', 'IT', 'Máscara veneziana', 'Venetian mask', 1],
   ['socas', 'NL', 'Socas de madeira', 'Wooden clogs', 0], ['autocarro', 'GB', 'Autocarro de dois andares', 'Double-decker bus', 0], ['matriosca', 'RU', 'Matriosca', 'Matryoshka doll', 1],
   ['anfora', 'GR', 'Ânfora grega', 'Greek amphora', 1], ['leque', 'ES', 'Leque de flamenco', 'Flamenco fan', 0], ['escaravelho', 'EG', 'Escaravelho egípcio', 'Egyptian scarab', 2],
@@ -2750,20 +2759,41 @@ function svById(id) { for (var i = 0; i < SOUV.length; i++) if (SOUV[i][0] === i
 function svOwned(id) { return !!(S.sv && S.sv[id]); }
 function svCount() { var n = 0; if (S.sv) for (var k in S.sv) n++; return n; }
 function hereCc() { return S.pos && S.pos.country || null; }
-function svHere() { var cc = hereCc(), out = []; if (cc) SOUV.forEach(function (v) { if (v[1] === cc && !v[5]) out.push(v); }); return out; }
+function svHere() { var cc = hereCc(), out = []; if (cc) SOUV.forEach(function (v) { if (v[1] === cc && !v[5] && !v[6]) out.push(v); }); return out; }
+function svSpecials() { return SOUV.filter(function (v) { return v[6]; }); }
 function buySouvenir(id) {
-  var v = svById(id); if (!v || v[5] || svOwned(id) || v[1] !== hereCc() || S.travel) return false;
+  var v = svById(id); if (!v || v[5] || svOwned(id) || (!v[6] && (v[1] !== hereCc() || S.travel))) return false;
   var p = svPrice(v); if (S.coins < p) return false;
   S.coins -= p; if (!S.sv) S.sv = {}; S.sv[id] = Date.now(); S.log.push({ t: Date.now(), k: 'souv', id: id });
   toast(t('toSouv', { name: esc(svName(v)), n: nf(p) })); saveNow(); renderAll(); return true;
 }
-function shopHtml() { // cartão da loja do país onde o jogador está (vazio se não houver nada por comprar)
-  var h = ''; svHere().forEach(function (v) {
-    if (svOwned(v[0])) return; var p = svPrice(v), ok = S.coins >= p && !S.travel;
-    h += '<div class="shop"><img alt="" src="' + svImg(v) + '"><div><small>' + esc(t('svShop')) + '</small><b>' + esc(svName(v)) + '</b><span>' + esc(t('svHere', { name: countryName(v[1]) })) + '</span><br>' +
-      '<button type="button" class="btn svbuy" data-sv="' + v[0] + '"' + (ok ? '' : ' disabled') + '>' + esc(S.coins >= p ? t('svBuy', { n: nf(p) }) : t('svShort', { n: nf(p - S.coins) })) + '</button></div></div>';
+function shopCardHtml(v, here) { // cartão de um souvenir à venda (ou já comprado)
+  var own = svOwned(v[0]), pr = svPrice(v), ok = S.coins >= pr && (v[6] || !S.travel);
+  return '<div class="sv ' + (own ? 'own' : '') + (here && !own ? ' here' : '') + '"><img loading="lazy" alt="" src="' + svImg(v) + '"><b>' + esc(svName(v)) + '</b>' +
+    (own ? '<span class="pr">' + esc(t('shopHave')) + '</span>' : '<button type="button" class="btn svbuy" data-sv="' + v[0] + '"' + (ok ? '' : ' disabled') + '>' + esc(S.coins >= pr ? t('svBuy', { n: nf(pr) }) : t('svShort', { n: nf(pr - S.coins) })) + '</button>') + '</div>';
+}
+function shopTabHtml() { // separador Loja: o que o país onde estás vende, souvenirs de viagem e capas de passaporte
+  var cc = hereCc(), h = '<div class="shopbal"><span>' + esc(t('shopBal')) + '</span><b>' + nf(S.coins) + ' AC</b></div>';
+  h += '<div class="coll"><h3>' + esc(cc ? t('shopOf', { name: countryName(cc) }) : t('shopTitle')) + (cc ? '<span>' + flagOf(cc) + '</span>' : '') + '</h3></div>';
+  var here = cc ? svHere() : [];
+  if (!cc) h += '<p class="note">' + esc(t('shopNoCountry')) + '</p>';
+  else if (!here.length) h += '<p class="note">' + esc(t('shopNothing')) + '</p>';
+  else { h += '<p class="note">' + esc(t('shopOfLead')) + '</p><div class="svgrid">' + here.map(function (v) { return shopCardHtml(v, true); }).join('') + '</div>'; }
+  h += '<div class="coll"><h3>' + esc(t('shopSpec')) + '</h3></div><p class="note">' + esc(t('shopSpecLead')) + '</p><div class="svgrid">' + svSpecials().map(function (v) { return shopCardHtml(v, false); }).join('') + '</div>';
+  h += '<div class="coll"><h3>' + esc(t('shopCovers')) + '</h3></div><p class="note">' + esc(t('shopCoversLead')) + '</p><div class="covers shopcv">';
+  COVERS.forEach(function (id) {
+    if (!COVER_PRICE[id]) return;
+    var own = coverOwned(id), pr = COVER_PRICE[id], use = coverNow() === id;
+    h += '<div class="cvi' + (use ? ' use' : '') + '"><i style="background-image:url(' + coverUrl(id) + ')"></i><b>' + esc(coverName(id)) + '</b>' +
+      (own ? '<button type="button" class="btn alt cvuse" data-cvuse="' + id + '"' + (use ? ' disabled' : '') + '>' + esc(use ? t('shopInUse') : t('shopUse')) + '</button>' :
+        '<button type="button" class="btn cvbuy" data-cvbuy="' + id + '"' + (S.coins >= pr ? '' : ' disabled') + '>' + esc(S.coins >= pr ? t('svBuy', { n: nf(pr) }) : t('svShort', { n: nf(pr - S.coins) })) + '</button>') + '</div>';
   });
-  return h;
+  return h + '</div>';
+}
+function buyCover(id) {
+  var pr = COVER_PRICE[id]; if (!pr || coverOwned(id) || S.coins < pr) return false;
+  S.coins -= pr; if (!S.covers) S.covers = {}; S.covers[id] = Date.now();
+  toast(t('toCover', { name: esc(coverName(id)), n: nf(pr) })); saveNow(); renderAll(); return true;
 }
 var SV_UI = { st: 'all', ct: '' };
 function svFilterHtml() {
@@ -2782,17 +2812,22 @@ function svMatch(v) {
   return true;
 }
 function souvenirsHtml() {
-  var cc = hereCc(), list = SOUV.filter(svMatch), h = '<p class="lead">' + esc(t('svLead')) + '</p>' + shopHtml() + '<div class="tkchips"><span>' + esc(t('svTotal', { a: svCount(), b: SOUV.length })) + '</span></div>' + svFilterHtml();
+  var cc = hereCc(), list = SOUV.filter(svMatch), h = '<p class="lead">' + esc(t('svLead')) + '</p><div class="tkchips"><span>' + esc(t('svTotal', { a: svCount(), b: SOUV.length })) + '</span></div>' + svFilterHtml();
   if (!list.length) return h + '<p class="note">' + esc(t('svfNone')) + '</p>';
   h += '<div class="svgrid">';
   list.slice().sort(function (a, b) { return (svOwned(b[0]) ? 1 : 0) - (svOwned(a[0]) ? 1 : 0) || (b[1] === cc ? 1 : 0) - (a[1] === cc ? 1 : 0); }).forEach(function (v) {
     var own = svOwned(v[0]);
     h += '<div class="sv ' + (own ? 'own' : 'lock') + (v[1] === cc && !own ? ' here' : '') + '"><img loading="lazy" alt="" src="' + svImg(v) + '"><b>' + esc(svName(v)) + '</b>' +
-      (own ? '<span>' + flagOf(v[1]) + ' ' + esc(dateStr(S.sv[v[0]])) + '</span>' : '<span>' + flagOf(v[1]) + ' ' + esc(countryName(v[1])) + '</span>' + (v[5] ? '<span class="pr">' + esc(t('expTitle')) + '</span>' : '<span class="pr">' + nf(svPrice(v)) + ' AC</span>')) + '</div>';
+      (own ? '<span>' + (v[6] ? '🛍' : flagOf(v[1])) + ' ' + esc(dateStr(S.sv[v[0]])) + '</span>' : '<span>' + (v[6] ? '🛍 ' + esc(t('shopTitle')) : flagOf(v[1]) + ' ' + esc(countryName(v[1]))) + '</span>' + (v[5] ? '<span class="pr">' + esc(t('expTitle')) + '</span>' : '<span class="pr">' + nf(svPrice(v)) + ' AC</span>')) + '</div>';
   });
   return h + '</div>';
 }
-function bindShop(body) { var b = body.querySelectorAll('.svbuy'); for (var i = 0; i < b.length; i++) b[i].onclick = function () { buySouvenir(this.getAttribute('data-sv')); }; }
+function bindShop(body) {
+  var y = body.scrollTop, i, b = body.querySelectorAll('.svbuy');
+  for (i = 0; i < b.length; i++) b[i].onclick = function () { buySouvenir(this.getAttribute('data-sv')); body.scrollTop = y; };
+  b = body.querySelectorAll('.cvbuy'); for (i = 0; i < b.length; i++) b[i].onclick = function () { buyCover(this.getAttribute('data-cvbuy')); body.scrollTop = y; };
+  b = body.querySelectorAll('.cvuse'); for (i = 0; i < b.length; i++) b[i].onclick = function () { setCover(this.getAttribute('data-cvuse')); renderSheet(); body.scrollTop = y; };
+}
 function collectionsHtml() {
   var seg = '<div class="cseg"><button type="button" data-cv="places" aria-pressed="' + (collView === 'places') + '">' + esc(t('collPlaces')) + '</button><button type="button" data-cv="tickets" aria-pressed="' + (collView === 'tickets') + '">' + esc(t('collTickets')) + '</button><button type="button" data-cv="postcards" aria-pressed="' + (collView === 'postcards') + '">' + esc(t('collPostcards')) + '</button></div>';
   seg = seg.replace('</div>', '<button type="button" data-cv="souv" aria-pressed="' + (collView === 'souv') + '">' + esc(t('collSouv')) + '</button></div>');
@@ -3231,7 +3266,7 @@ function bindExp(body) {
 }
 function expTitles() { var out = []; if (EXPS) EXPS.forEach(function (e) { if (expDone(e.id)) out.push(e.titulo[S.lang === 'en' ? 1 : 0]); }); return out; }
 
-function exploreHtml() { return shopHtml() + expSectionHtml(); }
+function exploreHtml() { return expSectionHtml(); }
 function favAch() { // até 4 conquistas: as escolhidas, completadas com as mais recentes
   var out = [], fav = (S.fav || []).filter(function (id) { return S.ach && S.ach[id]; });
   fav.forEach(function (id) { var a = ACH.filter(function (x) { return x.id === id; })[0]; if (a && out.length < 4) out.push(a); });
