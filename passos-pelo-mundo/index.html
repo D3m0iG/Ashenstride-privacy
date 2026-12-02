@@ -1855,7 +1855,7 @@ function initMap() {
     map.addLayer({ id: 'cty-line', type: 'line', source: 'countries', filter: ['in', ['get', 'iso2'], ['literal', []]],
       paint: { 'line-color': '#B88600', 'line-width': 1.5, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 1, 0.9, 7, 0.5, 10, 0] } });
     map.addSource('trails', { type: 'geojson', data: EMPTY });
-    map.addLayer({ id: 'trails', type: 'line', source: 'trails', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#B88600', 'line-width': 3, 'line-opacity': 0.85 } });
+    map.addLayer({ id: 'trails', type: 'line', source: 'trails', layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' }, paint: { 'line-color': '#B88600', 'line-width': 3, 'line-opacity': 0.85 } });
     map.addSource('rest', { type: 'geojson', data: EMPTY });
     map.addLayer({ id: 'rest-case', type: 'line', source: 'rest', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 7, 'line-opacity': 0.85 } });
     map.addLayer({ id: 'rest', type: 'line', source: 'rest', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#2F6FED', 'line-width': 4 } });
@@ -1866,8 +1866,8 @@ function initMap() {
     map.addLayer({ id: 'exdone-case', type: 'line', source: 'exdone', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 8 } });
     map.addLayer({ id: 'exdone', type: 'line', source: 'exdone', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#1D54C9', 'line-width': 5 } });
     map.addSource('done', { type: 'geojson', data: EMPTY });
-    map.addLayer({ id: 'done-case', type: 'line', source: 'done', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#17233F', 'line-width': 8 } });
-    map.addLayer({ id: 'done', type: 'line', source: 'done', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#F2B705', 'line-width': 5 } });
+    map.addLayer({ id: 'done-case', type: 'line', source: 'done', layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' }, paint: { 'line-color': '#17233F', 'line-width': 8 } });
+    map.addLayer({ id: 'done', type: 'line', source: 'done', layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' }, paint: { 'line-color': '#F2B705', 'line-width': 5 } });
 
     fogCanvas = document.createElement('canvas'); fogCanvas.id = 'fog';
     var cv = map.getCanvas(); cv.parentNode.insertBefore(fogCanvas, cv.nextSibling);
