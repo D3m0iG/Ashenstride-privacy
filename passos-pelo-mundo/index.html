@@ -348,6 +348,7 @@ button.slot{background:none;font-family:inherit;width:100%}
 .field output{float:right;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 select,input[type=text]{width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--rule);background:#fff;font-size:16px}
 input[type=range]{width:100%;accent-color:var(--ink)}
+.plsug{list-style:none;margin:6px 0 0;padding:0}.plsug li{border-bottom:1px solid var(--rule)}.plsug li:first-child{border-top:1px solid var(--rule)}.plsug button{display:flex;justify-content:space-between;align-items:baseline;gap:10px;width:100%;border:0;background:none;padding:10px 2px;font:inherit;font-size:15px;color:var(--ink);text-align:left}.plsug button b{font-weight:700}.plsug button span,.plsug li.none{font-size:12.5px;color:var(--muted)}.plsug li.none{padding:10px 2px}
 .fixed{padding:11px 12px;border-radius:10px;border:1.5px solid var(--rule);background:rgba(255,255,255,.5);font-size:16px}
 .btn{display:block;width:100%;border:0;border-radius:12px;padding:13px 14px;font-weight:700;font-size:16px;background:var(--ink);color:#fff;margin-top:10px}
 .btn.alt{background:none;color:var(--ink);border:1.5px solid var(--rule)}
@@ -614,7 +615,7 @@ pt: {
   aPlan:'Escolher ou mudar o destino', aTm:'Transportes no mapa', aSettings:'Definições', aWorld:'Ver o mundo inteiro', aFollow:'Seguir o viajante', aFog:'Nevoeiro de descoberta', aClose:'Fechar',
   planTitle:'Nova viagem', planIntro:'Cada passo real avança o teu viajante no mapa. Neste protótipo os passos são simulados com os botões em baixo.',
   planChange:'Mudar de destino termina a viagem atual. O caminho já feito fica guardado.',
-  from:'Partida', to:'Destino', calc:'Calcular percurso', calculating:'A calcular o percurso pedonal…',
+  plSearch:'Pesquisar destino', plSearchPh:'Escreve uma cidade ou monumento…', plNoMatch:'Nenhum local encontrado.', from:'Partida', to:'Destino', calc:'Calcular percurso', calculating:'A calcular o percurso pedonal…',
   sumKm:'{km} km a pé', sumSteps:'Cerca de {n} passos, a {spk} passos por km nesta fase.', sumDays:'A 8 000 passos por dia: {d} dias.',
   srcEtapas:'Percurso real a pé, feito de etapas já calculadas entre cidades. Dados OpenStreetMap.',
   srcValhalla:'Percurso real calculado pelo Valhalla sobre dados OpenStreetMap.',
@@ -713,7 +714,7 @@ en: {
   aPlan:'Choose or change destination', aTm:'Transport on the map', aSettings:'Settings', aWorld:'See the whole world', aFollow:'Follow the traveller', aFog:'Fog of discovery', aClose:'Close',
   planTitle:'New trip', planIntro:'Every real step moves your traveller on the map. In this prototype, steps are simulated with the buttons below.',
   planChange:'Changing destination ends the current trip. The path already walked is kept.',
-  from:'From', to:'Destination', calc:'Calculate route', calculating:'Calculating the walking route…',
+  plSearch:'Search destination', plSearchPh:'Type a city or monument…', plNoMatch:'No place found.', from:'From', to:'Destination', calc:'Calculate route', calculating:'Calculating the walking route…',
   sumKm:'{km} km on foot', sumSteps:'About {n} steps, at {spk} steps per km in this phase.', sumDays:'At 8,000 steps a day: {d} days.',
   srcEtapas:'Real walking route, built from stages already calculated between cities. OpenStreetMap data.',
   srcValhalla:'Real route calculated by Valhalla on OpenStreetMap data.',
@@ -3376,7 +3377,7 @@ function openPlanner(toPoi) {
   if (S.travel) { toast(t('tpTrip')); return; }
   stopAuto();
   var fromId = S.pos ? S.pos.cityId : 'lisboa', fc = fromId && placeById(fromId);
-  plan = { fromId: fromId, toId: (fc && fc.next) || (fromId === 'santarem' ? 'tomar' : 'santarem'), status: 'idle', err: null, route: null };
+  planQ = ''; plan = { fromId: fromId, toId: (fc && fc.next) || (fromId === 'santarem' ? 'tomar' : 'santarem'), status: 'idle', err: null, route: null };
   if (plan.toId === plan.fromId) plan.toId = CITIES[0].id === plan.fromId ? CITIES[1].id : CITIES[0].id;
   if (S.pos && farFromHand(S.pos.pt)) { var nbq = nearbyCities(S.pos.pt, 30).filter(function (q) { return q.id !== plan.fromId; }); if (nbq.length) plan.toId = nbq[0].id; }
   if (toPoi) { plan.toId = toPoi; plan.toPicked = true; }
@@ -3391,6 +3392,32 @@ function nearbyCities(pt, n) { // as cidades mais próximas, para escolher desti
 }
 function closeModal() { el('modal').hidden = true; el('card').innerHTML = ''; plan = null; tp = null; tutOpen = false; }
 function originPoint() { if (S.pos) return S.pos.pt; return cityById(plan.fromId).p; }
+var planQ = '', PSRCH = null;
+function planSearchList(q) { // pesquisa em todos os locais do mundo (cidades, capitais e monumentos), sem acentos
+  q = normS(q).trim(); if (q.length < 2) return [];
+  if (!PSRCH || PSRCH.n !== POIS.length) { PSRCH = { n: POIS.length, k: POIS.map(function (o) { return normS(o.pt) + '|' + normS(o.en || ''); }) }; }
+  var hits = [];
+  for (var i = 0; i < POIS.length; i++) {
+    var o = POIS[i], k = PSRCH.k[i], j = k.indexOf(q); if (j < 0) continue;
+    var sc = (j === 0 || k.charAt(j - 1) === ' ' || k.charAt(j - 1) === '|' ? 0 : 10) + (o.capital ? 0 : o.kind === 'city' ? 1 : 2);
+    hits.push({ o: o, s: sc + k.length * 0.001 });
+  }
+  hits.sort(function (a, b) { return a.s - b.s; });
+  return hits.slice(0, 8).map(function (x) { return x.o; });
+}
+function bindPlanSearch() {
+  var inp = el('plSearch'), ul = el('plSug'); if (!inp || !ul) return;
+  function show() {
+    planQ = inp.value; var l = planSearchList(planQ);
+    ul.innerHTML = l.length ? l.map(function (o) { return '<li><button type="button" data-pid="' + esc(o.id) + '"><b>' + esc(placeName(o)) + '</b><span>' + esc((o.cc ? countryName(o.cc) : '') + (o.kind === 'monument' ? ' · ' + t('monuments') : o.capital ? ' · ' + t('capitals') : '')) + '</span></button></li>'; }).join('') : (planQ.trim().length >= 2 ? '<li class="none">' + esc(t('plNoMatch')) + '</li>' : '');
+    var b = ul.querySelectorAll('button[data-pid]');
+    for (var i = 0; i < b.length; i++) b[i].onclick = function () {
+      var id = this.getAttribute('data-pid'); if (id === plan.fromId) return;
+      plan.toId = id; plan.toPicked = true; plan.status = 'idle'; plan.route = null; planQ = ''; renderPlanner();
+    };
+  }
+  inp.oninput = show; if (planQ) show();
+}
 function renderPlanner() {
   if (!plan) return;
   var h = '<h2>' + esc(t('planTitle')) + '</h2>';
@@ -3399,6 +3426,7 @@ function renderPlanner() {
   else h += '<div class="field"><span>' + esc(t('from')) + '</span><div class="fixed">' + esc(posLabel()) + '</div></div>';
   var far = S.pos && farFromHand(S.pos.pt), toList = far ? nearbyCities(S.pos.pt, 30).filter(function (c) { return c.id !== plan.fromId; }) : CITIES.filter(function (c) { return c.id !== plan.fromId; });
   var extra = (far ? toList.some(function (c) { return c.id === plan.toId; }) : cityById(plan.toId)) ? null : placeById(plan.toId); if (extra) toList = [extra].concat(toList);
+  h += '<div class="field"><span>' + esc(t('plSearch')) + '</span><input type="text" id="plSearch" placeholder="' + esc(t('plSearchPh')) + '" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(planQ) + '"><ul class="plsug" id="plSug"></ul></div>';
   h += '<label class="field"><span>' + esc(t('to')) + '</span><select id="plTo">' + toList.map(function (c) { return '<option value="' + c.id + '"' + (c.id === plan.toId ? ' selected' : '') + '>' + esc(placeName(c)) + ', ' + esc(countryName(c.cc)) + '</option>'; }).join('') + '</select></label>';
   if (plan.status === 'loading') h += '<p class="note">' + esc(t('calculating')) + '</p>';
   if (plan.status === 'error') { h += '<p class="note warn">' + esc(t(plan.err)) + '</p>'; if (plan.err === 'errNoLand' && S.pos) h += '<button type="button" class="btn go" id="plTrans">' + esc(t('seeTransport')) + '</button>'; }
@@ -3418,6 +3446,7 @@ function renderPlanner() {
   var pf = el('plFrom'), pt = el('plTo'), pc = el('plCalc'), ps = el('plStart'), px = el('plCancel');
   if (pf) pf.onchange = function () { plan.fromId = this.value; var c = cityById(plan.fromId); if (!plan.toPicked || plan.toId === plan.fromId) plan.toId = c.next; plan.status = 'idle'; plan.route = null; renderPlanner(); };
   if (pt) pt.onchange = function () { plan.toId = this.value; plan.toPicked = true; plan.status = 'idle'; plan.route = null; renderPlanner(); };
+  bindPlanSearch();
   if (pc) pc.onclick = calcRoute;
   if (ps) ps.onclick = function () { var p = plan; closeModal(); if (!startTrip(p)) toast(t('errFailed')); };
   if (px) px.onclick = closeModal;
