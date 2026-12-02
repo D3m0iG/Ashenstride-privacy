@@ -436,3 +436,4 @@ Ecrã no perfil onde o jogador arrasta souvenirs e selos (expedições e contine
 - Botão ⏩ "Terminar viagem" substitui o +100 passos: conclui já a viagem de transporte ativa (`completeTravel`); sem viagem, mostra aviso.
 - Com um separador aberto os botões do HUD ficam tapados (separadores ocupam o ecrã inteiro); os testes fecham o separador primeiro.
 - Testes: T29, T42, T39 adaptados aos acordeões; novos T52 a T54. Bateria completa: 608 verificações OK.
+- Coleções > Locais e Postais em dois níveis, continente > país (`twoLevel`, `placesHtml`, totais em cache `plcTotals`): cada nível abre um de cada vez (`ACC.pl`/`ACC.plc`, `ACC.pc`/`ACC.pcc`); abre por omissão o país do último local/postal. Locais mostra por país Cidades, Capitais e Monumentos (descobertos / total) com data. Teste T55; bateria completa 615 verificações OK.
