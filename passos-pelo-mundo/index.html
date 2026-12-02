@@ -261,14 +261,14 @@ button.slot{background:none;font-family:inherit;width:100%}
 .mk-expme{width:24px;height:24px;border-radius:50%;background:#e0482f;border:4px solid #fff;box-shadow:0 0 0 3px rgba(224,72,47,.35),0 2px 8px rgba(0,0,0,.5)}
 .far .mk-expp{display:none}
 .xsti{display:block;width:100%;max-width:90px;margin:0 auto}.xsti.off{opacity:.25;filter:grayscale(1)}
-#stampfx{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(10,18,40,.55);animation:sfxbg .25s ease-out}
-#stampfx .sf{background:#fffdf6;color:var(--ink);border-radius:20px;padding:20px 22px 18px;text-align:center;max-width:300px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
-#stampfx .sf img,#stampfx .sf svg{width:150px;height:150px;animation:sfxstamp .55s cubic-bezier(.2,1.3,.4,1) both}
-#stampfx .sf b{display:block;font-size:17px;margin-top:6px}#stampfx .sf small{display:block;color:var(--muted);margin-top:2px}
-#stampfx .sf button{margin-top:12px}
+#expfx{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(10,18,40,.55);animation:sfxbg .25s ease-out}
+#expfx .sf{background:#fffdf6;color:var(--ink);border-radius:20px;padding:20px 22px 18px;text-align:center;max-width:300px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+#expfx .sf img,#expfx .sf svg{width:150px;height:150px;animation:sfxstamp .55s cubic-bezier(.2,1.3,.4,1) both}
+#expfx .sf b{display:block;font-size:17px;margin-top:6px}#expfx .sf small{display:block;color:var(--muted);margin-top:2px}
+#expfx .sf button{margin-top:12px}
 @keyframes sfxstamp{0%{transform:scale(2.6) rotate(-18deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(-6deg);opacity:1}}
 @keyframes sfxbg{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){#stampfx .sf img,#stampfx .sf svg{animation:none}}
+@media (prefers-reduced-motion:reduce){#expfx .sf img,#expfx .sf svg{animation:none}}
 .stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 12px}.st1{text-align:center;font-size:11px;color:var(--muted)}
 .xst{width:100%;max-width:90px}.xst.off{opacity:.25;filter:grayscale(1)}
 .poigal{display:grid;gap:10px;margin:6px 0 12px}.poi{border:1px solid rgba(0,0,0,.1);border-radius:12px;overflow:hidden;background:#fffdf6;font-size:12.5px;display:flex;flex-direction:column}
@@ -2817,7 +2817,7 @@ function expStageDone(e, i) {
   S.log.push({ t: Date.now(), k: 'expstage', id: e.id + ':' + i });
 }
 function expFinish(e) {
-  var fx = el('stampfx'); if (fx) fx.remove();
+  var fx = el('expfx'); if (fx) fx.remove();
   var id = expPcId(e, 'f'); S.expDone = S.expDone || {}; S.expDone[e.id] = Date.now();
   gainXp(e.xp); earn(e.ac);
   if (e.fim && POSTAIS && POSTAIS[id]) { if (!S.pc) S.pc = {}; if (!S.pc[id]) S.pc[id] = Date.now(); }
@@ -2876,8 +2876,8 @@ function renderExpBar() {
   el('ebLoc').textContent = t('expBarLoc');
 }
 function expStageFx(e, i) { // carimbo animado + postal desbloqueado ao chegar ao fim de uma etapa
-  var s = e.etapas[i], id = expPcId(e, i), old = el('stampfx'); if (old) old.remove();
-  var d = document.createElement('div'); d.id = 'stampfx';
+  var s = e.etapas[i], id = expPcId(e, i), old = el('expfx'); if (old) old.remove();
+  var d = document.createElement('div'); d.id = 'expfx';
   d.innerHTML = '<div class="sf" role="dialog">' + expStamp(placeName(s), e.cadeia === 'fatima' ? '#2f4f9a' : '#9a2f2f', true, i, expStampKey(e, i)) + '<b>' + esc(t('expFxTitle')) + '</b><small>' + esc(placeName(s)) + '</small>' + (s.pc && POSTAIS && POSTAIS[id] ? '<small>' + esc(t('expFxPc')) + '</small><button type="button" class="btn" id="sfPc">' + esc(t('expSeePc2')) + '</button>' : '') + '<button type="button" class="btn alt" id="sfOk">' + esc(t('expFxOk')) + '</button></div>';
   document.body.appendChild(d);
   function bye() { d.remove(); }
