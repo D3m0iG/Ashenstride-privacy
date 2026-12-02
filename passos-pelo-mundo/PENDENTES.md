@@ -47,6 +47,7 @@ Os originais do ChatGPT estão em Downloads/stepyssey-arte no PC do Luis (capas 
 - Primeiras duas: Caminho Português (Tui → Santiago, ~118 km; souvenir concha de vieira) e Lisboa → Fátima (~125-130 km; souvenir vela de peregrino; título "Peregrino de Fátima").
 - Pendente depois: mais expedições; eventos temporários (só depois da Play Store).
 - Expedições: feitos os lotes 1 e 2 (65 no total, ver ESPEC 9.12), com souvenir de prémio cada. Fotos e licenças do lote 2 revistas à mão; falta rever à mão as do lote 1 (Kumano, Marraquexe, Imlil, América do Sul) antes da Play Store.
+- Expedições mais atrativas (2026-12-02): feito percurso no mapa + barra de progresso + evento de etapa, filtros, cartões com foto, mapa-mundo, passaporte, prémio por continente e carimbos novos em imagem. Ideias que ficam: avatar/capa de prémio por continente (precisa de arte); desafios com tempo (ponto 6, só depois da Play Store).
 
 ## Amigos e envio de postais (decidido 2026-12-01: só depois da Play Store)
 - Ideia: amigos na app e oferecer postais. Precisa de servidor (contas, amigos, caixa de entrada), RGPD, denunciar/bloquear (exigido pela Play Store) e proteção contra batota.
