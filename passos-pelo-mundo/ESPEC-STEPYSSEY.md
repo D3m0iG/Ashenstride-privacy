@@ -426,3 +426,13 @@ Fora de ambito por agora: expedicoes e eventos temporarios. Antes da Play Store:
 
 ## 9.13 A minha secretária (perfil)
 Ecrã no perfil onde o jogador arrasta souvenirs e selos (expedições e continentes concluídos) para uma mesa de 4:5. Estado em `S.desk = {bg, it:[{k,x,y,s,r}]}` (k = `sv:<id>` ou `st:<chave do selo>`; x,y em % da mesa; s escala 0,4–3; r graus). Máx. 30 objetos; 5 fundos (madeira, mapa antigo, feltro, céu, noite). Controlos: − + ↺ ↻ ⬆ 🗑. Pré-visualização no perfil. O ecrã não se redesenha quando o estado muda (guarda em `renderAll`). Ideias seguintes: fundos como prémio de continente, postais, mostrar a secretária a amigos (depois da Play Store).
+
+## 9.14 Acordeões por continente/transporte/país, mapa com zoom, Missões no Perfil (2026-12-02)
+- Padrão acordeão (`ACC[scope]`, `accSection`, `bindAcc`): abre-se um grupo de cada vez, o estado vive em `ACC` porque o separador reabre a cada passo. Usado em Passaporte (continentes; abre por omissão o continente com mais visitados), Explorar > Expedições > Lista (continentes), Coleções > Bilhetes (um grupo por transporte; abre o do último bilhete) e Coleções > Postais (um grupo por país).
+- Carimbos do passaporte em `.pstamps` (3 colunas, `min-width:0`) para a terceira coluna não ser cortada.
+- Coleções > Souvenirs: filtros Todos / Já obtidos / Por obter e por continente (`SV_UI`, `svFilterHtml`).
+- Mapa das expedições: zoom por pinça, roda e arrasto, com bolhas de agrupamento (raio 24 px) que ampliam ao toque (`EXP_WV`, `wZoomAt`, `wRender`).
+- Missões e estatísticas saíram de Explorar e estão em Perfil > Missões e estatísticas (`miss`).
+- Botão ⏩ "Terminar viagem" substitui o +100 passos: conclui já a viagem de transporte ativa (`completeTravel`); sem viagem, mostra aviso.
+- Com um separador aberto os botões do HUD ficam tapados (separadores ocupam o ecrã inteiro); os testes fecham o separador primeiro.
+- Testes: T29, T42, T39 adaptados aos acordeões; novos T52 a T54. Bateria completa: 608 verificações OK.

@@ -133,7 +133,9 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .passport-top .big{font-size:36px;font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .passport-top .sub{font-size:14px;color:rgba(255,255,255,.82);margin-top:4px}
 .mrz{font-family:var(--mono);font-size:10px;font-size:calc(100cqw / 28.8);letter-spacing:.04em;color:rgba(255,255,255,.66);margin-top:12px;white-space:nowrap;overflow:hidden}
-.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px 10px}
+.pstamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px 10px;margin:8px 0 14px}.pstamps>*{min-width:0}.pstamps svg,.pstamps img{max-width:100%}
+.pc2{border:1.5px solid var(--rule);background:#fff;border-radius:14px;margin-bottom:8px;overflow:hidden}.pc2.open{border-color:var(--ink)}.pc2h{display:grid;grid-template-columns:1fr auto 18px;grid-template-areas:'n c a' 'b b b';gap:4px 10px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:12px 14px;color:var(--ink);font-family:inherit}.pc2h b{grid-area:n;font-size:17px}.pc2h span{grid-area:c;font-weight:700;color:var(--muted)}.pc2h em{grid-area:a;font-style:normal;font-size:20px;transition:transform .18s}.pc2.open .pc2h em{transform:rotate(90deg)}.pc2h .pb{grid-area:b;display:block;height:6px;border-radius:4px;background:#e6e1d3;overflow:hidden}.pc2h .pb i{display:block;height:100%;background:#2f6fe0}.pc2 .pstamps{padding:0 12px}.pc2 .pcbody,.pc2 .pcgrid{padding:0 10px 12px}
+.svf{margin:0 0 12px}.svfr{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.svfr button{border:1px solid var(--line,#d9d3c4);background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--ink);font-family:inherit}.svfr button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .cseg{grid-template-columns:repeat(2,1fr)}
 .chead{display:flex;align-items:center;gap:12px}.chead .fl{font-size:38px;line-height:1}.chead h2{margin:0}.chead p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
 .cpct{font-size:30px;font-weight:800;color:var(--moss);letter-spacing:-.01em;margin:10px 0 0}.cpct small{font-size:13.5px;font-weight:500;color:var(--muted);margin-left:8px}
@@ -248,7 +250,8 @@ button.slot{background:none;font-family:inherit;width:100%}
 .exp .eb{flex:1;min-width:0}.exp .erw{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-top:5px;flex-wrap:wrap}
 .exp .erw img{width:22px;height:22px;object-fit:contain}.exp .erw b{color:var(--ink)}
 .wzoom{display:flex;gap:6px;justify-content:flex-end;margin-bottom:6px}.wzoom button{width:34px;height:30px;border:1px solid rgba(0,0,0,.14);background:#fffdf6;color:var(--ink);border-radius:8px;font-size:18px;font-weight:700;padding:0}
-.wscroll{overflow:auto;max-height:62vh;border-radius:12px;border:1px solid rgba(0,0,0,.12);background:#cfe3ee}
+.wview{position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;border-radius:12px;border:1px solid rgba(0,0,0,.12);background:#cfe3ee;touch-action:none;user-select:none;-webkit-user-select:none}.wview canvas{position:absolute;inset:0;width:100%;height:100%}#wpins{position:absolute;inset:0}
+.wbub{position:absolute;min-width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--ink);color:#fff;border:2.5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5);font-weight:800;font-size:13px;padding:0;z-index:3}.wbub.act{background:#2f6fe0}.wleg i.wb{background:var(--ink)}
 .wmap{position:relative;aspect-ratio:360/138;min-width:100%}.wmap canvas{position:absolute;inset:0;width:100%;height:100%}
 .wpin{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5);padding:0;background:#e0902f}
 .wpin.done{background:#2f9a62}.wpin.act{background:#2f6fe0;width:20px;height:20px;margin:-10px 0 0 -10px;z-index:2}.wpin.lock{background:#8a94a8}
@@ -468,7 +471,7 @@ img.coin{width:17px;height:17px;vertical-align:-4px;margin-right:5px}
 
 <footer id="dock">
   <div class="steps">
-    <button type="button" data-add="100"><b>+100</b><small data-t="steps"></small></button>
+    <button type="button" id="btnFinish"><b>⏩</b><small data-t="finishTrip"></small></button>
     <button type="button" data-add="1000"><b id="lbl1k"></b><small data-t="steps"></small></button>
     <button type="button" data-add="10000"><b id="lbl10k"></b><small data-t="steps"></small></button>
     <button type="button" class="auto" id="btnAuto" aria-pressed="false"><b id="autoLbl"></b><small id="autoSub"></small></button>
@@ -639,10 +642,10 @@ pt: {
   aPlane:'Voo de cruzeiro', aPlaneD:'Faz {n} viagens de avião', aPlane1:'Faz uma viagem de avião', aTrain:'Na linha', aTrainD:'Faz {n} viagens de comboio', aTrain1:'Faz uma viagem de comboio', aBoat:'Lobo do mar', aBoatD:'Faz {n} viagens de barco', aBoat1:'Faz uma viagem de barco', aBus:'Passe de autocarro', aBusD:'Faz {n} viagens de autocarro', aBus1:'Faz uma viagem de autocarro', aCar:'Pé no acelerador', aCarD:'Faz {n} viagens de carro', aCar1:'Faz uma viagem de carro',
   aBest:'Dia de campeão', aBestD:'Dá {n} passos num só dia', aStreak:'Sem falhar', aStreakD:'Cumpre a meta diária {n} dias seguidos', aPlayed:'Caminhante assíduo', aPlayedD:'Anda em {n} dias diferentes', aCovers:'Colecionador de capas', aCoversD:'Reúne {n} capas de passaporte',
   pidAvatar:'Avatar', avLockLv:'Nível {n}',
-  pfClub:'Stepyssey · Clube de exploradores', pfDesk:'A minha secretária', dkCount:'{n} objetos', dkCount1:'1 objeto', dkEmptyMini:'Toca para decorar a tua secretária', dkLead:'Arrasta os teus souvenirs e selos para onde quiseres. Toca num objeto para o rodar ou mudar de tamanho.', dkBgWood:'Madeira', dkBgMap:'Mapa antigo', dkBgFelt:'Feltro', dkBgSky:'Céu', dkBgNight:'Noite', dkTray:'Os teus objetos', dkTabSv:'Souvenirs', dkTabSt:'Selos', dkNoSv:'Ainda não tens souvenirs. Compra-os em Coleções ou ganha-os nas expedições.', dkNoSt:'Os selos aparecem quando concluis expedições e continentes.', dkSmaller:'Mais pequeno', dkBigger:'Maior', dkRotL:'Rodar à esquerda', dkRotR:'Rodar à direita', dkFront:'Trazer para a frente', dkRemove:'Tirar da secretária', dkMax:'A secretária está cheia (30 objetos). Tira um para pôr outro.', pfEdit:'Personalizar viajante', pfSince:'Explorador desde {d}', pfPass:'O meu passaporte', pfOpenPass:'Abrir passaporte', pfOf:'de 195 países', pfAchAll:'Ver todas', pfNoFav:'Ainda não tens conquistas. Anda um pouco e elas aparecem aqui.', pfFavHint:'Toca na estrela de uma conquista feita para a mostrar no perfil (até 4).', pfStats:'Estatísticas', pfDiary:'Diário de exploração', pfDetail:'Estatísticas detalhadas', pfTitles:'Títulos de explorador', pfBack:'‹ Perfil', pfSettings:'Definições', pfCollect:'Coleção', pfCities:'cidades', pfMons:'monumentos', pfPost:'postais', pfSouv:'souvenirs', pfMedals:'medalhas', pfLvl:'Nível {n}', pfYou:'Tu estás aqui', pfTitleNow:'Atual', expOther:'Outras', ttAuto:'Automático (pelo nível)', ttPick:'Toca num título desbloqueado para o usares no perfil e no passaporte.', ttFeats:'Títulos de feitos',
+  pfClub:'Stepyssey · Clube de exploradores', finishTrip:'Terminar viagem', finishNone:'Não há nenhuma viagem de transporte em curso.', pfMiss:'Missões e estatísticas', svfAll:'Todos', svfOwn:'Já obtidos', svfTodo:'Por obter', svfAllC:'Todos os continentes', svfNone:'Nenhum souvenir com estes filtros.', pfDesk:'A minha secretária', dkCount:'{n} objetos', dkCount1:'1 objeto', dkEmptyMini:'Toca para decorar a tua secretária', dkLead:'Arrasta os teus souvenirs e selos para onde quiseres. Toca num objeto para o rodar ou mudar de tamanho.', dkBgWood:'Madeira', dkBgMap:'Mapa antigo', dkBgFelt:'Feltro', dkBgSky:'Céu', dkBgNight:'Noite', dkTray:'Os teus objetos', dkTabSv:'Souvenirs', dkTabSt:'Selos', dkNoSv:'Ainda não tens souvenirs. Compra-os em Coleções ou ganha-os nas expedições.', dkNoSt:'Os selos aparecem quando concluis expedições e continentes.', dkSmaller:'Mais pequeno', dkBigger:'Maior', dkRotL:'Rodar à esquerda', dkRotR:'Rodar à direita', dkFront:'Trazer para a frente', dkRemove:'Tirar da secretária', dkMax:'A secretária está cheia (30 objetos). Tira um para pôr outro.', pfEdit:'Personalizar viajante', pfSince:'Explorador desde {d}', pfPass:'O meu passaporte', pfOpenPass:'Abrir passaporte', pfOf:'de 195 países', pfAchAll:'Ver todas', pfNoFav:'Ainda não tens conquistas. Anda um pouco e elas aparecem aqui.', pfFavHint:'Toca na estrela de uma conquista feita para a mostrar no perfil (até 4).', pfStats:'Estatísticas', pfDiary:'Diário de exploração', pfDetail:'Estatísticas detalhadas', pfTitles:'Títulos de explorador', pfBack:'‹ Perfil', pfSettings:'Definições', pfCollect:'Coleção', pfCities:'cidades', pfMons:'monumentos', pfPost:'postais', pfSouv:'souvenirs', pfMedals:'medalhas', pfLvl:'Nível {n}', pfYou:'Tu estás aqui', pfTitleNow:'Atual', expOther:'Outras', ttAuto:'Automático (pelo nível)', ttPick:'Toca num título desbloqueado para o usares no perfil e no passaporte.', ttFeats:'Títulos de feitos',
   pidHead:'PASSAPORTE STEPYSSEY', pidNoName:'Explorador sem nome', pidEdit:'Personalizar', pidTitle:'Personalizar passaporte', pidName:'Nome no passaporte', pidNamePh:'O teu nome de explorador', pidCovers:'Capa', pidSince:'desde {d}', pidWord:'PASSAPORTE', pidSave:'Guardar',
   cvNavy:'Clássica', cvBurgundy:'Caminhante', cvGreen:'Trilhos', cvBlack:'Noturna', cvSand:'Expedição', cvAviator:'Aviador', cvRails:'Maquinista', cvSeas:'Sete mares', cvPostal:'Correio aéreo', cvGold:'Ouro', cvDiamond:'Diamante', cvLockAch:'Conquista: {name}', cvEu:'Europa', cvAf:'África', cvAs:'Ásia', cvNa:'América do Norte', cvSa:'América do Sul', cvOc:'Oceânia', cvLock:'{a} de {b} países',
-  expBarStage:'etapa {a}/{b}', expBarNext:'Próxima paragem: {name} · {km} km', expBarLoc:'Ver no mapa', expFxTitle:'Etapa concluída!', expFxPc:'Postal desbloqueado', expSeePc2:'Ver o postal', expFxOk:'Continuar', expFiltAll:'Todas', expFiltAvail:'Só disponíveis', expSearch:'Procurar expedição…', expViewList:'Lista', expViewMap:'Mapa', expViewPass:'Passaporte', expNoMatch:'Nenhuma expedição com estes filtros.', expRewShort:'{xp} XP · {ac} AC', expLgOpen:'Disponível', expLgDone:'Concluída', expLgLock:'Bloqueada', expPassConts:'Emblemas de continente', expPassTitle:'Expedições concluídas: {a} de {b}', expPassEmpty:'Ainda não concluíste nenhuma expedição. Cada uma que terminares ganha aqui o seu carimbo.', expPassOn:'Concluída a {d} · {km} km', expContDone:'Continente completo!', expContRew:'Completaste todas as expedições de {c}. Ganhaste {xp} XP, {ac} AC e o título «{t}».', expContTitles:'Títulos de continente', expContHint:'Completa todas as expedições de {c}', expTitle:'Expedições', expLead:'Percursos reais a pé, com etapas, carimbos e postais exclusivos.', expLoading:'A carregar as expedições…', expLvl1:'Fácil', expLvl2:'Média', expLvl3:'Difícil', expKm:'{n} km', expStagesN:'{n} etapas', expDoneOn:'concluída a {d}', expActive:'em curso', expProg:'{a} de {b} km', expLockPrev:'Conclui primeiro: {name}', expLockOther:'Conclui também a primeira parte de outra cadeia de expedições', expStart:'Começar expedição', expAbandon:'Abandonar expedição', expAbandonAsk:'Se saíres agora, perdes o progresso desta expedição e, quando voltares, começas do zero. Continuar?', expSwitchAsk:'Já tens uma expedição ativa ({name}). Se começares outra, perdes o progresso dessa e, se voltares a ela, começas do zero. Continuar?', expConfirm:'Sim, continuar', expStages:'Etapas e carimbos', expPois:'Pontos de interesse', expPoiLocked:'Por descobrir', expLgPoiOn:'Descoberto', expLgPoiOff:'Por descobrir', expLgMe:'Tu', expPinHint:'Toca num pino para ver o ponto de interesse.', expPostcards:'Postais exclusivos: {a} de {b}', expRewTxt:'Recompensas: {xp} XP, {ac} AC, o título «{t}», o souvenir «{s}» e um postal lendário.', expRewDone:'Ganhaste {xp} XP, {ac} AC e o título «{t}».', expFinTitle:'Expedição concluída', expSeePc:'Ver o postal lendário', expTitlesH:'Títulos de expedição', kExp:'Expedição', toExpStage:'Etapa concluída: <b>{name}</b>. Carimbo e postal novos', toExpPoi:'Ponto de interesse: <b>{name}</b>', toExpDone:'Expedição concluída: <b>{name}</b>!', collPostcards:'Postais', pcLead:'Ganhas um postal quando descobres um lugar. As fotos são da Wikimedia Commons, com o autor no verso; os lugares sem foto têm uma ilustração do jogo.', pcNone:'Ainda não tens postais. Descobre capitais, monumentos e locais da seleção nacional.', pcLoading:'A carregar os postais…', pcTotal:'{n} postais', pcTotal1:'1 postal', pcGreet:'{name}, com saudações', pcNew:'postal novo', toPostcard:'Postal novo: <b>{name}</b>', pcShare:'Partilhar postal', pcIlu:'Ilustração: Stepyssey', pcMaking:'A criar a imagem do postal…', pcShared:'Postal guardado como imagem', pcErr:'Não foi possível criar a imagem do postal. Tenta de novo com internet.', pcPhoto:'Foto: {a}, {l}, via', pcFound:'Descoberto a {d}', pcNo:'Postal n.º {n}',
+  expBarStage:'etapa {a}/{b}', expBarNext:'Próxima paragem: {name} · {km} km', expBarLoc:'Ver no mapa', expFxTitle:'Etapa concluída!', expFxPc:'Postal desbloqueado', expSeePc2:'Ver o postal', expFxOk:'Continuar', expFiltAll:'Todas', expFiltAvail:'Só disponíveis', expSearch:'Procurar expedição…', expViewList:'Lista', expViewMap:'Mapa', expViewPass:'Passaporte', expNoMatch:'Nenhuma expedição com estes filtros.', expRewShort:'{xp} XP · {ac} AC', expLgOpen:'Disponível', expLgDone:'Concluída', expLgGroup:'Grupo (toca para aproximar)', expLgLock:'Bloqueada', expPassConts:'Emblemas de continente', expPassTitle:'Expedições concluídas: {a} de {b}', expPassEmpty:'Ainda não concluíste nenhuma expedição. Cada uma que terminares ganha aqui o seu carimbo.', expPassOn:'Concluída a {d} · {km} km', expContDone:'Continente completo!', expContRew:'Completaste todas as expedições de {c}. Ganhaste {xp} XP, {ac} AC e o título «{t}».', expContTitles:'Títulos de continente', expContHint:'Completa todas as expedições de {c}', expTitle:'Expedições', expLead:'Percursos reais a pé, com etapas, carimbos e postais exclusivos.', expLoading:'A carregar as expedições…', expLvl1:'Fácil', expLvl2:'Média', expLvl3:'Difícil', expKm:'{n} km', expStagesN:'{n} etapas', expDoneOn:'concluída a {d}', expActive:'em curso', expProg:'{a} de {b} km', expLockPrev:'Conclui primeiro: {name}', expLockOther:'Conclui também a primeira parte de outra cadeia de expedições', expStart:'Começar expedição', expAbandon:'Abandonar expedição', expAbandonAsk:'Se saíres agora, perdes o progresso desta expedição e, quando voltares, começas do zero. Continuar?', expSwitchAsk:'Já tens uma expedição ativa ({name}). Se começares outra, perdes o progresso dessa e, se voltares a ela, começas do zero. Continuar?', expConfirm:'Sim, continuar', expStages:'Etapas e carimbos', expPois:'Pontos de interesse', expPoiLocked:'Por descobrir', expLgPoiOn:'Descoberto', expLgPoiOff:'Por descobrir', expLgMe:'Tu', expPinHint:'Toca num pino para ver o ponto de interesse.', expPostcards:'Postais exclusivos: {a} de {b}', expRewTxt:'Recompensas: {xp} XP, {ac} AC, o título «{t}», o souvenir «{s}» e um postal lendário.', expRewDone:'Ganhaste {xp} XP, {ac} AC e o título «{t}».', expFinTitle:'Expedição concluída', expSeePc:'Ver o postal lendário', expTitlesH:'Títulos de expedição', kExp:'Expedição', toExpStage:'Etapa concluída: <b>{name}</b>. Carimbo e postal novos', toExpPoi:'Ponto de interesse: <b>{name}</b>', toExpDone:'Expedição concluída: <b>{name}</b>!', collPostcards:'Postais', pcLead:'Ganhas um postal quando descobres um lugar. As fotos são da Wikimedia Commons, com o autor no verso; os lugares sem foto têm uma ilustração do jogo.', pcNone:'Ainda não tens postais. Descobre capitais, monumentos e locais da seleção nacional.', pcLoading:'A carregar os postais…', pcTotal:'{n} postais', pcTotal1:'1 postal', pcGreet:'{name}, com saudações', pcNew:'postal novo', toPostcard:'Postal novo: <b>{name}</b>', pcShare:'Partilhar postal', pcIlu:'Ilustração: Stepyssey', pcMaking:'A criar a imagem do postal…', pcShared:'Postal guardado como imagem', pcErr:'Não foi possível criar a imagem do postal. Tenta de novo com internet.', pcPhoto:'Foto: {a}, {l}, via', pcFound:'Descoberto a {d}', pcNo:'Postal n.º {n}',
   rar0:'Comum', rar1:'Incomum', rar2:'Raro', rar3:'Épico', rar4:'Lendário',
   collSouv:'Souvenirs', svLead:'Cada país tem o seu souvenir (os mais visitados têm dois). Só se vende lá: viaja até ao país e compra-o com Atlas Coins.', svTotal:'{a} de {b} souvenirs', svIn:'Vende-se em: {name}', svBuy:'Comprar por {n} AC', svShort:'Faltam {n} AC', svOwned:'Comprado a {d}', svShop:'LOJA DE SOUVENIRS', svHere:'À venda aqui, em {name}', toSouv:'Compraste: <b>{name}</b> · −{n} AC', toShop:'Loja de souvenirs: <b>{name}</b> à venda por {n} AC', toShop2:'Loja de souvenirs: <b>{name}</b> à venda', evSouv:'Souvenir comprado: {name}',
   acCollect:'Coleção', aPostcards:'Carteiro', aPostcardsD:'Junta {n} postais', aSouvenirs:'Mala cheia', aSouvenirsD:'Compra {n} souvenirs',
@@ -738,10 +741,10 @@ en: {
   aPlane:'Frequent flyer', aPlaneD:'Take {n} flights', aPlane1:'Take a flight', aTrain:'On the rails', aTrainD:'Take {n} train trips', aTrain1:'Take a train trip', aBoat:'Sea legs', aBoatD:'Take {n} boat trips', aBoat1:'Take a boat trip', aBus:'Bus pass', aBusD:'Take {n} bus trips', aBus1:'Take a bus trip', aCar:'Road tripper', aCarD:'Take {n} car trips', aCar1:'Take a car trip',
   aBest:'Champion day', aBestD:'Take {n} steps in a single day', aStreak:'Unbroken', aStreakD:'Hit the daily goal {n} days in a row', aPlayed:'Regular walker', aPlayedD:'Walk on {n} different days', aCovers:'Cover collector', aCoversD:'Own {n} passport covers',
   pidAvatar:'Avatar', avLockLv:'Level {n}',
-  pfClub:'Stepyssey · Explorer club', pfDesk:'My desk', dkCount:'{n} objects', dkCount1:'1 object', dkEmptyMini:'Tap to decorate your desk', dkLead:'Drag your souvenirs and stamps wherever you like. Tap an object to rotate or resize it.', dkBgWood:'Wood', dkBgMap:'Old map', dkBgFelt:'Felt', dkBgSky:'Sky', dkBgNight:'Night', dkTray:'Your objects', dkTabSv:'Souvenirs', dkTabSt:'Stamps', dkNoSv:'You have no souvenirs yet. Buy them in Collections or win them on expeditions.', dkNoSt:'Stamps appear when you complete expeditions and continents.', dkSmaller:'Smaller', dkBigger:'Bigger', dkRotL:'Rotate left', dkRotR:'Rotate right', dkFront:'Bring to front', dkRemove:'Remove from desk', dkMax:'The desk is full (30 objects). Remove one to add another.', pfEdit:'Edit traveller', pfSince:'Explorer since {d}', pfPass:'My passport', pfOpenPass:'Open passport', pfOf:'of 195 countries', pfAchAll:'See all', pfNoFav:'You have no achievements yet. Walk a little and they will show up here.', pfFavHint:'Tap the star on a finished achievement to show it on your profile (up to 4).', pfStats:'Statistics', pfDiary:'Exploration journal', pfDetail:'Detailed statistics', pfTitles:'Explorer titles', pfBack:'‹ Profile', pfSettings:'Settings', pfCollect:'Collection', pfCities:'cities', pfMons:'monuments', pfPost:'postcards', pfSouv:'souvenirs', pfMedals:'medals', pfLvl:'Level {n}', pfYou:'You are here', pfTitleNow:'Current', expOther:'Other', ttAuto:'Automatic (by level)', ttPick:'Tap an unlocked title to use it on your profile and passport.', ttFeats:'Feat titles',
+  pfClub:'Stepyssey · Explorer club', finishTrip:'Finish trip', finishNone:'There is no transport trip in progress.', pfMiss:'Missions and stats', svfAll:'All', svfOwn:'Owned', svfTodo:'Not yet owned', svfAllC:'All continents', svfNone:'No souvenirs match these filters.', pfDesk:'My desk', dkCount:'{n} objects', dkCount1:'1 object', dkEmptyMini:'Tap to decorate your desk', dkLead:'Drag your souvenirs and stamps wherever you like. Tap an object to rotate or resize it.', dkBgWood:'Wood', dkBgMap:'Old map', dkBgFelt:'Felt', dkBgSky:'Sky', dkBgNight:'Night', dkTray:'Your objects', dkTabSv:'Souvenirs', dkTabSt:'Stamps', dkNoSv:'You have no souvenirs yet. Buy them in Collections or win them on expeditions.', dkNoSt:'Stamps appear when you complete expeditions and continents.', dkSmaller:'Smaller', dkBigger:'Bigger', dkRotL:'Rotate left', dkRotR:'Rotate right', dkFront:'Bring to front', dkRemove:'Remove from desk', dkMax:'The desk is full (30 objects). Remove one to add another.', pfEdit:'Edit traveller', pfSince:'Explorer since {d}', pfPass:'My passport', pfOpenPass:'Open passport', pfOf:'of 195 countries', pfAchAll:'See all', pfNoFav:'You have no achievements yet. Walk a little and they will show up here.', pfFavHint:'Tap the star on a finished achievement to show it on your profile (up to 4).', pfStats:'Statistics', pfDiary:'Exploration journal', pfDetail:'Detailed statistics', pfTitles:'Explorer titles', pfBack:'‹ Profile', pfSettings:'Settings', pfCollect:'Collection', pfCities:'cities', pfMons:'monuments', pfPost:'postcards', pfSouv:'souvenirs', pfMedals:'medals', pfLvl:'Level {n}', pfYou:'You are here', pfTitleNow:'Current', expOther:'Other', ttAuto:'Automatic (by level)', ttPick:'Tap an unlocked title to use it on your profile and passport.', ttFeats:'Feat titles',
   pidHead:'STEPYSSEY PASSPORT', pidNoName:'Unnamed explorer', pidEdit:'Customise', pidTitle:'Customise passport', pidName:'Name on the passport', pidNamePh:'Your explorer name', pidCovers:'Cover', pidSince:'since {d}', pidWord:'PASSPORT', pidSave:'Save',
   cvNavy:'Classic', cvBurgundy:'Walker', cvGreen:'Trails', cvBlack:'Night', cvSand:'Expedition', cvAviator:'Aviator', cvRails:'Engineer', cvSeas:'Seven seas', cvPostal:'Airmail', cvGold:'Gold', cvDiamond:'Diamond', cvLockAch:'Achievement: {name}', cvEu:'Europe', cvAf:'Africa', cvAs:'Asia', cvNa:'North America', cvSa:'South America', cvOc:'Oceania', cvLock:'{a} of {b} countries',
-  expBarStage:'stage {a}/{b}', expBarNext:'Next stop: {name} · {km} km', expBarLoc:'Show on map', expFxTitle:'Stage complete!', expFxPc:'Postcard unlocked', expSeePc2:'See the postcard', expFxOk:'Continue', expFiltAll:'All', expFiltAvail:'Available only', expSearch:'Search expedition…', expViewList:'List', expViewMap:'Map', expViewPass:'Passport', expNoMatch:'No expeditions match these filters.', expRewShort:'{xp} XP · {ac} AC', expLgOpen:'Available', expLgDone:'Completed', expLgLock:'Locked', expPassConts:'Continent emblems', expPassTitle:'Expeditions completed: {a} of {b}', expPassEmpty:'You have not completed any expedition yet. Each one you finish gets its stamp here.', expPassOn:'Completed on {d} · {km} km', expContDone:'Continent complete!', expContRew:'You completed every expedition in {c}. You earned {xp} XP, {ac} AC and the title "{t}".', expContTitles:'Continent titles', expContHint:'Complete every expedition in {c}', expTitle:'Expeditions', expLead:'Real walking routes with stages, stamps and exclusive postcards.', expLoading:'Loading expeditions…', expLvl1:'Easy', expLvl2:'Medium', expLvl3:'Hard', expKm:'{n} km', expStagesN:'{n} stages', expDoneOn:'completed on {d}', expActive:'in progress', expProg:'{a} of {b} km', expLockPrev:'Finish first: {name}', expLockOther:'Also finish the first part of another expedition chain', expStart:'Start expedition', expAbandon:'Abandon expedition', expAbandonAsk:'If you leave now you lose this expedition\'s progress and start from zero when you come back. Continue?', expSwitchAsk:'You already have an active expedition ({name}). If you start another you lose that one\'s progress and start from zero if you return to it. Continue?', expConfirm:'Yes, continue', expStages:'Stages and stamps', expPois:'Points of interest', expPoiLocked:'To discover', expLgPoiOn:'Discovered', expLgPoiOff:'To discover', expLgMe:'You', expPinHint:'Tap a pin to see the point of interest.', expPostcards:'Exclusive postcards: {a} of {b}', expRewTxt:'Rewards: {xp} XP, {ac} AC, the title "{t}", the souvenir "{s}" and a legendary postcard.', expRewDone:'You earned {xp} XP, {ac} AC and the title "{t}".', expFinTitle:'Expedition complete', expSeePc:'See the legendary postcard', expTitlesH:'Expedition titles', kExp:'Expedition', toExpStage:'Stage complete: <b>{name}</b>. New stamp and postcard', toExpPoi:'Point of interest: <b>{name}</b>', toExpDone:'Expedition complete: <b>{name}</b>!', collPostcards:'Postcards', pcLead:'You earn a postcard when you discover a place. Photos come from Wikimedia Commons, credited on the back; places without a photo get an in-game illustration.', pcNone:'No postcards yet. Discover capitals, monuments and national selection places.', pcLoading:'Loading postcards…', pcTotal:'{n} postcards', pcTotal1:'1 postcard', pcGreet:'Greetings from {name}', pcNew:'new postcard', toPostcard:'New postcard: <b>{name}</b>', pcShare:'Share postcard', pcIlu:'Illustration: Stepyssey', pcMaking:'Making the postcard image…', pcShared:'Postcard saved as an image', pcErr:'Could not make the postcard image. Try again with internet.', pcPhoto:'Photo: {a}, {l}, via', pcFound:'Discovered on {d}', pcNo:'Postcard no. {n}',
+  expBarStage:'stage {a}/{b}', expBarNext:'Next stop: {name} · {km} km', expBarLoc:'Show on map', expFxTitle:'Stage complete!', expFxPc:'Postcard unlocked', expSeePc2:'See the postcard', expFxOk:'Continue', expFiltAll:'All', expFiltAvail:'Available only', expSearch:'Search expedition…', expViewList:'List', expViewMap:'Map', expViewPass:'Passport', expNoMatch:'No expeditions match these filters.', expRewShort:'{xp} XP · {ac} AC', expLgOpen:'Available', expLgDone:'Completed', expLgGroup:'Group (tap to zoom in)', expLgLock:'Locked', expPassConts:'Continent emblems', expPassTitle:'Expeditions completed: {a} of {b}', expPassEmpty:'You have not completed any expedition yet. Each one you finish gets its stamp here.', expPassOn:'Completed on {d} · {km} km', expContDone:'Continent complete!', expContRew:'You completed every expedition in {c}. You earned {xp} XP, {ac} AC and the title "{t}".', expContTitles:'Continent titles', expContHint:'Complete every expedition in {c}', expTitle:'Expeditions', expLead:'Real walking routes with stages, stamps and exclusive postcards.', expLoading:'Loading expeditions…', expLvl1:'Easy', expLvl2:'Medium', expLvl3:'Hard', expKm:'{n} km', expStagesN:'{n} stages', expDoneOn:'completed on {d}', expActive:'in progress', expProg:'{a} of {b} km', expLockPrev:'Finish first: {name}', expLockOther:'Also finish the first part of another expedition chain', expStart:'Start expedition', expAbandon:'Abandon expedition', expAbandonAsk:'If you leave now you lose this expedition\'s progress and start from zero when you come back. Continue?', expSwitchAsk:'You already have an active expedition ({name}). If you start another you lose that one\'s progress and start from zero if you return to it. Continue?', expConfirm:'Yes, continue', expStages:'Stages and stamps', expPois:'Points of interest', expPoiLocked:'To discover', expLgPoiOn:'Discovered', expLgPoiOff:'To discover', expLgMe:'You', expPinHint:'Tap a pin to see the point of interest.', expPostcards:'Exclusive postcards: {a} of {b}', expRewTxt:'Rewards: {xp} XP, {ac} AC, the title "{t}", the souvenir "{s}" and a legendary postcard.', expRewDone:'You earned {xp} XP, {ac} AC and the title "{t}".', expFinTitle:'Expedition complete', expSeePc:'See the legendary postcard', expTitlesH:'Expedition titles', kExp:'Expedition', toExpStage:'Stage complete: <b>{name}</b>. New stamp and postcard', toExpPoi:'Point of interest: <b>{name}</b>', toExpDone:'Expedition complete: <b>{name}</b>!', collPostcards:'Postcards', pcLead:'You earn a postcard when you discover a place. Photos come from Wikimedia Commons, credited on the back; places without a photo get an in-game illustration.', pcNone:'No postcards yet. Discover capitals, monuments and national selection places.', pcLoading:'Loading postcards…', pcTotal:'{n} postcards', pcTotal1:'1 postcard', pcGreet:'Greetings from {name}', pcNew:'new postcard', toPostcard:'New postcard: <b>{name}</b>', pcShare:'Share postcard', pcIlu:'Illustration: Stepyssey', pcMaking:'Making the postcard image…', pcShared:'Postcard saved as an image', pcErr:'Could not make the postcard image. Try again with internet.', pcPhoto:'Photo: {a}, {l}, via', pcFound:'Discovered on {d}', pcNo:'Postcard no. {n}',
   rar0:'Common', rar1:'Uncommon', rar2:'Rare', rar3:'Epic', rar4:'Legendary',
   collSouv:'Souvenirs', svLead:'Every country has its own souvenir (the most visited have two). It is only sold there: travel to the country and buy it with Atlas Coins.', svTotal:'{a} of {b} souvenirs', svIn:'Sold in: {name}', svBuy:'Buy for {n} AC', svShort:'{n} AC short', svOwned:'Bought on {d}', svShop:'SOUVENIR SHOP', svHere:'On sale here, in {name}', toSouv:'You bought: <b>{name}</b> · −{n} AC', toShop:'Souvenir shop: <b>{name}</b> on sale for {n} AC', toShop2:'Souvenir shop: <b>{name}</b> on sale', evSouv:'Souvenir bought: {name}',
   acCollect:'Collection', aPostcards:'Mail carrier', aPostcardsD:'Collect {n} postcards', aSouvenirs:'Full suitcase', aSouvenirsD:'Buy {n} souvenirs',
@@ -2204,7 +2207,7 @@ function stampFx(cc) {
 }
 
 /* ---- Folhas: passaporte, coleções, diário, definições ---- */
-var openTab = 'map', resetArmed = false, SUBS = ['ach', 'diary', 'stats', 'titles', 'desk', 'settings'];
+var openTab = 'map', resetArmed = false, SUBS = ['ach', 'diary', 'stats', 'titles', 'desk', 'miss', 'settings'];
 function showTab(tab) {
   openTab = tab; resetArmed = false;
   var btns = document.querySelectorAll('.tabs button');
@@ -2219,22 +2222,46 @@ function showTab(tab) {
 function renderSheet() {
   var body = el('sheetBody'), title = el('sheetTitle');
   body.className = 'sheet-body' + (openTab === 'passport' ? ' guilloche' : '');
-  if (openTab === 'passport') { title.textContent = t('passTitle'); body.innerHTML = passportHtml(); var sb = body.querySelectorAll('.stampbtn, button.slot'); for (var si = 0; si < sb.length; si++) sb[si].onclick = function () { openCountry(this.getAttribute('data-cc')); }; el('btnCover').onclick = el('btnPid').onclick = openPassportEdit; }
-  else if (openTab === 'collections') { title.textContent = t('collTitle'); body.innerHTML = collectionsHtml(); var cvb = body.querySelectorAll('.cseg button'); for (var ci = 0; ci < cvb.length; ci++) cvb[ci].onclick = function () { collView = this.getAttribute('data-cv'); renderSheet(); }; var tsb = body.querySelectorAll('.tkshare'); for (var ti = 0; ti < tsb.length; ti++) tsb[ti].onclick = function () { shareTicket(+this.getAttribute('data-n')); }; bindShop(body); var pcb = body.querySelectorAll('[data-pc]'); for (var pi = 0; pi < pcb.length; pi++) pcb[pi].onclick = function () { openPostcard(this.getAttribute('data-pc')); }; }
+  if (openTab === 'passport') { title.textContent = t('passTitle'); body.innerHTML = passportHtml(); bindAcc(body); var sb = body.querySelectorAll('.stampbtn, button.slot'); for (var si = 0; si < sb.length; si++) sb[si].onclick = function () { openCountry(this.getAttribute('data-cc')); }; el('btnCover').onclick = el('btnPid').onclick = openPassportEdit; }
+  else if (openTab === 'collections') { title.textContent = t('collTitle'); body.innerHTML = collectionsHtml(); var cvb = body.querySelectorAll('.cseg button'); for (var ci = 0; ci < cvb.length; ci++) cvb[ci].onclick = function () { collView = this.getAttribute('data-cv'); renderSheet(); }; var tsb = body.querySelectorAll('.tkshare'); for (var ti = 0; ti < tsb.length; ti++) tsb[ti].onclick = function () { shareTicket(+this.getAttribute('data-n')); }; bindShop(body); bindAcc(body); bindSvFilters(body); var pcb = body.querySelectorAll('[data-pc]'); for (var pi = 0; pi < pcb.length; pi++) pcb[pi].onclick = function () { openPostcard(this.getAttribute('data-pc')); }; }
   else if (openTab === 'explore') { title.textContent = t('exploreTitle'); body.innerHTML = exploreHtml(); bindShop(body); bindExp(body); }
-  else if (openTab === 'profile') { title.textContent = t('profileTitle'); body.innerHTML = profileHtml(); el('btnOpenSet').onclick = el('btnGear').onclick = function () { showTab('settings'); }; el('btnAch').onclick = function () { showTab('ach'); }; el('btnEdit').onclick = openPassportEdit; el('btnPass').onclick = function () { showTab('passport'); }; el('btnDiary').onclick = function () { showTab('diary'); }; el('btnStats').onclick = function () { showTab('stats'); }; el('btnTitles').onclick = function () { showTab('titles'); }; el('btnDesk').onclick = function () { showTab('desk'); }; }
+  else if (openTab === 'profile') { title.textContent = t('profileTitle'); body.innerHTML = profileHtml(); el('btnOpenSet').onclick = el('btnGear').onclick = function () { showTab('settings'); }; el('btnAch').onclick = function () { showTab('ach'); }; el('btnEdit').onclick = openPassportEdit; el('btnPass').onclick = function () { showTab('passport'); }; el('btnMiss').onclick = function () { showTab('miss'); }; el('btnDiary').onclick = function () { showTab('diary'); }; el('btnStats').onclick = function () { showTab('stats'); }; el('btnTitles').onclick = function () { showTab('titles'); }; el('btnDesk').onclick = function () { showTab('desk'); }; }
+  else if (openTab === 'miss') { title.textContent = t('pfMiss'); body.innerHTML = subBack() + '<div class="coll">' + missionsHtml() + dayStatsTiles() + '</div>'; el('subBack').onclick = function () { showTab('profile'); }; }
   else if (openTab === 'desk') { title.textContent = t('pfDesk'); body.innerHTML = deskHtml(); bindDesk(body); }
   else if (openTab === 'ach') { title.textContent = t('achTitle'); body.innerHTML = achHtml(); el('achBack').onclick = function () { showTab('profile'); }; var fb = body.querySelectorAll('.favbtn'); for (var fi = 0; fi < fb.length; fi++) fb[fi].onclick = function () { var y = body.scrollTop || el('sheetBody').scrollTop; toggleFav(this.getAttribute('data-fav')); renderSheet(); el('sheetBody').scrollTop = y; }; }
   else if (openTab === 'diary' || openTab === 'stats' || openTab === 'titles') { title.textContent = t(openTab === 'diary' ? 'pfDiary' : openTab === 'stats' ? 'pfDetail' : 'pfTitles'); body.innerHTML = openTab === 'diary' ? diaryHtml() : openTab === 'stats' ? detailHtml() : titlesHtml(); el('subBack').onclick = function () { showTab('profile'); }; if (openTab === 'titles') { var tl = body.querySelectorAll('li[data-ti]'); for (var ti = 0; ti < tl.length; ti++) { tl[ti].onclick = function () { setTitleSel(this.getAttribute('data-ti')); showTab('titles'); }; tl[ti].onkeydown = function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); this.click(); } }; } } }
   else if (openTab === 'settings') { title.textContent = t('setTitle'); body.innerHTML = settingsHtml(); bindSettings(); }
 }
+var ACC = {}; // acordeões: ACC[âmbito] = chave aberta ('-' = todos fechados; undefined = por defeito)
+function accSection(scope, key, title, cnt, pct, on, body) {
+  return '<section class="pc2' + (on ? ' open' : '') + '"><button type="button" class="pc2h" data-acc="' + scope + '|' + esc(key) + '" data-on="' + (on ? 1 : 0) + '" aria-expanded="' + on + '"><b>' + title + '</b><span>' + cnt + '</span><em>›</em>' + (pct == null ? '' : '<span class="pb"><i style="width:' + Math.round(pct) + '%"></i></span>') + '</button>' + (on ? body : '') + '</section>';
+}
+function bindAcc(body) {
+  var b = body.querySelectorAll('.pc2h[data-acc]');
+  for (var i = 0; i < b.length; i++) b[i].onclick = function () {
+    var p = this.getAttribute('data-acc').split('|'), y = body.scrollTop; ACC[p[0]] = this.getAttribute('data-on') === '1' ? '-' : p.slice(1).join('|'); renderSheet(); body.scrollTop = y;
+  };
+}
 function passportHtml() {
   var found = Object.keys(S.countries).sort(function (a, b) { return S.countries[a].at - S.countries[b].at; });
   var rest = A2.filter(function (cc) { return !S.countries[cc]; }).sort(function (a, b) { return countryName(a).localeCompare(countryName(b), locale()); });
-  var h = passportTopHtml(found);
-  h += '<p class="lead">' + esc(t('passLead')) + '</p><div class="stamps">';
-  found.forEach(function (cc) { h += '<button type="button" class="stampbtn" data-cc="' + cc + '">' + stampHtml(cc, S.countries[cc].at) + '</button>'; });
-  rest.forEach(function (cc) { h += '<button type="button" class="slot" data-cc="' + cc + '">' + esc(countryName(cc)) + '</button>'; });
+  var h = passportTopHtml(found) + '<p class="lead">' + esc(t('passLead')) + '</p>';
+  function grid(fl, rl) {
+    var g = '<div class="pstamps">';
+    fl.forEach(function (cc) { g += '<button type="button" class="stampbtn" data-cc="' + cc + '">' + stampHtml(cc, S.countries[cc].at) + '</button>'; });
+    rl.forEach(function (cc) { g += '<button type="button" class="slot" data-cc="' + cc + '">' + esc(countryName(cc)) + '</button>'; });
+    return g + '</div>';
+  }
+  if (!CINFO) return h + grid(found, rest);
+  var keys = CONT6.concat(['']), by = {}, best = '', bn = -1; keys.forEach(function (k) { by[k] = { f: [], r: [] }; });
+  found.forEach(function (cc) { var k = cont6(cc) || ''; by[k].f.push(cc); }); rest.forEach(function (cc) { var k = cont6(cc) || ''; by[k].r.push(cc); });
+  keys.forEach(function (k) { if (by[k].f.length > bn) { bn = by[k].f.length; best = k; } });
+  var open = ACC.pass === undefined ? (bn > 0 ? best : '-') : ACC.pass, en = S.lang === 'en';
+  h += '<div class="pconts2">';
+  keys.forEach(function (k) {
+    var g = by[k], n = g.f.length + g.r.length; if (!n) return;
+    h += accSection('pass', k, esc(EXP_CT[k] ? EXP_CT[k][en ? 1 : 0] : t('expOther')), g.f.length + '/' + n, g.f.length / n * 100, open === k, grid(g.f, g.r));
+  });
   return h + '</div>';
 }
 function collSection(titleKey, list, store) {
@@ -2276,8 +2303,13 @@ function ticketsHtml() {
   var rt = rideTrips(), h = '<p class="lead">' + esc(t('tkLead')) + '</p>';
   if (!rt.length) return h + '<p class="note">' + esc(t('tkNone')) + '</p>';
   var by = {}, tot = 0; rt.forEach(function (x) { by[x.mode] = (by[x.mode] || 0) + 1; tot += x.km; });
-  h += '<div class="tkchips"><span>' + esc(t(rt.length === 1 ? 'tkTotal1' : 'tkTotal', { n: rt.length, km: km(tot * 1000) })) + '</span>' + ['plane', 'train', 'boat', 'bus', 'car'].filter(function (m) { return by[m]; }).map(function (m) { return '<span>' + esc(modeWord(m)) + ' ' + by[m] + '</span>'; }).join('') + '</div>';
-  for (var i = rt.length - 1; i >= 0; i--) h += ticketHtml(rt[i], i + 1);
+  h += '<div class="tkchips"><span>' + esc(t(rt.length === 1 ? 'tkTotal1' : 'tkTotal', { n: rt.length, km: km(tot * 1000) })) + '</span></div>';
+  var modes = ['plane', 'train', 'boat', 'bus', 'car'].filter(function (m) { return by[m]; }), last = rt[rt.length - 1].mode;
+  var open = ACC.tk === undefined ? last : ACC.tk;
+  modes.forEach(function (m) {
+    var body = ''; for (var i = rt.length - 1; i >= 0; i--) if (rt[i].mode === m) body += ticketHtml(rt[i], i + 1);
+    h += accSection('tk', m, esc(modeWord(m)), String(by[m]), null, open === m, '<div class="pcbody">' + body + '</div>');
+  });
   return h;
 }
 function wrapText(cx, txt, x, y, w, lh, maxLines) { // devolve a altura usada
@@ -2497,9 +2529,16 @@ function postcardsHtml() {
   if (!POSTAIS || !worldLoaded) return h + '<p class="note">' + esc(t('pcLoading')) + '</p>';
   var ids = pcList(); if (!ids.length) return h + '<p class="note">' + esc(t('pcNone')) + '</p>';
   var by = [0, 0, 0, 0, 0]; ids.forEach(function (id) { by[pcE(id)[3]]++; });
-  h += '<div class="tkchips"><span>' + esc(t(ids.length === 1 ? 'pcTotal1' : 'pcTotal', { n: ids.length })) + '</span>' + [4, 3, 2, 1, 0].filter(function (r) { return by[r]; }).map(function (r) { return '<span>' + esc(t('rar' + r)) + ' ' + by[r] + '</span>'; }).join('') + '</div><div class="pcgrid">';
-  ids.slice(0, 80).forEach(function (id) { h += '<button type="button" data-pc="' + esc(id) + '">' + pcFront(id, 330) + '</button>'; });
-  return h + '</div>';
+  h += '<div class="tkchips"><span>' + esc(t(ids.length === 1 ? 'pcTotal1' : 'pcTotal', { n: ids.length })) + '</span>' + [4, 3, 2, 1, 0].filter(function (r) { return by[r]; }).map(function (r) { return '<span>' + esc(t('rar' + r)) + ' ' + by[r] + '</span>'; }).join('');
+  h += '</div>';
+  var grp = {}, order = [], en = S.lang === 'en';
+  ids.forEach(function (id) { var q = pcQ(id), k = (q && q.cc) || ''; if (!grp[k]) { grp[k] = []; order.push(k); } grp[k].push(id); });
+  var open = ACC.pc === undefined ? order[0] : ACC.pc;
+  order.forEach(function (k) {
+    var body = '<div class="pcgrid">' + grp[k].slice(0, 120).map(function (id) { return '<button type="button" data-pc="' + esc(id) + '">' + pcFront(id, 330) + '</button>'; }).join('') + '</div>';
+    h += accSection('pc', k, k ? esc(flagOf(k) + ' ' + countryName(k)) : esc(t('kExp')), String(grp[k].length), null, open === k, body);
+  });
+  return h;
 }
 function shareBlob(cv, file, okKey, errKey, tag) {
   try { cv.toBlob(function (b) {
@@ -2671,9 +2710,27 @@ function shopHtml() { // cartão da loja do país onde o jogador está (vazio se
   });
   return h;
 }
+var SV_UI = { st: 'all', ct: '' };
+function svFilterHtml() {
+  var en = S.lang === 'en', h = '<div class="svf" id="svf"><div class="svfr">' + [['all', 'svfAll'], ['own', 'svfOwn'], ['todo', 'svfTodo']].map(function (x) { return '<button type="button" data-svf="st|' + x[0] + '" class="' + (SV_UI.st === x[0] ? 'on' : '') + '">' + esc(t(x[1])) + '</button>'; }).join('') + '</div>';
+  if (CINFO) h += '<div class="svfr">' + [''].concat(CONT6).map(function (k) { return '<button type="button" data-svf="ct|' + k + '" class="' + (SV_UI.ct === k ? 'on' : '') + '">' + esc(k ? EXP_CT[k][en ? 1 : 0] : t('svfAllC')) + '</button>'; }).join('') + '</div>';
+  return h + '</div>';
+}
+function bindSvFilters(body) {
+  var b = body.querySelectorAll('[data-svf]');
+  for (var i = 0; i < b.length; i++) b[i].onclick = function () { var p = this.getAttribute('data-svf').split('|'), y = body.scrollTop; SV_UI[p[0]] = p[1]; renderSheet(); body.scrollTop = y; };
+}
+function svMatch(v) {
+  var own = svOwned(v[0]);
+  if (SV_UI.st === 'own' && !own) return false; if (SV_UI.st === 'todo' && own) return false;
+  if (SV_UI.ct && cont6(v[1]) !== SV_UI.ct) return false;
+  return true;
+}
 function souvenirsHtml() {
-  var cc = hereCc(), h = '<p class="lead">' + esc(t('svLead')) + '</p>' + shopHtml() + '<div class="tkchips"><span>' + esc(t('svTotal', { a: svCount(), b: SOUV.length })) + '</span></div><div class="svgrid">';
-  SOUV.slice().sort(function (a, b) { return (svOwned(b[0]) ? 1 : 0) - (svOwned(a[0]) ? 1 : 0) || (b[1] === cc ? 1 : 0) - (a[1] === cc ? 1 : 0); }).forEach(function (v) {
+  var cc = hereCc(), list = SOUV.filter(svMatch), h = '<p class="lead">' + esc(t('svLead')) + '</p>' + shopHtml() + '<div class="tkchips"><span>' + esc(t('svTotal', { a: svCount(), b: SOUV.length })) + '</span></div>' + svFilterHtml();
+  if (!list.length) return h + '<p class="note">' + esc(t('svfNone')) + '</p>';
+  h += '<div class="svgrid">';
+  list.slice().sort(function (a, b) { return (svOwned(b[0]) ? 1 : 0) - (svOwned(a[0]) ? 1 : 0) || (b[1] === cc ? 1 : 0) - (a[1] === cc ? 1 : 0); }).forEach(function (v) {
     var own = svOwned(v[0]);
     h += '<div class="sv ' + (own ? 'own' : 'lock') + (v[1] === cc && !own ? ' here' : '') + '"><img loading="lazy" alt="" src="' + svImg(v) + '"><b>' + esc(svName(v)) + '</b>' +
       (own ? '<span>' + flagOf(v[1]) + ' ' + esc(dateStr(S.sv[v[0]])) + '</span>' : '<span>' + flagOf(v[1]) + ' ' + esc(countryName(v[1])) + '</span>' + (v[5] ? '<span class="pr">' + esc(t('expTitle')) + '</span>' : '<span class="pr">' + nf(svPrice(v)) + ' AC</span>')) + '</div>';
@@ -2946,35 +3003,95 @@ function expOrder(l) { return l.filter(function (e) { return S.exp && S.exp.id =
 function expListHtml() {
   var all = EXPS.filter(expMatch); if (!all.length) return '<p class="note">' + esc(t('expNoMatch')) + '</p>';
   if (!CINFO) return '<div class="explist">' + expOrder(all).map(expCardHtml).join('') + '</div>';
-  var en = S.lang === 'en', out = '';
-  ['EU', 'AF', 'AS', 'NA', 'SA', 'OC', ''].forEach(function (k) {
+  var en = S.lang === 'en', out = '', keys = ['EU', 'AF', 'AS', 'NA', 'SA', 'OC', ''], filt = !!(EXP_UI.lvl || EXP_UI.avail || String(EXP_UI.q || '').trim());
+  var open = ACC.exp;
+  if (open === undefined) { // por defeito: o continente da expedição ativa ou o primeiro com expedições disponíveis
+    var ae = S.exp && expById(S.exp.id); open = ae ? (expContOf(ae) || '') : '-';
+    if (open === '-') keys.forEach(function (k) { if (open === '-' && all.some(function (e) { return (expContOf(e) || '') === k && !expDone(e.id) && !expLock(e); })) open = k; });
+  }
+  keys.forEach(function (k) {
     var tot = EXPS.filter(function (e) { return (expContOf(e) || '') === k; }), l = all.filter(function (e) { return (expContOf(e) || '') === k; }); if (!l.length) return;
     var f = tot.filter(function (e) { return expDone(e.id); }).length;
-    out += '<h4 class="expc"><span>' + esc(EXP_CT[k] ? EXP_CT[k][en ? 1 : 0] : t('expOther')) + (k && S.expCont && S.expCont[k] ? ' ★' : '') + '</span><small>' + f + '/' + tot.length + '</small></h4><div class="explist">' + expOrder(l).map(expCardHtml).join('') + '</div>';
+    out += accSection('exp', k, esc(EXP_CT[k] ? EXP_CT[k][en ? 1 : 0] : t('expOther')) + (k && S.expCont && S.expCont[k] ? ' ★' : ''), f + '/' + tot.length, tot.length ? f / tot.length * 100 : 0, filt || open === k, '<div class="explist pcbody">' + expOrder(l).map(expCardHtml).join('') + '</div>');
   });
   return out;
 }
 function expStateOf(e) { return S.exp && S.exp.id === e.id ? 'act' : expDone(e.id) ? 'done' : expLock(e) ? 'lock' : 'open'; }
-var EXP_WCV = null;
+var EXP_WV = { z: 1, cx: 0.5, cy: 0.5 }, WZMAX = 14, WK = 138 / 360, wRaf = 0; // vista do mapa-mundo: centro em fração (nx, ny) e zoom
 function expWorldHtml() {
-  var l = EXPS.filter(expMatch), z = EXP_UI.z;
-  var pins = l.map(function (e) { var p = e.rota[0], x = (p[0] + 180) / 360 * 100, y = (80 - p[1]) / 138 * 100; return '<button type="button" class="wpin ' + expStateOf(e) + '" data-exp="' + e.id + '" style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%" aria-label="' + esc(expName(e)) + '" title="' + esc(expName(e)) + '"></button>'; }).join('');
-  return '<div class="wzoom"><button type="button" data-wz="-1" aria-label="-">−</button><button type="button" data-wz="1" aria-label="+">+</button></div><div class="wscroll"><div class="wmap" style="width:' + (z * 100) + '%"><canvas id="wcv" width="720" height="276"></canvas>' + pins + '</div></div>' +
-    '<div class="wleg"><span><i style="background:#e0902f"></i>' + esc(t('expLgOpen')) + '</span><span><i style="background:#2f6fe0"></i>' + esc(t('expActive')) + '</span><span><i style="background:#2f9a62"></i>' + esc(t('expLgDone')) + '</span><span><i style="background:#8a94a8"></i>' + esc(t('expLgLock')) + '</span></div>';
+  return '<div class="wzoom"><button type="button" data-wz="-1" aria-label="-">−</button><button type="button" data-wz="1" aria-label="+">+</button></div><div class="wview" id="wview"><canvas id="wcv"></canvas><div id="wpins"></div></div>' +
+    '<div class="wleg"><span><i style="background:#e0902f"></i>' + esc(t('expLgOpen')) + '</span><span><i style="background:#2f6fe0"></i>' + esc(t('expActive')) + '</span><span><i style="background:#2f9a62"></i>' + esc(t('expLgDone')) + '</span><span><i style="background:#8a94a8"></i>' + esc(t('expLgLock')) + '</span><span><i class="wb"></i>' + esc(t('expLgGroup')) + '</span></div>';
 }
-function expDrawWorld() {
-  var cv = el('wcv'); if (!cv) return; var x = cv.getContext('2d'); if (!x) return;
-  if (!EXP_WCV) {
-    EXP_WCV = document.createElement('canvas'); EXP_WCV.width = 720; EXP_WCV.height = 276; var c = EXP_WCV.getContext('2d');
-    c.fillStyle = '#cfe3ee'; c.fillRect(0, 0, 720, 276);
+function wClamp(W, H) {
+  var v = EXP_WV; v.z = Math.max(1, Math.min(WZMAX, v.z)); var hx = 0.5 / v.z, hy = (H / 2) / (v.z * W * WK);
+  v.cx = Math.max(hx, Math.min(1 - hx, v.cx)); v.cy = hy >= 0.5 ? 0.5 : Math.max(hy, Math.min(1 - hy, v.cy));
+}
+function wDims() { var vw = el('wview'); if (!vw) return null; var r = vw.getBoundingClientRect(); return r.width ? { r: r, W: r.width, H: r.height } : null; }
+function wZoomAt(f, mx, my) { // zoom por f, mantendo o ponto (mx,my) em px do ecrã onde está
+  var d = wDims(); if (!d) return; var v = EXP_WV, nx0 = v.cx + (mx - d.W / 2) / (d.W * v.z), ny0 = v.cy + (my - d.H / 2) / (d.W * v.z * WK);
+  v.z *= f; v.z = Math.max(1, Math.min(WZMAX, v.z)); v.cx = nx0 - (mx - d.W / 2) / (d.W * v.z); v.cy = ny0 - (my - d.H / 2) / (d.W * v.z * WK); wClamp(d.W, d.H); wRender();
+}
+function wFocus(m) { // aproxima o mapa a um grupo de expedições
+  var d = wDims(); if (!d) return; var v = EXP_WV, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  m.forEach(function (e) { var p = e.rota[0]; x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+  var dx = Math.max(x1 - x0, 0.3), dy = Math.max(y1 - y0, 0.3), zf = 0.55 * Math.min(360 / dx, d.H * 360 / (d.W * dy));
+  v.z = Math.max(v.z * 1.8, Math.min(WZMAX, zf)); v.cx = ((x0 + x1) / 2 + 180) / 360; v.cy = (80 - (y0 + y1) / 2) / 138; wClamp(d.W, d.H); wRender();
+}
+function wRender() {
+  var d = wDims(), cv = el('wcv'), pn = el('wpins'); if (!d || !cv || !pn) return; var W = d.W, H = d.H, v = EXP_WV; wClamp(W, H);
+  var dpr = Math.min(2, window.devicePixelRatio || 1), pw = Math.round(W * dpr), ph = Math.round(H * dpr); if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+  var c = cv.getContext('2d'); if (c) {
+    var sx = W * v.z * dpr, sy = sx * WK, ox = (0.5 - v.cx * v.z) * W * dpr, oy = H / 2 * dpr - v.cy * sy;
+    c.fillStyle = '#cfe3ee'; c.fillRect(0, 0, pw, ph);
     if (countriesGeo) {
-      c.fillStyle = '#efe6cc'; c.strokeStyle = '#bfae80'; c.lineWidth = 0.6;
-      var P = function (pt) { return [(pt[0] + 180) / 360 * 720, (80 - pt[1]) / 138 * 276]; };
-      var ring = function (r) { r.forEach(function (pt, i) { var q = P(pt); if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); }); c.closePath(); };
-      countriesGeo.features.forEach(function (f) { var g = f.geometry; if (!g) return; c.beginPath(); if (g.type === 'Polygon') g.coordinates.forEach(ring); else if (g.type === 'MultiPolygon') g.coordinates.forEach(function (pl) { pl.forEach(ring); }); c.fill('evenodd'); c.stroke(); });
-    } else { c.strokeStyle = 'rgba(0,0,0,.08)'; for (var gx = 0; gx <= 720; gx += 60) { c.beginPath(); c.moveTo(gx, 0); c.lineTo(gx, 276); c.stroke(); } for (var gy = 0; gy <= 276; gy += 46) { c.beginPath(); c.moveTo(0, gy); c.lineTo(720, gy); c.stroke(); } EXP_WCV._empty = 1; }
+      c.fillStyle = '#efe6cc'; c.strokeStyle = '#bfae80'; c.lineWidth = Math.max(0.5, 0.6 * dpr);
+      var xa = v.cx - 0.5 / v.z, xb = v.cx + 0.5 / v.z, ya = v.cy - (H / 2) / (v.z * W * WK), yb = v.cy + (H / 2) / (v.z * W * WK);
+      var ring = function (r) { for (var i = 0; i < r.length; i++) { var X = ((r[i][0] + 180) / 360) * sx + ox, Y = ((80 - r[i][1]) / 138) * sy + oy; if (i) c.lineTo(X, Y); else c.moveTo(X, Y); } c.closePath(); };
+      countriesGeo.features.forEach(function (f) {
+        var g = f.geometry; if (!g) return;
+        if (!f._wb) { var b = [1e9, 1e9, -1e9, -1e9]; (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).forEach(function (pl) { pl[0].forEach(function (p) { b[0] = Math.min(b[0], p[0]); b[1] = Math.min(b[1], p[1]); b[2] = Math.max(b[2], p[0]); b[3] = Math.max(b[3], p[1]); }); }); f._wb = [(b[0] + 180) / 360, (80 - b[3]) / 138, (b[2] + 180) / 360, (80 - b[1]) / 138]; }
+        if (f._wb[2] < xa || f._wb[0] > xb || f._wb[3] < ya || f._wb[1] > yb) return;
+        c.beginPath(); if (g.type === 'Polygon') g.coordinates.forEach(ring); else g.coordinates.forEach(function (pl) { pl.forEach(ring); }); c.fill('evenodd'); c.stroke();
+      });
+    } else { c.strokeStyle = 'rgba(0,0,0,.08)'; for (var gx = 0; gx <= 360; gx += 30) { var X0 = ((gx) / 360) * sx + ox; c.beginPath(); c.moveTo(X0, 0); c.lineTo(X0, ph); c.stroke(); } }
   }
-  if (EXP_WCV._empty && countriesGeo) EXP_WCV = null, expDrawWorld(); else x.drawImage(EXP_WCV, 0, 0);
+  var rk = { act: 0, open: 1, done: 2, lock: 3 }, pts = EXPS.filter(expMatch).map(function (e) { var p = e.rota[0]; return { e: e, st: expStateOf(e), x: (((p[0] + 180) / 360) - v.cx) * v.z * W + W / 2, y: ((80 - p[1]) / 138 - v.cy) * v.z * W * WK + H / 2 }; })
+    .filter(function (q) { return q.x > -30 && q.x < W + 30 && q.y > -30 && q.y < H + 30; }).sort(function (a, b) { return rk[a.st] - rk[b.st]; });
+  var R = v.z >= WZMAX - 0.01 ? 0 : 24, cl = [];
+  pts.forEach(function (q) { for (var i = 0; i < cl.length; i++) { var k = cl[i]; if (Math.hypot(k.x - q.x, k.y - q.y) < R) { k.m.push(q); k.x = (k.x * (k.m.length - 1) + q.x) / k.m.length; k.y = (k.y * (k.m.length - 1) + q.y) / k.m.length; return; } } cl.push({ x: q.x, y: q.y, m: [q] }); });
+  pn.innerHTML = cl.map(function (k, i) {
+    var pos = 'left:' + k.x.toFixed(1) + 'px;top:' + k.y.toFixed(1) + 'px';
+    if (k.m.length === 1) { var e = k.m[0].e; return '<button type="button" class="wpin ' + k.m[0].st + '" data-exp="' + e.id + '" style="' + pos + '" aria-label="' + esc(expName(e)) + '" title="' + esc(expName(e)) + '"></button>'; }
+    return '<button type="button" class="wbub' + (k.m.some(function (q) { return q.st === 'act'; }) ? ' act' : '') + '" data-wb="' + i + '" style="' + pos + '" aria-label="' + k.m.length + '">' + k.m.length + '</button>';
+  }).join('');
+  var b = pn.querySelectorAll('[data-exp]'); for (var i = 0; i < b.length; i++) b[i].onclick = function () { expOpenDetail(this.getAttribute('data-exp')); };
+  var bb = pn.querySelectorAll('[data-wb]'); for (var j = 0; j < bb.length; j++) bb[j].onclick = function () { wFocus(cl[+this.getAttribute('data-wb')].m.map(function (q) { return q.e; })); };
+}
+function wSched() { if (!wRaf) wRaf = requestAnimationFrame(function () { wRaf = 0; wRender(); }); }
+function expDrawWorld() {
+  var vw = el('wview'); if (!vw) return;
+  var ps = {}, last = null, moved = 0, tgt = null;
+  function ks() { return Object.keys(ps); }
+  function mid() { var k = ks(), a = ps[k[0]], b = ps[k[1]]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) }; }
+  vw.onpointerdown = function (e) {
+    try { vw.setPointerCapture(e.pointerId); } catch (x) {} ps[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (ks().length === 1) { moved = 0; tgt = e.target; last = null; } else { moved = 99; last = mid(); }
+  };
+  vw.onpointermove = function (e) {
+    var p = ps[e.pointerId]; if (!p) return; var d = wDims(); if (!d) return; var dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; var v = EXP_WV;
+    if (ks().length === 1) { moved += Math.abs(dx) + Math.abs(dy); v.cx -= dx / (d.W * v.z); v.cy -= dy / (d.W * v.z * WK); wClamp(d.W, d.H); wSched(); }
+    else if (ks().length === 2 && last) {
+      var m = mid(), f = last.d > 0 ? m.d / last.d : 1, nx0 = v.cx + (last.x - d.r.left - d.W / 2) / (d.W * v.z), ny0 = v.cy + (last.y - d.r.top - d.H / 2) / (d.W * v.z * WK);
+      v.z = Math.max(1, Math.min(WZMAX, v.z * f)); v.cx = nx0 - (m.x - d.r.left - d.W / 2) / (d.W * v.z); v.cy = ny0 - (m.y - d.r.top - d.H / 2) / (d.W * v.z * WK); wClamp(d.W, d.H); last = m; wSched();
+    }
+  };
+  function up(e) {
+    if (!ps[e.pointerId]) return; delete ps[e.pointerId]; last = ks().length === 2 ? mid() : null;
+    if (!ks().length && moved < 8 && tgt && e.type === 'pointerup') { var b = tgt.closest ? tgt.closest('.wpin,.wbub') : null; if (b) b.click(); }
+  }
+  vw.onpointerup = up; vw.onpointercancel = up;
+  vw.addEventListener('wheel', function (e) { e.preventDefault(); var r = vw.getBoundingClientRect(); wZoomAt(e.deltaY < 0 ? 1.3 : 1 / 1.3, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  wRender();
 }
 function expEmblem(key, label, ink, on, k) { return expStamp(label, ink, on, k, key); }
 function expContStat(k) { var l = EXPS.filter(function (e) { return expContOf(e) === k; }); return { n: l.length, f: l.filter(function (e) { return expDone(e.id); }).length }; }
@@ -3047,9 +3164,9 @@ function expDoneCard(e, ck) {
   plan = null; tp = null; el('card').innerHTML = h; el('modal').hidden = false; el('expClose').onclick = closeModal; if (el('expPc')) el('expPc').onclick = function () { openPostcard(id); };
 }
 function bindExp(body) {
-  function pick(root) { var c = root.querySelectorAll('[data-exp]'); for (var i = 0; i < c.length; i++) c[i].onclick = function () { expOpenDetail(this.getAttribute('data-exp')); }; }
+  function pick(root) { var c = root.querySelectorAll('[data-exp]'); for (var i = 0; i < c.length; i++) c[i].onclick = function () { expOpenDetail(this.getAttribute('data-exp')); }; var ac = root.querySelectorAll('.pc2h[data-acc]'); for (var k = 0; k < ac.length; k++) ac[k].onclick = function () { var p = this.getAttribute('data-acc').split('|'); ACC[p[0]] = this.getAttribute('data-on') === '1' ? '-' : p.slice(1).join('|'); box(); }; }
   function box() { var b = el('explistbox'); if (!b) return; b.innerHTML = EXP_UI.view === 'map' ? expWorldHtml() : expListHtml(); pick(b); bindZoom(); if (EXP_UI.view === 'map') expDrawWorld(); }
-  function bindZoom() { var z = document.querySelectorAll('[data-wz]'); for (var i = 0; i < z.length; i++) z[i].onclick = function () { EXP_UI.z = Math.max(1, Math.min(5, EXP_UI.z + (+this.getAttribute('data-wz')))); box(); }; }
+  function bindZoom() { var z = document.querySelectorAll('[data-wz]'); for (var i = 0; i < z.length; i++) z[i].onclick = function () { var d = wDims(); if (d) wZoomAt(+this.getAttribute('data-wz') > 0 ? 1.7 : 1 / 1.7, d.W / 2, d.H / 2); }; }
   function filters() {
     var f = document.querySelectorAll('[data-fl]'); for (var i = 0; i < f.length; i++) f[i].onclick = function () { EXP_UI.lvl = +this.getAttribute('data-fl'); var a = document.querySelectorAll('[data-fl]'); for (var k = 0; k < a.length; k++) a[k].className = (+a[k].getAttribute('data-fl') === EXP_UI.lvl ? 'on' : ''); box(); };
     if (el('expAv')) el('expAv').onchange = function () { EXP_UI.avail = this.checked; box(); };
@@ -3061,7 +3178,7 @@ function bindExp(body) {
 }
 function expTitles() { var out = []; if (EXPS) EXPS.forEach(function (e) { if (expDone(e.id)) out.push(e.titulo[S.lang === 'en' ? 1 : 0]); }); return out; }
 
-function exploreHtml() { return shopHtml() + expSectionHtml() + missionsHtml() + dayStatsTiles(); }
+function exploreHtml() { return shopHtml() + expSectionHtml(); }
 function favAch() { // até 4 conquistas: as escolhidas, completadas com as mais recentes
   var out = [], fav = (S.fav || []).filter(function (id) { return S.ach && S.ach[id]; });
   fav.forEach(function (id) { var a = ACH.filter(function (x) { return x.id === id; })[0]; if (a && out.length < 4) out.push(a); });
@@ -3095,7 +3212,7 @@ function profileHtml() {
   h += '<div class="stats"><div><b>' + nf(S.steps) + '</b><span>' + esc(t('stSteps')) + '</span></div><div><b>' + km(S.totalM) + '</b><span>' + esc(t('stKm')) + '</span></div>' +
     '<div><b>' + nf(S.coins) + '</b><span>' + esc(t('stCoins')) + '</span></div><div><b>' + done + '</b><span>' + esc(t('stTrips')) + '</span></div>' +
     '<div><b>' + km(S.rideM) + '</b><span>' + esc(t('stRide')) + '</span></div><div><b>' + found.length + '</b><span>' + esc(t('stCountries')) + '</span></div></div>';
-  h += '<div class="pfmenu">' + [['btnDiary', 'pfDiary'], ['btnStats', 'pfDetail'], ['btnTitles', 'pfTitles'], ['btnOpenSet', 'pfSettings']].map(function (x) { return '<button type="button" id="' + x[0] + '"><span>' + esc(t(x[1])) + '</span><em>›</em></button>'; }).join('') + '</div>';
+  h += '<div class="pfmenu">' + [['btnMiss', 'pfMiss'], ['btnDiary', 'pfDiary'], ['btnStats', 'pfDetail'], ['btnTitles', 'pfTitles'], ['btnOpenSet', 'pfSettings']].map(function (x) { return '<button type="button" id="' + x[0] + '"><span>' + esc(t(x[1])) + '</span><em>›</em></button>'; }).join('') + '</div>';
   return h;
 }
 var DK_BG = [['wood', 'dkBgWood'], ['map', 'dkBgMap'], ['felt', 'dkBgFelt'], ['sky', 'dkBgSky'], ['night', 'dkBgNight']], DK_MAX = 30, dkSel = -1, dkTray = 'sv';
@@ -3565,6 +3682,7 @@ function boot() {
   for (var i = 0; i < adds.length; i++) adds[i].onclick = function () { addSteps(Number(this.getAttribute('data-add'))); };
   var tabs = document.querySelectorAll('.tabs button');
   for (var j = 0; j < tabs.length; j++) tabs[j].onclick = function () { var tb = this.getAttribute('data-tab'); showTab(openTab === tb && tb !== 'map' ? 'map' : tb); };
+  el('btnFinish').onclick = function () { if (S.travel) { completeTravel(); } else toast(esc(t('finishNone')), 'finnone'); }; // botão de teste: termina já a viagem de transporte
   el('btnAuto').onclick = toggleAuto;
   el('sheetClose').onclick = function () { showTab('map'); };
   el('btnPlan').onclick = function () { openPlanner(); };
@@ -3591,7 +3709,7 @@ function boot() {
   loadStages();
   if (!S.tut) openTutorial(); else if (!S.pos) openPlanner();
 }
-window.__passos = { dkDesk: dkDesk, setStamps: function (l) { STAMPS = {}; l.forEach(function (k) { STAMPS[k] = 1; }); }, expContOf: expContOf, expUI: EXP_UI, expStageFx: expStageFx, titleNow: titleNow, setTitleSel: setTitleSel, XT: XT, setExp: function (j) { EXPS = j.e || j; expRegister(); }, expStart: expStart, expAbandon: expAbandon, expAdd: expAdd, expLock: expLock, expById: expById, expIsDone: expDone, expOpenDetail: expOpenDetail, pcE: pcE, shareBlob: shareBlob, postcardCanvas: postcardCanvas, achForCover: achForCover, avatars: AVATARS, avOwned: avOwned, avNow: avNow, setAvatar: setAvatar, favAch: favAch, toggleFav: toggleFav, medalTotals: medalTotals, souv: SOUV, svPrice: svPrice, buySouvenir: buySouvenir, svHere: svHere, setPostais: function (j) { POSTAIS = j.p || j; return syncPostcards(); }, pcList: pcList, openPostcard: openPostcard, covers: COVERS, coverOwned: coverOwned, coverNow: coverNow, setCover: setCover, setExplorerName: setExplorerName, openPassportEdit: openPassportEdit, checkAch: checkAch, ach: ACH, achMetrics: achMetrics, achReward: achReward, contStats: contStats, enterCountry: enterCountry, xpv: XPV, rideTrips: rideTrips, ticketsHtml: ticketsHtml, levelOf: levelOf, xpFor: xpFor, titleOf: titleOf, gainXp: gainXp, retroXp: retroXp, setSelecao: function (j) { SEL = j.s || j; }, setInfo: function (j) { CINFO = j.i || j; }, selPlaces: selPlaces, openCountry: openCountry, checkDiamond: checkDiamond, isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, openPoi: openPoi, showArrival: showArrival, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
+window.__passos = { wView: EXP_WV, wRender: wRender, dkDesk: dkDesk, setStamps: function (l) { STAMPS = {}; l.forEach(function (k) { STAMPS[k] = 1; }); }, expContOf: expContOf, expUI: EXP_UI, expStageFx: expStageFx, titleNow: titleNow, setTitleSel: setTitleSel, XT: XT, setExp: function (j) { EXPS = j.e || j; expRegister(); }, expStart: expStart, expAbandon: expAbandon, expAdd: expAdd, expLock: expLock, expById: expById, expIsDone: expDone, expOpenDetail: expOpenDetail, pcE: pcE, shareBlob: shareBlob, postcardCanvas: postcardCanvas, achForCover: achForCover, avatars: AVATARS, avOwned: avOwned, avNow: avNow, setAvatar: setAvatar, favAch: favAch, toggleFav: toggleFav, medalTotals: medalTotals, souv: SOUV, svPrice: svPrice, buySouvenir: buySouvenir, svHere: svHere, setPostais: function (j) { POSTAIS = j.p || j; return syncPostcards(); }, pcList: pcList, openPostcard: openPostcard, covers: COVERS, coverOwned: coverOwned, coverNow: coverNow, setCover: setCover, setExplorerName: setExplorerName, openPassportEdit: openPassportEdit, checkAch: checkAch, ach: ACH, achMetrics: achMetrics, achReward: achReward, contStats: contStats, enterCountry: enterCountry, xpv: XPV, rideTrips: rideTrips, ticketsHtml: ticketsHtml, levelOf: levelOf, xpFor: xpFor, titleOf: titleOf, gainXp: gainXp, retroXp: retroXp, setSelecao: function (j) { SEL = j.s || j; }, setInfo: function (j) { CINFO = j.i || j; }, selPlaces: selPlaces, openCountry: openCountry, checkDiamond: checkDiamond, isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, openPoi: openPoi, showArrival: showArrival, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
   geo: { hav: hav, decodePolyline: decodePolyline, buildRoute: buildRoute, locate: locate, sliceRoute: sliceRoute, decimate: decimate, geomContains: geomContains },
   iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, travelPoint: travelPoint, saveNow: saveNow, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
   net: function () { return buildNet(); }, playerMode: function () { return playerMode; }, tmarkers: function () { return Object.keys(TM.mk).length; }, titems: function () { return transportItems(); }, openStop: openStop, setAirports: function (a) { AIRPORTS = a; NET = null; }, setBusSt: function (j) { BUSST = j ? j.s : null; NET = null; }, setRail: function (j) { RAIL = j ? makeRail(j) : false; NET = null; }, setRailLines: function (j) { RAIL_LINES = j.paths; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
