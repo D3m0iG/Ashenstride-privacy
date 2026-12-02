@@ -169,6 +169,7 @@ button.slot{background:none;font-family:inherit;width:100%}
 .ach .tx{flex:1;min-width:0}.ach .tx b{display:block;font-size:15px}.ach .tx span{display:block;font-size:13px;color:var(--muted)}
 .ach .rw{flex:none;font-size:12px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.35}
 .ach.done .rw{color:#237a57;font-weight:700}
+.ach.grp{cursor:pointer}.ach .tx b .chv{font-style:normal;display:inline-block;margin-left:6px;font-size:17px;color:var(--muted);transition:transform .18s}.ach.grp.open .chv{transform:rotate(90deg)}.achsub{margin:0 0 6px 14px;padding-left:10px;border-left:3px solid rgba(0,0,0,.1)}.achsub .ach .bd{width:46px;height:46px}
 .ach .t0{--tc:#b8763a}.ach .t1{--tc:#a9b1ba}.ach .t2{--tc:#d9a520}.ach .t3{--tc:#3aa6a0}.ach .t4{--tc:#6b4fd8}.ach .t5{--tc:#c2274b}
 .backrow{border:0;background:none;color:var(--ink);font-weight:700;font-size:14px;padding:4px 0 10px}
 
@@ -308,6 +309,7 @@ button.slot{background:none;font-family:inherit;width:100%}
 .cseg button{flex:1;border:1px solid var(--line,#d9d3c4);background:transparent;border-radius:999px;padding:8px 10px;font-weight:700;font-size:14px;color:var(--ink)}
 .cseg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .tkchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tkchips button{font:inherit;font-size:12.5px;border:0;border-radius:999px;padding:4px 10px;background:rgba(0,0,0,.06);color:var(--ink);font-variant-numeric:tabular-nums}.tkchips button.on{background:var(--ink);color:var(--paper)}
 .tkchips span{font-size:12.5px;border-radius:999px;padding:4px 9px;background:rgba(0,0,0,.06);font-variant-numeric:tabular-nums}
 .tkw{margin:0 0 16px}
 .tk{position:relative;container-type:inline-size;aspect-ratio:3/2;background-size:100% 100%;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(10,18,40,.18)}
@@ -365,7 +367,10 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 
 .modal{position:absolute;z-index:12;inset:0;background:rgba(15,22,44,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
 .modal[hidden]{display:none}
-.card{width:100%;max-width:440px;max-height:94%;overflow:auto;background:var(--paper);border-radius:18px;padding:18px 18px 16px;box-shadow:0 20px 50px rgba(10,18,40,.45)}
+.cardw{position:relative;width:100%;max-width:440px;max-height:94%;display:flex}
+.card{flex:1;min-width:0;overflow:auto;background:var(--paper);border-radius:18px;padding:18px 18px 16px;box-shadow:0 20px 50px rgba(10,18,40,.45)}
+.card>:first-child{padding-right:40px}
+.mx{position:absolute;z-index:3;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--rule);background:rgba(255,255,255,.94);display:grid;place-items:center;padding:0;color:var(--ink)}.mx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .card h2{margin:0 0 6px;font-size:25px;font-weight:800;letter-spacing:-.015em;line-height:1.1}
 @media (min-width:700px){.modal{align-items:center}}
 
@@ -465,7 +470,7 @@ img.coin{width:17px;height:17px;vertical-align:-4px;margin-right:5px}
     <div class="sheet-body" id="sheetBody"></div>
   </section>
 
-  <div id="modal" class="modal" hidden><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
+  <div id="modal" class="modal" hidden><div class="cardw"><button type="button" id="mX" class="mx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="card" id="card" role="dialog" aria-modal="true"></div></div></div>
   <div id="stampfx" hidden></div>
   <div id="discfx" hidden></div>
 </div>
@@ -925,6 +930,8 @@ function loadState() {
         for (k in base) if (!(k in o)) o[k] = base[k];
         for (k in base.settings) if (!(k in o.settings)) o.settings[k] = base.settings[k];
         if (!o.miss.c) o.miss.c = {}; if (!o.miss.t) o.miss.t = {};
+        if (o.sv && o.sv.galo) { if (!o.sv.pastel) o.sv.pastel = o.sv.galo; delete o.sv.galo; // o galo da loja passou a pastel de nata (o galo de Barcelos fica como prémio da expedição)
+          if (o.desk && o.desk.it) o.desk.it.forEach(function (x) { if (x.k === 'sv:galo') x.k = 'sv:pastel'; }); (o.log || []).forEach(function (e) { if (e.k === 'souv' && e.id === 'galo') e.id = 'pastel'; }); }
         return o;
       }
     }
@@ -1411,6 +1418,7 @@ function fmtDur(ms) {
   if (m >= 60) return t('hh', { h: Math.floor(m / 60), m: ('0' + (m % 60)).slice(-2) });
   return t('mm', { m: m });
 }
+function capF(x) { x = String(x || ''); return x.charAt(0).toUpperCase() + x.slice(1); }
 function modeWord(mode) { return t(mode === 'bus' ? 'modeBus' : mode === 'boat' ? 'modeBoat' : mode === 'train' ? 'modeTrain' : mode === 'car' ? 'modeCar' : 'modePlane'); }
 function mkOpt(mode, from, to, distM) { return { mode: mode, from: from, to: to, distM: distM, cost: tripCost(mode, distM), ms: tripMs(mode, distM) }; }
 function hubPlace(h, mode) { return { id: h.id, name: hubName(h), alt: h.q.pt + ' ' + (h.q.en || ''), pt: hubPt(h, mode).slice(), cc: h.cc }; } // com 'plane' ou 'train' o ponto é o aeroporto ou a estação
@@ -2064,6 +2072,7 @@ function renderStatic() {
   var nodes = document.querySelectorAll('[data-t]');
   for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute('data-t'));
   el('lbl1k').textContent = '+' + nf(1000); el('lbl10k').textContent = '+' + nf(10000);
+  el('mX').setAttribute('aria-label', t('close')); el('mX').title = t('close'); el('mX').onclick = closeModal;
   el('btnPlan').setAttribute('aria-label', t('aPlan')); el('btnPlan').title = t('aPlan');
   el('btnTransport').setAttribute('aria-label', t('tpTitle')); el('btnTransport').title = t('tpTitle');
   el('btnSettings').setAttribute('aria-label', t('aSettings')); el('btnSettings').title = t('aSettings');
@@ -2175,8 +2184,7 @@ function openCountry(cc, tab) {
     else { h += '<ul class="items">'; others.slice(0, 40).forEach(function (o) { h += '<li><span>' + esc(placeName(o.q)) + '</span><time>' + esc(dateStr(o.at)) + '</time></li>'; }); h += '</ul>'; }
     h += '</div>';
   }
-  h += '<button type="button" class="btn alt" id="cClose">' + esc(t('close')) + '</button>';
-  plan = null; tp = null; el('card').innerHTML = h; el('modal').hidden = false; el('cClose').onclick = closeModal; el('card').scrollTop = 0;
+  plan = null; tp = null; el('card').innerHTML = h; el('modal').hidden = false; el('card').scrollTop = 0;
   var tb = el('card').querySelectorAll('[data-ct]'); for (var i = 0; i < tb.length; i++) tb[i].onclick = function () { openCountry(cc, this.getAttribute('data-ct')); };
   var pb = el('card').querySelectorAll('[data-poi]'); for (var j = 0; j < pb.length; j++) pb[j].onclick = function () {
     var q = POI_BY_ID[this.getAttribute('data-poi')]; if (!q) return;
@@ -2223,13 +2231,13 @@ function renderSheet() {
   var body = el('sheetBody'), title = el('sheetTitle');
   body.className = 'sheet-body' + (openTab === 'passport' ? ' guilloche' : '');
   if (openTab === 'passport') { title.textContent = t('passTitle'); body.innerHTML = passportHtml(); bindAcc(body); var sb = body.querySelectorAll('.stampbtn, button.slot'); for (var si = 0; si < sb.length; si++) sb[si].onclick = function () { openCountry(this.getAttribute('data-cc')); }; el('btnCover').onclick = el('btnPid').onclick = openPassportEdit; }
-  else if (openTab === 'collections') { title.textContent = t('collTitle'); body.innerHTML = collectionsHtml(); var cvb = body.querySelectorAll('.cseg button'); for (var ci = 0; ci < cvb.length; ci++) cvb[ci].onclick = function () { collView = this.getAttribute('data-cv'); renderSheet(); }; var tsb = body.querySelectorAll('.tkshare'); for (var ti = 0; ti < tsb.length; ti++) tsb[ti].onclick = function () { shareTicket(+this.getAttribute('data-n')); }; bindShop(body); bindAcc(body); bindSvFilters(body); var pcb = body.querySelectorAll('[data-pc]'); for (var pi = 0; pi < pcb.length; pi++) pcb[pi].onclick = function () { openPostcard(this.getAttribute('data-pc')); }; }
+  else if (openTab === 'collections') { title.textContent = t('collTitle'); body.innerHTML = collectionsHtml(); var cvb = body.querySelectorAll('.cseg button'); for (var ci = 0; ci < cvb.length; ci++) cvb[ci].onclick = function () { collView = this.getAttribute('data-cv'); renderSheet(); }; var tsb = body.querySelectorAll('.tkshare'); for (var ti = 0; ti < tsb.length; ti++) tsb[ti].onclick = function () { shareTicket(+this.getAttribute('data-n')); }; bindShop(body); bindAcc(body); bindSvFilters(body); var prb = body.querySelectorAll('[data-pcr]'); for (var pri = 0; pri < prb.length; pri++) prb[pri].onclick = function () { var r = +this.getAttribute('data-pcr'), y = body.scrollTop; PC_UI.r = (PC_UI.r === r) ? -1 : r; delete ACC.pc; delete ACC.pcc; renderSheet(); body.scrollTop = y; }; var pcb = body.querySelectorAll('[data-pc]'); for (var pi = 0; pi < pcb.length; pi++) pcb[pi].onclick = function () { openPostcard(this.getAttribute('data-pc')); }; }
   else if (openTab === 'explore') { title.textContent = t('exploreTitle'); body.innerHTML = exploreHtml(); bindShop(body); bindExp(body); }
   else if (openTab === 'profile') { title.textContent = t('profileTitle'); body.innerHTML = profileHtml(); el('btnOpenSet').onclick = el('btnGear').onclick = function () { showTab('settings'); }; el('btnAch').onclick = function () { showTab('ach'); }; el('btnEdit').onclick = openPassportEdit; el('btnPass').onclick = function () { showTab('passport'); }; el('btnMiss').onclick = function () { showTab('miss'); }; el('btnDiary').onclick = function () { showTab('diary'); }; el('btnStats').onclick = function () { showTab('stats'); }; el('btnTitles').onclick = function () { showTab('titles'); }; el('btnDesk').onclick = function () { showTab('desk'); }; }
   else if (openTab === 'miss') { title.textContent = t('pfMiss'); body.innerHTML = subBack() + '<div class="coll">' + missionsHtml() + dayStatsTiles() + '</div>'; el('subBack').onclick = function () { showTab('profile'); }; }
   else if (openTab === 'desk') { title.textContent = t('pfDesk'); body.innerHTML = deskHtml(); bindDesk(body); }
-  else if (openTab === 'ach') { title.textContent = t('achTitle'); body.innerHTML = achHtml(); el('achBack').onclick = function () { showTab('profile'); }; var fb = body.querySelectorAll('.favbtn'); for (var fi = 0; fi < fb.length; fi++) fb[fi].onclick = function () { var y = body.scrollTop || el('sheetBody').scrollTop; toggleFav(this.getAttribute('data-fav')); renderSheet(); el('sheetBody').scrollTop = y; }; }
-  else if (openTab === 'diary' || openTab === 'stats' || openTab === 'titles') { title.textContent = t(openTab === 'diary' ? 'pfDiary' : openTab === 'stats' ? 'pfDetail' : 'pfTitles'); body.innerHTML = openTab === 'diary' ? diaryHtml() : openTab === 'stats' ? detailHtml() : titlesHtml(); el('subBack').onclick = function () { showTab('profile'); }; if (openTab === 'titles') { var tl = body.querySelectorAll('li[data-ti]'); for (var ti = 0; ti < tl.length; ti++) { tl[ti].onclick = function () { setTitleSel(this.getAttribute('data-ti')); showTab('titles'); }; tl[ti].onkeydown = function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); this.click(); } }; } } }
+  else if (openTab === 'ach') { title.textContent = t('achTitle'); body.innerHTML = achHtml(); el('achBack').onclick = function () { showTab('profile'); }; var gb = body.querySelectorAll('[data-afam]'); for (var gi = 0; gi < gb.length; gi++) { gb[gi].onclick = function (ev) { if (ev.target.closest && ev.target.closest('.favbtn')) return; var f = this.getAttribute('data-afam'), y = body.scrollTop; AO[f] = !AO[f]; renderSheet(); body.scrollTop = y; }; gb[gi].onkeydown = function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); this.click(); } }; } var fb = body.querySelectorAll('.favbtn'); for (var fi = 0; fi < fb.length; fi++) fb[fi].onclick = function () { var y = body.scrollTop || el('sheetBody').scrollTop; toggleFav(this.getAttribute('data-fav')); renderSheet(); el('sheetBody').scrollTop = y; }; }
+  else if (openTab === 'diary' || openTab === 'stats' || openTab === 'titles') { title.textContent = t(openTab === 'diary' ? 'pfDiary' : openTab === 'stats' ? 'pfDetail' : 'pfTitles'); body.innerHTML = openTab === 'diary' ? diaryHtml() : openTab === 'stats' ? detailHtml() : titlesHtml(); el('subBack').onclick = function () { showTab('profile'); }; bindAcc(body); if (openTab === 'titles') { var tl = body.querySelectorAll('li[data-ti]'); for (var ti = 0; ti < tl.length; ti++) { tl[ti].onclick = function () { setTitleSel(this.getAttribute('data-ti')); showTab('titles'); }; tl[ti].onkeydown = function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); this.click(); } }; } } }
   else if (openTab === 'settings') { title.textContent = t('setTitle'); body.innerHTML = settingsHtml(); bindSettings(); }
 }
 var ACC = {}; // acordeões: ACC[âmbito] = chave aberta ('-' = todos fechados; undefined = por defeito)
@@ -2343,7 +2351,7 @@ function ticketsHtml() {
   var open = ACC.tk === undefined ? last : ACC.tk;
   modes.forEach(function (m) {
     var body = ''; for (var i = rt.length - 1; i >= 0; i--) if (rt[i].mode === m) body += ticketHtml(rt[i], i + 1);
-    h += accSection('tk', m, esc(modeWord(m)), String(by[m]), null, open === m, '<div class="pcbody">' + body + '</div>');
+    h += accSection('tk', m, esc(capF(modeWord(m))), String(by[m]), null, open === m, '<div class="pcbody">' + body + '</div>');
   });
   return h;
 }
@@ -2455,16 +2463,29 @@ function checkAch(quiet) {
 }
 function achCount() { var n = 0; if (S.ach) for (var k in S.ach) n++; return n; }
 function achIcon(icon) { return 'assets/conquistas/' + icon + '.webp'; }
+var AO = {}; // famílias de conquistas abertas (mostram todos os níveis)
+var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+function achRow(a, m, grp) {
+  var done = !!(S.ach && S.ach[a.id]), r = achReward(a), v = m[a.fam], isC = /^C[A-Z]{2}$/.test(a.fam), cur = isC ? m['f' + a.fam.slice(1)] : v, goal = isC ? m['n' + a.fam.slice(1)] : a.goal;
+  var prog = (!done && cur != null && goal) ? '<div class="bar"><i style="width:' + Math.round(Math.max(0, Math.min(1, cur / goal)) * 100) + '%"></i></div>' : '';
+  var nm = esc(achName(a)) + (grp ? '/' + ROMAN[grp.n - 1] + '<i class="chv">›</i>' : '');
+  var cls = 'ach ' + (done ? 'done' : 'lock') + (grp ? ' grp' + (grp.open ? ' open' : '') : ''), at = grp ? ' data-afam="' + esc(a.fam) + '" role="button" tabindex="0" aria-expanded="' + !!grp.open + '"' : '';
+  return '<div class="' + cls + '"' + at + '><div class="bd t' + a.tier + '"><img loading="lazy" alt="" src="' + achIcon(a.icon) + '"></div><div class="tx"><b>' + nm + '</b><span>' + esc(achDesc(a, m)) + (!done && cur != null && goal ? ' (' + nf(Math.floor(cur)) + ' / ' + nf(goal) + ')' : '') + '</span>' + prog + '</div>' +
+    (done ? '<button type="button" class="favbtn' + ((S.fav || []).indexOf(a.id) >= 0 ? ' on' : '') + '" data-fav="' + a.id + '" aria-label="' + esc(t('pfFavHint')) + '" aria-pressed="' + ((S.fav || []).indexOf(a.id) >= 0) + '">★</button>' : '') + '<div class="rw">' + (done ? esc(t('achDone')) + '<br>' + esc(dateStr(S.ach[a.id])) : '+' + nf(r.c) + ' AC' + (r.x ? '<br>+' + nf(r.x) + ' XP' : '') + (r.cover ? '<br>' + esc(t('achCover')) : '')) + '</div></div>';
+}
 function achHtml() {
   var m = achMetrics(), n = achCount(), h = '<button type="button" class="backrow" id="achBack">' + esc(t('achBack')) + '</button><p class="lead">' + esc(t('achCount', { a: n, b: ACH.length })) + '</p>';
   ['acWalk', 'acExplore', 'acMedals', 'acRide', 'acCollect', 'acCareer'].forEach(function (cat) {
     h += '<div class="coll"><h3>' + esc(t(cat)) + '</h3></div>';
-    ACH.forEach(function (a) {
-      if (a.cat !== cat) return;
-      var done = !!(S.ach && S.ach[a.id]), r = achReward(a), v = m[a.fam], isC = /^C[A-Z]{2}$/.test(a.fam), cur = isC ? m['f' + a.fam.slice(1)] : v, goal = isC ? m['n' + a.fam.slice(1)] : a.goal;
-      var prog = (!done && cur != null && goal) ? '<div class="bar"><i style="width:' + Math.round(Math.max(0, Math.min(1, cur / goal)) * 100) + '%"></i></div>' : '';
-      h += '<div class="ach ' + (done ? 'done' : 'lock') + '"><div class="bd t' + a.tier + '"><img loading="lazy" alt="" src="' + achIcon(a.icon) + '"></div><div class="tx"><b>' + esc(achName(a)) + '</b><span>' + esc(achDesc(a, m)) + (!done && cur != null && goal ? ' (' + nf(Math.floor(cur)) + ' / ' + nf(goal) + ')' : '') + '</span>' + prog + '</div>' +
-        (done ? '<button type="button" class="favbtn' + ((S.fav || []).indexOf(a.id) >= 0 ? ' on' : '') + '" data-fav="' + a.id + '" aria-label="' + esc(t('pfFavHint')) + '" aria-pressed="' + ((S.fav || []).indexOf(a.id) >= 0) + '">★</button>' : '') + '<div class="rw">' + (done ? esc(t('achDone')) + '<br>' + esc(dateStr(S.ach[a.id])) : '+' + nf(r.c) + ' AC' + (r.x ? '<br>+' + nf(r.x) + ' XP' : '') + (r.cover ? '<br>' + esc(t('achCover')) : '')) + '</div></div>';
+    var fams = [], by = {};
+    ACH.forEach(function (a) { if (a.cat !== cat) return; if (!by[a.fam]) { by[a.fam] = []; fams.push(a.fam); } by[a.fam].push(a); });
+    fams.forEach(function (f) {
+      var l = by[f];
+      if (l.length === 1) { h += achRow(l[0], m, null); return; }
+      var feat = l[l.length - 1]; for (var i = 0; i < l.length; i++) if (!(S.ach && S.ach[l[i].id])) { feat = l[i]; break; } // o nível em curso (ou o último, se já estão todos)
+      var open = !!AO[f];
+      h += achRow(feat, m, { n: l.length, open: open });
+      if (open) { h += '<div class="achsub">'; l.forEach(function (a) { h += achRow(a, m, null); }); h += '</div>'; }
     });
   });
   return h;
@@ -2509,8 +2530,8 @@ function openPassportEdit() {
     var own = coverOwned(id), k = id.toUpperCase(), ac = achForCover(id), sub = own ? '' : '<br>' + esc(ac ? t('cvLockAch', { name: achName(ac) }) : cs && cs[k] ? t('cvLock', { a: cs[k].f, b: cs[k].n }) : t('locked'));
     h += '<button type="button" data-cv="' + id + '" class="' + (own ? '' : 'lock') + '" aria-pressed="' + (id === sel) + '"' + (own ? '' : ' aria-disabled="true"') + '><i style="background-image:url(' + coverUrl(id) + ')"></i>' + esc(coverName(id)) + sub + '</button>';
   });
-  h += '</div><button type="button" class="btn" id="pidSave">' + esc(t('pidSave')) + '</button><button type="button" class="btn alt" id="cClose">' + esc(t('close')) + '</button>';
-  plan = null; tp = null; el('card').innerHTML = h; el('modal').hidden = false; el('card').scrollTop = 0; el('cClose').onclick = closeModal;
+  h += '</div><button type="button" class="btn" id="pidSave">' + esc(t('pidSave')) + '</button>';
+  plan = null; tp = null; el('card').innerHTML = h; el('modal').hidden = false; el('card').scrollTop = 0;
   var ab = el('card').querySelectorAll('.avs button');
   for (var ai = 0; ai < ab.length; ai++) ab[ai].onclick = function () { var id = this.getAttribute('data-av'); if (!avOwned(id)) return; avSel = id; for (var aj = 0; aj < ab.length; aj++) ab[aj].setAttribute('aria-pressed', ab[aj] === this ? 'true' : 'false'); };
   var bs = el('card').querySelectorAll('.covers button');
@@ -2559,13 +2580,16 @@ function pcFront(id, w) {
     '<div class="tt" style="left:' + pct(tt[0]) + ';top:' + pct(tt[1]) + ';width:' + pct(tt[2]) + ';height:' + pct(tt[3]) + ';color:' + f.ink + '"><span class="gr" style="font-size:' + gfs + 'cqw">' + esc(g) + '</span><span class="pl">' + esc(placeName(q)) + '</span></div>' +
     '<i class="ch" style="background:' + r[1] + ';left:' + pct(wn[0] + 0.015) + ';top:' + pct(wn[1] + 0.025) + '">' + esc(t('rar' + p[3])) + '</i></div>';
 }
+var PC_UI = { r: -1 }; // filtro de raridade dos postais (-1 = todos)
 function postcardsHtml() {
   var h = '<p class="lead">' + esc(t('pcLead')) + '</p>';
   if (!POSTAIS || !worldLoaded) return h + '<p class="note">' + esc(t('pcLoading')) + '</p>';
   var ids = pcList(); if (!ids.length) return h + '<p class="note">' + esc(t('pcNone')) + '</p>';
   var by = [0, 0, 0, 0, 0]; ids.forEach(function (id) { by[pcE(id)[3]]++; });
-  h += '<div class="tkchips"><span>' + esc(t(ids.length === 1 ? 'pcTotal1' : 'pcTotal', { n: ids.length })) + '</span>' + [4, 3, 2, 1, 0].filter(function (r) { return by[r]; }).map(function (r) { return '<span>' + esc(t('rar' + r)) + ' ' + by[r] + '</span>'; }).join('');
+  if (PC_UI.r >= 0 && !by[PC_UI.r]) PC_UI.r = -1;
+  h += '<div class="tkchips"><button type="button" data-pcr="-1" class="' + (PC_UI.r < 0 ? 'on' : '') + '">' + esc(t(ids.length === 1 ? 'pcTotal1' : 'pcTotal', { n: ids.length })) + '</button>' + [4, 3, 2, 1, 0].filter(function (r) { return by[r]; }).map(function (r) { return '<button type="button" data-pcr="' + r + '" class="' + (PC_UI.r === r ? 'on' : '') + '">' + esc(t('rar' + r)) + ' ' + by[r] + '</button>'; }).join('');
   h += '</div>';
+  if (PC_UI.r >= 0) ids = ids.filter(function (id) { return pcE(id)[3] === PC_UI.r; });
   var grp = {}, order = [];
   ids.forEach(function (id) { var q = pcQ(id), k = (q && q.cc) || ''; if (!grp[k]) { grp[k] = []; order.push(k); } grp[k].push(id); });
   var ents = order.map(function (k) { return { cc: k, got: grp[k].length, tot: null, body: function () { return '<div class="pcgrid">' + grp[k].slice(0, 120).map(function (id) { return '<button type="button" data-pc="' + esc(id) + '">' + pcFront(id, 330) + '</button>'; }).join('') + '</div>'; } }; });
@@ -2614,14 +2638,14 @@ function openPostcard(id) {
   var h = pcFront(id, 960) + '<div class="pcback"><div><div class="l"><b>' + esc(placeName(q)) + '</b>' + (q.cc ? '<span>' + esc(countryName(q.cc)) + '</span>' : '') + '<span>' + esc(kind) + ' · ' + esc(t('rar' + p[3])) + '</span><span>' + esc(t('pcNo', { n: ('000' + no).slice(-4) })) + '</span><span>' + esc(t('pcFound', { d: dateStr(S.pc[id]) })) + '</span>' +
     '<span class="cr">' + (p[0].charAt(0) === '@' ? esc(t('pcIlu')) : esc(t('pcPhoto', { a: p[1], l: p[2] })) + ' <a href="' + esc(pcPage(p[0])) + '" target="_blank" rel="noopener">Wikimedia Commons</a>') + '</span></div>' +
     '<div class="r"><div class="st" aria-hidden="true">' + (q.cc ? flagOf(q.cc) : '') + '</div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>' +
-    '<button type="button" class="btn" id="pcShare" style="margin-top:14px">' + esc(t('pcShare')) + '</button><button type="button" class="btn alt" id="cClose" style="margin-top:10px">' + esc(t('close')) + '</button>';
-  plan = null; tp = null; el('card').innerHTML = h; el('modal').hidden = false; el('card').scrollTop = 0; el('cClose').onclick = closeModal; el('pcShare').onclick = function () { sharePostcard(id); };
+    '<button type="button" class="btn" id="pcShare" style="margin-top:14px">' + esc(t('pcShare')) + '</button>';
+  plan = null; tp = null; el('card').innerHTML = h; el('modal').hidden = false; el('card').scrollTop = 0; el('pcShare').onclick = function () { sharePostcard(id); };
 }
 
 /* ---- Souvenirs: um objeto por país, à venda só nesse país ---- */
 var SV_PRICE = [250, 500, 1000, 2000]; // comum, especial, raro, exótico
 var SOUV = [ // id, país, nome pt, nome en, escalão de preço
-  ['galo', 'PT', 'Galo de Barcelos', 'Barcelos rooster', 0], ['eiffel', 'FR', 'Torre Eiffel em miniatura', 'Miniature Eiffel Tower', 1], ['mascara', 'IT', 'Máscara veneziana', 'Venetian mask', 1],
+  ['pastel', 'PT', 'Pastel de nata', 'Custard tart (pastel de nata)', 0], ['eiffel', 'FR', 'Torre Eiffel em miniatura', 'Miniature Eiffel Tower', 1], ['mascara', 'IT', 'Máscara veneziana', 'Venetian mask', 1],
   ['socas', 'NL', 'Socas de madeira', 'Wooden clogs', 0], ['autocarro', 'GB', 'Autocarro de dois andares', 'Double-decker bus', 0], ['matriosca', 'RU', 'Matriosca', 'Matryoshka doll', 1],
   ['anfora', 'GR', 'Ânfora grega', 'Greek amphora', 1], ['leque', 'ES', 'Leque de flamenco', 'Flamenco fan', 0], ['escaravelho', 'EG', 'Escaravelho egípcio', 'Egyptian scarab', 2],
   ['tajine', 'MA', 'Tajine', 'Tagine pot', 0], ['colar', 'KE', 'Colar maasai', 'Maasai necklace', 1], ['djembe', 'GH', 'Djembê', 'Djembe drum', 1],
@@ -2841,9 +2865,9 @@ function dayStatsTiles() {
   return '<div class="stats"><div><b>' + nf(best) + '</b><span>' + esc(t('stBest')) + '</span></div><div><b>' + nf(sum7 / 7) + '</b><span>' + esc(t('stAvg7')) + '</span></div>' +
     '<div><b>' + streak + '</b><span>' + esc(t('stStreak')) + '</span></div><div><b>' + keys.length + '</b><span>' + esc(t('stDays')) + '</span></div></div>';
 }
-function daysHtml() {
+function daysHtml(noTitle) {
   var keys = Object.keys(S.days).filter(function (k) { var r = S.days[k]; return r.st > 0 || r.rm > 0 || r.wm > 0; }).sort().reverse().slice(0, 30), today = dayKey();
-  var h = '<h3>' + esc(t('daysTitle')) + '</h3>';
+  var h = noTitle ? '' : '<h3>' + esc(t('daysTitle')) + '</h3>';
   if (!keys.length) return h + '<p class="note">' + esc(t('noDays')) + '</p>';
   keys.forEach(function (k, idx) {
     var r = S.days[k], title = k === today ? t('today') : keyDate(k).toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' });
@@ -3038,14 +3062,14 @@ function expListHtml() {
     if (open === '-') keys.forEach(function (k) { if (open === '-' && all.some(function (e) { return (expContOf(e) || '') === k && !expDone(e.id) && !expLock(e); })) open = k; });
   }
   keys.forEach(function (k) {
-    var tot = EXPS.filter(function (e) { return (expContOf(e) || '') === k; }), l = all.filter(function (e) { return (expContOf(e) || '') === k; }); if (!l.length) return;
+    var l = all.filter(function (e) { return (expContOf(e) || '') === k; }), tot = l; if (!l.length) return; // contagem só das expedições visíveis (respeita os filtros)
     var f = tot.filter(function (e) { return expDone(e.id); }).length;
     out += accSection('exp', k, esc(EXP_CT[k] ? EXP_CT[k][en ? 1 : 0] : t('expOther')) + (k && S.expCont && S.expCont[k] ? ' ★' : ''), f + '/' + tot.length, tot.length ? f / tot.length * 100 : 0, filt || open === k, '<div class="explist pcbody">' + expOrder(l).map(expCardHtml).join('') + '</div>');
   });
   return out;
 }
 function expStateOf(e) { return S.exp && S.exp.id === e.id ? 'act' : expDone(e.id) ? 'done' : expLock(e) ? 'lock' : 'open'; }
-var EXP_WV = { z: 1, cx: 0.5, cy: 0.5 }, WZMAX = 14, WK = 138 / 360, wRaf = 0; // vista do mapa-mundo: centro em fração (nx, ny) e zoom
+var EXP_WV = { z: 1, cx: 0.5, cy: 0.5 }, WZMAX = 60, WK = 138 / 360, wRaf = 0; // vista do mapa-mundo: centro em fração (nx, ny) e zoom
 function expWorldHtml() {
   return '<div class="wzoom"><button type="button" data-wz="-1" aria-label="-">−</button><button type="button" data-wz="1" aria-label="+">+</button></div><div class="wview" id="wview"><canvas id="wcv"></canvas><div id="wpins"></div></div>' +
     '<div class="wleg"><span><i style="background:#e0902f"></i>' + esc(t('expLgOpen')) + '</span><span><i style="background:#2f6fe0"></i>' + esc(t('expActive')) + '</span><span><i style="background:#2f9a62"></i>' + esc(t('expLgDone')) + '</span><span><i style="background:#8a94a8"></i>' + esc(t('expLgLock')) + '</span><span><i class="wb"></i>' + esc(t('expLgGroup')) + '</span></div>';
@@ -3074,12 +3098,13 @@ function wRender() {
     if (countriesGeo) {
       c.fillStyle = '#efe6cc'; c.strokeStyle = '#bfae80'; c.lineWidth = Math.max(0.5, 0.6 * dpr);
       var xa = v.cx - 0.5 / v.z, xb = v.cx + 0.5 / v.z, ya = v.cy - (H / 2) / (v.z * W * WK), yb = v.cy + (H / 2) / (v.z * W * WK);
-      var ring = function (r) { for (var i = 0; i < r.length; i++) { var X = ((r[i][0] + 180) / 360) * sx + ox, Y = ((80 - r[i][1]) / 138) * sy + oy; if (i) c.lineTo(X, Y); else c.moveTo(X, Y); } c.closePath(); };
+      var ringOff = 0, ring = function (r) { var pv = 0; for (var i = 0; i < r.length; i++) { var lo = r[i][0]; if (i) { while (lo - pv > 180) lo -= 360; while (lo - pv < -180) lo += 360; } pv = lo; var X = ((lo + ringOff + 180) / 360) * sx + ox, Y = ((80 - r[i][1]) / 138) * sy + oy; if (i) c.lineTo(X, Y); else c.moveTo(X, Y); } c.closePath(); }; // longitudes continuas: sem riscas ao cruzar os 180°, e uma cópia deslocada para o outro lado
       countriesGeo.features.forEach(function (f) {
         var g = f.geometry; if (!g) return;
         if (!f._wb) { var b = [1e9, 1e9, -1e9, -1e9]; (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).forEach(function (pl) { pl[0].forEach(function (p) { b[0] = Math.min(b[0], p[0]); b[1] = Math.min(b[1], p[1]); b[2] = Math.max(b[2], p[0]); b[3] = Math.max(b[3], p[1]); }); }); f._wb = [(b[0] + 180) / 360, (80 - b[3]) / 138, (b[2] + 180) / 360, (80 - b[1]) / 138]; }
         if (f._wb[2] < xa || f._wb[0] > xb || f._wb[3] < ya || f._wb[1] > yb) return;
-        c.beginPath(); if (g.type === 'Polygon') g.coordinates.forEach(ring); else g.coordinates.forEach(function (pl) { pl.forEach(ring); }); c.fill('evenodd'); c.stroke();
+        var offs = f._wb[2] - f._wb[0] > 180 ? [0, 360, -360] : [0];
+        offs.forEach(function (o) { ringOff = o; c.beginPath(); if (g.type === 'Polygon') g.coordinates.forEach(ring); else g.coordinates.forEach(function (pl) { pl.forEach(ring); }); c.fill('evenodd'); c.stroke(); });
       });
     } else { c.strokeStyle = 'rgba(0,0,0,.08)'; for (var gx = 0; gx <= 360; gx += 30) { var X0 = ((gx) / 360) * sx + ox; c.beginPath(); c.moveTo(X0, 0); c.lineTo(X0, ph); c.stroke(); } }
   }
@@ -3308,15 +3333,19 @@ function bindDesk(body) {
 }
 function subBack() { return '<button type="button" class="backrow" id="subBack">' + esc(t('pfBack')) + '</button>'; }
 function diaryHtml() {
-  var h = subBack() + '<div class="coll">' + daysHtml();
-  h += '<h3>' + esc(t('trips')) + '</h3>';
-  if (!S.trips.length) h += '<p class="note">' + esc(t('noTrips')) + '</p>';
-  else { h += '<ul class="items">'; S.trips.slice().reverse().forEach(function (x) {
-    h += '<li><span>' + esc(tripEnds(x)) + (x.partial ? ' (' + esc(t('partial')) + ')' : '') + '</span><span class="meta">' + km(x.km * 1000) + ' km, ' + esc(dateStr(x.end)) + '</span></li>'; }); h += '</ul>'; }
-  h += '<h3>' + esc(t('events')) + '</h3>';
-  if (!S.log.length) h += '<p class="note">' + esc(t('noEvents')) + '</p>';
-  else { h += '<ul class="items">'; S.log.slice().reverse().slice(0, 60).forEach(function (e) { h += '<li><span>' + esc(eventText(e)) + '</span><time>' + esc(dateStr(e.t)) + '</time></li>'; }); h += '</ul>'; }
-  return h + '</div>';
+  var open = ACC.dia === undefined ? 'days' : ACC.dia;
+  var nd = Object.keys(S.days).filter(function (k) { var r = S.days[k]; return r.st > 0 || r.rm > 0 || r.wm > 0; }).length;
+  var tr = '';
+  if (!S.trips.length) tr = '<p class="note">' + esc(t('noTrips')) + '</p>';
+  else { tr = '<ul class="items">'; S.trips.slice().reverse().forEach(function (x) {
+    tr += '<li><span>' + esc(tripEnds(x)) + (x.partial ? ' (' + esc(t('partial')) + ')' : '') + '</span><span class="meta">' + km(x.km * 1000) + ' km, ' + esc(dateStr(x.end)) + '</span></li>'; }); tr += '</ul>'; }
+  var ev = '';
+  if (!S.log.length) ev = '<p class="note">' + esc(t('noEvents')) + '</p>';
+  else { ev = '<ul class="items">'; S.log.slice().reverse().slice(0, 60).forEach(function (e) { ev += '<li><span>' + esc(eventText(e)) + '</span><time>' + esc(dateStr(e.t)) + '</time></li>'; }); ev += '</ul>'; }
+  return subBack() + '<div class="coll">' +
+    accSection('dia', 'days', esc(t('daysTitle')), String(Math.min(nd, 30)), null, open === 'days', '<div class="pcbody">' + daysHtml(true) + '</div>') +
+    accSection('dia', 'trips', esc(t('trips')), String(S.trips.length), null, open === 'trips', '<div class="pcbody">' + tr + '</div>') +
+    accSection('dia', 'ev', esc(t('events')), String(S.log.length), null, open === 'ev', '<div class="pcbody">' + ev + '</div>') + '</div>';
 }
 function detailHtml() {
   var mt = medalTotals(), np = pcList().length, ns = Object.keys(S.sv || {}).length;
@@ -3327,16 +3356,19 @@ function detailHtml() {
 function titlesHtml() {
   var lv = levelOf(S.xp), en = S.lang === 'en', sel = S.titleSel && titleChoice(S.titleSel) ? S.titleSel : '';
   function row(id, name, sub, on, cur) { return '<li class="' + (cur ? 'cur' : on ? 'on' : 'off') + '"' + (on ? ' data-ti="' + esc(id) + '" role="button" tabindex="0"' : '') + '><b>' + esc(name) + '</b><span>' + esc(sub) + '</span><em>' + (cur ? esc(t('pfTitleNow')) : on ? '✓' : '🔒') + '</em></li>'; }
-  var h = subBack() + '<p class="note">' + esc(t('ttPick')) + '</p><ul class="ttl">' + row('', t('ttAuto'), titleOf(lv), true, !sel);
-  TITLES.forEach(function (x, i) { h += row('l' + i, x[en ? 2 : 1], t('pfLvl', { n: x[0] }), lv >= x[0], sel === 'l' + i); });
-  h += '</ul><h3>' + esc(t('ttFeats')) + '</h3><ul class="ttl">';
-  XT.forEach(function (x) { var on = x[3](); h += row('x:' + x[0], x[en ? 2 : 1], x[en ? 5 : 4], on, sel === 'x:' + x[0]); });
-  h += '</ul>';
+  var G = []; // grupos: [chave, título, linhas html, desbloqueados, total, tem o título atual]
+  var r1 = row('', t('ttAuto'), titleOf(lv), true, !sel), n1 = 1, t1 = 1, cur1 = !sel;
+  TITLES.forEach(function (x, i) { var on = lv >= x[0]; r1 += row('l' + i, x[en ? 2 : 1], t('pfLvl', { n: x[0] }), on, sel === 'l' + i); t1++; if (on) n1++; if (sel === 'l' + i) cur1 = true; });
+  G.push(['lv', t('pfTitles'), r1, n1, t1, cur1]);
+  var r2 = '', n2 = 0, cur2 = false; XT.forEach(function (x) { var on = x[3](); r2 += row('x:' + x[0], x[en ? 2 : 1], x[en ? 5 : 4], on, sel === 'x:' + x[0]); if (on) n2++; if (sel === 'x:' + x[0]) cur2 = true; });
+  G.push(['ft', t('ttFeats'), r2, n2, XT.length, cur2]);
   var ex = EXPS ? EXPS.filter(function (e) { return expDone(e.id); }) : [];
-  if (ex.length) { h += '<h3>' + esc(t('expTitlesH')) + '</h3><ul class="ttl">'; ex.forEach(function (e) { h += row('e:' + e.id, e.titulo[en ? 1 : 0], t('expTitle'), true, sel === 'e:' + e.id); }); h += '</ul>'; }
-  h += '<h3>' + esc(t('expContTitles')) + '</h3><ul class="ttl">';
-  ['EU', 'AF', 'AS', 'NA', 'SA', 'OC'].forEach(function (k) { var on = !!(S.expCont && S.expCont[k]); h += row('ec:' + k, EXP_CTT[k][en ? 1 : 0], on ? t('expTitle') : t('expContHint', { c: EXP_CT[k][en ? 1 : 0] }), on, sel === 'ec:' + k); });
-  h += '</ul>';
+  if (ex.length) { var r3 = '', cur3 = false; ex.forEach(function (e) { r3 += row('e:' + e.id, e.titulo[en ? 1 : 0], t('expTitle'), true, sel === 'e:' + e.id); if (sel === 'e:' + e.id) cur3 = true; }); G.push(['ex', t('expTitlesH'), r3, ex.length, EXPS.length, cur3]); }
+  var r4 = '', n4 = 0, cur4 = false; ['EU', 'AF', 'AS', 'NA', 'SA', 'OC'].forEach(function (k) { var on = !!(S.expCont && S.expCont[k]); r4 += row('ec:' + k, EXP_CTT[k][en ? 1 : 0], on ? t('expTitle') : t('expContHint', { c: EXP_CT[k][en ? 1 : 0] }), on, sel === 'ec:' + k); if (on) n4++; if (sel === 'ec:' + k) cur4 = true; });
+  G.push(['ct', t('expContTitles'), r4, n4, 6, cur4]);
+  var open = ACC.tt; if (open === undefined) { open = 'lv'; G.forEach(function (g) { if (g[5]) open = g[0]; }); } // por defeito abre o grupo do título em uso
+  var h = subBack() + '<p class="note">' + esc(t('ttPick')) + '</p>';
+  G.forEach(function (g) { h += accSection('tt', g[0], esc(g[1]), g[3] + '/' + g[4], g[4] ? g[3] / g[4] * 100 : null, open === g[0], '<div class="pcbody"><ul class="ttl">' + g[2] + '</ul></div>'); });
   return h;
 }
 function settingsHtml() {
@@ -3737,7 +3769,7 @@ function boot() {
   var adds = document.querySelectorAll('[data-add]');
   for (var i = 0; i < adds.length; i++) adds[i].onclick = function () { addSteps(Number(this.getAttribute('data-add'))); };
   var tabs = document.querySelectorAll('.tabs button');
-  for (var j = 0; j < tabs.length; j++) tabs[j].onclick = function () { var tb = this.getAttribute('data-tab'); showTab(openTab === tb && tb !== 'map' ? 'map' : tb); };
+  for (var j = 0; j < tabs.length; j++) tabs[j].onclick = function () { var tb = this.getAttribute('data-tab'); if (!el('modal').hidden) closeModal(); showTab(openTab === tb && tb !== 'map' ? 'map' : tb); };
   el('btnFinish').onclick = function () { if (S.travel) { completeTravel(); } else toast(esc(t('finishNone')), 'finnone'); }; // botão de teste: termina já a viagem de transporte
   el('btnAuto').onclick = toggleAuto;
   el('sheetClose').onclick = function () { showTab('map'); };
@@ -3765,7 +3797,7 @@ function boot() {
   loadStages();
   if (!S.tut) openTutorial(); else if (!S.pos) openPlanner();
 }
-window.__passos = { wView: EXP_WV, wRender: wRender, dkDesk: dkDesk, setStamps: function (l) { STAMPS = {}; l.forEach(function (k) { STAMPS[k] = 1; }); }, expContOf: expContOf, expUI: EXP_UI, expStageFx: expStageFx, titleNow: titleNow, setTitleSel: setTitleSel, XT: XT, setExp: function (j) { EXPS = j.e || j; expRegister(); }, expStart: expStart, expAbandon: expAbandon, expAdd: expAdd, expLock: expLock, expById: expById, expIsDone: expDone, expOpenDetail: expOpenDetail, pcE: pcE, shareBlob: shareBlob, postcardCanvas: postcardCanvas, achForCover: achForCover, avatars: AVATARS, avOwned: avOwned, avNow: avNow, setAvatar: setAvatar, favAch: favAch, toggleFav: toggleFav, medalTotals: medalTotals, souv: SOUV, svPrice: svPrice, buySouvenir: buySouvenir, svHere: svHere, setPostais: function (j) { POSTAIS = j.p || j; return syncPostcards(); }, pcList: pcList, openPostcard: openPostcard, covers: COVERS, coverOwned: coverOwned, coverNow: coverNow, setCover: setCover, setExplorerName: setExplorerName, openPassportEdit: openPassportEdit, checkAch: checkAch, ach: ACH, achMetrics: achMetrics, achReward: achReward, contStats: contStats, enterCountry: enterCountry, xpv: XPV, rideTrips: rideTrips, ticketsHtml: ticketsHtml, levelOf: levelOf, xpFor: xpFor, titleOf: titleOf, gainXp: gainXp, retroXp: retroXp, setSelecao: function (j) { SEL = j.s || j; }, setInfo: function (j) { CINFO = j.i || j; }, selPlaces: selPlaces, openCountry: openCountry, checkDiamond: checkDiamond, isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, openPoi: openPoi, showArrival: showArrival, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
+window.__passos = { setGeo: function (g) { countriesGeo = g; }, wView: EXP_WV, wRender: wRender, dkDesk: dkDesk, setStamps: function (l) { STAMPS = {}; l.forEach(function (k) { STAMPS[k] = 1; }); }, expContOf: expContOf, expUI: EXP_UI, expStageFx: expStageFx, titleNow: titleNow, setTitleSel: setTitleSel, XT: XT, setExp: function (j) { EXPS = j.e || j; expRegister(); }, expStart: expStart, expAbandon: expAbandon, expAdd: expAdd, expLock: expLock, expById: expById, expIsDone: expDone, expOpenDetail: expOpenDetail, pcE: pcE, shareBlob: shareBlob, postcardCanvas: postcardCanvas, achForCover: achForCover, avatars: AVATARS, avOwned: avOwned, avNow: avNow, setAvatar: setAvatar, favAch: favAch, toggleFav: toggleFav, medalTotals: medalTotals, souv: SOUV, svPrice: svPrice, buySouvenir: buySouvenir, svHere: svHere, setPostais: function (j) { POSTAIS = j.p || j; return syncPostcards(); }, pcList: pcList, openPostcard: openPostcard, covers: COVERS, coverOwned: coverOwned, coverNow: coverNow, setCover: setCover, setExplorerName: setExplorerName, openPassportEdit: openPassportEdit, checkAch: checkAch, ach: ACH, achMetrics: achMetrics, achReward: achReward, contStats: contStats, enterCountry: enterCountry, xpv: XPV, rideTrips: rideTrips, ticketsHtml: ticketsHtml, levelOf: levelOf, xpFor: xpFor, titleOf: titleOf, gainXp: gainXp, retroXp: retroXp, setSelecao: function (j) { SEL = j.s || j; }, setInfo: function (j) { CINFO = j.i || j; }, selPlaces: selPlaces, openCountry: openCountry, checkDiamond: checkDiamond, isHub: isHub, placeById: placeById, stopId: stopId, state: function () { return S; }, openNearby: openNearby, openPoi: openPoi, showArrival: showArrival, dayKey: dayKey, weekStartKey: weekStartKey, dayRec: dayRec, missionState: missionState, checkMissions: checkMissions, compactDays: compactDays, daysHtml: daysHtml, route: function () { return ROUTE; }, addSteps: addSteps,
   geo: { hav: hav, decodePolyline: decodePolyline, buildRoute: buildRoute, locate: locate, sliceRoute: sliceRoute, decimate: decimate, geomContains: geomContains },
   iso: A2, n3: N3_TO_A2, offline: OFFLINE_LIS_STR, cities: CITIES, pois: POIS, cfg: CFG, addWorld: addWorld, nearPois: nearPois, addStages: addStages, seaCross: seaCross, openPlanner: openPlanner, stages: function () { return STG; }, planRoute: planRoute, discover: discoverPoi, testSea: function (on) { TEST_SEA = !!on; }, tickTravel: tickTravel, completeTravel: completeTravel, buyTicket: buyTicket, travelPoint: travelPoint, saveNow: saveNow, transportOptions: transportOptions, openTransport: openTransport, openTutorial: openTutorial, openCountry: openCountry,
   net: function () { return buildNet(); }, playerMode: function () { return playerMode; }, tmarkers: function () { return Object.keys(TM.mk).length; }, titems: function () { return transportItems(); }, openStop: openStop, setAirports: function (a) { AIRPORTS = a; NET = null; }, setBusSt: function (j) { BUSST = j ? j.s : null; NET = null; }, setRail: function (j) { RAIL = j ? makeRail(j) : false; NET = null; }, setRailLines: function (j) { RAIL_LINES = j.paths; }, setPaises: function (p) { PAISES = p; }, spk: spk, stepsForDistance: stepsForDistance, checkMedals: checkMedals, medalTargets: medalTargets, tripCost: tripCost, tripMs: tripMs, econ: ECON, modes: MODES };
