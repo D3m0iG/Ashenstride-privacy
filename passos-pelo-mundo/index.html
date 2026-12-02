@@ -117,7 +117,7 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .tabs .badge[hidden]{display:none}
 
 /* Folhas */
-.sheet{position:absolute;z-index:8;left:0;right:0;bottom:0;max-height:84%;display:flex;flex-direction:column;background:var(--paper);border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(10,18,40,.3);transform:translateY(104%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s}
+.sheet{position:absolute;z-index:8;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + 6px);display:flex;flex-direction:column;background:var(--paper);border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(10,18,40,.3);transform:translateY(104%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s}
 .sheet.open{transform:none;visibility:visible;transition:transform .22s ease}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 12px 8px 16px}
 .sheet-head h2{margin:0;font-size:23px;font-weight:800;letter-spacing:-.01em}
